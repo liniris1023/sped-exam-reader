@@ -46,6 +46,9 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 .petbar img{height:70px;width:70px;object-fit:contain}.petbar b{font-size:20px;display:block}
 .xp{height:14px;background:#ffe7f0;border-radius:10px;overflow:hidden;margin-top:4px;border:2px solid #ffc2da}
 .xp i{display:block;height:100%;background:var(--pink);border-radius:10px;transition:width .6s}
+.tbox{background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 5px 0 #0002;margin:8px 0;font-size:17px}
+.tline{display:flex;align-items:center;gap:10px;margin-top:6px;font-weight:700}.tch{font-size:34px;line-height:1}
+.tbox .ok{color:#3e9b4f}.tbox .ag{color:#e0574f}
 .daily{background:#fff7d6;border:3px dashed #ffc93c;border-radius:18px;padding:10px;text-align:center;font-weight:900;font-size:18px;margin:8px 0}
 .island{background:#fff;border-radius:22px;margin:12px 0;padding:10px 12px;box-shadow:0 5px 0 #0002}
 .island h3{margin:2px 0 8px;font-size:20px}
@@ -217,6 +220,7 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 <section class="screen" id="s-map">
   <div class="top"><button class="back" onclick="go('s-login')">⌂</button><div class="title" id="hi"></div><div class="coins"><span class="coin"></span><span class="cn">0</span></div></div>
   <button class="petbar" onclick="openPet()"><img id="mp-pet" alt=""><span style="flex:1"><b id="mp-name"></b><span style="font-size:15px;color:#888">點我去寵物屋餵牠 🍎</span><div class="xp"><i id="mp-xp"></i></div></span></button>
+  <div id="tmsg"></div>
   <div id="daily"></div>
   <div id="islands"></div>
 </section>
@@ -365,7 +369,7 @@ const ISLANDS=[
  {name:"🧭 方向位置島",groups:["上下左右","出入外"]},
  {name:"🐟 生物島",groups:["生虫羽魚貝"]},
 ];
-const OPEN=ISLANDS.flatMap(i=>i.groups); // 全部開放；若要分批開放，改成例如 ["日月山水","火木雨土石"]
+let OPEN=ISLANDS.flatMap(i=>i.groups); // 全部開放；若要分批開放，改成例如 ["日月山水","火木雨土石"]
 const T=(x,y,s)=>`M${x} ${y-40*s} L${x} ${y+42*s} M${x} ${y-20*s} L${x-20*s} ${y-38*s} M${x} ${y-20*s} L${x+20*s} ${y-38*s} M${x} ${y+16*s} L${x-22*s} ${y+38*s} M${x} ${y+16*s} L${x+22*s} ${y+38*s}`;
 const ANCIENT={
  日:'<ellipse cx="50" cy="50" rx="30" ry="36"/><line x1="40" y1="50" x2="60" y2="50"/>',
@@ -452,7 +456,22 @@ const ROUNDS=["描①","描②","自己寫①","自己寫②"];
 let who="",group="",chars=[],st={};
 const KEY="shengzi-practice-v2";
 function allData(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
-function save(){try{const a=allData();a[who]=st;localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function save(){try{const a=allData();a[who]=st;localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}syncSoon()}
+/* 進度同步到老師後台 */
+let syncT=null;
+function syncSoon(){if(!GAS_URL||!who)return;clearTimeout(syncT);syncT=setTimeout(syncNow,2000)}
+function syncNow(){if(!GAS_URL||!who)return;const p=st.pet?{kind:st.pet.kind,name:PETS[st.pet.kind],lv:stage()+1,xp:st.pet.xp}:null;
+  try{fetch(GAS_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'progress',student:who,data:{coins:st.coins||0,stars:st.stars||{},cw:st.cw||{},pet:p}})}).catch(()=>{})}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&syncT){clearTimeout(syncT);syncNow()}});
+/* 老師開放的組別 */
+async function loadConfig(){if(!GAS_URL)return;try{const j=await (await fetch(GAS_URL+'?action=config')).json();if(j.ok&&Array.isArray(j.open)){OPEN=j.open;if($('s-map').classList.contains('on'))showMap()}}catch(e){}}
+loadConfig();
+/* 老師的話 */
+let GRADES=null;
+async function loadGrades(){if(!GAS_URL||!who)return;try{const j=await (await fetch(GAS_URL+'?action=mygrades&student='+encodeURIComponent(who))).json();GRADES=j.grades||[];renderGrades()}catch(e){}}
+function renderGrades(){const box=$('tmsg');if(!box)return;const g=(GRADES||[]).slice(0,4);
+  box.innerHTML=g.length?`<div class="tbox"><b>📬 老師的話</b>${g.map(x=>`<div class="tline"><span class="kai tch">${esc(x.char)}</span><span>${x.mark==='✔'?'<span class="ok">✔ 念對了</span>':x.mark==='再練'?'<span class="ag">🔁 再練一次</span>':''} ${esc(x.comment||'')}</span></div>`).join('')}</div>`:''}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const pick=(arr,n,not)=>shuffle(arr.filter(x=>x!==not)).slice(0,n);
@@ -509,7 +528,7 @@ function showCombo(t){const c=$('combo');c.textContent=t;c.classList.remove('go'
 function today(){return new Date().toLocaleDateString('zh-TW')}
 function login(n){who=n;st=allData()[n]||{coins:0};st.stars=st.stars||{};st.cw=st.cw||{};
   if(!st.pet){go('s-egg');say('選一顆寵物蛋吧');return}
-  say(n==='測試者'?'老師好':n+'，歡迎回來');showMap()}
+  say(n==='測試者'?'老師好':n+'，歡迎回來');GRADES=null;loadGrades();syncSoon();showMap()}
 function pickEgg(k){st.pet={kind:k,xp:0};save();fanfare();say('你選了'+PETS[k]+'的蛋，快去練習拿金幣餵牠吧');showMap()}
 const MAXS=STEPS.length*3;
 function showMap(){
@@ -520,7 +539,7 @@ function showMap(){
   $('islands').innerHTML=ISLANDS.map(is=>`<div class="island"><h3>${is.name}</h3><div class="levels">${is.groups.map(g=>{
     const open=OPEN.includes(g),sc=groupStars(g);
     return `<button class="lv kai ${g.length>4?'long':''} ${open?'':'lock'} ${sc>=MAXS?'done':''}" onclick="${open?`pickGroup('${g}')`:'locked()'}">${open?'':'🔒'}${g}${open?`<span class="st">⭐ ${sc} / ${MAXS}</span>`:''}</button>`}).join('')}</div></div>`).join('');
-  go('s-map');}
+  renderGrades();go('s-map');}
 function getDaily(el){st.lastDay=today();addCoin(3,el);el.textContent='已領取，明天再來喔！';el.onclick=null;say('領到三枚金幣')}
 function groupStars(g){const s=st.stars[g]||{};return Object.values(s).reduce((a,b)=>a+b,0)}
 function locked(){oops();say('這一關還沒開放，請等老師開放')}

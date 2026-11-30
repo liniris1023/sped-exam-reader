@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生字練習網站｜老師端</title>
+<style>
+:root{--bg:#f4f1ea;--ink:#2f2a24;--muted:#7c7367;--card:#fff;--line:#e7e0d4;--orange:#ff8a1f;--teal:#1fa892;--green:#3e9b4f;--red:#e0574f;--blue:#4b5bd6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}
+.kai{font-family:"TW-Kai","BiauKai","DFKai-SB","標楷體","Kaiti TC",serif}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar h1{font-size:20px;margin:0;flex:1;min-width:200px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:none;background:#f1ece3;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--orange);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.panel{display:none}.panel.on{display:block}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+select,input[type=text],input[type=password]{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:44px}
+.btn{border:none;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;background:var(--orange);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.teal{background:var(--teal)}.btn.green{background:var(--green)}.btn.red{background:var(--red)}
+.btn:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.rc.ok{border-color:#9ed3a6;background:#f3fbf4}.rc.again{border-color:#f2b7b2;background:#fff6f5}
+.rc .h{display:flex;align-items:center;gap:10px}
+.rc .ch{font-size:54px;line-height:1;width:64px;text-align:center}
+.rc .zy{color:var(--teal);font-weight:800;font-size:18px}
+.rc .meta{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:1px 8px;background:#eee;color:#555}
+.tag.t{background:#e8e8ff;color:#4048a8}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+.cm{width:100%}
+.saved{font-size:12px;color:var(--green);min-height:16px}
+.stu{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:16px}
+.stu h2{margin:0 0 6px;font-size:22px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.kpi{background:#faf7f1;border-radius:12px;padding:8px 12px;min-width:110px}
+.kpi b{display:block;font-size:22px}
+.kpi span{font-size:13px;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:center;white-space:nowrap}
+th{background:#faf7f1;font-weight:700;color:var(--muted)}
+td.g{font-size:20px;text-align:left}
+.s3{color:#e0a800}.s0{color:#ccc}
+.wr{font-size:13px;color:var(--muted);text-align:left;white-space:normal}
+.isl{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
+.isl h3{margin:0 0 8px;font-size:17px}
+.isl label{display:inline-flex;align-items:center;gap:8px;margin:4px 14px 4px 0;font-size:22px;cursor:pointer}
+.isl input{width:22px;height:22px}
+.empty{color:var(--muted);text-align:center;padding:30px}
+#login{max-width:360px;margin:12vh auto;background:#fff;border-radius:20px;padding:24px;border:1px solid var(--line);text-align:center}
+#login h1{font-size:22px;margin:0 0 6px}
+#login input{width:100%;margin:12px 0}
+.err{color:var(--red);min-height:22px;font-size:14px}
+.note{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <h1>生字練習網站｜老師端</h1>
+  <div class="note">請輸入老師密碼（在 Code.gs 第一行設定）</div>
+  <input type="password" id="pw" placeholder="老師密碼" onkeydown="if(event.key==='Enter')doLogin()">
+  <button class="btn" style="width:100%" onclick="doLogin()">登入</button>
+  <div class="err" id="err"></div>
+</div>
+
+<div id="appT" style="display:none">
+<header><div class="bar">
+  <h1>📒 生字練習網站｜老師端</h1>
+  <div class="tabs">
+    <button data-t="rec" class="on" onclick="tab('rec')">🎧 聽錄音</button>
+    <button data-t="prog" onclick="tab('prog')">📊 學習進度</button>
+    <button data-t="open" onclick="tab('open')">🔓 開放組別</button>
+  </div>
+  <button class="btn ghost" onclick="logout()">登出</button>
+</div></header>
+
+<main>
+<section class="panel on" id="p-rec">
+  <div class="tools">
+    <select id="f-stu" onchange="renderRec()"><option value="">全部學生</option></select>
+    <select id="f-grp" onchange="renderRec()"><option value="">全部組別</option></select>
+    <select id="f-mark" onchange="renderRec()"><option value="todo">還沒評分</option><option value="">全部</option><option value="✔">念對了 ✔</option><option value="再練">再練</option></select>
+    <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="f-test" onchange="renderRec()">顯示測試者</label>
+    <button class="btn ghost" onclick="loadRec()">↻ 重新整理</button>
+    <span class="note" id="rec-count"></span>
+  </div>
+  <div class="grid" id="recs"><div class="empty">載入中…</div></div>
+</section>
+
+<section class="panel" id="p-prog">
+  <div class="tools"><button class="btn ghost" onclick="loadProg()">↻ 重新整理</button><span class="note">學生每過一關、寫完一個字，進度就會自動送上來。</span></div>
+  <div id="progs"><div class="empty">載入中…</div></div>
+</section>
+
+<section class="panel" id="p-open">
+  <div class="tools">
+    <button class="btn ghost" onclick="setAll(true)">全部勾選</button>
+    <button class="btn ghost" onclick="setAll(false)">全部取消</button>
+    <button class="btn green" onclick="saveOpen()">💾 儲存開放設定</button>
+    <span class="saved" id="open-msg"></span>
+  </div>
+  <div class="note" style="margin-bottom:10px">打勾的組別學生才能玩；沒打勾的會顯示 🔒。學生重新打開網站就會套用。</div>
+  <div id="opens"></div>
+</section>
+</main>
+</div>
+
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxz6jLEzU4g3ry-esDo5IgCBJS0w2Pg-q-WxWEiaO8Cy8xyB4Bk_BdmKi7T2FHWGpM9/exec";
+const ISLANDS=[
+ {name:"☀️ 自然景物島",groups:["日月山水","火木雨土石"]},
+ {name:"🧍 人物身體島",groups:["人大天夫","目耳牙舌","心足手眉身"]},
+ {name:"🌳 植物農作島",groups:["林森果竹田米"]},
+ {name:"🏠 生活用品島",groups:["衣巾門戶刀","弓車舟井皿"]},
+ {name:"🐮 動物島",groups:["犬牛羊馬","兔虎鹿鼠"]},
+ {name:"📏 大小數量島",groups:["多少長高小"]},
+ {name:"🧭 方向位置島",groups:["上下左右","出入外"]},
+ {name:"🐟 生物島",groups:["生虫羽魚貝"]},
+];
+const STEPS=["看圖寫字","送字回家","火眼金睛","泡泡射擊","打地鼠","綜合大挑戰","念念看"];
+const QUICK=["念得很好！","聲調再注意","大聲一點","再念清楚一點","太棒了 👍"];
+let KEYP=sessionStorage.getItem('tkey')||'',RECS=[],cur=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(action,params={}){const u=new URL(GAS_URL);u.searchParams.set('action',action);u.searchParams.set('key',KEYP);for(const k in params)u.searchParams.set(k,params[k]);
+  const r=await fetch(u);return r.json()}
+async function post(body){const r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,key:KEYP})});return r.json()}
+async function doLogin(){KEYP=$('pw').value.trim()||KEYP;$('err').textContent='登入中…';
+  try{const j=await api('login');if(!j.ok){$('err').textContent=j.error||'密碼不對';return}}catch(e){$('err').textContent='連不到後台，請確認 Code.gs 已更新並重新部署';return}
+  sessionStorage.setItem('tkey',KEYP);$('login').style.display='none';$('appT').style.display='block';loadRec();loadProg();renderOpenLoad()}
+function logout(){sessionStorage.removeItem('tkey');location.reload()}
+function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t))}
+
+/* ---- 錄音 ---- */
+async function loadRec(){$('recs').innerHTML='<div class="empty">載入中…</div>';
+  const j=await api('list');RECS=j.rows||[];
+  const stus=[...new Set(RECS.map(r=>r.student))],grps=[...new Set(RECS.map(r=>r.group))];
+  const keep=(id,arr,first)=>{const v=$(id).value;$(id).innerHTML=first+arr.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')};
+  keep('f-stu',stus,'<option value="">全部學生</option>');keep('f-grp',grps,'<option value="">全部組別</option>');renderRec()}
+function renderRec(){const fs=$('f-stu').value,fg=$('f-grp').value,fm=$('f-mark').value,ft=$('f-test').checked;
+  const L=RECS.filter(r=>(!fs||r.student===fs)&&(!fg||r.group===fg)&&(ft||r.student!=='測試者')&&(fm===''||(fm==='todo'?!r.mark:r.mark===fm)));
+  $('rec-count').textContent=`共 ${L.length} 筆`;
+  $('recs').innerHTML=L.length?L.map(r=>`<div class="rc ${r.mark==='✔'?'ok':r.mark==='再練'?'again':''}" id="r${r.row}">
+    <div class="h"><div class="ch kai">${esc(r.char)}</div><div><div class="zy">${esc(r.zhuyin)}</div><div><b>${esc(r.student)}</b> ${r.student==='測試者'?'<span class="tag t">測試</span>':''}</div><div class="meta">${esc(r.time)}・${esc(r.group)}</div></div></div>
+    <button class="btn teal" onclick="play(${r.row},'${esc(r.id)}',this)" ${r.id?'':'disabled'}>▶ 播放錄音</button>
+    <div class="row"><button class="btn green" onclick="mark(${r.row},'✔')">✔ 念對了</button><button class="btn red" onclick="mark(${r.row},'再練')">🔁 再練</button></div>
+    <div class="chips">${QUICK.map(q=>`<button onclick="quick(${r.row},'${q}')">${q}</button>`).join('')}</div>
+    <input type="text" class="cm" id="c${r.row}" placeholder="給學生的話（會顯示在學生的網站）" value="${esc(r.comment)}" onchange="saveCm(${r.row})">
+    <div class="saved" id="s${r.row}">${r.mark?'已評分：'+esc(r.mark):''}</div></div>`).join(''):'<div class="empty">沒有符合的錄音</div>'}
+const AUD={};
+async function play(row,id,btn){if(cur){cur.pause()}btn.disabled=true;btn.textContent='載入中…';
+  try{if(!AUD[id]){const j=await api('audio',{id});if(!j.ok)throw j.error;const bin=atob(j.data),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);AUD[id]=URL.createObjectURL(new Blob([u8],{type:j.mime}))}
+    cur=new Audio(AUD[id]);cur.onended=()=>btn.textContent='▶ 再聽一次';await cur.play();btn.textContent='🔊 播放中…'}
+  catch(e){btn.textContent='播放失敗（可到雲端硬碟聽）'}btn.disabled=false}
+async function mark(row,m){const r=RECS.find(x=>x.row===row);r.mark=m;$('s'+row).textContent='儲存中…';
+  const j=await post({action:'grade',row,mark:m});$('s'+row).textContent=j.ok?'已評分：'+m:'儲存失敗';
+  const el=$('r'+row);el.classList.toggle('ok',m==='✔');el.classList.toggle('again',m==='再練');
+  if($('f-mark').value==='todo')setTimeout(()=>{el.style.transition='opacity .4s';el.style.opacity=0;setTimeout(renderRec,400)},600)}
+function quick(row,q){const i=$('c'+row);i.value=q;saveCm(row)}
+async function saveCm(row){const v=$('c'+row).value;RECS.find(x=>x.row===row).comment=v;$('s'+row).textContent='儲存中…';const j=await post({action:'grade',row,comment:v});$('s'+row).textContent=j.ok?'評語已儲存':'儲存失敗'}
+
+/* ---- 進度 ---- */
+async function loadProg(){$('progs').innerHTML='<div class="empty">載入中…</div>';const j=await api('progress');const rows=(j.rows||[]);
+  $('progs').innerHTML=rows.length?rows.map(p=>{const d=p.data||{},S=d.stars||{},W=d.cw||{};const groups=ISLANDS.flatMap(i=>i.groups);
+    return `<div class="stu"><h2>${esc(p.student)} ${p.student==='測試者'?'<span class="tag t">測試</span>':''}</h2>
+    <div class="kpis"><div class="kpi"><b>${esc(p.stars)}</b><span>星星總數</span></div><div class="kpi"><b>${esc(p.coins)}</b><span>金幣</span></div><div class="kpi"><b style="font-size:17px">${esc(p.pet)||'—'}</b><span>寵物</span></div><div class="kpi"><b style="font-size:15px">${esc(p.time)}</b><span>最後練習</span></div></div>
+    <div class="scroll"><table><tr><th style="text-align:left">組別</th>${STEPS.map(s=>`<th>${s}</th>`).join('')}<th>寫字（描②＋自己寫②）</th></tr>
+    ${groups.map(g=>{const s=S[g]||{},w=W[g]||{};const any=Object.keys(s).length||Object.keys(w).length;
+      return `<tr style="${any?'':'opacity:.45'}"><td class="g kai">${g}</td>${STEPS.map((_,i)=>`<td class="${s[i]?'s3':'s0'}">${s[i]?'★'.repeat(s[i])+'☆'.repeat(3-s[i]):'—'}</td>`).join('')}<td class="wr">${[...g].map(c=>`<span class="kai" style="font-size:16px">${c}</span>${w[c]>=4?'✅':w[c]?w[c]+'/4':'·'}`).join(' ')}</td></tr>`}).join('')}
+    </table></div></div>`}).join(''):'<div class="empty">還沒有學生的進度。學生打開新版網站練習後就會出現。</div>'}
+
+/* ---- 開放組別 ---- */
+async function renderOpenLoad(){let open=null;try{const u=new URL(GAS_URL);u.searchParams.set('action','config');const j=await (await fetch(u)).json();open=j.open}catch(e){}
+  $('opens').innerHTML=ISLANDS.map(is=>`<div class="isl"><h3>${is.name}</h3>${is.groups.map(g=>`<label class="kai"><input type="checkbox" value="${g}" ${!open||open.includes(g)?'checked':''}>${g}</label>`).join('')}</div>`).join('')}
+function setAll(v){document.querySelectorAll('#opens input').forEach(i=>i.checked=v)}
+async function saveOpen(){const all=[...document.querySelectorAll('#opens input')];const open=all.filter(i=>i.checked).map(i=>i.value);
+  $('open-msg').textContent='儲存中…';const j=await post({action:'setopen',open:open.length===all.length?null:open});$('open-msg').textContent=j.ok?`✔ 已儲存（開放 ${open.length} 組）`:'儲存失敗'}
+
+if(KEYP)doLogin();
+</script>
+</body>
+</html>
