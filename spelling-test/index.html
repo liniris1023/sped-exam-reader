@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>生字聽寫小勇士｜學生端</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 1. 選名字 -->
+  <section id="scrName">
+    <div class="mascot">🦊✏️</div>
+    <h1>生字聽寫小勇士</h1>
+    <div class="sub">點自己的名字開始</div>
+    <div id="nameGrid" class="name-grid"></div>
+    <div id="nameEmpty" class="card hidden" style="text-align:center">老師還沒有加入學生喔！<br><small>請老師先到「老師端」新增學生。</small></div>
+  </section>
+
+  <!-- 2. 選測驗 -->
+  <section id="scrTests" class="hidden">
+    <div class="topbar"><button class="btn small" id="backName">⬅ 換人</button><span class="who" id="whoT"></span></div>
+    <h1>今天要挑戰哪一關？</h1>
+    <div id="testList" class="test-list"></div>
+    <div id="testEmpty" class="card hidden" style="text-align:center;margin-top:12px">目前沒有測驗喔，等老師出題吧！</div>
+  </section>
+
+  <!-- 3. 作答 -->
+  <section id="scrGame" class="hidden">
+    <div id="offline" class="offline-banner hidden">⚠️ 網路不穩，成績先存在平板，連上網路會自動送出。</div>
+    <div class="topbar">
+      <button class="btn small" id="quitGame">⬅ 離開</button>
+      <span class="who" id="whoG"></span>
+      <span class="qno" id="qno"></span>
+      <div class="progress"><div id="prog" style="width:0%"></div></div>
+    </div>
+    <div class="game">
+      <div class="card prompt">
+        <div class="word" id="pWord"></div>
+        <div class="zy" id="pZy"></div>
+        <div class="speak-row">
+          <button class="btn blue" id="sayWord">🔊 聽語詞</button>
+          <button class="btn yellow" id="saySent">🔊 聽句子</button>
+        </div>
+        <div class="sentence hidden" id="pSent"></div>
+        <div class="speak-row" id="hintRow">
+          <button class="btn small" id="hint1">💡 提示1：看句子</button>
+          <button class="btn small" id="hint2">🧩 提示2：看部件</button>
+        </div>
+        <div class="hint-box hidden" id="partsBox">
+          <div class="label">這個字是由這些部件組成的</div>
+          <div id="partsSvg"></div>
+        </div>
+      </div>
+
+      <div class="card pad-card" id="rightCard">
+        <div class="step-tabs hidden" id="steps"><span data-s="puzzle">① 拼一拼</span><span data-s="trace">② 描一描</span><span data-s="write">③ 寫一寫</span></div>
+
+        <!-- 拼部件 -->
+        <div id="puzzleArea" class="hidden">
+          <div style="text-align:center;font-size:20px;margin-bottom:6px">把彩色部件拖到田字格裡，拼成正確的字</div>
+          <div id="puzzleHolder"></div>
+        </div>
+
+        <!-- 描寫 -->
+        <div id="traceArea" class="hidden">
+          <div style="text-align:center;font-size:20px;margin-bottom:6px" id="traceTip">跟著灰色的字，一筆一筆描寫</div>
+          <div class="trace-box" id="traceBox"></div>
+          <div class="actions"><button class="btn small" id="traceAnim">▶ 看筆順</button><button class="btn small" id="traceRestart">↺ 重描</button></div>
+        </div>
+
+        <!-- 手寫 -->
+        <div id="writeArea">
+          <div class="pad-tools">
+            <button class="tool on" id="tPen" title="筆">✏️</button>
+            <button class="tool" id="tEraser" title="橡皮擦">🧽</button>
+            <button class="tool" id="tUndo" title="上一步">↶</button>
+            <button class="tool" id="tClear" title="清除">🗑️</button>
+            <span class="sp"></span>
+          </div>
+          <div class="pad-box"><canvas id="pad"></canvas></div>
+          <div class="actions"><button class="btn green" id="submitBtn" style="font-size:26px;padding:14px 40px">✔ 寫好了</button></div>
+        </div>
+
+        <div class="feedback" id="fb"></div>
+        <div class="cands" id="cands"></div>
+        <div class="actions"><button class="btn pink hidden" id="nextBtn" style="font-size:24px">下一題 ➜</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 結果 -->
+  <section id="scrDone" class="hidden">
+    <div class="card" style="text-align:center">
+      <div class="mascot" id="doneMascot">🎉</div>
+      <h1 id="doneTitle">挑戰完成！</h1>
+      <div class="stars" id="doneStars"></div>
+      <div style="font-size:26px" id="doneScore"></div>
+      <div class="sum-grid" id="doneGrid"></div>
+      <div class="actions" style="margin-top:20px"><button class="btn blue" id="againBtn">再挑戰一次</button><button class="btn" id="homeBtn">回到關卡</button></div>
+    </div>
+  </section>
+</div>
+<div class="celebrate" id="celebrate">⭐</div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="groups.js"></script>
+<script src="hanzi-writer.min.js"></script>
+<script src="common.js"></script>
+<script src="student.js"></script>
+</body>
+</html>

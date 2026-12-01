@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生字聽寫小勇士｜老師端</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body{font-size:18px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+  .tabs button{padding:10px 20px;border-radius:14px;border:3px solid var(--ink);background:#fff;font-weight:700;box-shadow:var(--shadow)}
+  .tabs button.on{background:var(--yellow)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  input[type=text],input[type=password],input[type=url],textarea,select{font-family:inherit;font-size:18px;padding:8px 12px;border:2px solid #cfc6cc;border-radius:12px;background:#fff}
+  textarea{width:100%;min-height:70px}
+  table{width:100%;border-collapse:collapse;background:#fff}
+  th,td{border-bottom:1px solid #eee;padding:8px;text-align:left;vertical-align:middle}
+  th{background:#faf5f7;position:sticky;top:0}
+  .grp{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+  .grp button{padding:6px 14px;background:#fff;border-right:2px solid var(--ink);font-size:17px}
+  .grp button:last-child{border-right:none}
+  .grp button.on.high{background:#ffd6a5}.grp button.on.mid{background:#bde0fe}.grp button.on.low{background:#caffbf}
+  .lesson-btns{display:flex;gap:6px;flex-wrap:wrap}
+  .lesson-btns button{padding:6px 12px;border-radius:10px;border:2px solid var(--ink);background:#fff;font-size:17px}
+  .lesson-btns button.on{background:var(--blue);color:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .chip{font-size:30px;width:58px;height:58px;border-radius:14px;border:3px solid #d9d0d5;background:#fff;display:flex;align-items:center;justify-content:center;position:relative}
+  .chip.on{border-color:var(--green);background:var(--green2)}
+  .chip.on::after{content:'✔';position:absolute;right:-6px;top:-8px;font-size:14px;background:var(--green);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center}
+  .sel-table td input{width:100%}
+  .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:15px;border:2px solid var(--ink)}
+  .pill.high{background:#ffd6a5}.pill.mid{background:#bde0fe}.pill.low{background:#caffbf}
+  .ok{color:#2e7d43;font-weight:700}.no{color:#c0392b;font-weight:700}.q{color:#b7791f;font-weight:700}
+  .thumb{width:56px;height:56px;border:1px solid #ddd;border-radius:8px;background:#fff;cursor:zoom-in}
+  .muted{color:var(--muted);font-size:15px}
+  .section-title{font-size:24px;font-weight:700;margin:6px 0 10px}
+  .stat-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+  .stat{border:3px solid var(--ink);border-radius:16px;padding:10px 14px;background:#fff}
+  .stat b{font-size:26px}
+  .bar{height:12px;background:#eee;border-radius:99px;overflow:hidden;margin-top:6px}
+  .bar>div{height:100%;background:var(--green)}
+  #zoomImg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:90}
+  #zoomImg img{width:360px;height:360px;background:#fff;border-radius:16px}
+  .qr{display:inline-block;background:#fff;padding:10px;border-radius:12px;border:2px solid #ddd}
+  .scroll{max-height:62vh;overflow:auto;border:2px solid #eee;border-radius:12px}
+  .warn{background:var(--yellow2);border:2px dashed #c9a227;border-radius:12px;padding:8px 12px;font-size:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🦊 生字聽寫小勇士・老師端</h1>
+  <div class="sub" id="modeLine"></div>
+
+  <div id="login" class="card" style="max-width:420px;margin:30px auto;text-align:center">
+    <div class="section-title">請輸入老師密碼</div>
+    <input type="password" id="pinIn" placeholder="密碼" style="width:200px;text-align:center">
+    <div class="row" style="justify-content:center"><button class="btn green" id="loginBtn">進入</button></div>
+    <div class="muted" id="loginTip"></div>
+  </div>
+
+  <div id="main" class="hidden">
+    <div class="tabs">
+      <button data-tab="tabStudents" class="on">👧 學生與分組</button>
+      <button data-tab="tabMake">📝 出題</button>
+      <button data-tab="tabTests">📚 測驗清單</button>
+      <button data-tab="tabResults">📊 成績</button>
+      <button data-tab="tabSettings">⚙️ 設定</button>
+    </div>
+
+    <!-- 學生 -->
+    <section id="tabStudents" class="card">
+      <div class="section-title">學生與分組</div>
+      <div class="muted">高組：只聽語詞自己寫（可按提示）｜中組：聽語詞＋例句＋打散部件後自己寫｜低組：先拼部件、再描寫、最後自己寫</div>
+      <div class="row">
+        <input type="text" id="newNames" placeholder="輸入學生名字（可一次輸入多位，用逗號或空白分開）" style="flex:1;min-width:260px">
+        <select id="newGroup"><option value="high">高組</option><option value="mid">中組</option><option value="low" selected>低組</option></select>
+        <button class="btn green small" id="addStu">＋ 加入</button>
+      </div>
+      <table><thead><tr><th>名字</th><th>組別</th><th></th></tr></thead><tbody id="stuBody"></tbody></table>
+      <div class="row"><button class="btn pink" id="saveStu">💾 儲存學生</button><span class="muted" id="stuSaved"></span></div>
+    </section>
+
+    <!-- 出題 -->
+    <section id="tabMake" class="card hidden">
+      <div class="section-title">① 從課本選字（南一版）</div>
+      <div class="row">
+        <div class="lesson-btns" id="gradeBtns"></div>
+      </div>
+      <div class="row"><div class="lesson-btns" id="lessonBtns"></div></div>
+      <div class="row"><button class="btn small" id="selAll">全選本課</button><button class="btn small" id="selNone">取消本課</button><span class="muted">點字可以勾選／取消</span></div>
+      <div class="chips" id="chips"></div>
+
+      <div class="section-title" style="margin-top:18px">② 或直接輸入國字</div>
+      <div class="row">
+        <input type="text" id="directIn" placeholder="例如：鄉撲蝶　或　鄉(鄉下) 撲(撲滿)" style="flex:1;min-width:260px">
+        <button class="btn blue small" id="directAdd">＋ 加入題目</button>
+      </div>
+      <div class="muted">字庫裡沒有的字，請在下方表格補上「語詞」和「例句」（念題目時會用到）。</div>
+
+      <div class="section-title" style="margin-top:18px">③ 這次的題目（<span id="selCount">0</span> 題）</div>
+      <div class="scroll"><table class="sel-table"><thead><tr><th style="width:60px">字</th><th style="width:150px">語詞</th><th>例句</th><th style="width:110px">部件</th><th style="width:50px"></th></tr></thead><tbody id="selBody"></tbody></table></div>
+      <div class="row"><button class="btn small" id="shuffleSel">🔀 打亂順序</button><button class="btn small" id="clearSel">清空題目</button></div>
+
+      <div class="section-title" style="margin-top:18px">④ 給誰考？</div>
+      <div class="row">
+        <label><input type="radio" name="tgt" value="all" checked> 全部學生</label>
+        <label><input type="radio" name="tgt" value="groups"> 指定組別</label>
+        <label><input type="radio" name="tgt" value="students"> 指定學生</label>
+      </div>
+      <div class="row hidden" id="tgtGroups">
+        <label><input type="checkbox" value="high"> 高組</label>
+        <label><input type="checkbox" value="mid"> 中組</label>
+        <label><input type="checkbox" value="low"> 低組</label>
+      </div>
+      <div class="row hidden" id="tgtStudents"></div>
+      <div class="row">
+        <input type="text" id="testName" placeholder="測驗名稱" style="flex:1;min-width:240px">
+        <button class="btn pink" id="saveTest">💾 建立測驗</button>
+      </div>
+    </section>
+
+    <!-- 測驗清單 -->
+    <section id="tabTests" class="card hidden">
+      <div class="section-title">測驗清單</div>
+      <div class="muted">關閉的測驗學生看不到；成績會保留。</div>
+      <table><thead><tr><th>名稱</th><th>題目</th><th>對象</th><th>狀態</th><th></th></tr></thead><tbody id="testBody"></tbody></table>
+    </section>
+
+    <!-- 成績 -->
+    <section id="tabResults" class="card hidden">
+      <div class="row">
+        <div class="section-title" style="margin:0">成績</div>
+        <select id="fStu"><option value="">全部學生</option></select>
+        <select id="fTest"><option value="">全部測驗</option></select>
+        <select id="fRes"><option value="">全部結果</option><option value="Y">答對</option><option value="N">答錯</option><option value="?">待確認</option></select>
+        <button class="btn small" id="refreshRes">🔄 重新整理</button>
+        <button class="btn small" id="csvRes">⬇ 下載 CSV</button>
+      </div>
+      <div class="stat-cards" id="statCards"></div>
+      <div class="scroll"><table><thead><tr><th>時間</th><th>學生</th><th>組</th><th>測驗</th><th>字</th><th>手寫</th><th>AI 辨識</th><th>結果</th><th>第一次</th><th>次數</th><th>提示／拼字／描寫錯</th><th>秒</th><th>老師判定</th></tr></thead><tbody id="resBody"></tbody></table></div>
+      <div class="muted">「AI 辨識」顯示前 5 個候選字，第 1 個最像。覺得 AI 判錯時，可按 ✔ / ✘ 改判。</div>
+    </section>
+
+    <!-- 設定 -->
+    <section id="tabSettings" class="card hidden">
+      <div class="section-title">學生端連結</div>
+      <div class="row"><input type="text" id="stuLink" readonly style="flex:1"><button class="btn small" id="copyLink">複製</button><a class="btn small" id="openStu" target="_blank">開啟學生端</a></div>
+      <div class="qr" id="qr"></div>
+
+      <div class="section-title" style="margin-top:18px">作答設定</div>
+      <div class="row">AI 辨識寬鬆度：
+        <select id="sLen"><option value="1">嚴格（AI 第 1 名要是正確字）</option><option value="3">一般（前 3 名有就算對）</option><option value="5">寬鬆（前 5 名有就算對）</option></select>
+      </div>
+      <div class="row">每題可以寫幾次：<select id="sTries"><option>1</option><option>2</option><option>3</option></select></div>
+      <div class="row">念題速度：<input type="range" id="sRate" min="0.5" max="1.2" step="0.1"> <span id="sRateV"></span> <button class="btn small" id="testVoice">🔊 試聽</button></div>
+      <div class="row"><label><input type="checkbox" id="sLowWrite"> 低組描寫後，再自己寫一次（AI 辨識）</label></div>
+      <div class="row"><label><input type="checkbox" id="sZy"> 題目顯示注音</label></div>
+      <div class="row"><button class="btn pink" id="saveSet">💾 儲存設定</button></div>
+
+      <div class="section-title" style="margin-top:18px">老師後台（Google 試算表）</div>
+      <div class="warn" id="apiState"></div>
+      <div class="row"><input type="url" id="apiIn" placeholder="貼上 Apps Script 網頁應用程式網址（https://script.google.com/macros/s/.../exec）" style="flex:1"><button class="btn small blue" id="apiSave">連線</button><button class="btn small" id="apiClear">改回本機模式</button></div>
+      <div class="row" id="localPinRow"><span>本機模式密碼：</span><input type="text" id="localPin" style="width:120px"><button class="btn small" id="localPinSave">更新</button></div>
+      <div class="row"><button class="btn small" id="pushLocal">⬆ 把本機的學生、測驗上傳到後台</button></div>
+    </section>
+  </div>
+</div>
+<div id="zoomImg" class="hidden"><img id="zoomImgEl" alt=""></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="groups.js"></script>
+<script src="common.js"></script>
+<script src="teacher.js"></script>
+</body>
+</html>

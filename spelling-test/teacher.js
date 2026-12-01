@@ -1,0 +1,321 @@
+/* 老師端 */
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const { Store, LS, esc, toast } = HZ;
+  let CFG = null, PIN = '', RESULTS = [];
+  let grade = '五上', lesson = 1;
+  let SEL = []; // 這次題目 [{c,w,s,z,src}]
+
+  /* ---------- 登入 ---------- */
+  $('modeLine').textContent = Store.isRemote() ? '☁️ 已連線 Google 試算表後台' : '💻 本機模式（資料只存在這台電腦，可到「設定」連線後台）';
+  $('loginTip').textContent = Store.isRemote() ? '密碼是你在 Apps Script 設定的 TEACHER_PIN' : '本機模式預設密碼：1234';
+  $('pinIn').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+  $('loginBtn').onclick = login;
+  async function login() {
+    const pin = $('pinIn').value.trim();
+    let ok = false;
+    try { ok = await Store.checkPin(pin); } catch (e) { toast('連不到後台：' + e.message); return; }
+    if (!ok) { toast('密碼不對喔'); return; }
+    PIN = pin; sessionStorage.setItem('hz_pin', pin);
+    $('login').classList.add('hidden'); $('main').classList.remove('hidden');
+    await reload();
+  }
+  async function reload() {
+    CFG = await Store.getConfig();
+    renderStudents(); renderGradeBtns(); renderSel(); renderTests(); renderSettings(); renderTargets();
+  }
+  const saved = sessionStorage.getItem('hz_pin');
+  if (saved) { $('pinIn').value = saved; login(); }
+
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+    ['tabStudents', 'tabMake', 'tabTests', 'tabResults', 'tabSettings'].forEach(t => $(t).classList.toggle('hidden', t !== b.dataset.tab));
+    if (b.dataset.tab === 'tabResults') loadResults();
+    if (b.dataset.tab === 'tabMake') renderTargets();
+  });
+
+  async function save(msg) {
+    try { await Store.saveConfig(CFG, PIN); toast(msg || '已儲存 ✔'); return true; }
+    catch (e) { toast('儲存失敗：' + e.message, 4000); return false; }
+  }
+
+  /* ---------- 學生 ---------- */
+  function renderStudents() {
+    const body = $('stuBody'); body.innerHTML = '';
+    CFG.students.forEach((s, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><input type="text" value="${esc(s.name)}" style="width:160px"></td>
+        <td><span class="grp">${['high', 'mid', 'low'].map(g => `<button class="${g} ${s.group === g ? 'on' : ''}" data-g="${g}">${HZ.GROUP_NAMES[g]}</button>`).join('')}</span></td>
+        <td><button class="btn small ghost">🗑️</button></td>`;
+      tr.querySelector('input').oninput = e => { s.name = e.target.value.trim(); };
+      tr.querySelectorAll('.grp button').forEach(b => b.onclick = () => { s.group = b.dataset.g; renderStudents(); });
+      tr.querySelector('.ghost').onclick = () => { if (confirm(`刪除 ${s.name}？（成績會保留）`)) { CFG.students.splice(i, 1); renderStudents(); } };
+      body.appendChild(tr);
+    });
+    if (!CFG.students.length) body.innerHTML = '<tr><td colspan="3" class="muted">還沒有學生，請在上面輸入名字。</td></tr>';
+  }
+  $('addStu').onclick = () => {
+    const names = $('newNames').value.split(/[,，、\s]+/).map(x => x.trim()).filter(Boolean);
+    if (!names.length) return toast('請輸入名字');
+    names.forEach(n => CFG.students.push({ id: HZ.uid(), name: n, group: $('newGroup').value }));
+    $('newNames').value = ''; renderStudents(); toast('記得按「儲存學生」');
+  };
+  $('saveStu').onclick = async () => { if (await save('學生名單已儲存 ✔')) $('stuSaved').textContent = '已儲存 ' + new Date().toLocaleTimeString(); };
+
+  /* ---------- 出題 ---------- */
+  function renderGradeBtns() {
+    const gb = $('gradeBtns'); gb.innerHTML = '';
+    Object.keys(HZ.WD.lessons).forEach(g => {
+      const b = document.createElement('button'); b.textContent = g.replace('上', '年級上學期').replace('四', '四').replace('五', '五');
+      b.className = g === grade ? 'on' : '';
+      b.onclick = () => { grade = g; lesson = 1; renderGradeBtns(); };
+      gb.appendChild(b);
+    });
+    const lb = $('lessonBtns'); lb.innerHTML = '';
+    Object.keys(HZ.WD.lessons[grade] || {}).map(Number).sort((a, b) => a - b).forEach(l => {
+      const b = document.createElement('button'); b.textContent = `第${l}課`;
+      b.className = l === lesson ? 'on' : '';
+      b.onclick = () => { lesson = l; renderGradeBtns(); };
+      lb.appendChild(b);
+    });
+    renderChips();
+  }
+  function renderChips() {
+    const box = $('chips'); box.innerHTML = '';
+    HZ.lessonChars(grade, lesson).forEach(it => {
+      const b = document.createElement('button');
+      const on = SEL.some(x => x.c === it.c);
+      b.className = 'chip' + (on ? ' on' : ''); b.textContent = it.c; b.title = it.w + '：' + it.s;
+      b.onclick = () => { toggle(it); };
+      box.appendChild(b);
+    });
+  }
+  function toggle(it, force) {
+    const i = SEL.findIndex(x => x.c === it.c);
+    if (i >= 0 && force !== true) SEL.splice(i, 1);
+    else if (i < 0 && force !== false) SEL.push({ c: it.c, w: it.w || '', s: it.s || '', z: it.z || '', src: it.src || '' });
+    renderChips(); renderSel(); suggestName();
+  }
+  $('selAll').onclick = () => HZ.lessonChars(grade, lesson).forEach(it => toggle(it, true));
+  $('selNone').onclick = () => HZ.lessonChars(grade, lesson).forEach(it => toggle(it, false));
+  $('directAdd').onclick = () => {
+    const txt = $('directIn').value;
+    const re = /([㐀-鿿豈-﫿])(?:\s*[(（]([^)）]*)[)）])?/g;
+    let m, n = 0;
+    while ((m = re.exec(txt))) {
+      const c = m[1]; let w = (m[2] || '').trim();
+      if (SEL.some(x => x.c === c)) continue;
+      const db = HZ.findChar(c);
+      const it = { c, w: w || (db ? db.w : ''), s: db && (!w || w === db.w) ? db.s : '', z: db ? db.z : '', src: '自訂' };
+      SEL.push(it); n++;
+    }
+    $('directIn').value = '';
+    renderSel(); renderChips(); suggestName();
+    toast(n ? `加入 ${n} 個字` : '沒有新的字');
+  };
+  $('directIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('directAdd').click(); });
+  $('shuffleSel').onclick = () => { SEL.sort(() => Math.random() - 0.5); renderSel(); };
+  $('clearSel').onclick = () => { SEL = []; renderSel(); renderChips(); };
+
+  function renderSel() {
+    $('selCount').textContent = SEL.length;
+    const body = $('selBody'); body.innerHTML = '';
+    SEL.forEach((it, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td style="font-size:32px;text-align:center">${esc(it.c)}</td>
+        <td><input type="text" value="${esc(it.w)}" placeholder="例：${esc(it.c)}子"></td>
+        <td><input type="text" value="${esc(it.s)}" placeholder="例句（要包含這個字）"></td>
+        <td class="pv"></td>
+        <td><button class="btn small ghost">✕</button></td>`;
+      const [wi, si] = tr.querySelectorAll('input');
+      wi.oninput = () => { it.w = wi.value.trim(); };
+      si.oninput = () => { it.s = si.value.trim(); };
+      if (!it.w) wi.style.borderColor = '#ef6f6c';
+      tr.querySelector('.ghost').onclick = () => { SEL.splice(i, 1); renderSel(); renderChips(); };
+      body.appendChild(tr);
+      HZ.loadStrokes(it.c).then(sd => {
+        const td = tr.querySelector('.pv');
+        if (!sd) { td.innerHTML = '<span class="muted">無筆畫資料</span>'; return; }
+        const svg = HZ.partColoredSvg(sd, true); svg.style.width = '56px'; td.appendChild(svg);
+        const sc = HZ.scatteredSvg(sd, it.c.charCodeAt(0)); sc.style.width = '56px'; td.appendChild(sc);
+      });
+    });
+    if (!SEL.length) body.innerHTML = '<tr><td colspan="5" class="muted">從上面點選或輸入字</td></tr>';
+  }
+  function suggestName() {
+    if ($('testName').dataset.touched) return;
+    const srcs = [...new Set(SEL.map(x => x.src).filter(Boolean))];
+    const d = new Date();
+    $('testName').value = (srcs.length === 1 ? srcs[0] : srcs.length ? '綜合' : '') + ` 生字測驗 ${d.getMonth() + 1}/${d.getDate()}`;
+  }
+  $('testName').oninput = () => { $('testName').dataset.touched = '1'; };
+
+  document.querySelectorAll('input[name=tgt]').forEach(r => r.onchange = () => {
+    const v = document.querySelector('input[name=tgt]:checked').value;
+    $('tgtGroups').classList.toggle('hidden', v !== 'groups');
+    $('tgtStudents').classList.toggle('hidden', v !== 'students');
+  });
+  function renderTargets() {
+    const box = $('tgtStudents'); box.innerHTML = '';
+    (CFG ? CFG.students : []).forEach(s => {
+      const l = document.createElement('label');
+      l.innerHTML = `<input type="checkbox" value="${esc(s.id)}"> ${esc(s.name)} <span class="pill ${s.group}">${HZ.GROUP_NAMES[s.group]}</span>　`;
+      box.appendChild(l);
+    });
+  }
+  $('saveTest').onclick = async () => {
+    if (!SEL.length) return toast('請先選字');
+    const missing = SEL.filter(x => !x.w);
+    if (missing.length && !confirm(`「${missing.map(x => x.c).join('')}」沒有語詞，念題時只會念單字。確定建立嗎？`)) return;
+    const type = document.querySelector('input[name=tgt]:checked').value;
+    const target = { type };
+    if (type === 'groups') { target.groups = [...$('tgtGroups').querySelectorAll('input:checked')].map(x => x.value); if (!target.groups.length) return toast('請勾選組別'); }
+    if (type === 'students') { target.students = [...$('tgtStudents').querySelectorAll('input:checked')].map(x => x.value); if (!target.students.length) return toast('請勾選學生'); }
+    const t = { id: HZ.uid(), name: $('testName').value.trim() || '生字測驗', items: SEL.map(x => ({ c: x.c, w: x.w, s: x.s, z: x.z })), target, active: true, created: Date.now() };
+    CFG.tests.unshift(t);
+    if (await save('測驗已建立 ✔ 學生端重新整理就看得到')) {
+      SEL = []; $('testName').dataset.touched = ''; $('testName').value = '';
+      renderSel(); renderChips(); renderTests();
+    }
+  };
+
+  /* ---------- 測驗清單 ---------- */
+  function targetText(t) {
+    const tg = t.target || { type: 'all' };
+    if (tg.type === 'groups') return tg.groups.map(g => HZ.GROUP_NAMES[g]).join('、');
+    if (tg.type === 'students') return tg.students.map(id => (CFG.students.find(s => s.id === id) || {}).name || '?').join('、');
+    return '全部學生';
+  }
+  function renderTests() {
+    const body = $('testBody'); body.innerHTML = '';
+    CFG.tests.forEach((t, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><b>${esc(t.name)}</b><div class="muted">${new Date(t.created).toLocaleDateString()}</div></td>
+        <td style="font-size:22px">${esc(t.items.map(x => x.c).join(''))}</td>
+        <td>${esc(targetText(t))}</td>
+        <td><button class="btn small ${t.active !== false ? 'green' : ''}">${t.active !== false ? '開放中' : '已關閉'}</button></td>
+        <td><button class="btn small" data-a="edit">複製來改</button> <button class="btn small ghost" data-a="del">🗑️</button></td>`;
+      tr.querySelector('td:nth-child(4) button').onclick = async () => { t.active = t.active === false; renderTests(); await save(t.active ? '已開放' : '已關閉'); };
+      tr.querySelector('[data-a=edit]').onclick = () => {
+        SEL = t.items.map(x => Object.assign({ src: '' }, x)); $('testName').value = t.name + '（2）'; $('testName').dataset.touched = '1';
+        renderSel(); renderChips(); document.querySelector('[data-tab=tabMake]').click();
+      };
+      tr.querySelector('[data-a=del]').onclick = async () => { if (confirm(`刪除「${t.name}」？`)) { CFG.tests.splice(i, 1); renderTests(); await save('已刪除'); } };
+      body.appendChild(tr);
+    });
+    if (!CFG.tests.length) body.innerHTML = '<tr><td colspan="5" class="muted">還沒有測驗</td></tr>';
+  }
+
+  /* ---------- 成績 ---------- */
+  async function loadResults() {
+    try { RESULTS = await Store.getResults(PIN); } catch (e) { toast('讀取成績失敗：' + e.message); RESULTS = []; }
+    RESULTS.sort((a, b) => (b.ts || '').localeCompare(a.ts || ''));
+    const stus = [...new Set(RESULTS.map(r => r.student))];
+    const tests = [...new Map(RESULTS.map(r => [r.testId, r.testName])).entries()];
+    const fs = $('fStu').value, ft = $('fTest').value;
+    $('fStu').innerHTML = '<option value="">全部學生</option>' + stus.map(s => `<option ${s === fs ? 'selected' : ''}>${esc(s)}</option>`).join('');
+    $('fTest').innerHTML = '<option value="">全部測驗</option>' + tests.map(([id, n]) => `<option value="${esc(id)}" ${id === ft ? 'selected' : ''}>${esc(n)}</option>`).join('');
+    renderResults();
+  }
+  const finalOf = r => r.override || r.correct;
+  function filtered() {
+    const fs = $('fStu').value, ft = $('fTest').value, fr = $('fRes').value;
+    return RESULTS.filter(r => (!fs || r.student === fs) && (!ft || r.testId === ft) && (!fr || finalOf(r) === fr));
+  }
+  function renderResults() {
+    const rows = filtered();
+    // 統計卡
+    const by = {};
+    rows.forEach(r => { (by[r.student] = by[r.student] || []).push(r); });
+    $('statCards').innerHTML = Object.entries(by).map(([n, rs]) => {
+      const ok = rs.filter(r => finalOf(r) === 'Y').length, ft = rs.filter(r => r.firstTry === 'Y').length;
+      const wrong = [...new Set(rs.filter(r => finalOf(r) === 'N').map(r => r.char))].join('');
+      return `<div class="stat"><div>${esc(n)} <span class="pill">${esc(rs[0].group)}</span></div>
+        <b>${Math.round(ok / rs.length * 100)}%</b> <span class="muted">答對 ${ok}/${rs.length}｜一次就對 ${ft}</span>
+        <div class="bar"><div style="width:${ok / rs.length * 100}%"></div></div>
+        ${wrong ? `<div class="muted" style="margin-top:4px">要再練：<span style="font-size:20px;color:#c0392b">${esc(wrong)}</span></div>` : ''}</div>`;
+    }).join('') || '<div class="muted">還沒有成績</div>';
+    const body = $('resBody'); body.innerHTML = '';
+    rows.forEach(r => {
+      const f = finalOf(r);
+      const tr = document.createElement('tr');
+      const d = new Date(r.ts);
+      const extra = [r.hints && '提示:' + r.hints, r.puzzle && '拼字' + r.puzzle, r.traceMiss !== '' && r.traceMiss != null && '描錯' + r.traceMiss + '筆'].filter(Boolean).join('<br>');
+      tr.innerHTML = `<td class="muted">${d.getMonth() + 1}/${d.getDate()} ${d.toTimeString().slice(0, 5)}</td>
+        <td>${esc(r.student)}</td><td><span class="pill">${esc(r.group)}</span></td><td class="muted">${esc(r.testName)}</td>
+        <td style="font-size:30px">${esc(r.char)}<div class="muted">${esc(r.word)}</div></td>
+        <td>${r.img ? `<img class="thumb" src="${r.img}">` : ''}</td>
+        <td style="font-size:18px">${esc(r.cands)}</td>
+        <td class="${f === 'Y' ? 'ok' : f === 'N' ? 'no' : 'q'}">${f === 'Y' ? '✔ 對' : f === 'N' ? '✘ 錯' : '？待確認'}${r.override ? '<div class="muted">老師改判</div>' : ''}</td>
+        <td>${r.firstTry === 'Y' ? '✔' : ''}</td><td>${r.tries}</td><td class="muted">${extra}</td><td>${r.secs}</td>
+        <td><button class="btn small" data-v="Y">✔</button> <button class="btn small" data-v="N">✘</button></td>`;
+      const img = tr.querySelector('.thumb');
+      if (img) img.onclick = () => { $('zoomImgEl').src = r.img; $('zoomImg').classList.remove('hidden'); };
+      tr.querySelectorAll('[data-v]').forEach(b => b.onclick = async () => {
+        try { await Store.overrideResult(PIN, r.id, b.dataset.v === 'Y'); r.override = b.dataset.v; renderResults(); toast('已改判'); }
+        catch (e) { toast(e.message); }
+      });
+      body.appendChild(tr);
+    });
+    if (!rows.length) body.innerHTML = '<tr><td colspan="13" class="muted">沒有資料</td></tr>';
+  }
+  $('zoomImg').onclick = () => $('zoomImg').classList.add('hidden');
+  ['fStu', 'fTest', 'fRes'].forEach(id => $(id).onchange = renderResults);
+  $('refreshRes').onclick = loadResults;
+  $('csvRes').onclick = () => {
+    const cols = [['ts', '時間'], ['student', '學生'], ['group', '組別'], ['testName', '測驗'], ['char', '字'], ['word', '語詞'], ['correct', 'AI判定'], ['override', '老師改判'], ['firstTry', '第一次就對'], ['tries', '書寫次數'], ['cands', 'AI候選字'], ['hints', '提示'], ['puzzle', '拼字時間'], ['traceMiss', '描寫錯筆'], ['secs', '秒數']];
+    const lines = [cols.map(c => c[1]).join(',')].concat(filtered().map(r => cols.map(c => '"' + String(r[c[0]] == null ? '' : r[c[0]]).replace(/"/g, '""') + '"').join(',')));
+    const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '生字測驗成績.csv'; a.click();
+  };
+
+  /* ---------- 設定 ---------- */
+  function studentUrl() {
+    const u = new URL('index.html', location.href);
+    if (Store.api && !window.HZ_DEFAULT_API) u.searchParams.set('api', Store.api);
+    return u.toString();
+  }
+  function renderSettings() {
+    const s = CFG.settings;
+    $('sLen').value = String(s.leniency); $('sTries').value = String(s.maxTries);
+    $('sRate').value = s.rate; $('sRateV').textContent = s.rate;
+    $('sLowWrite').checked = !!s.lowSelfWrite; $('sZy').checked = !!s.showZhuyin;
+    const url = studentUrl();
+    $('stuLink').value = url; $('openStu').href = url;
+    $('qr').innerHTML = '';
+    if (window.QRCode) new QRCode($('qr'), { text: url, width: 180, height: 180 });
+    $('apiIn').value = Store.api || '';
+    $('apiState').innerHTML = Store.isRemote()
+      ? '☁️ 已連線後台。學生成績會存到你的 Google 試算表，任何平板都能作答。'
+      : '💻 目前是「本機模式」：學生、測驗、成績只存在這台裝置的瀏覽器裡（適合先試用）。要讓多台平板作答、老師在自己電腦看成績，請照說明部署 Apps Script，再把網址貼在下面。';
+    $('localPinRow').classList.toggle('hidden', Store.isRemote());
+    $('localPin').value = LS.get('hz_local_pin', '1234');
+  }
+  $('sRate').oninput = () => { $('sRateV').textContent = $('sRate').value; };
+  $('testVoice').onclick = () => HZ.speak('鄉下的鄉', +$('sRate').value);
+  $('saveSet').onclick = async () => {
+    Object.assign(CFG.settings, { leniency: +$('sLen').value, maxTries: +$('sTries').value, rate: +$('sRate').value, lowSelfWrite: $('sLowWrite').checked, showZhuyin: $('sZy').checked });
+    await save('設定已儲存 ✔');
+  };
+  $('copyLink').onclick = () => { navigator.clipboard && navigator.clipboard.writeText($('stuLink').value); toast('已複製'); };
+  $('apiSave').onclick = async () => {
+    const u = $('apiIn').value.trim();
+    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(u)) return toast('網址格式應該是 https://script.google.com/macros/s/…/exec', 4000);
+    try { const r = await fetch(u + '?action=ping'); const j = await r.json(); if (!j.ok) throw new Error(); }
+    catch (e) { return toast('連不上這個網址，請確認部署時「誰可以存取」選「所有人」', 5000); }
+    LS.set('hz_api', u); toast('連線成功，重新整理中…'); sessionStorage.removeItem('hz_pin');
+    setTimeout(() => location.href = location.pathname, 900);
+  };
+  $('apiClear').onclick = () => { LS.set('hz_api', ''); sessionStorage.removeItem('hz_pin'); location.href = location.pathname; };
+  $('localPinSave').onclick = () => { LS.set('hz_local_pin', $('localPin').value.trim() || '1234'); toast('密碼已更新'); };
+  $('pushLocal').onclick = async () => {
+    if (!Store.isRemote()) return toast('請先連線後台');
+    const local = LS.get('hz_config', null);
+    if (!local) return toast('這台裝置沒有本機資料');
+    if (!confirm(`上傳本機的 ${local.students.length} 位學生、${local.tests.length} 個測驗到後台？（會合併，不會刪掉後台已有的）`)) return;
+    const ids = new Set(CFG.students.map(s => s.id)); local.students.forEach(s => ids.has(s.id) || CFG.students.push(s));
+    const tids = new Set(CFG.tests.map(s => s.id)); local.tests.forEach(t => tids.has(t.id) || CFG.tests.push(t));
+    if (await save('已上傳 ✔')) reload();
+  };
+})();
