@@ -142,17 +142,29 @@
     startGame({ taskId: t.taskId, title: t.title, mode: mode, words: t.words, taskSettings: t.settings || {} });
   }
 
+  function lessonKeySort(keys) {
+    var N = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10 };
+    function num(k) {
+      var m = /第([一二三四五六七八九十]+)課/.exec(k); if (!m) return 999;
+      var t = m[1], v = 0;
+      if (t.length === 1) v = N[t]; else if (t[0] === '十') v = 10 + (N[t[1]] || 0); else v = N[t[0]] * 10 + (N[t[2]] || 0);
+      return v;
+    }
+    function grp(k) { return /基礎字/.test(k) ? 2 : /^五上|^四上|^六上|^三上/.test(k) ? 0 : 1; }
+    return keys.sort(function (a, b) { return grp(a) - grp(b) || num(a) - num(b) || (a < b ? -1 : a > b ? 1 : 0); });
+  }
   // ---------- 自由練習選字（整課／個別勾選） ----------
   function openPicker(mode) {
     call('freeWords').then(function (words) {
       var lessons = {}, sel = {};
-      words.forEach(function (w) { var k = w.lesson + (w.group ? ' ' + w.group + ' 組' : ''); (lessons[k] = lessons[k] || []).push(w); });
+      words.forEach(function (w) { var k = w.lesson + (w.group && !/基礎字/.test(w.lesson) ? ' ' + w.group + ' 組' : ''); (lessons[k] = lessons[k] || []).push(w); });
+      words = [].concat.apply([], lessonKeySort(Object.keys(lessons)).map(function (k) { return lessons[k]; }));
       var html = '<h2>' + (mode === 'boss' ? '🐉 魔王討伐' : '🪙 金幣尋寶') + '：選生字</h2><div class="tabs"><button class="on" data-t="lesson">整課生字</button><button data-t="pick">一個一個選</button></div>' +
         '<div id="pLesson" class="lessons"></div><div id="pPick" class="hidden"><div style="margin-bottom:8px"><button class="btn gray" id="pAll" style="min-height:44px;font-size:18px">全選</button> <button class="btn gray" id="pNone" style="min-height:44px;font-size:18px">取消全選</button></div><div class="pick" id="pGrid"></div>' +
         '<div style="text-align:center;margin-top:12px"><button class="btn green" id="pGo">▶ 出發（<span id="pN">0</span> 字）</button></div></div>';
       modal(html);
       var L = $('#pLesson');
-      Object.keys(lessons).forEach(function (k) {
+      lessonKeySort(Object.keys(lessons)).forEach(function (k) {
         var b = el('button', '', esc(k) + '<br><span style="font-family:var(--kai);font-size:28px">' + esc(lessons[k].map(function (w) { return w.char; }).join('')) + '</span>');
         b.onclick = function () { closeModal(); startGame({ taskId: 'free', title: '自由練習・' + k, mode: mode, words: lessons[k] }); };
         L.appendChild(b);

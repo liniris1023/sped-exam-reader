@@ -76,6 +76,17 @@
     }).catch(fail);
   }
 
+  function lessonKeySort(keys) {
+    var N = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10 };
+    function num(k) {
+      var m = /第([一二三四五六七八九十]+)課/.exec(k); if (!m) return 999;
+      var t = m[1], v = 0;
+      if (t.length === 1) v = N[t]; else if (t[0] === '十') v = 10 + (N[t[1]] || 0); else v = N[t[0]] * 10 + (N[t[2]] || 0);
+      return v;
+    }
+    function grp(k) { return /基礎字/.test(k) ? 2 : /^五上|^四上|^六上|^三上/.test(k) ? 0 : 1; }
+    return keys.sort(function (a, b) { return grp(a) - grp(b) || num(a) - num(b) || (a < b ? -1 : a > b ? 1 : 0); });
+  }
   var VIEWS = {};
   // ---------- 班級總覽 ----------
   VIEWS.overview = function () {
@@ -238,7 +249,7 @@
       $('#main').innerHTML = '<h1>📚 生字題庫</h1><div class="box"><h3>方式 C：直接輸入生字</h3><div class="note">可以連續輸入（訪購協挖夠），或用空格、逗號、頓號、換行分開，系統會自動拆字、去掉標點。注音是字典建議，<b>派送前請老師確認讀音</b>；破音字請勾選本課要接受的讀音。</div>' +
         '<textarea id="wIn" rows="2" style="width:100%;font-family:var(--kai);font-size:28px" placeholder="例如：訪購協挖夠"></textarea><div class="bar" style="margin-top:8px">課次 <input id="wLesson" placeholder="第十課" style="width:110px"> 組別 <select id="wGroup"><option value="">不分組</option><option>A</option><option>B</option></select> 分類 <input id="wBank" placeholder="國語/基礎字/象形字" style="width:150px"><label><input type="checkbox" id="wDup"> 保留重複的字</label><button class="b" id="wSplit">✂️ 拆字並建議注音</button></div><div id="wPrev"></div></div>' +
         '<div class="box"><h3>題庫（' + words.length + ' 字）</h3><div class="bar"><button class="b alt" id="wExp">⬇️ 匯出題庫 CSV</button></div><div class="tw"><table><tr><th>課次</th><th>生字</th><th>注音</th><th>可接受讀音</th><th>語詞</th><th>讀音確認</th><th></th></tr>' +
-        Object.keys(groups).map(function (k) { return groups[k].map(function (w) {
+        lessonKeySort(Object.keys(groups)).map(function (k) { return groups[k].map(function (w) {
           return '<tr data-id="' + w.wordId + '"><td>' + esc(k) + '</td><td class="ch">' + esc(w.char) + '</td><td><input class="zy" value="' + esc(w.zhuyin) + '" style="width:90px"></td><td><input class="acc" value="' + esc((w.accepted || []).join(' ')) + '" style="width:130px" title="多個讀音用空白分開"></td>' +
             '<td><input class="ph" value="' + esc(w.phrase) + '" style="width:100px"></td><td><label><input type="checkbox" class="cf" ' + (w.confirmed ? 'checked' : '') + '> ' + (w.confirmed ? '已確認' : '<b style="color:#c9463b">待確認</b>') + '</label></td>' +
             '<td><button class="b alt sv">儲存</button> <button class="b alt del">刪除</button></td></tr>'; }).join(''); }).join('') + '</table></div></div>';
@@ -286,8 +297,9 @@
     return Promise.all([call('listWords'), call('listStudents'), call('listTasks')]).then(function (r) {
       var words = r[0], studs = r[1], tasks = r[2], sel = {};
       var groups = {}; words.forEach(function (w) { var k = (w.lesson || '未分類') + (w.group ? ' ' + w.group : ''); (groups[k] = groups[k] || []).push(w); });
+      words = [].concat.apply([], lessonKeySort(Object.keys(groups)).map(function (k) { return groups[k]; }));
       $('#main').innerHTML = '<h1>📮 任務建立與派送</h1><div class="box"><h3>1. 選生字</h3><div class="muted">方式 A 整課：按課次一次加入；方式 B 個別勾選（可跨課）；方式 C 請到「生字題庫」先輸入。</div><div class="lessonbtns">' +
-        Object.keys(groups).map(function (k) { return '<button class="b alt" data-l="' + esc(k) + '">＋ ' + esc(k) + '（' + groups[k].length + '）</button>'; }).join('') + '<button class="b alt" id="kAll">全選</button><button class="b alt" id="kNone">取消全選</button><input id="kErr" placeholder="選擇某生易錯字：輸入學生代號" class="hidden"></div>' +
+        lessonKeySort(Object.keys(groups)).map(function (k) { return '<button class="b alt" data-l="' + esc(k) + '">＋ ' + esc(k) + '（' + groups[k].length + '）</button>'; }).join('') + '<button class="b alt" id="kAll">全選</button><button class="b alt" id="kNone">取消全選</button><input id="kErr" placeholder="選擇某生易錯字：輸入學生代號" class="hidden"></div>' +
         '<div class="grid-ch" id="kGrid">' + words.map(function (w) { return '<label data-id="' + w.wordId + '"><input type="checkbox"><span class="ch">' + esc(w.char) + '</span><small>' + esc(w.lesson) + (w.group ? w.group : '') + (w.confirmed ? '' : ' ⚠️') + '</small></label>'; }).join('') + '</div><p>已選 <b id="kN">0</b> 字：<span id="kList" style="font-family:var(--kai);font-size:24px"></span></p></div>' +
         '<div class="box"><h3>2. 任務設定</h3><div class="form">' +
         '<label>任務名稱<input id="tTitle" placeholder="第九課生字尋寶"></label>' +
