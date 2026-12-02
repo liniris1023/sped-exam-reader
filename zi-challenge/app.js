@@ -44,7 +44,13 @@ async function loadCfg() {
   setMode('連線中…');
   try {
     const j = await apiGet({ action: 'config' });
-    if (j.ok) { if (j.cfg) { cfg = normCfg(j.cfg); LS.set('cfg', cfg); } setMode('雲端同步 ✓'); }
+    if (j.ok) {
+      if (j.cfg) {
+        cfg = normCfg(j.cfg); LS.set('cfg', cfg);
+        for (const s of cfg.students) { const a = LS.get('av_' + s.name, ''); if (a && !s.avatar) { s.avatar = a; apiPost({ action: 'avatar', student: s.name, avatar: a }).catch(() => {}); } }
+      }
+      setMode('雲端同步 ✓');
+    }
     else setMode('雲端連線失敗，先用本機');
   } catch (e) { setMode('離線中，紀錄會先存在這台裝置'); }
   flush(); refresh();
