@@ -183,6 +183,56 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 .food .p{display:flex;align-items:center;justify-content:center;gap:3px;margin-top:2px}
 .food .p .coin{width:20px;height:20px;border-width:2px}.food .p .coin::after{left:6px;top:2px;height:10px}
 .float{position:fixed;font-size:30px;pointer-events:none;z-index:9;animation:up 1.2s ease-out forwards}@keyframes up{to{transform:translateY(-120px);opacity:0}}
+/* 精靈 HUD／技能 */
+.hpet{position:relative;flex:none}
+.hudxp{position:absolute;left:4px;right:4px;bottom:-2px;height:7px;background:#ffe7f0;border-radius:6px;overflow:hidden;border:1px solid #ffc2da}
+.hudxp i{display:block;height:100%;background:var(--pink);width:0;transition:width .5s}
+.skill{display:none;flex:none;flex-direction:column;align-items:center;justify-content:center;border:none;border-radius:16px;background:linear-gradient(#b88cff,#7b5cff);color:#fff;font-weight:900;font-family:inherit;font-size:15px;padding:6px 10px;box-shadow:0 4px 0 #5a3fd1;line-height:1.1}
+.skill small{font-size:18px}.skill[disabled]{filter:grayscale(1);opacity:.5}
+.glow{animation:glow .6s ease-in-out 4!important;box-shadow:0 0 0 6px #ffe14d,0 0 26px 10px #ffd400!important;border-color:#ffd400!important;z-index:3}
+@keyframes glow{50%{transform:scale(1.12)}}
+/* 任務 */
+.qbox2{background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 5px 0 #0002;margin:8px 0;font-size:16px}
+.qrow{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:700}
+.qrow .qt{flex:1.4;font-size:calc(15px*var(--k))}
+.qbar{flex:1;height:12px;background:#f1ece3;border-radius:8px;overflow:hidden}.qbar i{display:block;height:100%;background:#ffb347}
+.qn{font-size:13px;color:#888;min-width:34px;text-align:right}
+.qbtn{border:none;background:var(--orange);color:#fff;border-radius:12px;padding:6px 10px;font-weight:900;font-family:inherit;animation:bump 1s infinite}
+.qok{color:var(--grass-d);font-size:20px}.qrow.got{opacity:.55}
+#toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-120%);background:#3a2a1a;color:#fff;border-radius:18px;padding:10px 16px;font-weight:900;z-index:40;transition:transform .35s;max-width:92vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+/* 寵物屋 */
+.team{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
+.tm{flex:none;width:92px;border:3px solid #fff;background:#fff;border-radius:16px;padding:4px;font-family:inherit;font-size:12px;font-weight:900;color:var(--ink);box-shadow:0 4px 0 #0002;display:flex;flex-direction:column;align-items:center}
+.tm img{height:54px}.tm.on{border-color:var(--pink)}.tm.egg{background:#fff7d6}.tm.lockegg{width:150px;font-size:12px;color:#999;text-align:center;justify-content:center}
+.aura{position:absolute;left:50%;top:56%;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;pointer-events:none}
+.aura.a2{background:radial-gradient(#fff7 0,#ffd6ea66 40%,transparent 70%)}
+.aura.a3{background:radial-gradient(#fff 0,#ffe48a88 40%,transparent 70%);animation:spin 6s linear infinite}
+.aura.a4{background:conic-gradient(from 0deg,#ff9ad5,#ffe14d,#8fd3ff,#b88cff,#ff9ad5);opacity:.35;filter:blur(18px);animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* 圖鑑 */
+.dexrow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px;background:#fff;border-radius:18px;padding:8px;box-shadow:0 5px 0 #0002}
+.dx{text-align:center;font-size:11px;font-weight:900}.dx img{width:100%;aspect-ratio:1;object-fit:contain}
+.dx.lk img{filter:brightness(0);opacity:.25}.dx.lk span{color:#aaa}
+/* 進化動畫 */
+.evo{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:radial-gradient(#3b2a6b,#120a2a);overflow:hidden}
+.evo.on{display:flex}
+.evo .rays{position:absolute;left:50%;top:50%;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;background:repeating-conic-gradient(#ffffff12 0 10deg,transparent 10deg 20deg);animation:spin 12s linear infinite}
+.evo-in{position:relative;text-align:center;color:#fff;padding:20px;max-width:420px;width:100%}
+.evo-t{font-size:26px;font-weight:900;min-height:70px;text-shadow:0 3px 0 #0006}
+.evo-stage{position:relative;height:260px;margin:10px 0}
+.evo-stage img{position:absolute;inset:0;margin:auto;max-height:240px;max-width:80%;transition:opacity .15s,filter .15s}
+#evo-new{opacity:0}
+.evo.stage1 #evo-old{animation:wob .5s infinite;filter:drop-shadow(0 0 20px #fff)}
+.evo.swap #evo-old{filter:brightness(0) invert(1) drop-shadow(0 0 30px #fff)}
+.evo.flash::after{content:"";position:fixed;inset:0;background:#fff;animation:fl .6s forwards}
+@keyframes fl{from{opacity:1}to{opacity:0}}
+.evo.done #evo-old{opacity:0}.evo.done #evo-new{opacity:1;animation:pop .6s,idle 2.4s 0.6s infinite}
+.evo-sub{font-size:18px;font-weight:700;min-height:48px}
+.sparks i{position:absolute;left:50%;top:50%;width:14px;height:14px;background:#ffe14d;border-radius:50%;opacity:0}
+.evo.done .sparks i{animation:sp 1s ease-out forwards}
+.sparks i:nth-child(1){--x:-140px;--y:-90px}.sparks i:nth-child(2){--x:140px;--y:-90px}.sparks i:nth-child(3){--x:-160px;--y:40px}.sparks i:nth-child(4){--x:160px;--y:40px}.sparks i:nth-child(5){--x:-60px;--y:-140px}.sparks i:nth-child(6){--x:60px;--y:-140px}.sparks i:nth-child(7){--x:-90px;--y:120px}.sparks i:nth-child(8){--x:90px;--y:120px}
+@keyframes sp{0%{opacity:1;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.4)}}
 /* 浮層 */
 .ov{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
 .ov.on{display:flex}.ov .card{max-width:400px;width:100%;max-height:92vh;overflow:auto}
@@ -215,7 +265,7 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 </section>
 
 <section class="screen" id="s-egg">
-  <div class="title" style="margin-top:14px">選一顆寵物蛋！</div>
+  <div class="top" id="egg-top"><button class="back" onclick="openPet()" id="egg-back">←</button><div class="title" id="egg-title">選一顆寵物蛋！</div></div>
   <div class="bubble">寫字、答題可以拿金幣，<br>用金幣餵牠，牠就會孵化長大喔！</div>
   <div class="eggs">
     <button onclick="pickEgg('cat')"><img class="wobble" src="img/cat0.webp" alt="粉紅愛心蛋"></button>
@@ -226,7 +276,9 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 
 <section class="screen" id="s-map">
   <div class="top"><button class="back" onclick="go('s-login')">⌂</button><div class="title" id="hi"></div><div class="coins"><span class="coin"></span><span class="cn">0</span></div></div>
-  <button class="petbar" onclick="openPet()"><img id="mp-pet" alt=""><span style="flex:1"><b id="mp-name"></b><span style="font-size:15px;color:#888">點我去寵物屋餵牠 🍎</span><div class="xp"><i id="mp-xp"></i></div></span></button>
+  <button class="petbar" onclick="openPet()"><img id="mp-pet" alt=""><span style="flex:1"><b id="mp-name"></b><span style="font-size:15px;color:#888">答對題目、餵食都會讓牠成長 ✨</span><div class="xp"><i id="mp-xp"></i></div></span></button>
+  <div class="row2" style="margin:0 0 4px"><button class="btn pink" style="margin-top:4px" onclick="openDex()">📖 精靈圖鑑</button><button class="btn teal" style="margin-top:4px" onclick="openPet()">🏠 寵物屋</button></div>
+  <div id="quests"></div>
   <div id="tmsg"></div>
   <div id="daily"></div>
   <div id="islands"></div>
@@ -268,7 +320,7 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 <!-- 2 送字回家 -->
 <section class="screen" id="s-home">
   <div class="top"><button class="back" onclick="openGroup()">←</button><div class="title">送字回家</div><div class="coins"><span class="coin"></span><span class="cn">0</span></div></div>
-  <div class="hud"><img class="pet-hud" alt=""><div class="prog"><i id="home-prog"></i></div></div>
+  <div class="hud"><div class="hpet"><img class="pet-hud" alt=""><div class="hudxp"><i></i></div></div><div class="prog"><i id="home-prog"></i></div><button class="skill" onclick="useSkill()"></button></div>
   <div class="listen" id="home-q"></div>
   <div class="hint" style="margin-top:8px">聽一聽，把對的字拖進小房子</div>
   <div class="house bighouse" id="bighouse"><div style="font-size:44px">🏠</div><div class="slot kai" id="home-slot" style="width:90px;height:90px;font-size:calc(64px*var(--k))"></div></div>
@@ -278,7 +330,7 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 <!-- 3 火眼金睛 -->
 <section class="screen" id="s-eye">
   <div class="top"><button class="back" onclick="openGroup()">←</button><div class="title">火眼金睛</div><div class="coins"><span class="coin"></span><span class="cn">0</span></div></div>
-  <div class="hud"><img class="pet-hud" alt=""><div class="prog"><i id="eye-prog"></i></div></div>
+  <div class="hud"><div class="hpet"><img class="pet-hud" alt=""><div class="hudxp"><i></i></div></div><div class="prog"><i id="eye-prog"></i></div><button class="skill" onclick="useSkill()"></button></div>
   <div class="listen" id="eye-q"></div>
   <div class="hint" style="margin-top:8px">👀 只有一個字是對的，找找看！</div>
   <div class="eyeopts" id="eye-opts"></div>
@@ -287,7 +339,7 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 <!-- 4 泡泡射擊 -->
 <section class="screen" id="s-bub">
   <div class="top"><button class="back" onclick="bubStop();openGroup()">←</button><div class="title">泡泡射擊</div><div class="coins"><span class="coin"></span><span class="cn">0</span></div></div>
-  <div class="hud"><img class="pet-hud" alt=""><div class="prog"><i id="bub-prog"></i></div></div>
+  <div class="hud"><div class="hpet"><img class="pet-hud" alt=""><div class="hudxp"><i></i></div></div><div class="prog"><i id="bub-prog"></i></div><button class="skill" onclick="useSkill()"></button></div>
   <div class="listen" id="bub-q"></div>
   <div class="sea" id="sea"><button class="btn" id="bub-start" onclick="bubGo()" style="position:absolute;left:20%;width:60%;top:40%">開始 ▶</button></div>
 </section>
@@ -295,7 +347,7 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 <!-- 3 打地鼠 -->
 <section class="screen" id="s-mole">
   <div class="top"><button class="back" onclick="moleStop();openGroup()">←</button><div class="title">打地鼠</div><div class="coins"><span class="coin"></span><span class="cn">0</span></div></div>
-  <div class="hud"><img class="pet-hud" alt=""><div class="prog"><i id="mole-prog"></i></div></div>
+  <div class="hud"><div class="hpet"><img class="pet-hud" alt=""><div class="hudxp"><i></i></div></div><div class="prog"><i id="mole-prog"></i></div><button class="skill" onclick="useSkill()"></button></div>
   <div class="listen" id="mole-q"><div class="hint">聽聲音，打對的字！</div></div>
   <div class="holes" id="holes"></div>
   <button class="btn" id="mole-start" onclick="moleGo()">開始 ▶</button>
@@ -304,7 +356,7 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 <!-- 4 綜合大挑戰 -->
 <section class="screen" id="s-quiz">
   <div class="top"><button class="back" onclick="openGroup()">←</button><div class="title">綜合大挑戰</div><div class="coins"><span class="coin"></span><span class="cn">0</span></div></div>
-  <div class="hud"><img class="pet-hud" alt=""><div class="prog"><i id="q-prog"></i></div></div>
+  <div class="hud"><div class="hpet"><img class="pet-hud" alt=""><div class="hudxp"><i></i></div></div><div class="prog"><i id="q-prog"></i></div><button class="skill" onclick="useSkill()"></button></div>
   <div class="card qbox"><span class="qtype" id="q-type"></span><div id="q-ask" style="margin-top:8px"></div></div>
   <div class="opts" id="q-opts"></div>
 </section>
@@ -312,7 +364,7 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 <!-- 5 念念看 -->
 <section class="screen" id="s-rec">
   <div class="top"><button class="back" onclick="openGroup()">←</button><div class="title">念念看</div><div class="coins"><span class="coin"></span><span class="cn">0</span></div></div>
-  <div class="hud"><img class="pet-hud" alt=""><div class="prog"><i id="rc-prog"></i></div></div>
+  <div class="hud"><div class="hpet"><img class="pet-hud" alt=""><div class="hudxp"><i></i></div></div><div class="prog"><i id="rc-prog"></i></div><button class="skill" onclick="useSkill()"></button></div>
   <div class="card" style="padding:8px">
     <div class="big kai" id="rc-char"></div>
     <div class="zyrow"><div class="zy" id="rc-zy"></div><button class="spk" onclick="say(rcCur)">🔊</button></div>
@@ -326,14 +378,24 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 
 <section class="screen" id="s-pet">
   <div class="top"><button class="back" onclick="showMap()">←</button><div class="title">寵物屋</div><div class="coins"><span class="coin"></span><span class="cn">0</span></div></div>
+  <div class="team" id="pt-team"></div>
   <div class="room" onclick="petPat()">
     <span class="lvtag" id="pt-lv"></span><span class="hearts" id="pt-hearts"></span>
-    <img id="pt-img" class="idle" alt="">
+    <div id="pt-aura" class="aura"></div>
+    <img id="pt-img" class="idle" alt="" style="position:relative">
     <div class="xp" style="margin:10px 20px 0"><i id="pt-xp"></i></div>
     <div style="font-size:16px;font-weight:900;margin-top:6px" id="pt-next"></div>
   </div>
   <div class="bubble up" id="pt-say" style="margin-top:16px"></div>
   <div class="foods" id="foods"></div>
+  <button class="btn pink" onclick="openDex()">📖 精靈圖鑑</button>
+</section>
+
+<section class="screen" id="s-dex">
+  <div class="top"><button class="back" onclick="showMap()">←</button><div class="title">📖 精靈圖鑑</div><div class="coins"><span class="coin"></span><span class="cn">0</span></div></div>
+  <div class="hint" id="dex-n"></div>
+  <div class="note" style="margin-bottom:8px">精靈長到第 4 階段，就可以在寵物屋孵新的蛋，收集全部 15 種型態！</div>
+  <div id="dex"></div>
 </section>
 
 </div>
@@ -353,6 +415,9 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
   <button class="btn" onclick="$('set').classList.remove('on')">好了 ✓</button>
 </div></div>
 <div class="combo" id="combo"></div>
+<div class="evo" id="evo"><div class="rays"></div><div class="evo-in"><div class="evo-t" id="evo-t"></div>
+  <div class="evo-stage"><img id="evo-old" alt=""><img id="evo-new" alt=""><div class="sparks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="evo-sub" id="evo-sub"></div><button class="btn" id="evo-btn" onclick="evoClose()">好棒！</button></div></div>
 
 <script>
 /* ====== 設定 ====== */
@@ -455,7 +520,11 @@ const WORD={日:"太陽的日",月:"月亮的月",山:"高山的山",水:"河水
 const FREE_TRACE=new Set([..."火耳牙車舟皿馬兔虎鹿鼠長出左右魚貝身衣門必"]);
 
 const PETS={cat:"小粉貓",dra:"小藍龍",dog:"小黃狗"};
-const STAGE_XP=[0,30,120];
+const PNAMES={cat:["粉紅愛心蛋","小粉貓","花花貓","星光喵","傳說・櫻花貓神"],dra:["藍星星蛋","小藍龍","飛翼龍","星辰龍王","傳說・天空龍神"],dog:["黃點點蛋","小黃狗","閃電犬","太陽犬王","傳說・黃金犬神"]};
+const STAGE_XP=[0,30,100,220,400];
+const SKILL_USES=[0,0,1,2,3];
+const EGG_PRICE=30;
+const QUEST_POOL=[{id:'hit',t:'答對 {n} 題',n:15},{id:'pass',t:'過 {n} 關',n:2},{id:'rec',t:'錄音送給老師 {n} 個字',n:3},{id:'write',t:'練好 {n} 個字（描2寫2）',n:2},{id:'combo',t:'連續答對 {n} 次',n:5},{id:'feed',t:'餵精靈吃東西 {n} 次',n:2}];
 const FOODS=[{e:"🍎",n:"蘋果",p:2,x:8},{e:"🥛",n:"牛奶",p:4,x:18},{e:"🍰",n:"蛋糕",p:8,x:40}];
 const STEPS=[["看圖寫字","描 2 次、自己寫 2 次"],["送字回家","聽聲音，把字拖進家"],["火眼金睛","聽聲音，找出寫對的字"],["泡泡射擊","聽聲音，戳破對的字"],["打地鼠","聽聲音，打對的字"],["綜合大挑戰","四種題目大考驗"],["念念看","錄音送給老師"]];
 const ROUNDS=["描①","描②","自己寫①","自己寫②"];
@@ -468,7 +537,7 @@ function save(){st.updated=Date.now();try{const a=allData();a[who]=st;localStora
 /* 進度同步到老師後台 */
 let syncT=null;
 function syncSoon(){if(!GAS_URL||!who)return;clearTimeout(syncT);syncT=setTimeout(syncNow,2000)}
-function syncNow(){if(!GAS_URL||!who)return;syncT=null;const data=Object.assign({},st,{petName:st.pet?PETS[st.pet.kind]:'',petLv:st.pet?stage()+1:''});
+function syncNow(){if(!GAS_URL||!who)return;syncT=null;const data=Object.assign({},st,{pet:st.pet?{kind:st.pet.kind,xp:st.pet.xp}:null,petName:petName(),petLv:st.pet?stage()+1:''});
   try{fetch(GAS_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'progress',student:who,data})}).catch(()=>{})}catch(e){}}
 /* 每題對錯紀錄（批次送到老師後台） */
 let LOGQ=[],logT=null;
@@ -489,10 +558,16 @@ const $=id=>document.getElementById(id);
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const pick=(arr,n,not)=>shuffle(arr.filter(x=>x!==not)).slice(0,n);
 function go(id){if(id!=='s-bub'&&typeof bubStop==='function')bubStop();if(id!=='s-mole'&&typeof moleStop==='function')moleStop();document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);refresh()}
-function refresh(){document.querySelectorAll('.cn').forEach(e=>e.textContent=st.coins||0);document.querySelectorAll('.pet-hud').forEach(e=>e.src=petSrc())}
+function refresh(){document.querySelectorAll('.cn').forEach(e=>e.textContent=st.coins||0);document.querySelectorAll('.pet-hud').forEach(e=>e.src=petSrc());if(st.pets)hudXP()}
 function setProg(id,i,n){$(id).style.width=(i/n*100)+'%'}
-function stage(){const x=st.pet?st.pet.xp:0;return x>=STAGE_XP[2]?2:x>=STAGE_XP[1]?1:0}
-function petSrc(){return st.pet?`img/${st.pet.kind}${stage()}.webp`:'img/dra0.webp'}
+function stageOf(x){let s=0;for(let i=0;i<STAGE_XP.length;i++)if(x>=STAGE_XP[i])s=i;return s}
+function stage(){return st.pet?stageOf(st.pet.xp):0}
+function petSrc(pt){pt=pt||st.pet;return pt?`img/${pt.kind}${stageOf(pt.xp)}.webp`:'img/dra0.webp'}
+function petName(pt){pt=pt||st.pet;return pt?PNAMES[pt.kind][stageOf(pt.xp)]:''}
+/* 多隻精靈：st.pets 陣列＋st.ap 目前夥伴；st.pet 是目前夥伴的捷徑 */
+function fixPets(){if(!st.pets){st.pets=st.pet&&st.pet.kind?[st.pet]:[];st.ap=0}delete st.pet;
+  Object.defineProperty(st,'pet',{get(){return st.pets[st.ap||0]},configurable:true,enumerable:false});
+  st.dex=st.dex||{};st.pets.forEach(pt=>{for(let i=0;i<=stageOf(pt.xp);i++)st.dex[pt.kind+i]=1})}
 function petAct(cls){document.querySelectorAll('.screen.on .pet-hud,.screen.on #g-pet,.screen.on #pt-img').forEach(e=>{e.classList.remove('hop','sad');void e.offsetWidth;e.classList.add(cls)})}
 const ancSvg=(c,w)=>ANCIENT[c]?`<svg viewBox="0 0 100 100" ${w?`width="${w}" height="${w}"`:''} fill="none" stroke="#8b4a1c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${ANCIENT[c]}</svg>`:'';
 
@@ -538,7 +613,50 @@ function flyCoin(el,t){if(!el||!t){ding();return}const r=el.getBoundingClientRec
   document.body.appendChild(c);setTimeout(()=>c.remove(),900);ding()}
 function coinRain(){for(let k=0;k<22;k++){const c=document.createElement('div');c.className='rain';c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
 let combo=0,mistakes=0;
-function hit(el,base){combo++;let n=base;if(combo>=3){n=base*2;showCombo(`連對 ${combo} 次！金幣×2`)}addCoin(n,el);petAct('hop')}
+function hit(el,base){combo++;let n=base;if(combo>=3){n=base*2;showCombo(`連對 ${combo} 次！金幣×2`)}addCoin(n,el);petAct('hop');gainXP(combo>=3?2:1);quest('hit');questMax('combo',combo)}
+/* 精靈經驗與進化 */
+let pendingEvo=null;
+function gainXP(n){if(!st.pet)return;const before=stage();st.pet.xp+=n;save();
+  const h=document.querySelector('.screen.on .pet-hud');if(h){const r=h.getBoundingClientRect();const f=document.createElement('div');f.className='float';f.style.fontSize='18px';f.style.fontWeight='900';f.style.color='#ff5fa2';f.textContent='+'+n+' ✨';f.style.left=(r.left+10)+'px';f.style.top=(r.top-6)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1200)}
+  hudXP();if(stage()>before)pendingEvo={from:before,to:stage()}}
+function hudXP(){document.querySelectorAll('.hudxp i').forEach(i=>i.style.width=xpPct()+'%')}
+function maybeEvolve(){if(pendingEvo&&!$('cele').classList.contains('on')){const e=pendingEvo;pendingEvo=null;setTimeout(()=>evoShow(e.from,e.to),300);return true}return false}
+function evoShow(from,to){const pt=st.pet,k=pt.kind,oldN=PNAMES[k][from],newN=PNAMES[k][to];
+  for(let i=0;i<=to;i++)st.dex[k+i]=1;save();
+  const ov=$('evo');$('evo-old').src=`img/${k}${from}.webp`;$('evo-new').src=`img/${k}${to}.webp`;
+  $('evo-t').textContent=to===1?'咦？蛋在動了…':`咦？${oldN} 好像要進化了…`;$('evo-btn').style.display='none';$('evo-sub').textContent='';
+  ov.className='evo on stage1';ttsSay(to===1?'咦，蛋在動了':'咦，'+oldN+'好像要進化了');
+  [0,1,2,3,4,5,6,7].forEach(i=>setTimeout(()=>{tone(400+i*120,.12,'triangle',.06);ov.classList.toggle('swap',i%2===0)},1400+i*260-i*i*12));
+  setTimeout(()=>{ov.classList.remove('swap');ov.classList.add('flash')},3300);
+  setTimeout(()=>{ov.className='evo on done';fanfare();coinRain();
+    $('evo-t').textContent=to===1?`孵化了！是 ${newN}！`:`恭喜！${oldN} 進化成 ${newN}！`;
+    $('evo-sub').textContent=to>=2?`學會精靈技能「閃亮提示」：每關可以用 ${SKILL_USES[to]} 次`:'繼續練習，牠會再進化喔！';
+    if(to===4)$('evo-sub').textContent='🌟 傳說型態！精靈技能每關可以用 3 次';
+    $('evo-btn').style.display='block';say(to===1?'孵化了，是'+newN:'恭喜，'+oldN+'進化成'+newN)},3800)}
+function evoClose(){$('evo').className='evo';refresh();hudXP();const sc=document.querySelector('.screen.on');if(sc&&sc.id==='s-pet'){renderPet();petTalk()}if(sc&&sc.id==='s-map')showMap()}
+/* 精靈技能：閃亮提示 */
+let skillLeft=0;
+function skillReset(){skillLeft=SKILL_USES[stage()]||0;drawSkill()}
+function drawSkill(){document.querySelectorAll('.skill').forEach(b=>{b.style.display=SKILL_USES[stage()]?'flex':'none';b.disabled=skillLeft<=0;b.innerHTML=`✨ 技能<small>${skillLeft}</small>`})}
+function useSkill(){if(skillLeft<=0)return;const id=document.querySelector('.screen.on').id;let t=[];
+  if(id==='s-home')t=[...document.querySelectorAll('#tray .tile')].filter(x=>x.dataset.c===homeC);
+  if(id==='s-eye')t=[...document.querySelectorAll('.eo[data-ok="1"]')];
+  if(id==='s-bub')t=[...document.querySelectorAll('.bub:not(.pop)')].filter(x=>x.dataset.c===bubT);
+  if(id==='s-mole')t=[...document.querySelectorAll('.mole.up')].filter(x=>x.dataset.c===moleT);
+  if(id==='s-quiz')t=[...document.querySelectorAll('#q-opts .opt')].filter(b=>(b.getAttribute('onclick')||'').includes("'"+qCur.c+"'"));
+  if(!t.length){ttsSay('等一下再用技能');return}
+  skillLeft--;drawSkill();petAct('hop');tone(1568,.1,'sine',.08);setTimeout(()=>tone(2093,.15,'sine',.08),100);
+  t.forEach(x=>{x.classList.remove('glow');void x.offsetWidth;x.classList.add('glow');setTimeout(()=>x.classList.remove('glow'),2600)});
+  ttsSay(petName()+'幫你找到了！');logEv('精靈技能','',null,'使用閃亮提示')}
+/* 每日任務 */
+function quests(){const d=today();if(!st.daily||st.daily.day!==d){const pool=shuffle(QUEST_POOL).slice(0,3);st.daily={day:d,q:pool.map(q=>({id:q.id,t:q.t.replace('{n}',q.n),goal:q.n,n:0,got:0})),all:0}}return st.daily}
+function quest(id,k){const D=quests();let ch=false;D.q.forEach(q=>{if(q.id===id&&!q.got&&q.n<q.goal){q.n=Math.min(q.goal,q.n+(k||1));ch=true;if(q.n>=q.goal)toast('🎯 任務完成：'+q.t+'！回地圖領獎勵')}});if(ch)save()}
+function questMax(id,v){const D=quests();D.q.forEach(q=>{if(q.id===id&&!q.got&&v>q.n){q.n=Math.min(q.goal,v);if(q.n>=q.goal)toast('🎯 任務完成：'+q.t+'！')}})}
+function claimQ(i,el){const D=quests(),q=D.q[i];if(q.n<q.goal||q.got)return;q.got=1;addCoin(5,el);gainXP(10);save();say('領到任務獎勵');
+  if(D.q.every(x=>x.got)&&!D.all){D.all=1;setTimeout(()=>{coinRain();addCoin(10,el);gainXP(15);fanfare();toast('🏆 今天的任務全部完成！再送 10 金幣');save()},800)}
+  setTimeout(()=>{renderQuests();if(!maybeEvolve())0},900)}
+function renderQuests(){const D=quests();$('quests').innerHTML=`<div class="qbox2"><b>🎯 今日任務</b>${D.q.map((q,i)=>`<div class="qrow ${q.got?'got':''}"><span class="qt">${q.t}</span><div class="qbar"><i style="width:${q.n/q.goal*100}%"></i></div><span class="qn">${q.n}/${q.goal}</span>${q.got?'<span class="qok">✔</span>':q.n>=q.goal?`<button class="qbtn" onclick="claimQ(${i},this)">領獎</button>`:''}</div>`).join('')}<div class="note" style="margin-top:4px">每個任務：5 金幣＋10 經驗　全部完成再送 10 金幣</div></div>`}
+let toastT;function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el)}el.textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600)}
 function miss(){combo=0;mistakes++;petAct('sad');oops()}
 function showCombo(t){const c=$('combo');c.textContent=t;c.classList.remove('go');void c.offsetWidth;c.classList.add('go');tone(1568,.12)}
 
@@ -547,23 +665,29 @@ function today(){return new Date().toLocaleDateString('zh-TW')}
 async function login(n){who=n;st=allData()[n]||{coins:0};
   if(GAS_URL){showSync(true);try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),6000);
     const j=await (await fetch(GAS_URL+'?action=myprogress&student='+encodeURIComponent(n),{signal:ctl.signal})).json();clearTimeout(tm);
-    const r=j&&j.data;if(r&&(r.updated||0)>(st.updated||0)){delete r.petName;delete r.petLv;st=r;try{const a=allData();a[n]=st;localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}}catch(e){}showSync(false)}
-  st.stars=st.stars||{};st.cw=st.cw||{};st.coins=st.coins||0;
+    const r=j&&j.data;if(r&&(r.updated||0)>(st.updated||0)){delete r.petName;delete r.petLv;if(r.pets)delete r.pet;st=r;try{const a=allData();a[n]=st;localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}}catch(e){}showSync(false)}
+  st.stars=st.stars||{};st.cw=st.cw||{};st.coins=st.coins||0;if(st.pet&&!st.pets){} fixPets();
   logEv('登入','',null,'開始練習');
-  if(!st.pet){go('s-egg');say('選一顆寵物蛋吧');return}
+  if(!st.pet){go('s-egg');eggScreen();say('選一顆寵物蛋吧');return}
   say(n==='測試者'?'老師好':n+'，歡迎回來');GRADES=null;loadGrades();syncSoon();showMap()}
-function pickEgg(k){st.pet={kind:k,xp:0};save();fanfare();say('你選了'+PETS[k]+'的蛋，快去練習拿金幣餵牠吧');showMap()}
+function pickEgg(k){const buying=st.pets.length>0;
+  if(buying){if((st.coins||0)<EGG_PRICE){oops();say('金幣不夠喔');return}st.coins-=EGG_PRICE}
+  st.pets.push({kind:k,xp:0,fed:0});st.ap=st.pets.length-1;st.dex[k+'0']=1;save();fanfare();
+  say('你得到了'+PNAMES[k][0]+'，快去練習，讓牠孵化吧');showMap()}
+function eggScreen(){$('egg-back').style.visibility=st.pets&&st.pets.length?'visible':'hidden'}
+function newEgg(){if((st.coins||0)<EGG_PRICE){oops();say('要 '+EGG_PRICE+' 枚金幣才能買新的蛋');$('pt-say').textContent=`要 ${EGG_PRICE} 枚金幣才能買新的蛋喔！`;return}
+  $('egg-title').textContent=`用 ${EGG_PRICE} 枚金幣選一顆新的蛋`;go('s-egg');eggScreen()}
 const MAXS=STEPS.length*3;
 function showSync(on){let el=$('syncing');if(!el){el=document.createElement('div');el.id='syncing';el.className='ov';el.innerHTML='<div class="card" style="text-align:center;max-width:280px"><div style="font-size:48px" class="wobble">☁️</div><div class="hint">正在拿回你的進度…</div></div>';document.body.appendChild(el)}el.classList.toggle('on',on)}
 function showMap(){
   $('hi').textContent=who+' 的冒險地圖';
-  $('mp-pet').src=petSrc();$('mp-name').textContent=(stage()?PETS[st.pet.kind]:PETS[st.pet.kind]+'的蛋')+' Lv.'+(stage()+1);
+  $('mp-pet').src=petSrc();$('mp-name').textContent=petName()+'  Lv.'+(stage()+1);renderQuests();
   $('mp-xp').style.width=xpPct()+'%';
   $('daily').innerHTML=st.lastDay!==today()?`<div class="daily" onclick="getDaily(this)">🎁 今天第一次來！點我領 3 枚金幣</div>`:'';
   $('islands').innerHTML=ISLANDS.map(is=>`<div class="island"><h3>${is.name}</h3><div class="levels">${is.groups.map(g=>{
     const open=OPEN.includes(g),sc=groupStars(g);
     return `<button class="lv kai ${g.length>4?'long':''} ${open?'':'lock'} ${sc>=MAXS?'done':''}" onclick="${open?`pickGroup('${g}')`:'locked()'}">${open?'':'🔒'}${g}${open?`<span class="st">⭐ ${sc} / ${MAXS}</span>`:''}</button>`}).join('')}</div></div>`).join('');
-  renderGrades();go('s-map');}
+  renderGrades();go('s-map');maybeEvolve()}
 function getDaily(el){st.lastDay=today();addCoin(3,el);el.textContent='已領取，明天再來喔！';el.onclick=null;say('領到三枚金幣')}
 function groupStars(g){const s=st.stars[g]||{};return Object.values(s).reduce((a,b)=>a+b,0)}
 function locked(){oops();say('這一關還沒開放，請等老師開放')}
@@ -577,19 +701,19 @@ function openGroup(){
   $('chest').innerHTML=`<div class="chest">${all?(st.chest&&st.chest[group]?'🎉 寶箱已打開':'🎁 寶箱可以打開了！'):'🎁 全部關卡完成，就能打開寶箱'}</div>`;
   if(all&&!(st.chest&&st.chest[group])){st.chest=st.chest||{};st.chest[group]=1;save();setTimeout(()=>{coinRain();addCoin(10,$('chest'));fanfare();say('打開寶箱，得到十枚金幣')},400);$('chest').firstChild.textContent='🎉 寶箱打開了！得到 10 枚金幣'}
   go('s-group');}
-function startStep(i){mistakes=0;combo=0;[openChars,homeStart,eyeStart,bubStart,moleStart,qStart,rcStart][i]()}
+function startStep(i){mistakes=0;combo=0;skillReset();[openChars,homeStart,eyeStart,bubStart,moleStart,qStart,rcStart][i]()}
 function finishStep(i,msg){
   const s=st.stars[group]=st.stars[group]||{};
   const stars=i===STEPS.length-1?3:(mistakes===0?3:mistakes<=3?2:1);
   if(!s[i]||stars>s[i])s[i]=stars;save();logEv(STEPS[i][0],'',null,`過關 ${'★'.repeat(stars)}（錯 ${mistakes} 次）`);flushLog();syncNow();
-  const bonus=stars*2;fanfare();coinRain();
+  const bonus=stars*2;fanfare();coinRain();gainXP(stars*3);quest('pass');
   $('cele-t').textContent=['','加油！','很棒！','太厲害了！'][stars];
   $('cele-stars').innerHTML=[0,1,2].map(k=>`<i class="${k<stars?'on':''}" style="animation-delay:${k*.25}s">${k<stars?'★':'☆'}</i>`).join('');
   $('cele-s').innerHTML=`${msg}<br><span style="display:inline-flex;align-items:center;gap:4px;margin-top:6px">獎勵 <span class="coin"></span> × ${bonus}</span>`;
   $('cele-img').src=petSrc();$('cele-btn').onclick=celeOk;$('cele').classList.add('on');
   setTimeout(()=>addCoin(bonus,$('cele-stars')),700);
   say(stars===3?'三顆星，太厲害了':'過關了，好棒');}
-function celeOk(){$('cele').classList.remove('on');openGroup()}
+function celeOk(){$('cele').classList.remove('on');openGroup();maybeEvolve()}
 
 /* ====== 1 看圖寫字：字總表 ====== */
 let curC='',evoT=[],wrR=0,writer=null,charMiss=0;
@@ -625,7 +749,7 @@ function wrRound(){rMiss=0;
 function roundDone(){logEv('看圖寫字',curC,FREE_TRACE.has(curC)?true:rMiss===0,ROUNDS[wrR]+(FREE_TRACE.has(curC)?'（自由描寫）':rMiss?`，寫錯 ${rMiss} 筆`:'，全對'));$('wr-hint').textContent=['描得好！','描得真漂亮！','寫對了！好厲害！','太棒了，自己會寫了！'][wrR];hit($('hw'),wrR<2?1:2);
   const d=cw();d[curC]=Math.max(d[curC]||0,wrR+1);save();wrR++;
   setTimeout(()=>{if(wrR<4)wrRound();else charFinished()},1300)}
-function charFinished(){drawRounds();say(curC+'，練好了');
+function charFinished(){drawRounds();quest('write');say(curC+'，練好了');
   const d=cw();if(chars.every(c=>(d[c]||0)>=4)&&!(st.stars[group]||{})[0]){finishStep(0,'每個字都描好、也會自己寫了');return}
   setTimeout(openChars,600)}
 function wrDemo(){if(!writer)return;writer.cancelQuiz();writer.hideCharacter();writer.animateCharacter({onComplete:()=>setTimeout(wrRound,500)})}
@@ -782,34 +906,36 @@ async function recSend(){if(!blob)return;const s=$('rc-send');s.disabled=true;s.
       const r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({student:who,group,char:rcCur,zhuyin:ZY[rcCur],mime:blob.type,data,ts:new Date().toISOString()})});
       const j=await r.json().catch(()=>({ok:r.ok}));ok=!!j.ok}catch(e){ok=false}}else ok=true;
   if(!ok){s.disabled=false;s.textContent='再送一次 ✉️';$('rc-note').textContent='傳送失敗，請檢查網路後再按一次';oops();return}
-  logEv('念念看',rcCur,true,'錄音送給老師');addCoin(2,s);petAct('hop');s.textContent='老師收到了 ✓';say('老師收到了');
+  logEv('念念看',rcCur,true,'錄音送給老師');quest('rec');gainXP(2);addCoin(2,s);petAct('hop');s.textContent='老師收到了 ✓';say('老師收到了');
   setTimeout(()=>{if(rcI<chars.length-1){rcI++;rcShow()}else{setProg('rc-prog',1,1);finishStep(6,'每個字的聲音都送給老師了')}},1300)}
 
 /* ====== 寵物屋 ====== */
-function xpPct(){const x=st.pet.xp,s=stage();if(s===2)return 100;return Math.round((x-STAGE_XP[s])/(STAGE_XP[s+1]-STAGE_XP[s])*100)}
-function openPet(){renderPet();go('s-pet');petTalk()}
-function renderPet(){const s=stage();
-  $('pt-img').src=petSrc();$('pt-lv').textContent='Lv.'+(s+1);
-  $('pt-hearts').textContent='❤️'.repeat(Math.min(5,1+Math.floor((st.pet.fed||0)/3)));
+function xpPct(){if(!st.pet)return 0;const x=st.pet.xp,s=stage();if(s>=STAGE_XP.length-1)return 100;return Math.round((x-STAGE_XP[s])/(STAGE_XP[s+1]-STAGE_XP[s])*100)}
+function openPet(){renderPet();go('s-pet');petTalk();maybeEvolve()}
+function renderPet(){const s=stage(),pt=st.pet;
+  $('pt-img').src=petSrc();$('pt-lv').textContent='Lv.'+(s+1)+'・'+petName();
+  $('pt-hearts').textContent='❤️'.repeat(Math.min(5,1+Math.floor((pt.fed||0)/3)));
   $('pt-xp').style.width=xpPct()+'%';
-  $('pt-next').textContent=s===0?`再吃 ${STAGE_XP[1]-st.pet.xp} 點就會孵化！`:s===1?`再吃 ${STAGE_XP[2]-st.pet.xp} 點就會長大戴皇冠！`:`${PETS[st.pet.kind]}已經長大了！繼續餵牠讓牠更開心`;
-  $('foods').innerHTML=FOODS.map((f,i)=>`<button class="food" onclick="feed(${i},this)"><span class="e">${f.e}</span>${f.n}<span class="p"><span class="coin"></span>${f.p}</span></button>`).join('');}
-function petTalk(){const s=stage(),n=PETS[st.pet.kind];
-  const lines=s===0?['（蛋輕輕搖了一下…）','（蛋裡好像有聲音！）']:s===1?[`我是${n}！我肚子好餓～`,'你今天寫字了嗎？','摸摸我！']:[`我是${n}國王！謝謝你照顧我`,'寫字好厲害！','我們再去冒險吧！'];
-  $('pt-say').textContent=lines[Math.floor(Math.random()*lines.length)]}
+  $('pt-next').textContent=s<STAGE_XP.length-1?`再 ${STAGE_XP[s+1]-pt.xp} 點經驗就會${s===0?'孵化':'進化成「'+PNAMES[pt.kind][s+1]+'」'}！`:'🌟 已經是傳說型態了！';
+  $('pt-aura').className='aura a'+s;
+  $('foods').innerHTML=FOODS.map((f,i)=>`<button class="food" onclick="feed(${i},this)"><span class="e">${f.e}</span>${f.n} +${f.x}<span class="p"><span class="coin"></span>${f.p}</span></button>`).join('');
+  $('pt-team').innerHTML=st.pets.map((q,i)=>`<button class="tm ${i===st.ap?'on':''}" onclick="setAP(${i})"><img src="${petSrc(q)}" alt=""><span>${PNAMES[q.kind][stageOf(q.xp)].replace('傳說・','')}</span></button>`).join('')+
+    (stage()>=3?`<button class="tm egg" onclick="newEgg()"><span style="font-size:34px">🥚</span><span>新的蛋 ${EGG_PRICE}🪙</span></button>`:`<div class="tm lockegg"><span style="font-size:28px">🔒</span><span>精靈長到第 4 階段，可以孵新的蛋</span></div>`);}
+function setAP(i){st.ap=i;save();renderPet();petTalk();petAct('hop')}
+function petTalk(){const s=stage(),n=petName();
+  const L=[['（蛋輕輕搖了一下…）','（蛋裡好像有聲音！）','（再多答對幾題，蛋就會孵化喔）'],[`我是${n}！我肚子好餓～`,'你今天寫字了嗎？','摸摸我！'],[`我是${n}！我會「閃亮提示」技能了`,'答對題目我會變強喔！','一起去打地鼠吧！'],[`我是${n}！看我的王冠！`,'你好厲害，我們是最強搭檔','可以去孵新的蛋了喔！'],[`我是${n}，謝謝你一直練習`,'我們一起完成精靈圖鑑吧！','你是生字小勇者！']][s];
+  $('pt-say').textContent=L[Math.floor(Math.random()*L.length)]}
 function feed(i,btn){const f=FOODS[i];
   if((st.coins||0)<f.p){oops();$('pt-say').textContent='金幣不夠喔，去練習拿金幣吧！';say('金幣不夠喔');btn.classList.add('bad');setTimeout(()=>btn.classList.remove('bad'),450);return}
-  const before=stage();st.coins-=f.p;st.pet.xp+=f.x;st.pet.fed=(st.pet.fed||0)+1;save();refresh();
+  st.coins-=f.p;st.pet.fed=(st.pet.fed||0)+1;quest('feed');gainXP(f.x);refresh();
   const r=btn.getBoundingClientRect();const fl=document.createElement('div');fl.className='float';fl.textContent=f.e+'❤️';fl.style.left=(r.left+r.width/2-30)+'px';fl.style.top=r.top+'px';document.body.appendChild(fl);setTimeout(()=>fl.remove(),1200);
   tone(784,.08);setTimeout(()=>tone(1046,.12),90);
-  renderPet();petAct('hop');$('pt-say').textContent=['好好吃！','謝謝你！','還要還要～'][Math.floor(Math.random()*3)];
-  if(stage()>before)setTimeout(()=>evolve(),500)}
-function evolve(){const s=stage(),n=PETS[st.pet.kind];fanfare();coinRain();
-  $('cele-img').src=petSrc();$('cele-t').textContent=s===1?`蛋孵化了！是${n}！`:`${n}長大了，戴上皇冠！`;
-  $('cele-stars').innerHTML='';$('cele-s').textContent='謝謝你每天認真練習';
-  $('cele').classList.add('on');$('cele-btn').onclick=()=>{$('cele').classList.remove('on');$('cele-btn').onclick=celeOk;renderPet();petTalk()};
-  say(s===1?'蛋孵化了，是'+n:n+'長大了')}
-function petPat(){if(!st.pet)return;petAct('hop');tone(1200,.08);$('pt-say').textContent=stage()===0?'（蛋開心地搖來搖去）':'嘻嘻，好癢～'}
+  renderPet();petAct('hop');$('pt-say').textContent=['好好吃！','謝謝你！','還要還要～'][Math.floor(Math.random()*3)];maybeEvolve()}
+function petPat(){if(!st.pet)return;petAct('hop');tone(1200,.08);$('pt-say').textContent=stage()===0?'（蛋開心地搖來搖去）':['嘻嘻，好癢～','最喜歡你了！','再摸一下～'][Math.floor(Math.random()*3)]}
+/* 精靈圖鑑 */
+function openDex(){const kinds=['cat','dra','dog'];let got=0;
+  $('dex').innerHTML=kinds.map(k=>`<div class="dexrow">${[0,1,2,3,4].map(i=>{const ok=st.dex[k+i];if(ok)got++;return `<div class="dx ${ok?'':'lk'}"><img src="img/${k}${i}.webp" alt=""><span>${ok?PNAMES[k][i].replace('傳說・',''):'？？？'}</span></div>`}).join('')}</div>`).join('');
+  $('dex-n').textContent=`已收集 ${got} / 15`;go('s-dex')}
 </script>
 </body>
 </html>
