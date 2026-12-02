@@ -56,26 +56,29 @@ var Voice = (function () {
       if (ctx && ctx.state === 'suspended') ctx.resume();
       return new Promise(function (resolve) {
         var mime = pickMime(), chunks = [], t0 = performance.now(), alts = [], asrError = '', peak = 0, voiced = 0;
-        var rec = null, recog = null, done = false, raf = 0, silenceSince = 0, heard = false;
+        var rec = null, recog = null, done = false, raf = 0, silenceSince = 0, heard = false, early = false, maxT = 0;
+        var audioResolve; var audio = new Promise(function (r) { audioResolve = r; });
         try { rec = mime ? new MediaRecorder(s, { mimeType: mime, audioBitsPerSecond: 48000 }) : new MediaRecorder(s); }
         catch (e) { rec = new MediaRecorder(s); }
         rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
         rec.onstop = function () {
           var type = (rec.mimeType || mime || 'audio/webm');
           var blob = new Blob(chunks, { type: type });
-          blobToB64(blob).then(function (b64) {
-            resolve({ blob: blob, b64: b64, mime: type, durationMs: Math.round(performance.now() - t0), alternatives: alts,
-              asrError: asrError, silent: peak < 0.02 || voiced < 3, peak: Math.round(peak * 1000) / 1000 });
-          });
+          var durMs = Math.round(performance.now() - t0);
+          blobToB64(blob).then(function (b64) { audioResolve({ blob: blob, b64: b64, mime: type, durMs: durMs }); });
         };
+        // 判定結果先回傳（不等音檔），音檔另外以 audio Promise 交付，讓遊戲反應更即時
         function finish() {
           if (done) return; done = true; cancelAnimationFrame(raf); clearTimeout(maxT);
           try { if (recog) recog.abort(); } catch (e) {}
-          setTimeout(function () { try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {} }, 250);
+          // 唸對提前結束時多錄 0.7 秒，避免截掉字尾
+          setTimeout(function () { try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {} }, early ? 700 : 200);
           current = null;
+          resolve({ alternatives: alts, asrError: asrError, early: early, silent: peak < 0.02 || voiced < 3,
+            peak: Math.round(peak * 1000) / 1000, durationMs: Math.round(performance.now() - t0), audio: audio,
+            mime: rec.mimeType || mime || 'audio/webm' });
         }
         current = { stop: function () {
-          // 手動停止：先讓辨識送出最後結果
           if (recog) { try { recog.stop(); } catch (e) {} setTimeout(finish, 900); } else finish();
         } };
         rec.start(200);
@@ -90,16 +93,20 @@ var Voice = (function () {
               if (r.isFinal) { for (var k = 0; k < r.length; k++) alts.push({ text: r[k].transcript, confidence: r[k].confidence || null }); }
               else interim += r[0].transcript;
             }
-            if (interim && opt.onInterim) opt.onInterim(interim);
+            if (done) return;
+            if (alts.length) { finish(); return; } // 一有最終結果就立刻判定
+            // 即時結果已經是正確讀音 → 立刻結束（「一唸對就跳」）
+            if (interim && opt.onInterim && opt.onInterim(interim)) {
+              alts.push({ text: interim, confidence: null, interim: true }); early = true; finish();
+            }
           };
           recog.onerror = function (e) {
             asrError = e.error || 'error';
             if (e.error === 'audio-capture' || e.error === 'service-not-allowed') asrDisabled = true;
           };
-          recog.onend = function () { setTimeout(finish, 150); };
+          recog.onend = function () { setTimeout(finish, 80); };
           try { recog.start(); } catch (e) { asrError = 'start-failed'; recog = null; }
         } else if (!SR) asrError = 'unsupported';
-        // 音量偵測：顯示收音動畫；沒有瀏覽器辨識時，用「說完後安靜 1.2 秒」自動停止
         function tick() {
           var v = level(); peak = Math.max(peak, v);
           if (v > 0.035) { voiced++; heard = true; silenceSince = 0; } else if (heard && !silenceSince) silenceSince = performance.now();
@@ -108,7 +115,7 @@ var Voice = (function () {
           raf = requestAnimationFrame(tick);
         }
         tick();
-        var maxT = setTimeout(function () { current && current.stop(); }, (opt.maxSec || 6) * 1000);
+        maxT = setTimeout(function () { current && current.stop(); }, (opt.maxSec || 6) * 1000);
       });
     });
   }

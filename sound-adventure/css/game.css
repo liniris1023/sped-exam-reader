@@ -74,6 +74,15 @@ button{font-family:inherit;cursor:pointer;border:0;touch-action:manipulation}
 .appear{animation:appear .7s cubic-bezier(.3,1.6,.5,1)}
 @keyframes appear{0%{transform:scale(0) translateY(40%);opacity:0}100%{transform:none;opacity:1}}
 
+/* 頭上的浮空金幣（唸對就跳起來頂到） */
+.skycoin{position:absolute;z-index:14;width:min(10vh,76px);height:min(10vh,76px);pointer-events:none;filter:drop-shadow(0 0 10px #ffe680)}
+.skycoin img{width:100%;height:100%;animation:spin 1.4s linear infinite,float 1.6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -8px}}
+.skycoin.got img{animation:gotcoin .55s ease-out forwards}
+@keyframes gotcoin{0%{transform:scale(1)}40%{transform:translateY(-60px) scale(1.4) rotateY(540deg)}100%{transform:translateY(-110px) scale(.2);opacity:0}}
+.superjump{animation:superjump .62s cubic-bezier(.25,.8,.35,1)}
+@keyframes superjump{0%{transform:scale(1.08,.88)}12%{transform:translateY(-10%) scale(.92,1.1)}42%{transform:translateY(-58%) scale(.98,1.02)}60%{transform:translateY(-50%)}88%{transform:translateY(0) scale(1.08,.9)}100%{transform:none}}
+
 /* 金幣、寶箱 */
 .coin-row{position:absolute;bottom:22%;left:40%;right:4%;height:60px;display:flex;justify-content:space-around;pointer-events:none}
 .coin{width:min(7vh,56px);height:min(7vh,56px);background:url(../img/item_coin.png) center/contain no-repeat;animation:spin 1.6s linear infinite}

@@ -291,6 +291,7 @@
       '<div class="chip" id="gUpload">💾</div><button class="btn gray quit" id="bQuit" style="min-height:48px;font-size:18px">🏠 回村莊</button>';
     $('#bQuit').onclick = function () { if (confirm('要結束這次冒險嗎？已唸的紀錄都會保存。')) endGame('quit'); };
     if (boss) spawnMonster(true); else renderDots();
+    setTimeout(function () { placeSkyCoin(true); }, 60);
   }
   function renderDots() {
     var d = $('#gDots'); if (!d) return; d.innerHTML = '';
@@ -357,7 +358,9 @@
     var t0 = Date.now(), resp = t0 - g.wordShownAt;
     Voice.start({ maxSec: Number(g.st.maxRecordSec) || 6, useAsr: g.st.engine !== 'server',
       onLevel: function (v) { $('#bMic .ring').style.setProperty('--lv', 1 + Math.min(.5, v * 4)); },
-      onInterim: function () {} })
+      onInterim: function (text) {
+        var w = cur(); return Judge.isCorrect(Judge.judge(w.char, w.accepted, [{ text: text, confidence: 0.9 }], { strictness: g.st.strictness }).result);
+      } })
       .then(function (r) { Sound.mute(false); afterRecord(g, r, resp); })
       .catch(function (e) { Sound.mute(false); if (G !== g) return; setState('ready'); setMic('idle'); $('#gCard').classList.remove('listening'); micError(e.message); });
   }
@@ -376,9 +379,12 @@
     var attempt = { attemptId: Core.uid('a_') + Math.random().toString(36).slice(2, 8), sessionId: g.sessionId, taskId: g.opt.taskId, mode: g.mode,
       wordId: w.wordId, char: w.char, alternatives: r.alternatives, asrError: r.asrError, silent: r.silent,
       usedZhuyin: p.zy, usedAudio: p.au, responseMs: resp, totalWords: g.words.length, audioMs: r.durationMs, audioMime: r.mime, clientAt: new Date().toISOString() };
-    if (S.me.consent && r.b64) attempt.audioB64 = r.b64;
-    var sent = API.queueAttempt(S.token, attempt);
-    // 瀏覽器沒有辨識結果但有聲音：雲端版若有設定後臺辨識，等伺服器結果（計時暫停中）
+    // 音檔在背景收尾後才放進待上傳佇列；遊戲不等它
+    var sent = r.audio.then(function (a) {
+      attempt.audioMime = a.mime; attempt.audioMs = a.durMs || attempt.audioMs;
+      if (S.me.consent && a.b64) attempt.audioB64 = a.b64;
+      return API.queueAttempt(S.token, attempt);
+    });
     var waitServer = API.mode === 'cloud' && !r.alternatives.length && !r.silent;
     var go = function (res) { showResult(g, res, w); };
     if (waitServer) {
@@ -418,7 +424,7 @@
         }
         g.idx = (g.idx + 1) % g.words.length;
         if (g.st.autoNext === false) { $('#bNext').classList.remove('hidden'); setMic('busy'); setState('wait'); }
-        else setTimeout(showWord, 350);
+        else setTimeout(showWord, 150);
       };
       if (g.mode === 'boss') attackAnim(g, after, coins); else runAnim(g, after, coins);
     } else {
@@ -465,19 +471,28 @@
     }
   }
   function popAt(el0, txt) { var r = rect(el0), p = el('div', 'pop', esc(txt)); p.style.left = (r.left + r.width / 2 - 30) + 'px'; p.style.top = (r.top - 10) + 'px'; document.body.appendChild(p); setTimeout(function () { p.remove(); }, 1300); }
+  // 頭上的浮空金幣：唸對就像跳台遊戲一樣跳起來頂到金幣
+  function placeSkyCoin(pop) {
+    var sc = $('#gSky'), hero = $('#gHero');
+    if (!sc || !G || G.mode === 'boss') { if (sc) sc.classList.add('hidden'); return; }
+    var hr = rect(hero), sr = rect($('#game'));
+    sc.style.left = (hr.left - sr.left + hr.width / 2 - sc.offsetWidth / 2) + 'px';
+    sc.style.top = (hr.top - sr.top - hr.height * 0.55 - 20) + 'px';
+    sc.classList.remove('hidden', 'got'); if (pop) { sc.classList.remove('appear'); void sc.offsetWidth; sc.classList.add('appear'); }
+  }
   function runAnim(g, done, coins) {
-    var hero = $('#gHero'), scene = $('#gScene'), row = $('#gCoins');
-    hero.className = 'sprite hero run'; Sound.play('jump');
-    g.bgX -= Math.round(window.innerWidth * 0.35);
-    scene.style.backgroundPosition = g.bgX + 'px 0';
-    $('#gPet').style.left = '4%';
-    setTimeout(function () { hero.className = 'sprite hero jump'; var c = row.firstChild; if (c) { flyCoins(c, Math.ceil(coins / 2)); popAt(c, '+' + coins); sparks(rect(c).left + 20, rect(c).top + 20, 10); } }, 650);
+    var hero = $('#gHero'), scene = $('#gScene'), sc = $('#gSky');
+    hero.className = 'sprite hero superjump'; Sound.play('jump');
+    // 跳到最高點時頂到金幣
     setTimeout(function () {
-      hero.className = 'sprite hero idle'; $('#gPet').style.left = '1%';
-      if (row.firstChild) row.removeChild(row.firstChild);
-      row.appendChild(el('div', 'coin'));
-      done();
-    }, 1500);
+      if (sc) { var r = rect(sc); sc.classList.add('got'); sparks(r.left + r.width / 2, r.top + r.height / 2, 16); popAt(sc, '+' + coins); flyCoins(sc, Math.max(1, Math.ceil(coins / 3))); }
+      Sound.play('coin');
+    }, 260);
+    setTimeout(function () {
+      hero.className = 'sprite hero run';
+      g.bgX -= Math.round(window.innerWidth * 0.18); scene.style.backgroundPosition = g.bgX + 'px 0';
+    }, 620);
+    setTimeout(function () { hero.className = 'sprite hero idle'; placeSkyCoin(true); done(); }, 1000);
   }
   function attackAnim(g, done, coins) {
     var hero = $('#gHero'), mon = $('#gMon'), hr = rect(hero), mr = rect(mon);
@@ -486,7 +501,7 @@
     Sound.play(tier === 3 ? 'thunder' : tier === 2 ? 'fire' : 'magic');
     $('#gCombo').textContent = '🔥 ' + g.combo + ' 連擊' + (tier === 3 ? '・雷電技能！' : tier === 2 ? '・火焰連擊！' : '');
     var b = el('div', 'magic m' + tier); b.style.left = (hr.right - 30) + 'px'; b.style.top = (hr.top + hr.height * .35) + 'px'; document.body.appendChild(b);
-    setTimeout(function () { b.style.left = (mr.left + mr.width * .3) + 'px'; b.style.top = (mr.top + mr.height * .3) + 'px'; }, 30);
+    setTimeout(function () { b.style.left = (mr.left + mr.width * .3) + 'px'; b.style.top = (mr.top + mr.height * .3) + 'px'; }, 20);
     setTimeout(function () {
       b.remove();
       if (tier === 3) { var bolt = el('div', 'bolt'); bolt.style.left = (mr.left + mr.width / 2 - 30) + 'px'; bolt.style.top = '0'; bolt.style.height = (mr.top + mr.height / 2) + 'px'; document.body.appendChild(bolt); setTimeout(function () { bolt.remove(); }, 520); }
@@ -497,12 +512,12 @@
       popAt(mon, '+' + coins + ' 🪙');
       if (m.hp <= 0) {
         mon.className = 'sprite monster defeat'; Sound.play('win'); flyCoins(mon, 5);
-        setTimeout(function () { hero.className = 'sprite hero idle'; done(); }, 1200);
+        setTimeout(function () { hero.className = 'sprite hero idle'; done(); }, 1000);
       } else {
         mon.className = 'sprite monster hit'; flyCoins(mon, 2);
-        setTimeout(function () { mon.className = 'sprite monster mon-idle'; hero.className = 'sprite hero idle'; done(); }, 900);
+        setTimeout(function () { mon.className = 'sprite monster mon-idle'; hero.className = 'sprite hero idle'; done(); }, 650);
       }
-    }, 520);
+    }, 340);
   }
 
   // ---------- 提示與按鈕 ----------
@@ -549,6 +564,7 @@
   // ---------- 結束 ----------
   function endGame(reason) {
     var g = G; if (!g || g.ended) return; g.ended = true;
+    $('#gSky').classList.add('hidden');
     Voice.stop(); setTimeout(function () { Voice.leave(); }, 600);
     Sound.mute(false);
     var done = g.per.filter(function (p) { return p.done; }).length;
@@ -597,6 +613,8 @@
       }, 2800);
     });
   }
+
+  window.addEventListener('resize', function () { if (G && !G.ended && G.mode !== 'boss') placeSkyCoin(false); });
 
   // ---------- 啟動 ----------
   function boot() {
