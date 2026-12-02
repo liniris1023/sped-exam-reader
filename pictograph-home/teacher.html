@@ -55,6 +55,16 @@ td.g{font-size:20px;text-align:left}
 .isl h3{margin:0 0 8px;font-size:17px}
 .isl label{display:inline-flex;align-items:center;gap:8px;margin:4px 14px 4px 0;font-size:22px;cursor:pointer}
 .isl input{width:22px;height:22px}
+.day{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.day h3{margin:0 0 8px;font-size:18px}
+.day .kpis .kpi b{font-size:20px}
+.ok-c{color:var(--green);font-weight:800}.bad-c{color:var(--red);font-weight:800}
+tr.bad td{background:#fff4f3}
+.lvl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lvl span{background:#faf7f1;border-radius:10px;padding:4px 8px;font-size:13px}
+.weak{display:flex;flex-wrap:wrap;gap:8px}
+.weak span{background:#fff4f3;border:1px solid #f2b7b2;border-radius:12px;padding:4px 10px;font-size:15px}
+.weak b{font-size:26px;margin-right:4px}
 .empty{color:var(--muted);text-align:center;padding:30px}
 #login{max-width:360px;margin:12vh auto;background:#fff;border-radius:20px;padding:24px;border:1px solid var(--line);text-align:center}
 #login h1{font-size:22px;margin:0 0 6px}
@@ -67,9 +77,10 @@ td.g{font-size:20px;text-align:left}
 
 <div id="login">
   <h1>生字練習網站｜老師端</h1>
-  <div class="note">請輸入老師密碼（在 Code.gs 第一行設定）</div>
+  <div class="note" id="login-note">請輸入老師密碼</div>
   <input type="password" id="pw" placeholder="老師密碼" onkeydown="if(event.key==='Enter')doLogin()">
-  <button class="btn" style="width:100%" onclick="doLogin()">登入</button>
+  <input type="password" id="pw2" placeholder="再輸入一次密碼" style="display:none" onkeydown="if(event.key==='Enter')doLogin()">
+  <button class="btn" style="width:100%" id="login-btn" onclick="doLogin()">登入</button>
   <div class="err" id="err"></div>
 </div>
 
@@ -78,9 +89,11 @@ td.g{font-size:20px;text-align:left}
   <h1>📒 生字練習網站｜老師端</h1>
   <div class="tabs">
     <button data-t="rec" class="on" onclick="tab('rec')">🎧 聽錄音</button>
+    <button data-t="log" onclick="tab('log')">📝 練習紀錄</button>
     <button data-t="prog" onclick="tab('prog')">📊 學習進度</button>
     <button data-t="open" onclick="tab('open')">🔓 開放組別</button>
   </div>
+  <button class="btn ghost" onclick="chgPass()">🔑 改密碼</button>
   <button class="btn ghost" onclick="logout()">登出</button>
 </div></header>
 
@@ -95,6 +108,19 @@ td.g{font-size:20px;text-align:left}
     <span class="note" id="rec-count"></span>
   </div>
   <div class="grid" id="recs"><div class="empty">載入中…</div></div>
+</section>
+
+<section class="panel" id="p-log">
+  <div class="tools">
+    <select id="l-stu" onchange="renderLog()"></select>
+    <select id="l-days" onchange="loadLog()"><option value="1">今天</option><option value="7" selected>最近 7 天</option><option value="30">最近 30 天</option><option value="0">全部</option></select>
+    <select id="l-res" onchange="renderLog()"><option value="">全部結果</option><option value="✘">只看答錯 ✘</option><option value="✔">只看答對 ✔</option></select>
+    <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="l-test" onchange="renderLog()">顯示測試者</label>
+    <button class="btn ghost" onclick="loadLog()">↻ 重新整理</button>
+  </div>
+  <div id="log-days"></div>
+  <div class="stu" id="log-weak"></div>
+  <div class="stu"><h2 style="font-size:18px">逐題紀錄</h2><div class="scroll"><table id="log-table"></table></div><div class="note" id="log-more"></div></div>
 </section>
 
 <section class="panel" id="p-prog">
@@ -135,9 +161,16 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 async function api(action,params={}){const u=new URL(GAS_URL);u.searchParams.set('action',action);u.searchParams.set('key',KEYP);for(const k in params)u.searchParams.set(k,params[k]);
   const r=await fetch(u);return r.json()}
 async function post(body){const r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,key:KEYP})});return r.json()}
-async function doLogin(){KEYP=$('pw').value.trim()||KEYP;$('err').textContent='登入中…';
-  try{const j=await api('login');if(!j.ok){$('err').textContent=j.error||'密碼不對';return}}catch(e){$('err').textContent='連不到後台，請確認 Code.gs 已更新並重新部署';return}
-  sessionStorage.setItem('tkey',KEYP);$('login').style.display='none';$('appT').style.display='block';loadRec();loadProg();renderOpenLoad()}
+let SETUP=false;
+async function doLogin(){
+  if(SETUP){const a=$('pw').value.trim(),b=$('pw2').value.trim();if(a.length<4){$('err').textContent='密碼至少 4 個字';return}if(a!==b){$('err').textContent='兩次密碼不一樣';return}
+    $('err').textContent='設定中…';const j=await post({action:'setpass',newpass:a});if(!j.ok){$('err').textContent=j.error||'設定失敗';return}
+    SETUP=false;KEYP=a;$('pw2').style.display='none';$('login-btn').textContent='登入'}
+  KEYP=$('pw').value.trim()||KEYP;$('err').textContent='登入中…';
+  try{const j=await api('login');
+    if(j.needSetup){SETUP=true;$('login-note').textContent='第一次使用：請設定老師密碼（至少 4 個字）';$('pw2').style.display='block';$('login-btn').textContent='設定密碼並登入';$('err').textContent='';return}
+    if(!j.ok){$('err').textContent=j.error||'密碼不對';sessionStorage.removeItem('tkey');return}}catch(e){$('err').textContent='連不到後台，請確認 Code.gs 已更新並重新部署';return}
+  sessionStorage.setItem('tkey',KEYP);$('login').style.display='none';$('appT').style.display='block';loadRec();loadProg();renderOpenLoad();loadLog()}
 function logout(){sessionStorage.removeItem('tkey');location.reload()}
 function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t))}
 
@@ -168,6 +201,42 @@ async function mark(row,m){const r=RECS.find(x=>x.row===row);r.mark=m;$('s'+row)
   if($('f-mark').value==='todo')setTimeout(()=>{el.style.transition='opacity .4s';el.style.opacity=0;setTimeout(renderRec,400)},600)}
 function quick(row,q){const i=$('c'+row);i.value=q;saveCm(row)}
 async function saveCm(row){const v=$('c'+row).value;RECS.find(x=>x.row===row).comment=v;$('s'+row).textContent='儲存中…';const j=await post({action:'grade',row,comment:v});$('s'+row).textContent=j.ok?'評語已儲存':'儲存失敗'}
+
+/* ---- 練習紀錄 ---- */
+let LOGS=[];
+async function loadLog(){$('log-days').innerHTML='<div class="empty">載入中…</div>';
+  const j=await api('logs',{days:$('l-days').value});LOGS=(j.rows||[]).sort((a,b)=>b.ts-a.ts);
+  const stus=[...new Set(LOGS.map(r=>r.student))];const v=$('l-stu').value;
+  $('l-stu').innerHTML='<option value="">全部學生</option>'+stus.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+  if(!v&&stus.includes('政維'))$('l-stu').value='政維';renderLog()}
+const fmtMin=ms=>{const m=Math.round(ms/60000);return m<1?'不到 1 分鐘':m+' 分鐘'};
+function renderLog(){const fs=$('l-stu').value,fr=$('l-res').value,ft=$('l-test').checked;
+  const L=LOGS.filter(r=>(!fs||r.student===fs)&&(ft||r.student!=='測試者'));
+  // 依日期＋學生分組
+  const byDay={};L.forEach(r=>{const d=r.time.slice(0,10)+'｜'+r.student;(byDay[d]=byDay[d]||[]).push(r)});
+  const days=Object.keys(byDay).sort().reverse();
+  $('log-days').innerHTML=days.length?days.map(k=>{const R=byDay[k].slice().sort((a,b)=>a.ts-b.ts);
+    let dur=0,start=R[0].ts,last=R[0].ts,sess=[];for(let i=1;i<R.length;i++){if(R[i].ts-last>10*60000){sess.push([start,last]);start=R[i].ts}last=R[i].ts}sess.push([start,last]);
+    sess.forEach(([a,b])=>dur+=Math.max(b-a,60000));
+    const ok=R.filter(r=>r.res==='✔').length,bad=R.filter(r=>r.res==='✘').length,acc=ok+bad?Math.round(ok/(ok+bad)*100):0;
+    const groups=[...new Set(R.map(r=>r.group).filter(Boolean))];
+    const pass=R.filter(r=>/^過關/.test(r.note)).map(r=>`${r.group} ${r.level} ${r.note.replace('過關 ','')}`);
+    const tm=sess.map(([a,b])=>new Date(a).toTimeString().slice(0,5)+'–'+new Date(b).toTimeString().slice(0,5)).join('、');
+    const [d,stu]=k.split('｜');
+    return `<div class="day"><h3>📅 ${esc(d)}　<b>${esc(stu)}</b></h3>
+      <div class="kpis"><div class="kpi"><b>${fmtMin(dur)}</b><span>練習時間（${esc(tm)}）</span></div><div class="kpi"><b class="ok-c">${ok}</b><span>答對 ✔</span></div><div class="kpi"><b class="bad-c">${bad}</b><span>答錯 ✘</span></div><div class="kpi"><b>${acc}%</b><span>正確率</span></div></div>
+      <div class="note">練習組別：${esc(groups.join('、')||'—')}</div>
+      ${pass.length?`<div class="lvl">${pass.map(x=>`<span>🏅 ${esc(x)}</span>`).join('')}</div>`:''}</div>`}).join(''):'<div class="empty">這段時間還沒有練習紀錄</div>';
+  // 常錯的字
+  const wc={};L.filter(r=>r.res==='✘'&&r.char).forEach(r=>{wc[r.char]=wc[r.char]||{n:0,lv:{}};wc[r.char].n++;wc[r.char].lv[r.level]=(wc[r.char].lv[r.level]||0)+1});
+  const top=Object.entries(wc).sort((a,b)=>b[1].n-a[1].n).slice(0,12);
+  $('log-weak').innerHTML=`<h2 style="font-size:18px">⚠️ 常錯的字</h2>`+(top.length?`<div class="weak">${top.map(([c,v])=>`<span><b class="kai">${esc(c)}</b>錯 ${v.n} 次・${Object.entries(v.lv).map(([l,n])=>esc(l)+n).join('、')}</span>`).join('')}</div>`:'<div class="note">沒有答錯的字 👍</div>');
+  // 逐題
+  const T=L.filter(r=>!fr||r.res===fr);const show=T.slice(0,400);
+  $('log-table').innerHTML='<tr><th>時間</th><th>學生</th><th>組別</th><th>關卡</th><th>字</th><th>結果</th><th style="text-align:left">說明</th></tr>'+
+    show.map(r=>`<tr class="${r.res==='✘'?'bad':''}"><td>${esc(r.time.slice(5))}</td><td>${esc(r.student)}</td><td class="kai">${esc(r.group)}</td><td>${esc(r.level)}</td><td class="kai" style="font-size:20px">${esc(r.char)}</td><td class="${r.res==='✔'?'ok-c':r.res==='✘'?'bad-c':''}">${esc(r.res)||'—'}</td><td style="text-align:left;white-space:normal">${esc(r.note)}</td></tr>`).join('');
+  $('log-more').textContent=T.length>400?`只顯示最新 400 筆（共 ${T.length} 筆），可在試算表「練習紀錄」分頁看全部`:`共 ${T.length} 筆`}
+async function chgPass(){const np=prompt('輸入新密碼（至少 4 個字）');if(!np)return;const j=await post({action:'setpass',newpass:np});alert(j.ok?'密碼已更新，下次請用新密碼登入':(j.error||'更新失敗'));if(j.ok){KEYP=np;sessionStorage.setItem('tkey',np)}}
 
 /* ---- 進度 ---- */
 async function loadProg(){$('progs').innerHTML='<div class="empty">載入中…</div>';const j=await api('progress');const rows=(j.rows||[]);
