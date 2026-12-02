@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>魔法拼圖冒險王｜操作說明</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><a class="brand" href="./index.html"><span class="brand-mark">✧</span><span>潛能班<small>魔法拼圖冒險王</small></span></a><nav><a href="./index.html#teacher">教師中心</a></nav></header>
+<main id="app">
+<div class="page-title"><h1>魔法拼圖操作說明</h1><p>同一組題目，可以上課玩拼圖，也可以印成紙本。</p></div>
+<div class="columns">
+<div>
+<section class="panel"><h2>老師備課</h2>
+<ol>
+<li>進入國語或數學題庫。用整課、整組、批次貼上或個別點選設定範圍。</li>
+<li>勾選題型。以六塊為例，選二十題並使用「依順序把全部題目分關」，會依序出四關，最後一關兩題。</li>
+<li>選拼片數、難度、圖片。基礎模式可設定二選一、淡色底圖和自動報讀。進階模式適合點選或拖曳。限時模式可於時間到後繼續作答。</li>
+<li>按「預覽或重新出題」。加減法可鎖定好題、單題換題，再開始電子遊戲或列印。</li>
+<li>做好的組別按「儲存常用設定」。可在教師中心重開。</li>
+</ol>
+</section>
+<section class="panel"><h2>列印與報讀</h2>
+<p>選單頁剪貼或雙頁大格。單頁的題目格和答案拼片尺寸相同。印出時選 A4、100% 比例，開啟列印背景圖形，並關閉頁首頁尾。</p>
+<p>留下「保留聽音題」時，格內會顯示題號。可使用教師答案頁報讀稿，或選共同及個別 QR Code。QR Code 要使用有權存取此網站的手機或平板。已上傳或錄製的音檔只在匯入相同備份的裝置播放。</p>
+<p>「下載 PDF」匯出整份教材。「下載 PNG」多頁時會打包成 ZIP。紙本遇到可互換的同答案拼片時，答案片會標題號，方便組回圖片。</p>
+</section>
+<section class="panel"><h2>新增教材與備份</h2>
+<p>到「自訂拼圖工坊」新增文字、算式、題目圖片或答案圖片。內建題庫也可補圖片、語音或調整基礎字教學狀態。</p>
+<p>CSV／JSON 題庫可用欄位 <code>text,prompt,answer,group,zh,cue,speech,note</code>。請用 UTF-8。批次貼上時可用一列一題，每列以 Tab 分隔題目、答案、注音和語詞。</p>
+<p>教師中心可匯出匿名學習紀錄，三十筆最近紀錄會顯示在畫面上。完整備份包含自訂教材、音檔、圖片、常用設定、金幣和紀錄。換裝置時下載 JSON，前往目標裝置還原。</p>
+<p>本機 PIN 適合課堂上暫時鎖住管理入口。不同裝置分別保存學習資料。分享連結會傳送題目設定，本機錄音與上傳圖檔請用備份搬移。</p>
+</section>
+</div>
+<div>
+<section class="panel"><h2>學生怎麼玩</h2>
+<ol>
+<li>看到喇叭，先點一下聽題目。</li>
+<li>找到答案。可以拖到題目格，也可以先點答案，再點題目格。</li>
+<li>答錯可以再試。看不懂時，按「重播語音」或「看提示」。</li>
+<li>拼完可以開寶箱，或到收藏圖鑑看看自己拼好的圖片。</li>
+</ol>
+<p>鍵盤可用 Tab 移動到拼片或題目格，用 Enter 或空白鍵選擇。</p>
+</section>
+<section class="panel"><h2>語音來源</h2>
+<p>在「國語魔法學院 → 基礎字」可設定報讀方式和播放語音。預設念「月亮的月」「高山的山」，也可只念單字或語詞。用「試聽月」和「試聽山」確認。語音清單依目前裝置提供的臺灣華語顯示。</p>
+<p>37 個基本注音使用 2017 © 教育部《國語注音符號手冊》開放部件真人錄音。本站只轉換為單聲道 MP3。</p>
+<p><a href="https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/index.html">教育部原始音檔來源</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.zh_TW">CC BY 4.0 授權</a> · <a href="voice/MOE-LICENSE.txt">原始顯名聲明</a></p>
+<p>數學報讀使用曉臻的通用數字和運算詞音檔。五上生字、基礎字和拼讀示例使用裝置的臺灣華語語音，或教師提供的音檔。可用麥克風錄音，也可一次上傳多段，檔名使用教材代號。</p>
+</section>
+<section class="panel"><h2>本機與部署</h2>
+<p>解壓原始碼後，直接開啟 <code>dist/index.html</code> 即可遊玩。若要錄音、做可掃描的報讀 QR Code 或較穩定地匯出檔案，請用 HTTPS 網址或本機伺服器。</p>
+<p>部署到自己的靜態網站時，把完整的 <code>dist</code> 內容一起發布。其他老師或學生使用的網址要有對應存取權。發布後在教師中心填入完整入口網址，即可產生分享連結。</p>
+</section>
+</div>
+</div>
+</main>
+</body>
+</html>

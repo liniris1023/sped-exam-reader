@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="潛能班國語、注音、數學互動拼圖及 A4 剪貼學習單">
+<meta name="theme-color" content="#f5f1fc">
+<title>潛能班・魔法拼圖冒險王</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="bank.js"></script>
+<script defer src="voice/index.js"></script>
+<script defer src="core.js"></script>
+<script defer src="qr.js"></script>
+<script defer src="html2canvas.js"></script>
+<script defer src="jspdf.js"></script>
+<script defer src="exports.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top" id="topbar">
+  <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✧</span><span>潛能班<small>魔法拼圖冒險王</small></span></a>
+  <nav aria-label="主要導覽"><a href="#home">冒險首頁</a><a href="#album">收藏圖鑑</a><a href="#teacher">教師中心</a></nav>
+  <a class="wallet" href="#album" aria-label="查看金幣收藏"><span aria-hidden="true">🪙</span> <b id="wallet">0</b></a>
+</header>
+<main id="app" tabindex="-1"></main>
+<div id="print-output"></div>
+<footer id="footer"><b>✧ 潛能班・魔法拼圖冒險王</b><span>國語 · 注音 · 數學</span><a href="guide.html">操作說明</a></footer>
+<div id="live" role="status" aria-live="polite" class="visually-hidden"></div>
+<dialog id="dialog"></dialog>
+</body>
+</html>
