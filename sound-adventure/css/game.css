@@ -183,6 +183,7 @@ button{font-family:inherit;cursor:pointer;border:0;touch-action:manipulation}
 .wordcard .ch{font-family:var(--kai);font-size:var(--word);line-height:1.12;color:#1d1209}
 .wordcard .zy{font-size:clamp(30px,5vmin,44px);font-weight:700;color:var(--blue);min-height:1.2em;letter-spacing:4px;font-family:var(--kai)}
 .wordcard .phrase{font-size:clamp(20px,3.4vmin,28px);color:#7a5f3a;font-family:var(--kai)}
+.wordcard .zy:empty{display:none}
 .wordcard.ok{border-color:var(--ok);box-shadow:0 8px 0 #23703a,0 0 0 8px rgba(58,166,85,.25)}
 .wordcard.bad{animation:shake .5s}
 .wordcard.listening{border-color:#e2382b;box-shadow:0 8px 0 #8a1c12,0 0 0 10px rgba(226,56,43,.25)}

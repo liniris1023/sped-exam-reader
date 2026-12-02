@@ -191,7 +191,7 @@
       var html = '<h2>📖 我的生字圖鑑</h2>';
       if (!list.length) html += '<p style="text-align:center;font-size:22px">還沒有收集到生字，快去冒險吧！</p>';
       html += '<div class="book">' + list.map(function (x) {
-        return '<div class="card"><div class="c">' + esc(x.char) + '</div><div style="font-size:22px;color:var(--blue);font-family:var(--kai)">' + esc((Judge.readings(x.char) || [''])[0]) + '</div><span class="m ' + (lv[x.mastery] || '') + '">' + x.mastery + '</span>' +
+        return '<div class="card"><div class="c">' + esc(x.char) + '</div><span class="m ' + (lv[x.mastery] || '') + '">' + x.mastery + '</span>' +
           '<div>自己唸對 ' + x.independent + ' 次</div><div>提示後唸對 ' + x.prompted + ' 次</div><div>不同天練習 ' + x.distinctSessions + ' 次</div></div>';
       }).join('') + '</div>';
       var redo = list.filter(function (x) { return x.mastery !== '已精熟' && x.mastery !== '可獨立唸讀'; }).map(function (x) { return x.char; });
@@ -244,7 +244,7 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function startGame(opt) {
     var st = Object.assign({}, S.me.settings, opt.taskSettings || {});
-    if (st.zhuyinHint === undefined) st.zhuyinHint = true;
+    if (st.zhuyinHint === undefined) st.zhuyinHint = false; // 測驗生字：預設不給注音
     var words = opt.words.map(function (w) { return { wordId: w.wordId, char: w.char, zhuyin: w.zhuyin, accepted: (w.accepted && w.accepted.length) ? w.accepted : [w.zhuyin], phrase: w.phrase || '' }; });
     if (st.random || opt.mode === 'boss') words = shuffle(words);
     var g = G = {
@@ -293,7 +293,7 @@
     $('#gCoins').innerHTML = ''; $('#gCoins').classList.toggle('hidden', boss); $('#gCoins').style.bottom = boss ? '30%' : '22%';
     if (!boss) for (var i = 0; i < 4; i++) $('#gCoins').appendChild(el('div', 'coin'));
     $('#gStrip').classList.toggle('hidden', !boss);
-    $('#bZy').classList.toggle('hidden', g.st.zhuyinHint === false);
+    $('#bZy').classList.toggle('hidden', g.st.zhuyinHint !== true);
     $('#bDemo').classList.toggle('hidden', g.st.audioHint === false);
     $('#bSkip').classList.toggle('hidden', g.st.allowSkip === false);
     var hud = $('#gHud');
@@ -418,7 +418,7 @@
       g.combo++; g.maxCombo = Math.max(g.maxCombo, g.combo);
       g.coins += coins + bonus;
       $('#gCard').className = 'wordcard ok';
-      $('#gZy').textContent = w.zhuyin; if (w.phrase) $('#gPh').textContent = w.phrase;
+      if (w.phrase) $('#gPh').textContent = w.phrase; // 唸對後只顯示語詞，不亮出注音
       setStatus(res === 'homophone' ? '✅ 唸讀正確（同音）' : '✅ 唸讀正確！', 'ok');
       setState('anim'); setMic('busy');
       Sound.ui(Math.random() < .5 ? 'great' : 'great2');
@@ -449,7 +449,7 @@
       bubble($('#gPet'), unclear ? '大聲一點點～' : '加油！你可以的！');
       var pet = $('#gPet'); pet.className = 'sprite pet jump'; setTimeout(function () { pet.className = 'sprite pet idle'; }, 800);
       // 唸錯兩次以上：提示按鈕閃一下
-      if (p.wrongs >= 1 && g.st.zhuyinHint !== false) $('#bZy').classList.add('cheer');
+      if (p.wrongs >= 1 && g.st.zhuyinHint === true) $('#bZy').classList.add('cheer');
       if (p.wrongs >= 2 && g.st.audioHint !== false) $('#bDemo').classList.add('cheer');
       setTimeout(function () { $('#bZy').classList.remove('cheer'); $('#bDemo').classList.remove('cheer'); }, 1600);
       setMic('idle'); setState('ready'); g.wordShownAt = Date.now();
@@ -535,7 +535,7 @@
   // ---------- 提示與按鈕 ----------
   $('#bMic').onclick = function () { Sound.unlock(); if (!G) return; if (G.state === 'demo') return toast('示範播完再唸喔'); record(); };
   $('#bZy').onclick = function () {
-    if (!G || G.state === 'recording') return;
+    if (!G || G.state === 'recording' || G.st.zhuyinHint !== true) return;
     var p = G.per[G.idx]; p.zy = true; $('#gZy').textContent = cur().zhuyin; Sound.play('tap');
   };
   $('#bDemo').onclick = function () {

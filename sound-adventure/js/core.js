@@ -17,7 +17,7 @@ var Core = (function () {
   };
   var JSON_FIELDS = { settings: 1, assigned: 1, words: 1, accepted: 1, alternatives: 1 };
   var DEFAULT_REWARDS = { first: 10, second: 8, third: 6, zhuyin: 5, audio: 3, streak3: 10, complete: 20 };
-  var DEFAULT_STUDENT_SETTINGS = { modes: ['treasure', 'boss'], zhuyinHint: true, audioHint: true, recordMode: 'manual',
+  var DEFAULT_STUDENT_SETTINGS = { modes: ['treasure', 'boss'], zhuyinHint: false, audioHint: true, recordMode: 'manual',
     strictness: 'normal', needReview: false, lowStim: false, freePractice: true, maxRecordSec: 6 };
   var TITLES = [[1, '生字初心者'], [5, '森林冒險家'], [10, '金幣勇者'], [15, '生字魔法師'], [20, '發音勇者'], [30, '識字冒險王'], [50, '傳奇生字大師']];
 

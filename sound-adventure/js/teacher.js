@@ -308,7 +308,7 @@
         '<label>錄音方式<select id="tRec"><option value="">依學生設定</option><option value="manual">手動（按鍵錄音）</option><option value="auto">自動（出題就收音）</option></select></label>' +
         '<label>辨識嚴格程度<select id="tStrict"><option value="">依學生設定</option><option value="lenient">寬鬆</option><option value="normal">一般</option><option value="strict">嚴格（聲調不同判錯）</option></select></label>' +
         '<label>完成期限<input id="tDue" type="date"></label>' +
-        '<label class="chk"><input type="checkbox" id="tZy" checked> 提供注音提示</label><label class="chk"><input type="checkbox" id="tAu" checked> 提供語音示範</label>' +
+        '<label class="chk"><input type="checkbox" id="tZy"> 提供注音提示（測驗建議不勾）</label><label class="chk"><input type="checkbox" id="tAu" checked> 提供語音示範</label>' +
         '<label class="chk"><input type="checkbox" id="tRand"> 隨機出題</label><label class="chk"><input type="checkbox" id="tSkip" checked> 允許先跳過</label><label class="chk"><input type="checkbox" id="tAuto" checked> 唸對後自動下一題</label>' +
         '<label>金幣：第一次獨立唸對<input type="number" id="r1" value="10"></label><label>第二次<input type="number" id="r2" value="8"></label><label>第三次以上<input type="number" id="r3" value="6"></label><label>看注音後唸對<input type="number" id="rz" value="5"></label><label>聽示範後唸對<input type="number" id="ra" value="3"></label><label>連續獨立唸對三字<input type="number" id="rs" value="10"></label><label>完成整組任務<input type="number" id="rc" value="20"></label>' +
         '</div></div><div class="box"><h3>3. 派送對象</h3><div class="bar"><label><input type="radio" name="as" value="all" checked> 全班</label><label><input type="radio" name="as" value="low"> 低組</label><label><input type="radio" name="as" value="mid"> 中組</label><label><input type="radio" name="as" value="high"> 高組</label><label><input type="radio" name="as" value="pick"> 指定學生：</label>' +
@@ -337,8 +337,9 @@
         else if (as !== 'all') assigned = studs.filter(function (s) { return s.abilityLevel === as; }).map(function (s) { return s.studentId; });
         if (Array.isArray(assigned) && !assigned.length) return toast('請選派送對象');
         var tl = $('#tTime').value === 'c' ? Number($('#tTimeC').value) : Number($('#tTime').value);
-        var settings = { timeLimit: tl, zhuyinHint: $('#tZy').checked, audioHint: $('#tAu').checked, random: $('#tRand').checked, allowSkip: $('#tSkip').checked, autoNext: $('#tAuto').checked,
+        var settings = { timeLimit: tl, audioHint: $('#tAu').checked, random: $('#tRand').checked, allowSkip: $('#tSkip').checked, autoNext: $('#tAuto').checked,
           rewards: { first: +$('#r1').value, second: +$('#r2').value, third: +$('#r3').value, zhuyin: +$('#rz').value, audio: +$('#ra').value, streak3: +$('#rs').value, complete: +$('#rc').value } };
+        if ($('#tZy').checked) settings.zhuyinHint = true; // 不勾 → 依學生個別設定（預設不給注音）
         if ($('#tRec').value) settings.recordMode = $('#tRec').value;
         if ($('#tStrict').value) settings.strictness = $('#tStrict').value;
         var task = { title: $('#tTitle').value.trim(), wordIds: Object.keys(sel), mode: $('#tMode').value, settings: settings, assigned: assigned, dueAt: $('#tDue').value };
@@ -389,7 +390,7 @@
       '<label>AI 判定嚴格程度<select id="eS"><option value="lenient">寬鬆</option><option value="normal">一般</option><option value="strict">嚴格</option></select></label>' +
       '<label>每次最長錄音秒數<input id="eM" type="number" value="' + st.maxRecordSec + '" min="3" max="15"></label>' +
       '<label class="chk"><input type="checkbox" id="eT" ' + (st.modes.indexOf('treasure') >= 0 ? 'checked' : '') + '> 可玩金幣尋寶</label><label class="chk"><input type="checkbox" id="eB" ' + (st.modes.indexOf('boss') >= 0 ? 'checked' : '') + '> 可玩魔王討伐</label>' +
-      '<label class="chk"><input type="checkbox" id="eZ" ' + (st.zhuyinHint ? 'checked' : '') + '> 開放注音提示</label><label class="chk"><input type="checkbox" id="eA" ' + (st.audioHint ? 'checked' : '') + '> 開放語音示範</label>' +
+      '<label class="chk"><input type="checkbox" id="eZ" ' + (st.zhuyinHint ? 'checked' : '') + '> 開放注音提示（測驗建議不開）</label><label class="chk"><input type="checkbox" id="eA" ' + (st.audioHint ? 'checked' : '') + '> 開放語音示範</label>' +
       '<label class="chk"><input type="checkbox" id="eF" ' + (st.freePractice !== false ? 'checked' : '') + '> 開放自由練習</label><label class="chk"><input type="checkbox" id="eQ" ' + (st.needReview ? 'checked' : '') + '> 唸對也要老師覆核才算</label>' +
       '<label class="chk"><input type="checkbox" id="eLow" ' + (st.lowStim ? 'checked' : '') + '> 低視覺負荷模式</label><label class="chk"><input type="checkbox" id="eSim" ' + (st.simpleHome ? 'checked' : '') + '> 簡化首頁</label>' +
       '<label class="chk"><input type="checkbox" id="eCo" ' + (s.consent ? 'checked' : '') + '> 已取得家長錄音同意</label><label class="chk"><input type="checkbox" id="eAc" ' + (s.active !== false ? 'checked' : '') + '> 帳號啟用</label>' +
