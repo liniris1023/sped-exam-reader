@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冒險公會管理中心｜生字冒險谷</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&display=swap">
+<link rel="icon" href="img/item_coin.png">
+<link rel="stylesheet" href="css/teacher.css">
+</head>
+<body>
+<section id="loginT">
+  <div class="lbox">
+    <h1>🏰 冒險公會管理中心</h1>
+    <p>生字冒險谷・老師端</p>
+    <input id="tName" placeholder="老師帳號" autocomplete="username">
+    <input id="tPass" type="password" placeholder="密碼" autocomplete="current-password">
+    <button class="b big" id="tLogin" style="width:100%">登入</button>
+    <p class="muted" id="tErr" style="margin-top:10px"></p>
+    <p class="muted" id="tMode"></p>
+  </div>
+</section>
+<div id="app" class="hidden">
+  <nav>
+    <h2>🏰 冒險公會<br>管理中心</h2>
+    <button data-v="overview">📊 班級總覽</button>
+    <button data-v="progress">🧭 闖關進度</button>
+    <button data-v="records">🎧 錄音評閱 <span class="n hidden" id="nRev"></span></button>
+    <button data-v="quick">⚡ 快速評閱</button>
+    <button data-v="words">📚 生字題庫</button>
+    <button data-v="tasks">📮 任務派送</button>
+    <button data-v="students">👥 學生管理</button>
+    <button data-v="help">📖 使用說明</button>
+    <button id="tOut">🚪 登出</button>
+    <div class="foot" id="tFoot"></div>
+  </nav>
+  <main id="main"></main>
+</div>
+<div class="dlg" id="dlg"><div class="in"><button class="x" id="dlgX">✕</button><div id="dlgBody"></div></div></div>
+<audio id="player" class="hidden"></audio>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="js/config.js"></script>
+<script src="data/zhuyin-dict.js"></script>
+<script src="js/judge.js"></script>
+<script src="js/core.js"></script>
+<script src="js/api.js"></script>
+<script src="js/teacher.js"></script>
+</body>
+</html>
