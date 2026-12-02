@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>生字挑戰賽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<div id="bg"></div>
+
+<section class="screen on" id="home">
+  <div><span class="sign"><h1>生字挑戰賽</h1></span></div>
+  <div class="panel hello">聽一聽，找出生字！請點自己的名字</div>
+  <div class="kids" id="kids"></div>
+  <span class="badge" id="mode">連線中…</span>
+  <button class="btn sm" id="tbtn">老師後台</button>
+</section>
+
+<section class="screen" id="avatar">
+  <div class="top"><button class="btn sm" data-go="home">← 回首頁</button></div>
+  <div class="ctr"><span class="sign mid" id="avTitle">選一個你的角色</span></div>
+  <div class="avs" id="avs"></div>
+</section>
+
+<section class="screen" id="hub">
+  <div class="top">
+    <div class="me" id="me"></div>
+    <span class="sp"></span>
+    <span class="stars" id="hubStars"></span>
+    <button class="btn sm" id="chAv">換角色</button>
+    <button class="btn sm" data-go="home">登出</button>
+  </div>
+  <div class="tabs" id="hubTabs"></div>
+  <div class="panel"><div id="hubBody"></div></div>
+</section>
+
+<section class="screen" id="pick">
+  <div class="top"><button class="btn sm" data-go="hub">← 回大廳</button><span class="sp"></span><span class="sign mid" id="pickTitle"></span><span class="sp"></span></div>
+  <div class="panel mt">
+    <h2>① 點選要練習的字 <span class="note" id="pickCount"></span></h2>
+    <div class="row left"><button class="btn sm" id="pAll">全選</button><button class="btn sm" id="pNone">全部不選</button></div>
+    <div id="pickChars"></div>
+  </div>
+  <div class="panel mt">
+    <h2>② 選一個遊戲</h2>
+    <div class="grid games" id="games"></div>
+    <div class="row"><button class="btn go huge" id="start">開始挑戰！</button></div>
+  </div>
+</section>
+
+<section class="screen" id="play">
+  <div class="hud">
+    <button class="btn sm" id="quit">離開</button>
+    <div class="prog"><i id="progBar"></i></div>
+    <span class="stars" id="pStars"></span>
+    <span class="chances" id="chances"></span>
+    <button class="say" id="sayBtn" aria-label="再聽一次"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="stage" id="stage"></div>
+</section>
+
+<section class="screen" id="result">
+  <div class="panel res">
+    <div class="big" id="resStars"></div>
+    <h2 id="resTitle"></h2>
+    <div class="rl kai" id="resList"></div>
+    <div class="note">紅框是答錯的字，可以再練一次喔！</div>
+    <div class="row">
+      <button class="btn go" id="again">錯的字再玩</button>
+      <button class="btn" id="same">再玩一次</button>
+      <button class="btn" id="other">換一個遊戲</button>
+      <button class="btn" data-go="hub">回大廳</button>
+    </div>
+    <div class="row"><button class="btn sm" id="resWs">列印錯字學習單</button></div>
+  </div>
+</section>
+
+<section class="screen" id="teacher">
+  <div class="top"><span class="sign mid">老師後台</span><span class="sp"></span><span class="badge" id="tMode"></span><button class="btn sm" id="tReload">重新整理</button><button class="btn sm" data-go="home">回首頁</button></div>
+  <div class="tabs" id="tTabs"></div>
+  <div id="tBody"></div>
+</section>
+
+<div class="modal" id="pinM"><div class="panel">
+  <h2 id="pinT">老師密碼</h2>
+  <input class="pin" id="pinIn" type="password" autocomplete="off" maxlength="20">
+  <input class="pin" id="pinIn2" type="password" autocomplete="off" maxlength="20" placeholder="再輸入一次" style="display:none">
+  <div class="note" id="pinMsg"></div>
+  <div class="row"><button class="btn" id="pinNo">取消</button><button class="btn go" id="pinOk">進入</button></div>
+</div></div>
+<div class="modal" id="msgM"><div class="panel"><h2 id="msgT"></h2><div id="msgB"></div><div class="row"><button class="btn go" id="msgOk">好</button></div></div></div>
+
+<script src="config.js?v=2"></script>
+<script src="words.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
