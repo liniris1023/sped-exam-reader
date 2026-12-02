@@ -120,6 +120,13 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 .mole .sign{position:absolute;left:4px;right:4px;top:34px;bottom:8px;background:#fffdf6;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:calc(44px*var(--k));border:2px solid #6b431f;color:var(--ink)}
 .mole.hit .body{background:#ffcf66}.mole.bonk{animation:shake .4s}
 .mole.bonk .sign{background:#ffd6d6}
+/* 聽音找字共用 */
+.listen{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;border-radius:22px;padding:10px;box-shadow:0 5px 0 #0002;min-height:96px;flex-wrap:wrap}
+.bigspk{border:none;background:var(--teal);color:#fff;border-radius:22px;padding:12px 18px;font-size:calc(22px*var(--k));font-weight:900;font-family:inherit;box-shadow:0 5px 0 #0d7363;display:flex;align-items:center;gap:8px}
+.bigspk .ic{font-size:34px}
+.tipbtn{border:2px dashed #ffb347;background:#fff8ec;border-radius:16px;padding:8px 12px;font-size:16px;font-weight:900;font-family:inherit;color:#b0600a}
+.tipzy{font-size:calc(34px*var(--k));font-weight:900;color:var(--teal);letter-spacing:4px}
+.bighouse{margin:34px auto 0;max-width:260px;min-height:150px;padding-top:26px}
 /* 送字回家 */
 .houses{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 10px;margin-top:30px}
 .house{position:relative;background:#fff;border-radius:18px 18px 14px 14px;padding:22px 4px 6px;box-shadow:0 5px 0 #0002;text-align:center;min-height:118px;border:4px solid #fff}
@@ -262,8 +269,9 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 <section class="screen" id="s-home">
   <div class="top"><button class="back" onclick="openGroup()">←</button><div class="title">送字回家</div><div class="coins"><span class="coin"></span><span class="cn">0</span></div></div>
   <div class="hud"><img class="pet-hud" alt=""><div class="prog"><i id="home-prog"></i></div></div>
-  <div class="hint">用手指把字拖到對的圖片家</div>
-  <div class="houses" id="houses"></div>
+  <div class="listen" id="home-q"></div>
+  <div class="hint" style="margin-top:8px">聽一聽，把對的字拖進小房子</div>
+  <div class="house bighouse" id="bighouse"><div style="font-size:44px">🏠</div><div class="slot kai" id="home-slot" style="width:90px;height:90px;font-size:calc(64px*var(--k))"></div></div>
   <div class="tray" id="tray"></div>
 </section>
 
@@ -271,7 +279,7 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 <section class="screen" id="s-eye">
   <div class="top"><button class="back" onclick="openGroup()">←</button><div class="title">火眼金睛</div><div class="coins"><span class="coin"></span><span class="cn">0</span></div></div>
   <div class="hud"><img class="pet-hud" alt=""><div class="prog"><i id="eye-prog"></i></div></div>
-  <div class="card eyeq"><img id="eye-pic" alt=""><div><div class="zy" id="eye-zy"></div><button class="spk" onclick="say(eyeC)">🔊</button></div></div>
+  <div class="listen" id="eye-q"></div>
   <div class="hint" style="margin-top:8px">👀 只有一個字是對的，找找看！</div>
   <div class="eyeopts" id="eye-opts"></div>
 </section>
@@ -280,7 +288,7 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 <section class="screen" id="s-bub">
   <div class="top"><button class="back" onclick="bubStop();openGroup()">←</button><div class="title">泡泡射擊</div><div class="coins"><span class="coin"></span><span class="cn">0</span></div></div>
   <div class="hud"><img class="pet-hud" alt=""><div class="prog"><i id="bub-prog"></i></div></div>
-  <div class="pq" id="bub-q"></div>
+  <div class="listen" id="bub-q"></div>
   <div class="sea" id="sea"><button class="btn" id="bub-start" onclick="bubGo()" style="position:absolute;left:20%;width:60%;top:40%">開始 ▶</button></div>
 </section>
 
@@ -288,7 +296,7 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 <section class="screen" id="s-mole">
   <div class="top"><button class="back" onclick="moleStop();openGroup()">←</button><div class="title">打地鼠</div><div class="coins"><span class="coin"></span><span class="cn">0</span></div></div>
   <div class="hud"><img class="pet-hud" alt=""><div class="prog"><i id="mole-prog"></i></div></div>
-  <div class="target"><span style="font-weight:900;font-size:18px">打這個字 ➜</span><div class="zy" id="mole-zy" style="letter-spacing:4px"></div><button class="spk" onclick="say(moleT)">🔊</button></div>
+  <div class="listen" id="mole-q"><div class="hint">聽聲音，打對的字！</div></div>
   <div class="holes" id="holes"></div>
   <button class="btn" id="mole-start" onclick="moleGo()">開始 ▶</button>
 </section>
@@ -449,7 +457,7 @@ const FREE_TRACE=new Set([..."火耳牙車舟皿馬兔虎鹿鼠長出左右魚�
 const PETS={cat:"小粉貓",dra:"小藍龍",dog:"小黃狗"};
 const STAGE_XP=[0,30,120];
 const FOODS=[{e:"🍎",n:"蘋果",p:2,x:8},{e:"🥛",n:"牛奶",p:4,x:18},{e:"🍰",n:"蛋糕",p:8,x:40}];
-const STEPS=[["看圖寫字","描 2 次、自己寫 2 次"],["送字回家","把字拖到對的圖片家"],["火眼金睛","找出寫對的字"],["泡泡射擊","戳破對的字泡泡"],["打地鼠","聽聲音，打對的字"],["綜合大挑戰","五種題目大考驗"],["念念看","錄音送給老師"]];
+const STEPS=[["看圖寫字","描 2 次、自己寫 2 次"],["送字回家","聽聲音，把字拖進家"],["火眼金睛","聽聲音，找出寫對的字"],["泡泡射擊","聽聲音，戳破對的字"],["打地鼠","聽聲音，打對的字"],["綜合大挑戰","四種題目大考驗"],["念念看","錄音送給老師"]];
 const ROUNDS=["描①","描②","自己寫①","自己寫②"];
 
 /* ====== 工具 ====== */
@@ -503,7 +511,12 @@ function openSet(){
 function zhVoices(){return 'speechSynthesis' in window?speechSynthesis.getVoices().filter(v=>/^zh|cmn/i.test(v.lang)):[]}
 function curVoice(){const vs=zhVoices();return vs.find(v=>v.name===SET.voice)||vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs[0]||null}
 if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}
-function say(t,rate){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';const v=curVoice();if(v)u.voice=v;u.rate=Math.min(2,(rate||1)*SET.rate);u.volume=SET.vol;speechSynthesis.speak(u)}
+let CLIP=null;
+function stopAll(){try{CLIP&&CLIP.pause()}catch(e){}if('speechSynthesis' in window)speechSynthesis.cancel()}
+function playClip(name,fb){stopAll();const a=new Audio('audio/'+name+'.mp3');a.volume=SET.vol;a.playbackRate=Math.max(.6,Math.min(1.4,SET.rate/.75));CLIP=a;a.play().catch(()=>ttsSay(fb))}
+function say(t,rate){if(typeof t==='string'&&t.length===1&&ZY[t])return playClip('c_'+t,t);ttsSay(t,rate)}
+function sayFind(c){playClip('f_'+c,(WORD[c]||c)+'，請找出'+c)}
+function ttsSay(t,rate){if(!('speechSynthesis' in window))return;stopAll();const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';const v=curVoice();if(v)u.voice=v;u.rate=Math.min(2,(rate||1)*SET.rate);u.volume=SET.vol;speechSynthesis.speak(u)}
 let AC;function tone(f,d,type,v){if(!SET.sfx)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.value=f;g.gain.value=(v||.05)*SET.vol;o.connect(g);g.connect(AC.destination);const t=AC.currentTime;g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}catch(e){}}
 function ding(){tone(988,.06);setTimeout(()=>tone(1319,.18),60)}
 function oops(){tone(196,.25,'sawtooth',.04)}
@@ -579,7 +592,7 @@ function seeChar(c){curC=c;charMiss=0;go('s-see');$('see-go').disabled=true;
 function playEvo(){evoT.forEach(clearTimeout);['e1','e2','e3'].forEach(i=>$(i).classList.remove('show'));
   const e=i=>{$(i).classList.add('show');tone(660+i.slice(1)*220,.1)};
   evoT=[setTimeout(()=>e('e1'),200),setTimeout(()=>e('e2'),1100),setTimeout(()=>{e('e3');sayCur();$('see-go').disabled=false},2000)]}
-function sayCur(){say(curC+'，'+(WORD[curC]||curC))}
+function sayCur(){playClip('c_'+curC,curC);setTimeout(()=>ttsSay(WORD[curC]||curC),900)}
 function wrBegin(){wrR=0;go('s-write');wrRound()}
 function drawRounds(){$('rounds').innerHTML=ROUNDS.map((t,i)=>`<span class="${i<wrR?'ok':i===wrR?'now':''}">${i<wrR?'✓ ':''}${t}</span>`).join('')}
 function wrRound(){
@@ -618,26 +631,29 @@ function freeDone(){const size=parseInt($('hw').style.width)||300;if(fdrawn<size
 
 const LOOK={日:"目曰白",月:"用丹",山:"出凶",水:"永冰",火:"大八",木:"本禾未",雨:"兩而",土:"士工",石:"右古",人:"入八",大:"太犬",天:"夫大",夫:"天失",目:"日自且",耳:"且自",牙:"互可",舌:"古吉",心:"必",足:"走是",手:"毛牛",眉:"看首",身:"自射",林:"材森",森:"林",果:"東里",竹:"行什",田:"由甲申",米:"未半",衣:"表",巾:"市币",門:"鬥問",戶:"尸",刀:"力刃",弓:"己引",車:"軍東",舟:"丹",井:"并",皿:"血四",犬:"大太",牛:"午生",羊:"半",馬:"鳥",兔:"免",虎:"處",鹿:"麗",鼠:"鳥",多:"夕名",少:"小",長:"表",高:"亮京",小:"少",上:"土止",下:"卞不",左:"右在",右:"左石",出:"山",入:"人八",外:"夕",生:"牛主",虫:"中",羽:"弱",魚:"角魯",貝:"見具"};
 const SYM=new Set([..."山大米田井小門木林森天夫目日巾皿雨羊果土竹羽高出車貝"]);
+/* ====== 聽音找字：題目列 ====== */
+function listenBar(id,c){$(id).innerHTML=`<button class="bigspk" onclick="sayFind('${c}')"><span class="ic">🔊</span>再聽一次</button><button class="tipbtn" onclick="this.outerHTML='<span class=tipzy>'+ZY['${c}']+'</span>'">💡 看注音提示</button>`;setTimeout(()=>sayFind(c),250)}
 /* ====== 2 送字回家（拖拉） ====== */
-let homeLeft=0,dragEl=null,dragSrc=null,dragOff=[0,0];
-function homeStart(){homeLeft=chars.length;setProg('home-prog',0,1);
-  $('houses').innerHTML=shuffle(chars).map(c=>`<div class="house" data-c="${c}"><img src="img/p_${c}.webp" alt=""><div class="slot kai"></div></div>`).join('');
+let homeQ=[],homeI=0,homeC='',homeMiss=0,dragEl=null,dragSrc=null,dragOff=[0,0];
+function homeStart(){homeQ=shuffle(chars);homeI=0;go('s-home');homeShow()}
+function homeShow(){homeC=homeQ[homeI];homeMiss=0;setProg('home-prog',homeI,homeQ.length);
+  $('home-slot').textContent='';$('bighouse').classList.remove('lit');
   $('tray').innerHTML=shuffle(chars).map(c=>`<div class="tile kai" data-c="${c}">${c}</div>`).join('');
   document.querySelectorAll('#tray .tile').forEach(t=>t.addEventListener('pointerdown',dragStart));
-  go('s-home');say('把字送回家');}
-function dragStart(e){if(dragEl)return;e.preventDefault();dragSrc=e.currentTarget;say(dragSrc.dataset.c);
+  listenBar('home-q',homeC)}
+function dragStart(e){if(dragEl)return;e.preventDefault();dragSrc=e.currentTarget;
   const r=dragSrc.getBoundingClientRect();dragOff=[e.clientX-r.left,e.clientY-r.top];
   dragEl=dragSrc.cloneNode(true);dragEl.classList.add('drag');document.body.appendChild(dragEl);dragSrc.classList.add('ghost');dragMove(e);
   window.addEventListener('pointermove',dragMove);window.addEventListener('pointerup',dragEnd,{once:true});window.addEventListener('pointercancel',dragEnd,{once:true})}
-function houseAt(x,y){return [...document.querySelectorAll('.house')].find(h=>{const r=h.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top-22&&y<=r.bottom})}
-function dragMove(e){if(!dragEl)return;dragEl.style.left=(e.clientX-dragOff[0])+'px';dragEl.style.top=(e.clientY-dragOff[1])+'px';
-  document.querySelectorAll('.house').forEach(h=>h.classList.remove('hover'));const h=houseAt(e.clientX,e.clientY);if(h&&!h.classList.contains('lit'))h.classList.add('hover')}
+function inHouse(x,y){const r=$('bighouse').getBoundingClientRect();return x>=r.left-10&&x<=r.right+10&&y>=r.top-30&&y<=r.bottom+10}
+function dragMove(e){if(!dragEl)return;dragEl.style.left=(e.clientX-dragOff[0])+'px';dragEl.style.top=(e.clientY-dragOff[1])+'px';$('bighouse').classList.toggle('hover',inHouse(e.clientX,e.clientY))}
 function dragEnd(e){window.removeEventListener('pointermove',dragMove);if(!dragEl)return;
-  const h=houseAt(e.clientX,e.clientY);document.querySelectorAll('.house').forEach(x=>x.classList.remove('hover'));
-  const c=dragSrc.dataset.c;dragEl.remove();dragEl=null;
-  if(h&&!h.classList.contains('lit')&&h.dataset.c===c){h.classList.add('lit');h.querySelector('.slot').textContent=c;dragSrc.remove();hit(h,1);say(c+'，回到家了');
-    homeLeft--;setProg('home-prog',chars.length-homeLeft,chars.length);if(!homeLeft)setTimeout(()=>finishStep(1,'每個字都送回家了'),900)}
-  else{dragSrc.classList.remove('ghost');if(h){miss();h.classList.add('bad');setTimeout(()=>h.classList.remove('bad'),450);say('不是這一家喔')}}
+  const ok=inHouse(e.clientX,e.clientY);$('bighouse').classList.remove('hover');const c=dragSrc.dataset.c;dragEl.remove();dragEl=null;
+  if(!ok){dragSrc.classList.remove('ghost');dragSrc=null;return}
+  if(c===homeC){$('bighouse').classList.add('lit');$('home-slot').textContent=c;dragSrc.remove();document.querySelectorAll('#tray .tile').forEach(t=>t.style.pointerEvents='none');
+    if(!homeMiss)hit($('bighouse'),1);else{petAct('hop');ding()}say(c);
+    setTimeout(()=>{if(homeI<homeQ.length-1){homeI++;homeShow()}else{setProg('home-prog',1,1);finishStep(1,'每個字都送回家了')}},1300)}
+  else{homeMiss++;miss();dragSrc.classList.remove('ghost');dragSrc.classList.add('bad');const d=dragSrc;setTimeout(()=>d.classList.remove('bad'),450);ttsSay('不是這個，再聽一次');setTimeout(()=>sayFind(homeC),1500)}
   dragSrc=null}
 
 /* ====== 3 火眼金睛（字形辨識） ====== */
@@ -648,7 +664,7 @@ function glyph(d,{skip=-1,mirror=false}={}){const paths=d.strokes.filter((_,i)=>
 let eyeQ=[],eyeI=0,eyeC='',eyeMiss=0;
 function eyeStart(){eyeQ=shuffle([...chars,...chars]).filter((c,i,a)=>i===0||c!==a[i-1]).slice(0,Math.max(6,chars.length));eyeI=0;go('s-eye');eyeShow()}
 async function eyeShow(){eyeC=eyeQ[eyeI];eyeMiss=0;setProg('eye-prog',eyeI,eyeQ.length);
-  $('eye-pic').src=`img/p_${eyeC}.webp`;$('eye-zy').textContent=ZY[eyeC];$('eye-opts').innerHTML='<div class="hint">載入中…</div>';say(eyeC);
+  listenBar('eye-q',eyeC);$('eye-opts').innerHTML='<div class="hint">載入中…</div>';
   try{const d=await hzData(eyeC);const ops=[{svg:glyph(d),ok:1}];
     const fakes=[];
     if(d.strokes.length>=2){const k=1+Math.floor(Math.random()*(d.strokes.length-1));fakes.push({svg:glyph(d,{skip:k}),why:'少了一筆'})}
@@ -660,16 +676,15 @@ async function eyeShow(){eyeC=eyeQ[eyeI];eyeMiss=0;setProg('eye-prog',eyeI,eyeQ.
     $('eye-opts').innerHTML=all.map((o,i)=>`<button class="eo" data-ok="${o.ok?1:0}" data-why="${o.why||''}" onclick="eyePick(this)">${o.svg}</button>`).join('');
   }catch(e){$('eye-opts').innerHTML='<div class="hint">字的資料載入失敗，請檢查網路</div>'}}
 function eyePick(b){if(b.disabled)return;
-  if(b.dataset.ok==='1'){b.classList.add('good');document.querySelectorAll('.eo').forEach(x=>x.disabled=true);if(!eyeMiss)hit(b,1);else{petAct('hop');ding()}say(eyeC+'，你的眼睛好厲害');
+  if(b.dataset.ok==='1'){b.classList.add('good');document.querySelectorAll('.eo').forEach(x=>x.disabled=true);if(!eyeMiss)hit(b,1);else{petAct('hop');ding()}say(eyeC);setTimeout(()=>ttsSay('你的眼睛好厲害'),700);
     setTimeout(()=>{if(eyeI<eyeQ.length-1){eyeI++;eyeShow()}else{setProg('eye-prog',1,1);finishStep(2,'每個字都找對了')}},1400)}
-  else{eyeMiss++;miss();b.classList.add('badc','bad');b.disabled=true;b.insertAdjacentHTML('beforeend',`<span class="why">${b.dataset.why}</span>`);say(b.dataset.why.replace(/[「」]/g,''))}}
+  else{eyeMiss++;miss();b.classList.add('badc','bad');b.disabled=true;b.insertAdjacentHTML('beforeend',`<span class="why">${b.dataset.why}</span>`);ttsSay(b.dataset.why.replace(/[「」]/g,'')+'，再找找看')}}
 
 /* ====== 4 泡泡射擊 ====== */
 let bubT='',bubHits=0,bubNeed=6,bubTimer=null,bubMode=0;
 function bubStart(){bubStop();bubHits=0;setProg('bub-prog',0,1);$('sea').querySelectorAll('.bub').forEach(b=>b.remove());$('bub-start').style.display='block';
-  $('bub-q').innerHTML='<div class="hint">戳破對的字泡泡！</div>';go('s-bub');say('準備好就按開始')}
-function bubTarget(){bubT=chars[Math.floor(Math.random()*chars.length)];bubMode=(bubMode+1)%2;
-  $('bub-q').innerHTML=(bubMode?`<img src="img/p_${bubT}.webp" alt="">`:`<div class="zy" style="font-size:calc(46px*var(--k))">${ZY[bubT]}</div>`)+`<button class="spk" onclick="say(bubT)">🔊</button>`;say(bubT)}
+  $('bub-q').innerHTML='<div class="hint">聽聲音，戳破對的字泡泡！</div>';go('s-bub');say('準備好就按開始')}
+function bubTarget(){bubT=chars[Math.floor(Math.random()*chars.length)];listenBar('bub-q',bubT)}
 function bubGo(){$('bub-start').style.display='none';bubTarget();bubSpawn(true);bubTimer=setInterval(()=>bubSpawn(),1300)}
 let bubLast=-1;
 function bubSpawn(force){const sea=$('sea');if(sea.querySelectorAll('.bub:not(.pop)').length>=6)return;
@@ -683,14 +698,14 @@ function bubTap(b){if(b.classList.contains('pop'))return;
   if(b.dataset.c===bubT){b.classList.add('pop');tone(1200,.05,'sine',.1);hit(b,1);bubHits++;setProg('bub-prog',bubHits,bubNeed);setTimeout(()=>b.remove(),400);
     if(bubHits>=bubNeed){bubStop();setTimeout(()=>finishStep(3,`戳破 ${bubNeed} 個對的泡泡`),700);return}
     setTimeout(bubTarget,500)}
-  else{b.classList.add('no');miss();say(b.dataset.c+'，不是這個');setTimeout(()=>{b.classList.remove('no')},600)}}
+  else{b.classList.add('no');miss();ttsSay('不是這個');setTimeout(()=>{b.classList.remove('no')},600)}}
 function bubStop(){clearInterval(bubTimer);bubTimer=null}
 /* ====== 5 打地鼠 ====== */
 let moleT='',moleHits=0,moleTimer=null,moleNeed=6,moleBusy=false;
 function moleStart(){moleStop();moleHits=0;setProg('mole-prog',0,1);
   $('holes').innerHTML=Array.from({length:6},(_,i)=>`<div class="hole"><button class="mole" id="m${i}" onclick="moleTap(this)"><div class="body"></div><i class="eye" style="left:30%"></i><i class="eye" style="right:30%"></i><div class="sign kai"></div></button></div>`).join('');
-  $('mole-zy').textContent='';$('mole-start').style.display='block';go('s-mole');say('準備好就按開始')}
-function moleNewTarget(){moleT=chars[Math.floor(Math.random()*chars.length)];$('mole-zy').textContent=ZY[moleT];say(moleT)}
+  $('mole-q').innerHTML='<div class="hint">聽聲音，打對的字！</div>';$('mole-start').style.display='block';go('s-mole');say('準備好就按開始')}
+function moleNewTarget(){moleT=chars[Math.floor(Math.random()*chars.length)];listenBar('mole-q',moleT)}
 function moleGo(){$('mole-start').style.display='none';moleNewTarget();moleTick()}
 function moleTick(){clearTimeout(moleTimer);
   const ms=[...document.querySelectorAll('.mole')];ms.forEach(m=>m.classList.remove('up','hit','bonk'));
@@ -702,28 +717,28 @@ function moleTap(m){if(!m.classList.contains('up')||moleBusy)return;
   if(m.dataset.c===moleT){moleBusy=true;bonk();m.classList.add('hit');hit(m,1);moleHits++;setProg('mole-prog',moleHits,moleNeed);say(moleT+'，打中了');
     clearTimeout(moleTimer);if(moleHits>=moleNeed){setTimeout(()=>{moleStop();finishStep(4,`打中 ${moleNeed} 隻地鼠`)},900);return}
     setTimeout(()=>{moleNewTarget();moleTick()},1100)}
-  else{m.classList.add('bonk');miss();say(m.dataset.c+'，不是這個');setTimeout(()=>m.classList.remove('up','bonk'),500)}}
+  else{m.classList.add('bonk');miss();ttsSay('不是這個');setTimeout(()=>m.classList.remove('up','bonk'),500)}}
 function moleStop(){clearTimeout(moleTimer)}
 
 /* ====== 6 綜合大挑戰 ====== */
 const QT=[
- {n:'看圖選字',ask:c=>`<img src="img/p_${c}.webp" alt="">`,opt:'char',speak:null},
- {n:'看字選圖',ask:c=>`<div class="big kai" style="font-size:calc(110px*var(--k))">${c}</div>`,opt:'pic',speak:c=>c},
- {n:'看注音選字',ask:c=>`<div class="zy" style="font-size:calc(56px*var(--k))">${ZY[c]}</div>`,opt:'char',speak:c=>c},
+ {n:'聽音找字',ask:c=>`<button class="bigspk" style="margin:6px auto" onclick="sayFind('${c}')"><span class="ic">🔊</span>再聽一次</button>`,opt:'char',speak:c=>'F'},
+ {n:'聽音找字',ask:c=>`<button class="bigspk" style="margin:6px auto" onclick="sayFind('${c}')"><span class="ic">🔊</span>再聽一次</button>`,opt:'char',speak:c=>'F'},
+ {n:'看注音選字',ask:c=>`<div class="zy" style="font-size:calc(56px*var(--k))">${ZY[c]}</div>`,opt:'char',speak:null},
  {n:'看字選注音',ask:c=>`<div class="big kai" style="font-size:calc(110px*var(--k))">${c}</div>`,opt:'zy',speak:null},
  {n:'古字猜今字',ask:c=>ancSvg(c,140),opt:'char',speak:null}];
 let qList=[],qI=0,qCur=null,qMiss=0;
 function qStart(){qList=[];const n=Math.max(8,chars.length*2);let last=-1;
-  for(let i=0;i<n;i++){let t;do{t=Math.floor(Math.random()*QT.length)}while(t===last);last=t;qList.push({t,c:chars[i%chars.length]})}
+  for(let i=0;i<n;i++){let t;do{t=Math.floor(Math.random()*QT.length)}while(QT[t].n===(QT[last]||{}).n);last=t;qList.push({t,c:chars[i%chars.length]})}
   qList=shuffle(qList);qI=0;go('s-quiz');qShow()}
 function qShow(){qCur=qList[qI];qMiss=0;const T=QT[qCur.t],c=qCur.c;setProg('q-prog',qI,qList.length);
-  $('q-type').textContent=T.n;$('q-ask').innerHTML=T.ask(c)+(T.speak?`<div style="margin-top:6px"><button class="spk" onclick="say('${c}')">🔊</button></div>`:'');
+  $('q-type').textContent=T.n;$('q-ask').innerHTML=T.ask(c);
   const opts=shuffle([c,...pick(chars,2,c)]);const box=$('q-opts');box.className='opts'+(T.opt==='pic'?' pics':'');
   box.innerHTML=opts.map(x=>`<button class="opt ${T.opt==='zy'?'zyopt':T.opt==='char'?'kai':''}" onclick="qPick(this,'${x}')">${T.opt==='pic'?`<img src="img/p_${x}.webp" alt="">`:T.opt==='zy'?ZY[x]:x}</button>`).join('');
-  if(T.speak)setTimeout(()=>say(T.speak(c)),300)}
+  if(T.speak)setTimeout(()=>sayFind(c),300)}
 function qPick(b,x){if(b.disabled)return;
   if(x===qCur.c){b.classList.add('good');document.querySelectorAll('#q-opts .opt').forEach(o=>o.disabled=true);if(!qMiss)hit(b,1);else{petAct('hop');ding()}say(x+'，答對了');
-    setTimeout(()=>{if(qI<qList.length-1){qI++;qShow()}else{setProg('q-prog',1,1);finishStep(5,'五種題目都過關了')}},1300)}
+    setTimeout(()=>{if(qI<qList.length-1){qI++;qShow()}else{setProg('q-prog',1,1);finishStep(5,'四種題目都過關了')}},1300)}
   else{qMiss++;miss();b.classList.add('badc','bad');b.disabled=true;say('再想一想')}}
 
 /* ====== 7 念念看＋錄音 ====== */
