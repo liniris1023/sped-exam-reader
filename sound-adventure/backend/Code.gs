@@ -228,7 +228,7 @@ function asrAction_(action, p) {
   // setAsrKey：老師貼上金鑰，先測試能用才儲存；空白＝關閉
   var key = String(p.key || '').trim();
   if (!key) { props.deleteProperty('GEMINI_API_KEY'); return { enabled: false }; }
-  if (!/^[\w-]{20,}$/.test(key)) throw new Error('金鑰格式不對，請整段複製');
+  if (!/^[\w.\-]{20,}$/.test(key)) throw new Error('金鑰格式不對，請整段複製');
   var t = geminiCall_(key, [{ text: '只輸出 JSON：{"ok":true}' }]);
   props.setProperty('GEMINI_API_KEY', key);
   return { enabled: true, model: t.model };
