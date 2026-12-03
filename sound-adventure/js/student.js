@@ -33,7 +33,11 @@
       if (!list.length) box.innerHTML = '<p>老師還沒有建立學生帳號</p>';
       list.forEach(function (s) {
         var b = el('button', '', '<img src="img/' + esc(s.heroId) + '.png" alt="">' + esc(s.nickname));
-        b.onclick = function () { Sound.play('tap'); chosen = s; code = ''; renderCode(); $('#loginWho').classList.add('hidden'); $('#loginCode').classList.remove('hidden'); $('#codeTitle').textContent = s.nickname + '，請輸入登入碼'; };
+        b.onclick = function () {
+          Sound.play('tap'); chosen = s; code = '';
+          if (!s.needCode) return doLogin(false, true); // 點名字就進入
+          renderCode(); $('#loginWho').classList.add('hidden'); $('#loginCode').classList.remove('hidden'); $('#codeTitle').textContent = s.nickname + '，請輸入登入碼';
+        };
         box.appendChild(b);
       });
     }).catch(function (e) { $('#whoList').innerHTML = '<p class="err">連不上伺服器：' + esc(e.message) + '</p>'; });
@@ -58,14 +62,46 @@
       pad.appendChild(b);
     });
   })();
-  function doLogin(auto) {
-    if (!code) return;
+  function doLogin(auto, noCode) {
+    if (!code && !noCode) return;
+    $('#whoList').style.opacity = .5;
     API.call('studentLogin', { studentId: chosen.studentId, code: code }).then(function (r) {
-      S.token = r.token; localStorage.setItem('sv-token', r.token); S.me = r.me; enterVillage(true);
-    }).catch(function (e) { if (!auto || code.length >= 4) { $('#loginErr').textContent = e.message; code = ''; renderCode(); Sound.play('gentle'); } });
+      $('#whoList').style.opacity = 1;
+      S.token = r.token; localStorage.setItem('sv-token', r.token); S.me = r.me; S.lastLevel = r.me.wallet.level;
+      pickHero(function () { enterVillage(true); });
+    }).catch(function (e) { $('#whoList').style.opacity = 1; if (noCode) { toast(e.message); return; } if (!auto || code.length >= 4) { $('#loginErr').textContent = e.message; code = ''; renderCode(); Sound.play('gentle'); } });
   }
   $('#backWho').onclick = function () { $('#loginCode').classList.add('hidden'); $('#loginWho').classList.remove('hidden'); };
-  function logout() { S.token = ''; localStorage.removeItem('sv-token'); Voice.leave(); show('login'); $('#loginCode').classList.add('hidden'); $('#loginWho').classList.remove('hidden'); loadWho(); }
+  function logout() { Sound.bgm(false); S.token = ''; localStorage.removeItem('sv-token'); Voice.leave(); show('login'); $('#loginCode').classList.add('hidden'); $('#loginWho').classList.remove('hidden'); loadWho(); }
+
+  function phraseMode(w) { return S.me && (S.me.settings.readMode || 'phrase') === 'phrase' && w.phrase && w.phrase.indexOf(w.char) >= 0 && w.phrase.length > 1; }
+  function markPhrase(w) {
+    if (!w.phrase) return '';
+    return w.phrase.split('').map(function (c) { return c === w.char ? '<b class="tchar">' + esc(c) + '</b>' : esc(c); }).join('');
+  }
+  // 點名字後：選擇挑戰人物
+  function pickHero(next) {
+    var html = '<h2>⚔️ ' + esc(S.me.nickname) + '，選擇你的挑戰人物！</h2><div class="who heropick">';
+    HEROES.forEach(function (h, i) { html += '<button data-h="' + h + '" class="' + (S.me.heroId === h ? 'sel' : '') + '"><img src="img/' + h + '.png" alt="">' + HERO_NAMES[i] + '</button>'; });
+    modal(html + '</div>');
+    $('#modalBody .close-x').classList.add('hidden');
+    document.querySelectorAll('.heropick button').forEach(function (b) {
+      b.onclick = function () {
+        S.me.heroId = b.dataset.h; Sound.play('jump'); call('saveLook', { heroId: S.me.heroId, petId: S.me.petId }).catch(function () {});
+        b.classList.add('chosen'); setTimeout(function () { closeModal(); next(); }, 450);
+      };
+    });
+  }
+  function checkLevelUp(w) {
+    if (!w || !S.me) return;
+    if (S.lastLevel && w.level > S.lastLevel) {
+      var pet = PETS.filter(function (p) { return p[2] === w.level; })[0];
+      var b = el('div', 'levelup', '<div class="lv1">LEVEL UP!</div><div class="lv2">Lv.' + w.level + '・' + esc(w.title) + '</div>' + (pet ? '<div class="lv3"><img src="img/' + pet[0] + '.png" alt="">解鎖新寵物：' + pet[1] + '</div>' : ''));
+      document.body.appendChild(b); Sound.play('win'); sparks(innerWidth / 2, innerHeight / 2, 40);
+      setTimeout(function () { b.remove(); }, 2600);
+    }
+    S.lastLevel = w.level;
+  }
 
   // ---------- 村莊 ----------
   function applyBodyPrefs() {
@@ -84,9 +120,9 @@
     $('#vHero img').src = 'img/' + m.heroId + '.png';
     $('#vPet img').src = 'img/' + m.petId + '.png';
   }
-  function setWallet(w) { if (!w || !S.me) return; S.me.wallet = w; renderMe(); }
+  function setWallet(w) { if (!w || !S.me) return; S.me.wallet = w; renderMe(); checkLevelUp(w); }
   function enterVillage(fresh) {
-    applyBodyPrefs(); show('village'); renderMe(); updateSync();
+    applyBodyPrefs(); show('village'); renderMe(); updateSync(); Sound.bgm(!(S.me.settings.lowStim));
     if (fresh) Sound.ui('welcome');
     var st = S.me.settings, simple = !!(S.me.abilityLevel === 'low' || st.simpleHome);
     var items = [
@@ -154,19 +190,31 @@
     return keys.sort(function (a, b) { return grp(a) - grp(b) || num(a) - num(b) || (a < b ? -1 : a > b ? 1 : 0); });
   }
   // ---------- 自由練習選字（整課／個別勾選） ----------
+  var WORLD_ICONS = ['🍁', '🌲', '🍬', '🍄', '❄️', '🌈', '🏛️', '🐉'];
   function openPicker(mode) {
-    call('freeWords').then(function (words) {
-      var lessons = {}, sel = {};
+    Promise.all([call('freeWords'), call('myWords').catch(function () { return []; })]).then(function (r) {
+      var words = r[0], mine = {}, lessons = {}, sel = {};
+      r[1].forEach(function (x) { mine[x.char] = x; });
       words.forEach(function (w) { var k = w.lesson + (w.group && !/基礎字/.test(w.lesson) ? ' ' + w.group + ' 組' : ''); (lessons[k] = lessons[k] || []).push(w); });
-      words = [].concat.apply([], lessonKeySort(Object.keys(lessons)).map(function (k) { return lessons[k]; }));
-      var html = '<h2>' + (mode === 'boss' ? '🐉 魔王討伐' : '🪙 金幣尋寶') + '：選生字</h2><div class="tabs"><button class="on" data-t="lesson">整課生字</button><button data-t="pick">一個一個選</button></div>' +
-        '<div id="pLesson" class="lessons"></div><div id="pPick" class="hidden"><div style="margin-bottom:8px"><button class="btn gray" id="pAll" style="min-height:44px;font-size:18px">全選</button> <button class="btn gray" id="pNone" style="min-height:44px;font-size:18px">取消全選</button></div><div class="pick" id="pGrid"></div>' +
+      var keys = lessonKeySort(Object.keys(lessons));
+      words = [].concat.apply([], keys.map(function (k) { return lessons[k]; }));
+      function stars(list) {
+        var n = 0, seen = {}; list.forEach(function (w) { if (seen[w.char]) return; seen[w.char] = 1; var m = mine[w.char]; if (m && m.independent > 0) n++; });
+        var tot = Object.keys(seen).length, f = tot ? n / tot : 0;
+        return { n: f >= 1 ? 3 : f >= 0.66 ? 2 : f >= 0.33 ? 1 : 0, got: n, tot: tot };
+      }
+      var html = '<h2>' + (mode === 'boss' ? '🐉 魔王討伐' : '🗺️ 冒險地圖') + '：選關卡</h2><div class="tabs"><button class="on" data-t="lesson">關卡地圖</button><button data-t="pick">自己選字</button></div>' +
+        '<div id="pLesson" class="stagemap"></div><div id="pPick" class="hidden"><div style="margin-bottom:8px"><button class="btn gray" id="pAll" style="min-height:44px;font-size:18px">全選</button> <button class="btn gray" id="pNone" style="min-height:44px;font-size:18px">取消全選</button></div><div class="pick" id="pGrid"></div>' +
         '<div style="text-align:center;margin-top:12px"><button class="btn green" id="pGo">▶ 出發（<span id="pN">0</span> 字）</button></div></div>';
       modal(html);
       var L = $('#pLesson');
-      lessonKeySort(Object.keys(lessons)).forEach(function (k) {
-        var b = el('button', '', esc(k) + '<br><span style="font-family:var(--kai);font-size:28px">' + esc(lessons[k].map(function (w) { return w.char; }).join('')) + '</span>');
-        b.onclick = function () { closeModal(); startGame({ taskId: 'free', title: '自由練習・' + k, mode: mode, words: lessons[k] }); };
+      keys.forEach(function (k, i) {
+        var st = stars(lessons[k]), base = /基礎字/.test(k);
+        var b = el('button', 'stage' + (base ? ' base' : '') + (st.n === 3 ? ' clear' : ''),
+          '<span class="snum">' + (base ? '⭐' : (WORLD_ICONS[i % 8] + ' ' + (i + 1))) + '</span><span class="sname">' + esc(k.replace(/^五上/, '南一五上 ').replace('基礎字・', '基礎字 ')) + '</span>' +
+          '<span class="schars">' + esc(lessons[k].map(function (w) { return w.char; }).join('')) + '</span>' +
+          '<span class="sstars">' + '★★★'.slice(0, st.n) + '<i>' + '★★★'.slice(st.n) + '</i></span><span class="sprog">自己唸對 ' + st.got + '/' + st.tot + '</span>');
+        b.onclick = function () { closeModal(); startGame({ taskId: 'free', title: k, mode: mode, words: lessons[k] }); };
         L.appendChild(b);
       });
       var grid = $('#pGrid'), seen = {};
@@ -226,12 +274,14 @@
     var a = JSON.parse(localStorage.getItem('sv-anim') || '{}').mode || 'full';
     modal('<h2>⚙️ 設定</h2><div style="display:grid;gap:12px;font-size:22px">' +
       '<label><input type="checkbox" id="stSfx" ' + (Sound.enabled ? 'checked' : '') + ' style="width:28px;height:28px"> 遊戲音效</label>' +
+      '<label><input type="checkbox" id="stBgm" ' + (Sound.bgmOn ? 'checked' : '') + ' style="width:28px;height:28px"> 背景音樂</label>' +
       '<label><input type="checkbox" id="stVoice" ' + (Sound.voiceOn ? 'checked' : '') + ' style="width:28px;height:28px"> 語音引導</label>' +
       '<div>動畫：<select id="stAnim" style="font-size:20px;padding:6px"><option value="full">完整動畫</option><option value="low">低干擾模式</option><option value="reduce">減少動態效果</option></select></div>' +
-      '<p style="font-size:16px;color:#7a5f3a">背景音樂：目前沒有背景音樂，只有遊戲音效。錄音時會自動暫停所有音效。</p></div>');
+      '<p style="font-size:16px;color:#7a5f3a">錄音時會自動暫停背景音樂與所有音效。</p></div>');
     $('#stAnim').value = a;
     $('#stSfx').onchange = function () { Sound.enabled = this.checked; };
     $('#stVoice').onchange = function () { Sound.voiceOn = this.checked; };
+    $('#stBgm').onchange = function () { Sound.bgmOn = this.checked; };
     $('#stAnim').onchange = function () { localStorage.setItem('sv-anim', JSON.stringify({ mode: this.value })); applyBodyPrefs(); };
   }
 
@@ -299,7 +349,7 @@
     var hud = $('#gHud');
     hud.innerHTML = '<div class="chip" id="gCoinChip"><img src="img/item_coin.png" alt="">' + '<span id="gCoinN">' + S.me.wallet.coins + '</span></div>' +
       (boss ? '<div class="hpwrap"><div class="hpname" id="gMonName"></div><div class="hpbar"><i id="gHp"></i></div></div><div class="chip timer" id="gTimer">⏱ ' + g.limit + '</div><div class="chip combo" id="gCombo">🔥 0 連擊</div>'
-        : '<div class="chip"><div class="dots" id="gDots"></div></div>') +
+        : '<div class="chip"><div class="dots" id="gDots"></div></div><div class="chip combo" id="gCombo">🔥 0 連擊</div>') +
       '<div class="chip" id="gUpload">💾</div><button class="btn gray quit" id="bQuit" style="min-height:48px;font-size:18px">🏠 回村莊</button>';
     $('#bQuit').onclick = function () { if (confirm('要結束這次冒險嗎？已唸的紀錄都會保存。')) endGame('quit'); };
     if (boss) spawnMonster(true); else renderDots();
@@ -344,13 +394,13 @@
     var w = cur(), p = g.per[g.idx];
     $('#gCh').textContent = w.char;
     $('#gZy').textContent = p.zy ? w.zhuyin : '';
-    $('#gPh').textContent = '';
+    $('#gPh').innerHTML = phraseMode(w) ? '<span class="readtag">唸語詞</span>' + markPhrase(w) : '';
     $('#gCard').className = 'wordcard appear';
     $('#bNext').classList.add('hidden');
     $('#bZy').disabled = false; $('#bDemo').disabled = false;
     if (g.mode === 'boss') renderStrip(); else renderDots();
     setMic('idle'); setState('ready'); g.wordShownAt = Date.now();
-    setStatus(g.st.recordMode === 'auto' ? '準備錄音…' : '準備錄音：按下麥克風', '');
+    setStatus(g.st.recordMode === 'auto' ? (phraseMode(w) ? '準備：唸出語詞' : '準備錄音…') : (phraseMode(w) ? '按下麥克風，唸出語詞' : '準備錄音：按下麥克風'), '');
     if (g.st.recordMode === 'auto') setTimeout(function () { if (G === g && g.state === 'ready' && !g.ended) record(); }, 900);
     else if (p.n === 0 && g.idx === 0 && !g.saidStart) { g.saidStart = true; Sound.ui('start'); }
   }
@@ -371,7 +421,7 @@
     Voice.start({ maxSec: Number(g.st.maxRecordSec) || 6, useAsr: g.st.engine !== 'server',
       onLevel: function (v) { $('#bMic .ring').style.setProperty('--lv', 1 + Math.min(.5, v * 4)); },
       onInterim: function (text) {
-        var w = cur(); return Judge.isCorrect(Judge.judge(w.char, w.accepted, [{ text: text, confidence: 0.9 }], { strictness: g.st.strictness }).result);
+        var w = cur(); return Judge.isCorrect(Judge.judge(w.char, w.accepted, [{ text: text, confidence: 0.9 }], { strictness: g.st.strictness, phrase: w.phrase || '' }).result);
       } })
       .then(function (r) { Sound.mute(false); afterRecord(g, r, resp); })
       .catch(function (e) { Sound.mute(false); if (G !== g) return; setState('ready'); setMic('idle'); $('#gCard').classList.remove('listening'); micError(e.message); });
@@ -386,7 +436,7 @@
     $('#gCard').classList.remove('listening');
     setState('judging'); setMic('busy'); setStatus('正在辨識…', 'busy');
     var w = cur(), p = g.per[g.idx]; p.n++;
-    var j = Judge.judge(w.char, w.accepted, r.alternatives, { strictness: g.st.strictness });
+    var j = Judge.judge(w.char, w.accepted, r.alternatives, { strictness: g.st.strictness, phrase: w.phrase || '' });
     if (!r.alternatives.length) j.result = r.silent ? 'no_speech' : (r.asrError || API.mode === 'cloud') ? 'uncertain' : 'no_speech';
     var attempt = { attemptId: Core.uid('a_') + Math.random().toString(36).slice(2, 8), sessionId: g.sessionId, taskId: g.opt.taskId, mode: g.mode,
       wordId: w.wordId, char: w.char, alternatives: r.alternatives, asrError: r.asrError, silent: r.silent,
@@ -416,9 +466,10 @@
       var coins = localReward(p), bonus = 0;
       if (p.n === 1 && !p.zy && !p.au) { g.streak++; if (g.streak % 3 === 0) bonus = Number((g.st.rewards || {}).streak3 || 10); } else g.streak = 0;
       g.combo++; g.maxCombo = Math.max(g.maxCombo, g.combo);
+      if (g.mode !== 'boss') { $('#gCombo').textContent = '🔥 ' + g.combo + ' 連擊'; if (g.combo >= 2) comboPop(g.combo); }
       g.coins += coins + bonus;
       $('#gCard').className = 'wordcard ok';
-      if (w.phrase) $('#gPh').textContent = w.phrase; // 唸對後只顯示語詞，不亮出注音
+      if (w.phrase) $('#gPh').innerHTML = markPhrase(w); // 唸對後只顯示語詞，不亮出注音
       setStatus(res === 'homophone' ? '✅ 唸讀正確（同音）' : '✅ 唸讀正確！', 'ok');
       setState('anim'); setMic('busy');
       Sound.ui(Math.random() < .5 ? 'great' : 'great2');
@@ -440,7 +491,7 @@
       };
       if (g.mode === 'boss') attackAnim(g, after, coins); else runAnim(g, after, coins);
     } else {
-      g.combo = 0; g.streak = 0; if (g.mode === 'boss') $('#gCombo').textContent = '🔥 0 連擊';
+      g.combo = 0; g.streak = 0; $('#gCombo').textContent = '🔥 0 連擊';
       var unclear = res === 'uncertain' || res === 'no_speech' || res === 'noise';
       if (!unclear) p.wrongs++;
       $('#gCard').className = 'wordcard bad';
@@ -457,6 +508,10 @@
     }
   }
   function rect(e) { return e.getBoundingClientRect(); }
+  function comboPop(n) {
+    var c = el('div', 'combopop', n + ' COMBO!' + (n >= 5 ? ' 🔥🔥' : n >= 3 ? ' 🔥' : ''));
+    document.body.appendChild(c); setTimeout(function () { c.remove(); }, 1100);
+  }
   function bubble(target, text) {
     var r = rect(target), b = el('div', 'bubble', esc(text));
     b.style.left = (r.left + r.width * .3) + 'px'; b.style.top = (r.top - 50) + 'px'; b.style.position = 'fixed';
@@ -592,8 +647,10 @@
     var hero = $('#gHero'), chest = $('#gChest');
     var showSummary = function (r) {
       var extra = (r.rewards || []).reduce(function (m, x) { return m + Number(x.amount); }, 0);
-      var title = g.mode === 'boss' ? (bossResult === 'win' ? '🏆 打敗魔王了！' : '⏰ 時間到！') : '🎉 任務完成！';
-      var html = '<div class="result"><p class="big">' + title + '</p>' +
+      var title = g.mode === 'boss' ? (bossResult === 'win' ? '🏆 打敗魔王了！' : '⏰ 時間到！') : '🎉 關卡完成！';
+      var firstOk = g.per.filter(function (p) { return p.done && p.n === 1 && !p.au && !p.zy; }).length, rate = firstOk / Math.max(1, g.words.length);
+      var nStar = rate >= 0.9 ? 3 : rate >= 0.6 ? 2 : done > 0 ? 1 : 0;
+      var html = '<div class="result"><p class="big">' + title + '</p><div class="bigstars">' + [0, 1, 2].map(function (i) { return '<span class="' + (i < nStar ? 'on' : '') + '" style="animation-delay:' + (0.3 + i * 0.35) + 's">★</span>'; }).join('') + '</div>' +
         (g.mode !== 'boss' ? '<img class="chest-big" src="img/item_chest_open.png" alt="">' : bossResult === 'win' ? '<img class="chest-big" src="img/item_chest_open.png" alt="">' : '') +
         '<div class="stats"><div>唸對<b>' + done + ' / ' + g.words.length + '</b>字</div><div>獲得金幣<b>' + (g.coins + extra) + '</b></div>' +
         (g.mode === 'boss' ? '<div>擊敗怪物<b>' + defeated + ' / ' + g.monsters.length + '</b></div><div>最高連擊<b>' + g.maxCombo + '</b></div><div>使用時間<b>' + Math.round(g.used) + '</b>秒</div>' : '') +
@@ -602,7 +659,7 @@
         (review.length ? '<p style="font-size:20px;margin:8px 0 0">還要多練習的字</p><div class="review-chars">' + esc(review.map(function (w) { return w.char; }).join('')) + '</div>' : '') +
         '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px">' +
         (review.length ? '<button class="btn orange" id="rAgain">🔁 再次挑戰這些字</button>' : '') + '<button class="btn green" id="rHome">🏠 回村莊</button></div></div>';
-      modal(html);
+      modal(html); [0, 1, 2].forEach(function (i) { if (i < nStar) setTimeout(function () { Sound.play('coin'); }, 300 + i * 350); });
       if (review.length) $('#rAgain').onclick = function () { closeModal(); startGame({ taskId: g.opt.taskId, title: g.opt.title, mode: g.mode === 'boss' ? 'boss' : 'treasure', words: review, taskSettings: g.opt.taskSettings }); };
       $('#rHome').onclick = function () { closeModal(); G = null; enterVillage(); };
     };
@@ -632,7 +689,7 @@
   function boot() {
     loadWho();
     if (S.token) {
-      call('me').then(function (me) { S.me = me; enterVillage(); }).catch(function () { S.token = ''; localStorage.removeItem('sv-token'); });
+      call('me').then(function (me) { S.me = me; S.lastLevel = me.wallet.level; enterVillage(); }).catch(function () { S.token = ''; localStorage.removeItem('sv-token'); });
     }
     if (API.mode === 'cloud') API.flush();
   }

@@ -1,0 +1,17 @@
+【網站設定】js/config.js
+  window.APP_CONFIG = {
+    API_URL: 'https://script.google.com/macros/s/（你的部署 ID）/exec'   // 留空＝本機展示版
+  };
+
+【後臺設定】Apps Script → 專案設定 → 指令碼屬性
+  SECRET          （setup 自動產生，勿外流）
+  SHEET_ID        （setup 自動產生）
+  FOLDER_ID       （setup 自動產生）
+  RETENTION_DAYS  365                      ← 選填：錄音保存天數
+  GEMINI_API_KEY  （你的 Gemini API 金鑰）  ← 選填：後臺語音辨識，只存在後臺
+  GEMINI_MODEL    gemini-3.5-flash-lite    ← 選填：依 Google 目前提供的模型調整
+
+【觸發條件】選填
+  函式 purgeOldRecordings　時間驅動　每日一次
+
+注意：API 金鑰、SECRET 絕對不要寫進 js/config.js 或任何網站檔案。

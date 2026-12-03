@@ -289,3 +289,37 @@ body.listening .clouds,body.listening .coin,body.listening .mon-idle,body.listen
   .hero{left:2%}
 }
 @media (prefers-reduced-motion:reduce){.clouds,.portal{display:none}}
+
+/* ---------- 唸語詞 ---------- */
+.readtag{display:inline-block;font-family:var(--ui);font-size:15px;font-weight:900;color:#fff;background:#e2574c;border-radius:8px;padding:1px 8px;margin-right:8px;vertical-align:middle}
+.wordcard .phrase{font-size:clamp(30px,5.2vmin,46px);color:#3a2a18;letter-spacing:6px}
+.tchar{color:#e2382b;border-bottom:4px solid #ffcf3f}
+/* ---------- 選挑戰人物 ---------- */
+.heropick button{transition:transform .2s}
+.heropick button img{height:140px}
+.heropick button.chosen{transform:scale(1.15);border-color:#3aa655;background:#dff5e3}
+/* ---------- 升級、連擊、星星 ---------- */
+.levelup{position:fixed;left:50%;top:40%;translate:-50% -50%;z-index:96;text-align:center;background:radial-gradient(#fff8d0,#ffd34a);border:6px solid #c98d00;border-radius:28px;padding:18px 34px;box-shadow:0 0 0 12px rgba(255,211,74,.35),0 20px 40px rgba(0,0,0,.4);animation:appear .5s cubic-bezier(.3,1.6,.5,1)}
+.levelup .lv1{font-size:56px;font-weight:900;color:#fff;-webkit-text-stroke:3px #8a5a00;letter-spacing:4px}
+.levelup .lv2{font-size:28px;font-weight:900;color:#5b3714}
+.levelup .lv3{font-size:22px;font-weight:800;color:#5b3714;display:flex;align-items:center;gap:8px;justify-content:center;margin-top:6px}
+.levelup .lv3 img{height:60px}
+.combopop{position:fixed;left:50%;top:20%;translate:-50% 0;z-index:70;font-size:46px;font-weight:900;color:#ffcf3f;-webkit-text-stroke:3px #a83a00;text-shadow:0 4px 0 #a83a00;pointer-events:none;animation:combo 1.1s forwards}
+@keyframes combo{0%{transform:scale(.3) rotate(-8deg);opacity:0}25%{transform:scale(1.25) rotate(3deg);opacity:1}60%{transform:scale(1)}100%{transform:translateY(-40px);opacity:0}}
+.bigstars{font-size:64px;letter-spacing:10px;line-height:1}
+.bigstars span{color:#d8cbb3;display:inline-block}
+.bigstars span.on{color:#ffcf3f;-webkit-text-stroke:2px #c98d00;animation:starin .5s both}
+@keyframes starin{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.4)}100%{transform:none}}
+/* ---------- 冒險地圖關卡 ---------- */
+.stagemap{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.stage{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border-radius:18px;border:4px solid #c9a66f;background:linear-gradient(#fffdf4,#ffe9b8);box-shadow:0 5px 0 #a8814a;color:var(--ink)}
+.stage:active{transform:translateY(3px);box-shadow:0 2px 0 #a8814a}
+.stage.base{background:linear-gradient(#f6fff0,#cfeec0);border-color:#7cbf6a;box-shadow:0 5px 0 #4f8f3f}
+.stage.clear{border-color:#e0a500;box-shadow:0 5px 0 #c98d00,0 0 0 4px rgba(255,211,74,.5)}
+.stage .snum{font-size:16px;font-weight:900;color:#fff;background:#8a5a2b;border-radius:10px;padding:1px 9px}
+.stage.base .snum{background:#4f8f3f}
+.stage .sname{font-size:21px;font-weight:900}
+.stage .schars{font-family:var(--kai);font-size:22px;letter-spacing:2px;color:#5b3714;max-height:2.6em;overflow:hidden}
+.stage .sstars{font-size:26px;color:#ffb800;-webkit-text-stroke:1px #a87400;letter-spacing:2px}
+.stage .sstars i{font-style:normal;color:#e6dccb;-webkit-text-stroke:0}
+.stage .sprog{font-size:14px;color:#7a5f3a}

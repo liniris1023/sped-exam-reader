@@ -47,10 +47,38 @@ var Judge = (function () {
    * @param {{text:string,confidence:number}[]} alts 辨識候選
    * @param {{strictness?:'lenient'|'normal'|'strict', heardZhuyin?:string}} opt
    */
+  /** 語詞比對：在辨識文字中找和語詞等長的片段，逐字比讀音（目標字要聲調完全相同，其他字只比聲母韻母，容許一字辨識誤差） */
+  function phraseMatch(target, phrase, acc, accBase, alt, idx) {
+    var p = hanOnly(phrase), t = hanOnly(alt.text), ti = p.indexOf(target), best = null;
+    if (p.length < 2 || ti < 0 || t.length < p.length) return null;
+    if (t.join('').indexOf(p.join('')) >= 0) return { rank: 0.5 + idx * 0.01, result: 'correct', ch: target, z: readings(target)[0] || '' };
+    for (var s = 0; s + p.length <= t.length; s++) {
+      var tc = t[s + ti], tz = tc === target ? acc[0] : normZ(readings(tc)[0] || ''), tExact = tc === target || acc.indexOf(tz) >= 0;
+      var tBase = accBase.indexOf(tz.slice(0, -1)) >= 0, others = 0, need = p.length - 1;
+      for (var k = 0; k < p.length; k++) {
+        if (k === ti) continue;
+        var a = t[s + k], b = p[k];
+        if (a === b || normZ(readings(a)[0] || 'x').slice(0, -1) === normZ(readings(b)[0] || 'y').slice(0, -1)) others++;
+      }
+      var okOthers = need <= 1 ? others >= need : others >= need - 1;
+      if (!okOthers) continue;
+      var c = tExact ? { rank: (tc === target ? 1 : 2) + idx * 0.01, result: tc === target ? 'correct' : 'homophone', ch: tc, z: tz }
+        : tBase ? { rank: 4 + idx * 0.01, result: 'tone', ch: tc, z: tz } : null;
+      if (c && (!best || c.rank < best.rank)) best = c;
+    }
+    return best;
+  }
+  /**
+   * @param {string} target 目標字
+   * @param {string[]} accepted 老師確認的可接受讀音（注音）
+   * @param {{text:string,confidence:number}[]} alts 辨識候選
+   * @param {{strictness?:'lenient'|'normal'|'strict', heardZhuyin?:string, phrase?:string}} opt
+   */
   function judge(target, accepted, alts, opt) {
     opt = opt || {};
     var acc = (accepted && accepted.length ? accepted : readings(target).slice(0, 1)).map(normZ);
     var accBase = acc.map(function (z) { return z.slice(0, -1); });
+    var longLimit = Math.max(4, hanOnly(opt.phrase || '').length + 4); // 唸「語詞的某」等說法不算太長
     alts = (alts || []).filter(function (a) { return a && String(a.text || '').trim(); });
     var best = { result: alts.length ? 'wrong' : 'no_speech', text: alts[0] ? alts[0].text : '',
       matchedChar: '', matchedZhuyin: '', confidence: alts[0] ? alts[0].confidence : null, rank: 9 };
@@ -59,9 +87,12 @@ var Judge = (function () {
         confidence: a.confidence, rank: rank };
     }
     alts.forEach(function (a, idx) {
+      if (opt.phrase) {
+        var pm = phraseMatch(target, opt.phrase, acc, accBase, a, idx);
+        if (pm) consider(pm.rank, pm.result === 'tone' ? (opt.strictness === 'strict' ? 'wrong' : 'uncertain') : pm.result, a, pm.ch, pm.z);
+      }
       var chars = hanOnly(a.text);
-      // 太長的句子通常不是單字唸讀，降低可信度
-      var tooLong = chars.length > 4;
+      var tooLong = chars.length > longLimit;
       chars.forEach(function (c) {
         if (c === target) { consider(tooLong ? 3 : 1 + idx * 0.01, tooLong ? 'uncertain' : 'correct', a, c, readings(c)[0] || ''); return; }
         // 辨識出的其他字只採用其主要讀音，避免罕用破音造成誤判

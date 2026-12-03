@@ -17,7 +17,7 @@ var Core = (function () {
   };
   var JSON_FIELDS = { settings: 1, assigned: 1, words: 1, accepted: 1, alternatives: 1 };
   var DEFAULT_REWARDS = { first: 10, second: 8, third: 6, zhuyin: 5, audio: 3, streak3: 10, complete: 20 };
-  var DEFAULT_STUDENT_SETTINGS = { modes: ['treasure', 'boss'], zhuyinHint: false, audioHint: true, recordMode: 'manual',
+  var DEFAULT_STUDENT_SETTINGS = { modes: ['treasure', 'boss'], zhuyinHint: false, audioHint: true, recordMode: 'manual', readMode: 'phrase',
     strictness: 'normal', needReview: false, lowStim: false, freePractice: true, maxRecordSec: 6 };
   var TITLES = [[1, '生字初心者'], [5, '森林冒險家'], [10, '金幣勇者'], [15, '生字魔法師'], [20, '發音勇者'], [30, '識字冒險王'], [50, '傳奇生字大師']];
 
@@ -132,12 +132,13 @@ var Core = (function () {
     api.ping = function () { return { ok: true, mode: env.mode || 'cloud', time: now() }; };
     api.studentList = function () {
       return all('students').filter(function (s) { return s.active !== false; })
-        .map(function (s) { return { studentId: s.studentId, nickname: s.nickname, heroId: s.heroId || 'hero1' }; });
+        .map(function (s) { return { studentId: s.studentId, nickname: s.nickname, heroId: s.heroId || 'hero1', needCode: !!s.codeHash }; });
     };
     api.studentLogin = function (p) {
       var st = find('students', 'studentId', p.studentId);
       if (!st || st.active === false) err('找不到這位冒險者');
-      if (st.codeHash !== env.hash(String(p.code || '').trim())) err('登入碼不對，再試一次');
+      // 老師沒有設定登入碼的學生：點名字就能進入
+      if (st.codeHash && st.codeHash !== env.hash(String(p.code || '').trim())) err('登入碼不對，再試一次');
       return { token: env.sign({ role: 'student', sid: st.studentId, exp: Date.now() + 1000 * 3600 * 24 * 30 }), me: api.me({ __auth: { role: 'student', student: st } }) };
     };
     api.teacherLogin = function (p) {
@@ -215,7 +216,7 @@ var Core = (function () {
         var srv = env.serverAsr ? env.serverAsr(a.audioB64, mime, w.char) : null;
         if (srv) { engine = alts.length ? 'browser+gemini' : 'gemini'; if (srv.text) alts.push({ text: srv.text, confidence: srv.confidence == null ? 0.7 : srv.confidence }); heard = srv.zhuyin || ''; }
       }
-      var j = Judge.judge(w.char, accepted, alts, { strictness: settings.strictness, heardZhuyin: heard });
+      var j = Judge.judge(w.char, accepted, alts, { strictness: settings.strictness, heardZhuyin: heard, phrase: w.phrase || '' });
       var ai = j.result;
       if (a.noise) ai = 'noise';
       // 瀏覽器辨識失敗（不是學生沒出聲）→ 交老師覆核，不判錯
@@ -283,7 +284,7 @@ var Core = (function () {
 
     // ---------- 老師 ----------
     api.listStudents = function () {
-      return all('students').map(function (s) { delete s.codeHash; s.wallet = wallet(s.studentId); return s; });
+      return all('students').map(function (s) { s.needCode = !!s.codeHash; delete s.codeHash; s.wallet = wallet(s.studentId); return s; });
     };
     api.saveStudent = function (p) {
       var s = p.student || {};
@@ -291,9 +292,11 @@ var Core = (function () {
       var row = { nickname: String(s.nickname).slice(0, 20), abilityLevel: s.abilityLevel || 'mid', heroId: s.heroId || 'hero1',
         petId: s.petId || 'pet_rabbit', settings: JSON.stringify(Object.assign({}, DEFAULT_STUDENT_SETTINGS, s.settings || {})),
         active: s.active !== false, consent: !!s.consent };
+      var isNew = !(s.studentId && find('students', 'studentId', s.studentId));
+      if (isNew) row.codeHash = '';
       if (s.code) row.codeHash = env.hash(String(s.code).trim());
+      if (s.noCode) row.codeHash = '';
       if (s.studentId && find('students', 'studentId', s.studentId)) { upd('students', 'studentId', s.studentId, row); return { studentId: s.studentId }; }
-      if (!s.code) err('新學生需要設定登入碼');
       row.studentId = uid('st_'); row.createdAt = now();
       ins('students', row); return { studentId: row.studentId };
     };

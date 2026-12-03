@@ -3,7 +3,7 @@ var Sound = (function () {
   var ctx = null, master = null, enabled = true, voiceOn = true, muted = false, sfxVol = 0.5;
   var player = new Audio(); player.preload = 'auto';
   try { var s = JSON.parse(localStorage.getItem('sv-sound') || '{}'); if (s.sfx === false) enabled = false; if (s.voice === false) voiceOn = false; if (s.vol != null) sfxVol = s.vol; } catch (e) {}
-  function save() { localStorage.setItem('sv-sound', JSON.stringify({ sfx: enabled, voice: voiceOn, vol: sfxVol })); }
+  function save() { localStorage.setItem('sv-sound', JSON.stringify({ sfx: enabled, voice: voiceOn, vol: sfxVol, bgm: bgmOn })); }
   function ac() {
     if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.connect(ctx.destination); }
     master.gain.value = muted || !enabled ? 0 : sfxVol;
@@ -39,6 +39,26 @@ var Sound = (function () {
     start: function () { tone(880, 0, .12, 'sine', .2); },
     stop: function () { tone(660, 0, .12, 'sine', .2); }
   };
+  // 背景音樂：即時合成的輕快小旋律（無版權素材），錄音時跟著靜音
+  var bgmOn = true, bgmTimer = 0, bgmGain = null, bgmStep = 0;
+  try { var b0 = JSON.parse(localStorage.getItem('sv-sound') || '{}'); if (b0.bgm === false) bgmOn = false; } catch (e) {}
+  var MEL = [523, 659, 784, 659, 587, 698, 880, 698, 523, 659, 784, 1047, 988, 784, 659, 587];
+  var BASS = [131, 131, 175, 175, 147, 147, 196, 196];
+  function bgmTick() {
+    var c = ac(); if (!bgmGain) { bgmGain = c.createGain(); bgmGain.gain.value = 0.07; bgmGain.connect(master); }
+    var t = c.currentTime + 0.05, f = MEL[bgmStep % MEL.length];
+    [[f, 0.22, 'triangle', 0.5], [BASS[Math.floor(bgmStep / 2) % BASS.length], 0.4, 'sine', 0.7]].forEach(function (n, i) {
+      if (i === 1 && bgmStep % 2) return;
+      var o = c.createOscillator(), g = c.createGain(); o.type = n[2]; o.frequency.value = n[0];
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(n[3], t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + n[1]);
+      o.connect(g); g.connect(bgmGain); o.start(t); o.stop(t + n[1] + 0.05);
+    });
+    bgmStep++;
+  }
+  function bgm(on) {
+    clearInterval(bgmTimer); bgmTimer = 0;
+    if (on && bgmOn && enabled) bgmTimer = setInterval(function () { if (!muted && !busy) bgmTick(); }, 260);
+  }
   function play(name) { if (!enabled || muted) return; try { FX[name] && FX[name](); } catch (e) {} }
   function mute(v) { muted = v; if (master) master.gain.value = v || !enabled ? 0 : sfxVol; if (v) stopVoice(); }
 
@@ -76,7 +96,7 @@ var Sound = (function () {
     if (idx['ui/' + key]) return speakFile('audio/ui/' + key + '.mp3');
     return fallback ? speakText(fallback, 0.9) : Promise.resolve();
   }
-  return { play: play, mute: mute, word: word, ui: ui, stopVoice: stopVoice, isBusy: function () { return busy; },
+  return { play: play, mute: mute, bgm: bgm, get bgmOn() { return bgmOn; }, set bgmOn(v) { bgmOn = v; save(); bgm(v); }, word: word, ui: ui, stopVoice: stopVoice, isBusy: function () { return busy; },
     unlock: function () { ac(); }, get enabled() { return enabled; }, set enabled(v) { enabled = v; save(); },
     get voiceOn() { return voiceOn; }, set voiceOn(v) { voiceOn = v; save(); } };
 })();
