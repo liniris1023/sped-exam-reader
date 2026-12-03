@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潛能班闖關總入口</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 教室公布欄般親切、清楚，老師一眼找到、學生一掃就進
+   IDEA: 闖關地圖——每類網站是地圖上的一站，卡片像關卡牌
+   PICTURE: 頂部一條蜿蜒小路串起四個關卡旗，點旗子就篩選
+   COLOUR and TYPE: 深靛夜空底＋陽光黃＋珊瑚紅；各類別有自己的旗色；Huninn 圓體標題、思源黑體內文
+   LAYOUT: 地圖橫幅 → 搜尋列 → 卡片格；QR 放大視窗可投影 */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ea,#14162b);--card:light-dark(#fff,#1f2240);--ink:light-dark(#22213a,#f1eee4);--mute:light-dark(#6a6680,#aaa6c0);--line:light-dark(#e7dfcc,#33365a);--sky:#232857;--sun:#ffc93c;--coral:#ff6b5b;
+--c1:#ff6b5b;--c2:#3aa0ff;--c3:#ffb020;--c4:#9b6bff;--c5:#20b39a;--c6:#8a8fa8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.r{font-family:Huninn,"Noto Sans TC",sans-serif;font-weight:400}
+.hero{background:var(--sky);color:#fff;padding:clamp(22px,3.5vw,44px) max(5vw,16px) 8px;position:relative}
+.hero h1{margin:0;font-size:clamp(32px,5vw,50px);line-height:1.05;text-wrap:balance}
+.hero p{margin:8px 0 0;color:#cfd2f2;font-size:16px}
+.map{display:block;width:100%;height:auto;max-height:240px;margin-top:6px}
+.map .st{cursor:pointer}.map .st:focus{outline:none}.map .st:focus-visible circle.base{stroke:#fff;stroke-width:4}
+.map text{font-family:Huninn,"Noto Sans TC",sans-serif;fill:#fff;font-size:22px}
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(4vw,14px) 60px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.bar input{flex:1 1 220px;font:inherit;font-size:16px;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{width:12px;height:12px;border-radius:50%;display:inline-block;background:var(--k)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.card .flag{position:absolute;right:14px;top:0;width:30px;height:40px;background:var(--k);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.card h3{margin:0;font-size:22px;line-height:1.25;padding-right:36px}
+.tag{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px}
+.tag span{background:color-mix(in srgb,var(--k) 16%,transparent);color:var(--ink);padding:2px 8px;border-radius:99px}
+.card p{margin:0;font-size:15.5px;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.go{background:var(--k);border-color:var(--k);color:#fff;font-weight:700}
+.go.t{background:transparent;color:var(--ink)}
+.mine{position:absolute;left:14px;top:-1px;font-size:12px;background:var(--sun);color:#222;padding:1px 8px;border-radius:0 0 8px 8px}
+h2{font-size:26px;margin:34px 0 6px}
+.note{color:var(--mute);font-size:15px;margin:0 0 14px}
+.empty{padding:30px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:20px}
+dialog{border:0;border-radius:24px;padding:24px;background:var(--card);color:var(--ink);max-width:min(560px,94vw);width:100%}
+dialog::backdrop{background:rgba(10,12,30,.6)}
+.qrbig{background:#fff;border-radius:16px;padding:16px;display:grid;place-items:center}
+.qrbig svg{width:min(380px,76vw);height:auto}
+.url{font-size:13px;word-break:break-all;color:var(--mute);margin:10px 0}
+form label{display:block;font-size:15px;margin:10px 0 4px}
+form input,form select,form textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
+@media(max-width:600px){.map text{font-size:26px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>潛能班闖關總入口</h1>
+  <p>生字・唸讀・注音・拼圖，所有上課網站集中在這裡。點旗子看分類，按「QR」可放大投影給學生掃。</p>
+  <svg class="map" viewBox="0 0 1200 230" role="group" aria-label="分類地圖">
+    <defs><radialGradient id="glow"><stop offset="0" stop-color="#ffc93c" stop-opacity=".35"/><stop offset="1" stop-color="#ffc93c" stop-opacity="0"/></radialGradient></defs>
+    <g fill="#fff" opacity=".55"><circle cx="90" cy="30" r="2"/><circle cx="380" cy="18" r="1.6"/><circle cx="640" cy="40" r="2"/><circle cx="910" cy="22" r="1.6"/><circle cx="1130" cy="48" r="2"/><circle cx="250" cy="60" r="1.4"/></g>
+    <path d="M20 190 C160 120 230 210 340 150 S560 90 640 160 S840 210 920 130 S1110 90 1190 150" fill="none" stroke="#3b418a" stroke-width="30" stroke-linecap="round"/>
+    <path d="M20 190 C160 120 230 210 340 150 S560 90 640 160 S840 210 920 130 S1110 90 1190 150" fill="none" stroke="#ffc93c" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round"/>
+    <g id="stations"></g>
+  </svg>
+</header>
+
+<main class="wrap">
+  <div class="bar">
+    <input id="q" type="search" placeholder="搜尋網站名稱、學生名字、年級…" aria-label="搜尋">
+    <button id="add" type="button">＋ 新增網站</button>
+  </div>
+  <div class="chips" id="chips" role="toolbar" aria-label="分類篩選"></div>
+  <h2 id="secTitle">全部網站</h2>
+  <p class="note" id="secNote"></p>
+  <div class="grid" id="grid"></div>
+
+  <h2>只在 Claude 裡的網站</h2>
+  <p class="note">這些還沒放上 GitHub，只有登入你的 Claude 帳號才能打開（學生平板掃不到）。想給學生用的話，告訴我哪一個，我幫你上傳。</p>
+  <div class="grid" id="grid2"></div>
+
+  <div class="row" style="justify-content:flex-start;margin-top:30px">
+    <button id="export" type="button">複製我新增的網站清單</button>
+  </div>
+</main>
+
+<dialog id="qrDlg"><h3 class="r" id="qrTitle" style="margin:0 0 12px;font-size:26px"></h3><div class="qrbig" id="qrBox"></div><div class="url" id="qrUrl"></div><div class="row"><button id="qrCopy" type="button">複製連結</button><a class="btn" id="qrOpen" target="_blank" rel="noopener">開啟網站</a><button type="button" data-close>關閉</button></div></dialog>
+
+<dialog id="addDlg"><form id="addForm"><h3 class="r" style="margin:0;font-size:26px">新增網站</h3>
+<label for="fName">網站名稱</label><input id="fName" required placeholder="例如：注音拼圖樂園｜二拼">
+<label for="fUrl">學生端連結</label><input id="fUrl" type="url" required placeholder="https://…">
+<label for="fT">老師端連結（可不填）</label><input id="fT" type="url" placeholder="https://…">
+<label for="fCat">分類</label><select id="fCat"></select>
+<label for="fWho">適用（年級、學生）</label><input id="fWho" placeholder="例如：小一 宣軒・粲鈞・登輝">
+<label for="fD">說明</label><textarea id="fD" rows="2"></textarea>
+<p class="note" style="margin-top:8px">新增的網站只存在這台裝置的瀏覽器。換裝置前按「複製我新增的網站清單」貼給 Claude，就能正式加進總入口。</p>
+<div class="row"><button type="button" data-close>取消</button><button class="go" style="--k:var(--coral)" type="submit">加入</button></div></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const G='https://liniris1023.github.io/sped-exam-reader/';
+const CATS=[
+ {id:'zi',name:'生字闖關',k:'var(--c1)',x:180,y:150},
+ {id:'read',name:'唸讀闖關',k:'var(--c2)',x:470,y:112},
+ {id:'zy',name:'注音闖關',k:'var(--c3)',x:770,y:186},
+ {id:'pz',name:'拼圖遊戲',k:'var(--c4)',x:1060,y:106},
+ {id:'other',name:'其他工具',k:'var(--c5)'}];
+const SITES=[
+ {cat:'zi',name:'生字挑戰賽',url:G+'zi-challenge/',who:['小五','政維・侑秀・偲嘉'],d:'聽聲音找生字：射擊、賽車、打怪獸、打泡泡；可印錯字學習單。老師端在網站裡。'},
+ {cat:'zi',name:'生字練習網站（象形基礎字）',url:G+'pictograph-home/',t:G+'pictograph-home/teacher.html',who:['基礎字','回家複習'],d:'手機回家複習：描寫、火眼金睛、送字回家、泡泡射擊、念念看錄音。'},
+ {cat:'zi',name:'生字聽寫小勇士',url:G+'spelling-test/',t:G+'spelling-test/teacher.html',who:['四・五年級','高／中／低組'],d:'聽語詞手寫作答，AI 辨識；中、低組有部件提示。'},
+ {cat:'zi',name:'象形字樂園：虫・羽・魚・貝',url:G+'pictograph-1/',who:['象形字'],d:'象形字教學互動網站，圖像聯想認字。'},
+ {cat:'read',name:'生字冒險谷：聲音勇者大挑戰',url:G+'sound-adventure/',t:G+'sound-adventure/teacher.html',who:['小一・小四・小五'],d:'開口唸生字，AI 辨識後跳起來拿金幣；錄音自動傳到冒險公會管理中心。'},
+ {cat:'zy',name:'森林注音拼拼樂',url:G+'forest-zhuyin/',who:['小一','宣軒・粲鈞・登輝'],d:'注音二拼、三拼闖關，分低、中、高三級，有老師端。'},
+ {cat:'zy',name:'注音拼圖樂園｜三拼練習',url:G+'zhuyin-puzzle/',who:['小一','三拼'],d:'把注音拼圖拼起來練三拼。'},
+ {cat:'pz',name:'魔法拼圖冒險王',url:G+'magic-puzzle-adventure/',t:G+'magic-puzzle-adventure/guide.html',tl:'操作說明',who:['潛能班'],d:'潛能班拼圖冒險遊戲，附操作說明。'},
+ {cat:'other',name:'上課連結收納盒',url:'https://class-link-box.irislin1991.chatgpt.site/',who:['ChatGPT 製作'],d:'依資料夾收納上課連結，可複製到平板。'},
+ {cat:'other',name:'潛能班評量報讀總覽',url:G+'exams/',who:['期中・期末'],d:'所有報讀期中考網站的總表與 QR Code。'},
+ {cat:'other',name:'弱視生上課網站',url:G+'lowvision-l7-similar/',who:['弱視生'],d:'第七課造句・相似字大字報讀版。'},
+ {cat:'other',name:'狐假虎威 閱讀樂園',url:G+'lowvision-l8-fox/',who:['小六'],d:'第八課狐假虎威互動閱讀。'}];
+const CLAUDE=[
+ {cat:'zi',name:'生字大冒險',url:'https://claude.ai/artifact/GqinSCcMYv27FKPCdxcP6G'},
+ {cat:'zi',name:'生字怪獸冒險',url:'https://claude.ai/artifact/7hac5BX9Hwcu1HRXLvy6ee'},
+ {cat:'zi',name:'「酉」部首字樂園',url:'https://claude.ai/artifact/5xkFpQL7RpoGgYEVfeh1KY'},
+ {cat:'zy',name:'注音圖像遊樂園',url:'https://claude.ai/artifact/5QWQPQthN564HnPBRMxBZC'},
+ {cat:'zy',name:'注音小車車二拼樂園',url:'https://claude.ai/artifact/SHr65Ark4fJ37NYRfbjVj9'},
+ {cat:'zy',name:'注音雙拼樂園',url:'https://claude.ai/artifact/V5LaEA5JWqzK9Mw1sXWJZH'},
+ {cat:'zy',name:'結合韻拼讀樂園',url:'https://claude.ai/artifact/3A96ecZ4qpkfkA3ayBi2hr'},
+ {cat:'pz',name:'像素黏土樂園',url:'https://claude.ai/artifact/6PC2QCTAgyeeH2qypSMuwy'}];
+const KEY='sped-hub-mine';
+let mine=[];try{mine=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const catOf=id=>CATS.find(c=>c.id===id)||CATS[4];
+let cur='all';
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1600)};
+const copy=async u=>{try{await navigator.clipboard.writeText(u);toast('已複製連結')}catch(e){toast('無法複製，請長按連結')}};
+
+// map stations
+$('stations').innerHTML=CATS.slice(0,4).map(c=>`<g class="st" data-cat="${c.id}" tabindex="0" role="button" aria-label="${c.name}">
+ <circle cx="${c.x}" cy="${c.y}" r="70" fill="url(#glow)"/>
+ <ellipse cx="${c.x}" cy="${c.y+6}" rx="34" ry="10" fill="#000" opacity=".25"/>
+ <circle class="base" cx="${c.x}" cy="${c.y}" r="22" fill="${c.k}"/><circle cx="${c.x-6}" cy="${c.y-7}" r="7" fill="#fff" opacity=".45"/>
+ <line x1="${c.x}" y1="${c.y-18}" x2="${c.x}" y2="${c.y-84}" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+ <path d="M${c.x} ${c.y-84} l52 14 l-52 16z" fill="${c.k}"/>
+ <text x="${c.x+(c.x>1000?-14:14)}" y="${c.y+52}" text-anchor="${c.x>1000?'end':'middle'}">${c.name}</text></g>`).join('');
+document.querySelectorAll('.st').forEach(g=>{const f=()=>setCat(g.dataset.cat);g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+
+$('chips').innerHTML=[{id:'all',name:'全部',k:'var(--ink)'},...CATS].map(c=>`<button class="chip" type="button" data-cat="${c.id}" style="--k:${c.k}" aria-pressed="false"><i></i>${c.name}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setCat(b.dataset.cat)});
+$('fCat').innerHTML=CATS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+
+function setCat(c){cur=(cur===c&&c!=='all')?'all':c;render();$('secTitle').scrollIntoView({behavior:'smooth',block:'start'})}
+
+function card(s,i,isMine){const c=catOf(s.cat);return `<article class="card" style="--k:${c.k}"><span class="flag"></span>${isMine?'<span class="mine">我新增的</span>':''}
+ <h3>${esc(s.name)}</h3><div class="tag"><span>${c.name}</span>${(s.who||[]).map(w=>`<span>${esc(w)}</span>`).join('')}</div>
+ ${s.d?`<p>${esc(s.d)}</p>`:''}
+ <div class="acts"><a class="btn go" href="${esc(s.url)}" target="_blank" rel="noopener">學生端</a>
+ ${s.t?`<a class="btn go t" href="${esc(s.t)}" target="_blank" rel="noopener">${esc(s.tl||'老師端')}</a>`:''}
+ <button type="button" data-qr="${isMine?'m':'s'}${i}">QR</button>
+ ${isMine?`<button type="button" data-del="${i}" aria-label="刪除">刪除</button>`:''}</div></article>`}
+
+function render(){
+ document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cur));
+ const q=$('q').value.trim().toLowerCase();
+ const hit=s=>(cur==='all'||s.cat===cur)&&(!q||[s.name,s.d,...(s.who||[]),catOf(s.cat).name].join(' ').toLowerCase().includes(q));
+ const a=SITES.map((s,i)=>hit(s)?card(s,i,false):'').join('')+mine.map((s,i)=>hit(s)?card(s,i,true):'').join('');
+ $('grid').innerHTML=a||'<div class="empty">沒有符合的網站</div>';
+ $('secTitle').textContent=cur==='all'?'全部網站':catOf(cur).name;
+ const n=SITES.filter(hit).length+mine.filter(hit).length;$('secNote').textContent=`共 ${n} 個，都在 GitHub 上，學生平板可直接開。`;
+ const b=CLAUDE.filter(hit);
+ $('grid2').innerHTML=b.map(s=>{const c=catOf(s.cat);return `<article class="card" style="--k:${c.k}"><span class="flag"></span><h3>${esc(s.name)}</h3><div class="tag"><span>${c.name}</span><span>需登入 Claude</span></div><div class="acts"><a class="btn go t" href="${esc(s.url)}" target="_blank" rel="noopener">在 Claude 開啟</a></div></article>`}).join('')||'<div class="empty">這個分類沒有</div>';
+}
+$('q').addEventListener('input',render);
+
+document.addEventListener('click',e=>{
+ const q=e.target.closest('[data-qr]');
+ if(q){const k=q.dataset.qr,s=k[0]==='m'?mine[+k.slice(1)]:SITES[+k.slice(1)];
+  const qr=qrcode(0,'M');qr.addData(s.url);qr.make();
+  $('qrBox').innerHTML=qr.createSvgTag({cellSize:8,margin:2,scalable:true});
+  $('qrTitle').textContent=s.name;$('qrUrl').textContent=s.url;$('qrOpen').href=s.url;$('qrCopy').onclick=()=>copy(s.url);$('qrDlg').showModal()}
+ const d=e.target.closest('[data-del]');
+ if(d){const i=+d.dataset.del;if(d.dataset.sure){mine.splice(i,1);save();render();toast('已刪除')}else{d.dataset.sure=1;d.textContent='再按一次確認';setTimeout(()=>{if(d.isConnected){delete d.dataset.sure;d.textContent='刪除'}},2500)}}
+ const c=e.target.closest('[data-close]');if(c)c.closest('dialog').close();
+});
+$('add').addEventListener('click',()=>{$('addForm').reset();$('addDlg').showModal()});
+$('addForm').addEventListener('submit',e=>{e.preventDefault();
+ mine.push({cat:$('fCat').value,name:$('fName').value.trim(),url:$('fUrl').value.trim(),t:$('fT').value.trim()||undefined,who:$('fWho').value.trim()?$('fWho').value.trim().split(/\s+/):[],d:$('fD').value.trim()});
+ save();$('addDlg').close();render();toast('已加入')});
+$('export').addEventListener('click',()=>{if(!mine.length){toast('還沒有新增的網站');return}
+ copy(mine.map(s=>`${catOf(s.cat).name}｜${s.name}｜${s.url}${s.t?'｜老師端 '+s.t:''}${s.who.length?'｜'+s.who.join(' '):''}`).join('\n'))});
+render();
+}
+</script>
+</body>
+</html>
