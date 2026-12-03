@@ -84,8 +84,10 @@
       if (t.length === 1) v = N[t]; else if (t[0] === '十') v = 10 + (N[t[1]] || 0); else v = N[t[0]] * 10 + (N[t[2]] || 0);
       return v;
     }
-    function grp(k) { return /基礎字/.test(k) ? 2 : /^五上|^四上|^六上|^三上/.test(k) ? 0 : 1; }
-    return keys.sort(function (a, b) { return grp(a) - grp(b) || num(a) - num(b) || (a < b ? -1 : a > b ? 1 : 0); });
+    var ZYO = 'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ', ZG = ['聲母一', '聲母二', '聲母三', '介音韻母一', '韻母二'];
+    function grp(k) { return /^五上|^四上|^六上|^三上/.test(k) ? 0 : /^注音/.test(k) ? 1 : /^二拼/.test(k) ? 2 : /^三拼/.test(k) ? 3 : /基礎字/.test(k) ? 4 : 5; }
+    function zn(k) { var m = /・(.+)$/.exec(k); if (!m) return 99; var i = ZG.indexOf(m[1]); return i >= 0 ? i : ZYO.indexOf(m[1]); }
+    return keys.sort(function (a, b) { return grp(a) - grp(b) || num(a) - num(b) || zn(a) - zn(b) || (a < b ? -1 : a > b ? 1 : 0); });
   }
   var VIEWS = {};
   // ---------- 班級總覽 ----------
@@ -364,13 +366,15 @@
   }
 
   // ---------- 學生管理 ----------
+  var BANK_LIST = ['注音', '二拼', '三拼', '四上', '五上', '基礎字'];
+  var GRADE_BANKS = { '一年級': ['注音', '二拼', '三拼'], '四年級': ['四上'], '五年級': ['五上', '基礎字'] };
   VIEWS.students = function () {
     return call('listStudents').then(function (list) {
       $('#main').innerHTML = '<h1>👥 學生管理</h1><div class="note">學生登入：點自己的名字 → 選挑戰人物就開始，不需要登入碼。每次唸讀都會保存錄音，老師可在「錄音紀錄」播放。</div><div class="bar"><button class="b ok" id="sAdd">＋ 新增學生</button></div>' +
-        '<div class="tw"><table><tr><th>代號</th><th>組別</th><th>遊戲模式</th><th>錄音方式</th><th>提示</th><th>嚴格度</th><th>老師覆核</th><th>金幣</th><th>等級</th><th>帳號</th><th></th></tr>' +
+        '<div class="tw"><table><tr><th>代號</th><th>年級／題庫</th><th>組別</th><th>遊戲模式</th><th>錄音方式</th><th>提示</th><th>嚴格度</th><th>老師覆核</th><th>金幣</th><th>等級</th><th>帳號</th><th></th></tr>' +
         list.map(function (s) {
           var st = Object.assign({}, Core.DEFAULT_STUDENT_SETTINGS, s.settings || {});
-          return '<tr><td><img src="img/' + esc(s.heroId) + '.png" style="height:40px;vertical-align:middle"> <b>' + esc(s.nickname) + '</b></td><td>' + LEVEL[s.abilityLevel] + '</td><td>' + st.modes.map(function (m) { return MODE[m]; }).join('、') + '</td><td>' + (st.recordMode === 'auto' ? '自動' : '手動') + '</td>' +
+          return '<tr><td><img src="img/' + esc(s.heroId) + '.png" style="height:40px;vertical-align:middle"> <b>' + esc(s.nickname) + '</b></td><td>' + esc(st.grade || '—') + '<br><small class="muted">' + esc((st.banks && st.banks.length ? st.banks : (GRADE_BANKS[st.grade] || ['全部'])).join('、')) + '</small></td><td>' + LEVEL[s.abilityLevel] + '</td><td>' + st.modes.map(function (m) { return MODE[m]; }).join('、') + '</td><td>' + (st.recordMode === 'auto' ? '自動' : '手動') + '</td>' +
             '<td>' + (st.zhuyinHint ? '注音 ' : '') + (st.audioHint ? '示範' : '') + '</td><td>' + ({ lenient: '寬鬆', normal: '一般', strict: '嚴格' })[st.strictness] + '</td><td>' + (st.needReview ? '需要' : '—') + '</td><td>' + s.wallet.coins + '</td><td>Lv.' + s.wallet.level + '</td><td>' + (s.active === false ? '停用' : '啟用') + '</td>' +
             '<td><button class="b alt ed" data-id="' + esc(s.studentId) + '">編輯</button> <button class="b alt rec" data-id="' + esc(s.studentId) + '">紀錄</button></td></tr>';
         }).join('') + '</table></div>';
@@ -383,6 +387,8 @@
     var st = Object.assign({}, Core.DEFAULT_STUDENT_SETTINGS, s.settings || {});
     dlg('<h2>' + (s.studentId ? '編輯學生' : '新增學生') + '</h2><div class="form">' +
       '<label>冒險者代號<input id="eN" value="' + esc(s.nickname || '') + '" maxlength="20"></label>' +
+      '<label>年級<select id="eG"><option value="">（未設定）</option>' + ['一年級', '二年級', '三年級', '四年級', '五年級', '六年級'].map(function (g) { return '<option>' + g + '</option>'; }).join('') + '</select></label>' +
+      '<div class="chkrow" style="grid-column:1/-1"><b>可練習的題庫</b>（不勾＝依年級預設）：' + BANK_LIST.map(function (b) { return '<label class="chk" style="display:inline-flex;margin-right:10px"><input type="checkbox" class="eBk" value="' + b + '" ' + ((st.banks || []).indexOf(b) >= 0 ? 'checked' : '') + '> ' + b + '</label>'; }).join('') + '</div>' +
       '<label>唸讀方式<select id="eRM"><option value="phrase">唸語詞（目標字標紅）</option><option value="char">只唸單字</option></select></label>' +
       '<label>能力組別<select id="eL"><option value="low">低組</option><option value="mid">中組</option><option value="high">高組</option></select></label>' +
       '<label>角色<select id="eH">' + [1, 2, 3, 4, 5, 6].map(function (i) { return '<option value="hero' + i + '">角色 ' + i + '</option>'; }).join('') + '</select></label>' +
@@ -395,12 +401,12 @@
       '<label class="chk"><input type="checkbox" id="eLow" ' + (st.lowStim ? 'checked' : '') + '> 低視覺負荷模式</label><label class="chk"><input type="checkbox" id="eSim" ' + (st.simpleHome ? 'checked' : '') + '> 簡化首頁</label>' +
       '<label class="chk"><input type="checkbox" id="eAc" ' + (s.active !== false ? 'checked' : '') + '> 帳號啟用</label>' +
       '</div><p><button class="b ok big" id="eSave">💾 儲存</button></p>');
-    $('#eL').value = s.abilityLevel || 'mid'; $('#eH').value = s.heroId || 'hero1'; $('#eR').value = st.recordMode; $('#eS').value = st.strictness; $('#eRM').value = st.readMode || 'phrase';
+    $('#eL').value = s.abilityLevel || 'mid'; $('#eH').value = s.heroId || 'hero1'; $('#eR').value = st.recordMode; $('#eS').value = st.strictness; $('#eRM').value = st.readMode || 'phrase'; $('#eG').value = st.grade || '';
     $('#eSave').onclick = function () {
       var modes = []; if ($('#eT').checked) modes.push('treasure'); if ($('#eB').checked) modes.push('boss'); if (!modes.length) modes = ['treasure'];
       var data = { studentId: s.studentId, nickname: $('#eN').value.trim(), abilityLevel: $('#eL').value, heroId: $('#eH').value, petId: s.petId,
         consent: true, active: $('#eAc').checked, noCode: true,
-        settings: Object.assign({}, st, { modes: modes, recordMode: $('#eR').value, strictness: $('#eS').value, maxRecordSec: +$('#eM').value || 6, readMode: $('#eRM').value, zhuyinHint: $('#eZ').checked, audioHint: $('#eA').checked,
+        settings: Object.assign({}, st, { modes: modes, recordMode: $('#eR').value, strictness: $('#eS').value, maxRecordSec: +$('#eM').value || 6, readMode: $('#eRM').value, grade: $('#eG').value, banks: $$('.eBk').filter(function (x) { return x.checked; }).map(function (x) { return x.value; }), zhuyinHint: $('#eZ').checked, audioHint: $('#eA').checked,
           freePractice: $('#eF').checked, needReview: $('#eQ').checked, lowStim: $('#eLow').checked, simpleHome: $('#eSim').checked }) };
       call('saveStudent', { student: data }).then(function () { closeDlg(); toast('已儲存'); go('students'); }).catch(fail);
     };

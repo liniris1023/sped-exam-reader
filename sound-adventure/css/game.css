@@ -323,3 +323,16 @@ body.listening .clouds,body.listening .coin,body.listening .mon-idle,body.listen
 .stage .sstars{font-size:26px;color:#ffb800;-webkit-text-stroke:1px #a87400;letter-spacing:2px}
 .stage .sstars i{font-style:normal;color:#e6dccb;-webkit-text-stroke:0}
 .stage .sprog{font-size:14px;color:#7a5f3a}
+
+/* ---------- 年級分組、注音題 ---------- */
+.gradehead{grid-column:1/-1;font-size:22px;font-weight:900;color:#fff;background:#8a5a2b;border-radius:12px;padding:4px 14px;margin-top:6px}
+.stagehead{grid-column:1/-1;font-size:22px;font-weight:900;color:#5b3714;border-bottom:3px dashed #c9a66f;padding:6px 2px 2px;margin-top:6px}
+.stage.rand{background:linear-gradient(#f3ecff,#d9c8ff);border-color:#9a7ad8;box-shadow:0 5px 0 #6f52a8}
+.stage.rand .snum{background:#6f52a8}
+.stage.zy .schars{font-family:var(--ui);font-size:18px;letter-spacing:1px}
+.pick button.zyb{font-family:var(--ui);font-size:20px;min-width:96px}
+.wordcard.zycard .ch{font-family:var(--ui);font-size:clamp(70px,15vmin,150px);letter-spacing:4px;line-height:1.15}
+.wordcard.zycard.zysym .ch{font-size:clamp(120px,26vmin,240px)}
+.zyphrase{display:inline-flex;gap:18px;font-family:var(--ui);font-weight:900}
+.zyphrase .tchar{border-bottom-width:5px}
+.zyreveal{display:block;font-family:var(--kai);font-size:.95em;color:#5b3714;letter-spacing:6px;margin-top:2px}

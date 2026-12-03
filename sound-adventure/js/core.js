@@ -132,7 +132,7 @@ var Core = (function () {
     api.ping = function () { return { ok: true, mode: env.mode || 'cloud', time: now() }; };
     api.studentList = function () {
       return all('students').filter(function (s) { return s.active !== false; })
-        .map(function (s) { return { studentId: s.studentId, nickname: s.nickname, heroId: s.heroId || 'hero1', needCode: !!s.codeHash }; });
+        .map(function (s) { return { studentId: s.studentId, nickname: s.nickname, heroId: s.heroId || 'hero1', needCode: !!s.codeHash, grade: (s.settings && s.settings.grade) || '' }; });
     };
     api.studentLogin = function (p) {
       var st = find('students', 'studentId', p.studentId);

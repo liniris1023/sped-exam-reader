@@ -31,7 +31,11 @@
     API.call('studentList').then(function (list) {
       var box = $('#whoList'); box.innerHTML = '';
       if (!list.length) box.innerHTML = '<p>老師還沒有建立學生帳號</p>';
+      var order = ['一年級', '二年級', '三年級', '四年級', '五年級', '六年級', ''];
+      list.sort(function (a, b) { return order.indexOf(a.grade || '') - order.indexOf(b.grade || ''); });
+      var lastG = null, multi = list.some(function (s) { return s.grade; });
       list.forEach(function (s) {
+        if (multi && (s.grade || '') !== lastG) { lastG = s.grade || ''; box.appendChild(el('div', 'gradehead', esc(lastG || '其他'))); }
         var b = el('button', '', '<img src="img/' + esc(s.heroId) + '.png" alt="">' + esc(s.nickname));
         b.onclick = function () {
           Sound.play('tap'); chosen = s; code = '';
@@ -74,7 +78,20 @@
   $('#backWho').onclick = function () { $('#loginCode').classList.add('hidden'); $('#loginWho').classList.remove('hidden'); };
   function logout() { Sound.bgm(false); S.token = ''; localStorage.removeItem('sv-token'); Voice.leave(); show('login'); $('#loginCode').classList.add('hidden'); $('#loginWho').classList.remove('hidden'); loadWho(); }
 
-  function phraseMode(w) { return S.me && (S.me.settings.readMode || 'phrase') === 'phrase' && w.phrase && w.phrase.indexOf(w.char) >= 0 && w.phrase.length > 1; }
+  var ZY_BANKS = { '注音': 1, '二拼': 1, '三拼': 1 };
+  var GRADE_BANKS = { '一年級': ['注音', '二拼', '三拼'], '四年級': ['四上'], '五年級': ['五上', '基礎字'] };
+  function zyBank(w) { return w && ZY_BANKS[w.bank] ? w.bank : ''; }
+  function myBanks() {
+    var st = (S.me && S.me.settings) || {};
+    return (st.banks && st.banks.length) ? st.banks : (GRADE_BANKS[st.grade] || null);
+  }
+  function phraseZy(w) { var m = window.PHRASE_ZY || {}; return m[w.phrase] || ''; }
+  function markPhraseZy(w) {
+    var zs = phraseZy(w).split(' '), hit = w.phrase.indexOf(w.char);
+    return '<span class="zyphrase">' + zs.map(function (z, i) { return '<span class="' + (i === hit ? 'tchar' : '') + '">' + esc(z) + '</span>'; }).join('') + '</span>';
+  }
+  function phraseMode(w) {
+    if (zyBank(w)) return !!(w.phrase && phraseZy(w)); return S.me && (S.me.settings.readMode || 'phrase') === 'phrase' && w.phrase && w.phrase.indexOf(w.char) >= 0 && w.phrase.length > 1; }
   function markPhrase(w) {
     if (!w.phrase) return '';
     return w.phrase.split('').map(function (c) { return c === w.char ? '<b class="tchar">' + esc(c) + '</b>' : esc(c); }).join('');
@@ -185,14 +202,17 @@
       if (t.length === 1) v = N[t]; else if (t[0] === '十') v = 10 + (N[t[1]] || 0); else v = N[t[0]] * 10 + (N[t[2]] || 0);
       return v;
     }
-    function grp(k) { return /基礎字/.test(k) ? 2 : /^五上|^四上|^六上|^三上/.test(k) ? 0 : 1; }
-    return keys.sort(function (a, b) { return grp(a) - grp(b) || num(a) - num(b) || (a < b ? -1 : a > b ? 1 : 0); });
+    var ZYO = 'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ', ZG = ['聲母一', '聲母二', '聲母三', '介音韻母一', '韻母二'];
+    function grp(k) { return /^五上|^四上|^六上|^三上/.test(k) ? 0 : /^注音/.test(k) ? 1 : /^二拼/.test(k) ? 2 : /^三拼/.test(k) ? 3 : /基礎字/.test(k) ? 4 : 5; }
+    function zn(k) { var m = /・(.+)$/.exec(k); if (!m) return 99; var i = ZG.indexOf(m[1]); return i >= 0 ? i : ZYO.indexOf(m[1]); }
+    return keys.sort(function (a, b) { return grp(a) - grp(b) || num(a) - num(b) || zn(a) - zn(b) || (a < b ? -1 : a > b ? 1 : 0); });
   }
   // ---------- 自由練習選字（整課／個別勾選） ----------
   var WORLD_ICONS = ['🍁', '🌲', '🍬', '🍄', '❄️', '🌈', '🏛️', '🐉'];
   function openPicker(mode) {
     Promise.all([call('freeWords'), call('myWords').catch(function () { return []; })]).then(function (r) {
-      var words = r[0], mine = {}, lessons = {}, sel = {};
+      var words = r[0], mine = {}, lessons = {}, sel = {}, banks = myBanks();
+      if (banks) { var fw = words.filter(function (w) { return banks.indexOf(w.bank) >= 0 || banks.some(function (b) { return (w.lesson || '').indexOf(b) === 0; }); }); if (fw.length) words = fw; }
       r[1].forEach(function (x) { mine[x.char] = x; });
       words.forEach(function (w) { var k = w.lesson + (w.group && !/基礎字/.test(w.lesson) ? ' ' + w.group + ' 組' : ''); (lessons[k] = lessons[k] || []).push(w); });
       var keys = lessonKeySort(Object.keys(lessons));
@@ -207,19 +227,38 @@
         '<div style="text-align:center;margin-top:12px"><button class="btn green" id="pGo">▶ 出發（<span id="pN">0</span> 字）</button></div></div>';
       modal(html);
       var L = $('#pLesson');
+      var SEC = { '注音': '🔤 37 個注音符號', '二拼': '🧩 二拼音（每個聲母 10 個語詞，隨機出題）', '三拼': '🧩 三拼音（每個聲母 10 個語詞，隨機出題）' };
+      var lastSec = null, secN = 0;
+      function secOf(k) { var m = /^(注音|二拼|三拼)・/.exec(k); return m ? m[1] : /基礎字/.test(k) ? '基礎字' : (/^(.上)/.exec(k) || [, ''])[1]; }
       keys.forEach(function (k, i) {
-        var st = stars(lessons[k]), base = /基礎字/.test(k);
-        var b = el('button', 'stage' + (base ? ' base' : '') + (st.n === 3 ? ' clear' : ''),
-          '<span class="snum">' + (base ? '⭐' : (WORLD_ICONS[i % 8] + ' ' + (i + 1))) + '</span><span class="sname">' + esc(k.replace(/^五上/, '南一五上 ').replace('基礎字・', '基礎字 ')) + '</span>' +
-          '<span class="schars">' + esc(lessons[k].map(function (w) { return w.char; }).join('')) + '</span>' +
+        var sec = secOf(k);
+        if (sec !== lastSec) {
+          lastSec = sec; secN = 0;
+          var head = el('div', 'stagehead', esc(SEC[sec] || ({ '五上': '📘 南一五上 生字', '四上': '📗 四上 生字', '基礎字': '⭐ 基礎字' })[sec] || sec));
+          L.appendChild(head);
+          if (SEC[sec]) {
+            var pool = words.filter(function (w) { return w.bank === sec; });
+            var rb = el('button', 'stage rand', '<span class="snum">🎲</span><span class="sname">' + sec + ' 隨機挑戰</span><span class="schars">從全部 ' + pool.length + ' 題抽 10 題</span>');
+            rb.onclick = function () { closeModal(); startGame({ taskId: 'free', title: sec + ' 隨機挑戰', mode: mode, words: shuffle(pool.slice()).slice(0, 10), random: true }); };
+            L.appendChild(rb);
+          }
+        }
+        secN++;
+        var st = stars(lessons[k]), base = /基礎字/.test(k), zb = SEC[sec] ? sec : '';
+        var shown = zb === '注音' ? lessons[k].map(function (w) { return w.char; }).join(' ')
+          : zb ? lessons[k].slice(0, 4).map(function (w) { return w.zhuyin; }).join(' ') + ' …' : lessons[k].map(function (w) { return w.char; }).join('');
+        var b = el('button', 'stage' + (base ? ' base' : '') + (zb ? ' zy' : '') + (st.n === 3 ? ' clear' : ''),
+          '<span class="snum">' + (base ? '⭐' : (WORLD_ICONS[i % 8] + ' ' + secN)) + '</span><span class="sname">' + esc(k.replace(/^五上/, '南一五上 ').replace(/^四上/, '四上 ').replace('基礎字・', '基礎字 ').replace(/^(注音|二拼|三拼)・/, '$1 ')) + '</span>' +
+          '<span class="schars">' + esc(shown) + '</span>' +
           '<span class="sstars">' + '★★★'.slice(0, st.n) + '<i>' + '★★★'.slice(st.n) + '</i></span><span class="sprog">自己唸對 ' + st.got + '/' + st.tot + '</span>');
-        b.onclick = function () { closeModal(); startGame({ taskId: 'free', title: k, mode: mode, words: lessons[k] }); };
+        b.onclick = function () { closeModal(); startGame({ taskId: 'free', title: k, mode: mode, words: lessons[k], random: !!zb }); };
         L.appendChild(b);
       });
       var grid = $('#pGrid'), seen = {};
       words.forEach(function (w) {
-        if (seen[w.char]) return; seen[w.char] = 1;
-        var b = el('button', '', esc(w.char)); b.onclick = function () { b.classList.toggle('on'); if (b.classList.contains('on')) sel[w.wordId] = w; else delete sel[w.wordId]; $('#pN').textContent = Object.keys(sel).length; };
+        var zb = zyBank(w), key = zb ? w.wordId : w.char;
+        if (seen[key]) return; seen[key] = 1;
+        var b = el('button', zb && zb !== '注音' ? 'zyb' : '', esc(zb && zb !== '注音' ? w.zhuyin : w.char)); b.onclick = function () { b.classList.toggle('on'); if (b.classList.contains('on')) sel[w.wordId] = w; else delete sel[w.wordId]; $('#pN').textContent = Object.keys(sel).length; };
         b.dataset.id = w.wordId; grid.appendChild(b);
       });
       $('#pAll').onclick = function () { grid.querySelectorAll('button').forEach(function (b) { if (!b.classList.contains('on')) b.click(); }); };
@@ -294,8 +333,8 @@
   function startGame(opt) {
     var st = Object.assign({}, S.me.settings, opt.taskSettings || {});
     if (st.zhuyinHint === undefined) st.zhuyinHint = false; // 測驗生字：預設不給注音
-    var words = opt.words.map(function (w) { return { wordId: w.wordId, char: w.char, zhuyin: w.zhuyin, accepted: (w.accepted && w.accepted.length) ? w.accepted : [w.zhuyin], phrase: w.phrase || '' }; });
-    if (st.random || opt.mode === 'boss') words = shuffle(words);
+    var words = opt.words.map(function (w) { return { wordId: w.wordId, char: w.char, zhuyin: w.zhuyin, accepted: (w.accepted && w.accepted.length) ? w.accepted : [w.zhuyin], phrase: w.phrase || '', bank: w.bank || '' }; });
+    if (st.random || opt.mode === 'boss' || opt.random) words = shuffle(words);
     var g = G = {
       opt: opt, mode: opt.mode, st: st, words: words, idx: 0, sessionId: Core.uid('s_') + Math.random().toString(36).slice(2, 6),
       per: words.map(function () { return { n: 0, zy: false, au: false, done: false, skipped: false, wrongs: 0, coins: 0 }; }),
@@ -391,10 +430,12 @@
     if (found < 0) return endGame('complete');
     g.idx = found;
     var w = cur(), p = g.per[g.idx];
-    $('#gCh').textContent = w.char;
-    $('#gZy').textContent = p.zy ? w.zhuyin : '';
-    $('#gPh').innerHTML = phraseMode(w) ? '<span class="readtag">唸語詞</span>' + markPhrase(w) : '';
-    $('#gCard').className = 'wordcard appear';
+    var zb = zyBank(w);
+    $('#gCh').textContent = zb && zb !== '注音' ? w.zhuyin : w.char;
+    $('#gZy').textContent = p.zy && !zb ? w.zhuyin : '';
+    $('#gPh').innerHTML = zb === '注音' ? '<span class="readtag">唸出這個注音</span>'
+      : phraseMode(w) ? '<span class="readtag">唸語詞</span>' + (zb ? markPhraseZy(w) : markPhrase(w)) : '';
+    $('#gCard').className = 'wordcard appear' + (zb ? ' zycard' + (zb === '注音' ? ' zysym' : '') : '');
     $('#bNext').classList.add('hidden');
     $('#bZy').disabled = false; $('#bDemo').disabled = false;
     if (g.mode === 'boss') renderStrip(); else renderDots();
@@ -467,8 +508,8 @@
       g.combo++; g.maxCombo = Math.max(g.maxCombo, g.combo);
       if (g.mode !== 'boss') { $('#gCombo').textContent = '🔥 ' + g.combo + ' 連擊'; if (g.combo >= 2) comboPop(g.combo); }
       g.coins += coins + bonus;
-      $('#gCard').className = 'wordcard ok';
-      if (w.phrase) $('#gPh').innerHTML = markPhrase(w); // 唸對後只顯示語詞，不亮出注音
+      $('#gCard').className = 'wordcard ok' + (zyBank(w) ? ' zycard' + (zyBank(w) === '注音' ? ' zysym' : '') : '');
+      if (w.phrase) $('#gPh').innerHTML = zyBank(w) ? markPhraseZy(w) + '<span class="zyreveal">' + markPhrase(w) + '</span>' : markPhrase(w); // 唸對後顯示語詞（生字不亮出注音）
       setStatus(res === 'homophone' ? '✅ 唸讀正確（同音）' : '✅ 唸讀正確！', 'ok');
       setState('anim'); setMic('busy');
       Sound.ui(Math.random() < .5 ? 'great' : 'great2');
@@ -493,7 +534,7 @@
       g.combo = 0; g.streak = 0; $('#gCombo').textContent = '🔥 0 連擊';
       var unclear = res === 'uncertain' || res === 'no_speech' || res === 'noise';
       if (!unclear) p.wrongs++;
-      $('#gCard').className = 'wordcard bad';
+      $('#gCard').className = 'wordcard bad' + (zyBank(w) ? ' zycard' + (zyBank(w) === '注音' ? ' zysym' : '') : '');
       setStatus(unclear ? (res === 'no_speech' ? '🤔 沒有聽到聲音，請再唸一次' : '🤔 我沒有聽清楚，請再唸一次') : '💪 再試一次', 'bad');
       Sound.play('gentle'); Sound.ui(unclear ? 'unclear' : 'again');
       bubble($('#gPet'), unclear ? '大聲一點點～' : '加油！你可以的！');

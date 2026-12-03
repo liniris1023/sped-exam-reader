@@ -1,0 +1,7689 @@
+[
+{
+"char": "ㄅ",
+"zhuyin": "ㄅㄛ",
+"accepted": [
+"ㄅㄛ",
+"ㄅㄛˊ",
+"ㄅㄛˇ",
+"ㄅㄛˋ",
+"ㄅㄛ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母一",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄆ",
+"zhuyin": "ㄆㄛ",
+"accepted": [
+"ㄆㄛ",
+"ㄆㄛˊ",
+"ㄆㄛˇ",
+"ㄆㄛˋ",
+"ㄆㄛ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母一",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄇ",
+"zhuyin": "ㄇㄛ",
+"accepted": [
+"ㄇㄛ",
+"ㄇㄛˊ",
+"ㄇㄛˇ",
+"ㄇㄛˋ",
+"ㄇㄛ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母一",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄈ",
+"zhuyin": "ㄈㄛ",
+"accepted": [
+"ㄈㄛ",
+"ㄈㄛˊ",
+"ㄈㄛˇ",
+"ㄈㄛˋ",
+"ㄈㄛ˙",
+"ㄈㄨˊ"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母一",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄉ",
+"zhuyin": "ㄉㄜ",
+"accepted": [
+"ㄉㄜ",
+"ㄉㄜˊ",
+"ㄉㄜˇ",
+"ㄉㄜˋ",
+"ㄉㄜ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母一",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄊ",
+"zhuyin": "ㄊㄜ",
+"accepted": [
+"ㄊㄜ",
+"ㄊㄜˊ",
+"ㄊㄜˇ",
+"ㄊㄜˋ",
+"ㄊㄜ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母一",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄋ",
+"zhuyin": "ㄋㄜ",
+"accepted": [
+"ㄋㄜ",
+"ㄋㄜˊ",
+"ㄋㄜˇ",
+"ㄋㄜˋ",
+"ㄋㄜ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母一",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄌ",
+"zhuyin": "ㄌㄜ",
+"accepted": [
+"ㄌㄜ",
+"ㄌㄜˊ",
+"ㄌㄜˇ",
+"ㄌㄜˋ",
+"ㄌㄜ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母一",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄍ",
+"zhuyin": "ㄍㄜ",
+"accepted": [
+"ㄍㄜ",
+"ㄍㄜˊ",
+"ㄍㄜˇ",
+"ㄍㄜˋ",
+"ㄍㄜ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母二",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄎ",
+"zhuyin": "ㄎㄜ",
+"accepted": [
+"ㄎㄜ",
+"ㄎㄜˊ",
+"ㄎㄜˇ",
+"ㄎㄜˋ",
+"ㄎㄜ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母二",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄏ",
+"zhuyin": "ㄏㄜ",
+"accepted": [
+"ㄏㄜ",
+"ㄏㄜˊ",
+"ㄏㄜˇ",
+"ㄏㄜˋ",
+"ㄏㄜ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母二",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄐ",
+"zhuyin": "ㄐㄧ",
+"accepted": [
+"ㄐㄧ",
+"ㄐㄧˊ",
+"ㄐㄧˇ",
+"ㄐㄧˋ",
+"ㄐㄧ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母二",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄑ",
+"zhuyin": "ㄑㄧ",
+"accepted": [
+"ㄑㄧ",
+"ㄑㄧˊ",
+"ㄑㄧˇ",
+"ㄑㄧˋ",
+"ㄑㄧ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母二",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄒ",
+"zhuyin": "ㄒㄧ",
+"accepted": [
+"ㄒㄧ",
+"ㄒㄧˊ",
+"ㄒㄧˇ",
+"ㄒㄧˋ",
+"ㄒㄧ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母二",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄓ",
+"zhuyin": "ㄓ",
+"accepted": [
+"ㄓ",
+"ㄓˊ",
+"ㄓˇ",
+"ㄓˋ",
+"ㄓ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母三",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄔ",
+"zhuyin": "ㄔ",
+"accepted": [
+"ㄔ",
+"ㄔˊ",
+"ㄔˇ",
+"ㄔˋ",
+"ㄔ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母三",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄕ",
+"zhuyin": "ㄕ",
+"accepted": [
+"ㄕ",
+"ㄕˊ",
+"ㄕˇ",
+"ㄕˋ",
+"ㄕ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母三",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄖ",
+"zhuyin": "ㄖ",
+"accepted": [
+"ㄖ",
+"ㄖˊ",
+"ㄖˇ",
+"ㄖˋ",
+"ㄖ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母三",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄗ",
+"zhuyin": "ㄗ",
+"accepted": [
+"ㄗ",
+"ㄗˊ",
+"ㄗˇ",
+"ㄗˋ",
+"ㄗ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母三",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄘ",
+"zhuyin": "ㄘ",
+"accepted": [
+"ㄘ",
+"ㄘˊ",
+"ㄘˇ",
+"ㄘˋ",
+"ㄘ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母三",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄙ",
+"zhuyin": "ㄙ",
+"accepted": [
+"ㄙ",
+"ㄙˊ",
+"ㄙˇ",
+"ㄙˋ",
+"ㄙ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・聲母三",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄧ",
+"zhuyin": "ㄧ",
+"accepted": [
+"ㄧ",
+"ㄧˊ",
+"ㄧˇ",
+"ㄧˋ",
+"ㄧ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・介音韻母一",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄨ",
+"zhuyin": "ㄨ",
+"accepted": [
+"ㄨ",
+"ㄨˊ",
+"ㄨˇ",
+"ㄨˋ",
+"ㄨ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・介音韻母一",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄩ",
+"zhuyin": "ㄩ",
+"accepted": [
+"ㄩ",
+"ㄩˊ",
+"ㄩˇ",
+"ㄩˋ",
+"ㄩ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・介音韻母一",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄚ",
+"zhuyin": "ㄚ",
+"accepted": [
+"ㄚ",
+"ㄚˊ",
+"ㄚˇ",
+"ㄚˋ",
+"ㄚ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・介音韻母一",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄛ",
+"zhuyin": "ㄛ",
+"accepted": [
+"ㄛ",
+"ㄛˊ",
+"ㄛˇ",
+"ㄛˋ",
+"ㄛ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・介音韻母一",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄜ",
+"zhuyin": "ㄜ",
+"accepted": [
+"ㄜ",
+"ㄜˊ",
+"ㄜˇ",
+"ㄜˋ",
+"ㄜ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・介音韻母一",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄝ",
+"zhuyin": "ㄝ",
+"accepted": [
+"ㄝ",
+"ㄝˊ",
+"ㄝˇ",
+"ㄝˋ",
+"ㄝ˙",
+"ㄞˋ",
+"ㄟˋ"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・介音韻母一",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄞ",
+"zhuyin": "ㄞ",
+"accepted": [
+"ㄞ",
+"ㄞˊ",
+"ㄞˇ",
+"ㄞˋ",
+"ㄞ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・介音韻母一",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄟ",
+"zhuyin": "ㄟ",
+"accepted": [
+"ㄟ",
+"ㄟˊ",
+"ㄟˇ",
+"ㄟˋ",
+"ㄟ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・韻母二",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄠ",
+"zhuyin": "ㄠ",
+"accepted": [
+"ㄠ",
+"ㄠˊ",
+"ㄠˇ",
+"ㄠˋ",
+"ㄠ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・韻母二",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄡ",
+"zhuyin": "ㄡ",
+"accepted": [
+"ㄡ",
+"ㄡˊ",
+"ㄡˇ",
+"ㄡˋ",
+"ㄡ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・韻母二",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄢ",
+"zhuyin": "ㄢ",
+"accepted": [
+"ㄢ",
+"ㄢˊ",
+"ㄢˇ",
+"ㄢˋ",
+"ㄢ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・韻母二",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄣ",
+"zhuyin": "ㄣ",
+"accepted": [
+"ㄣ",
+"ㄣˊ",
+"ㄣˇ",
+"ㄣˋ",
+"ㄣ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・韻母二",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄤ",
+"zhuyin": "ㄤ",
+"accepted": [
+"ㄤ",
+"ㄤˊ",
+"ㄤˇ",
+"ㄤˋ",
+"ㄤ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・韻母二",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄥ",
+"zhuyin": "ㄥ",
+"accepted": [
+"ㄥ",
+"ㄥˊ",
+"ㄥˇ",
+"ㄥˋ",
+"ㄥ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・韻母二",
+"group": "",
+"confirmed": true
+},
+{
+"char": "ㄦ",
+"zhuyin": "ㄦ",
+"accepted": [
+"ㄦ",
+"ㄦˊ",
+"ㄦˇ",
+"ㄦˋ",
+"ㄦ˙"
+],
+"phrase": "",
+"bank": "注音",
+"lesson": "注音・韻母二",
+"group": "",
+"confirmed": true
+},
+{
+"char": "八",
+"zhuyin": "ㄅㄚ",
+"accepted": [
+"ㄅㄚ"
+],
+"phrase": "八月",
+"bank": "二拼",
+"lesson": "二拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "白",
+"zhuyin": "ㄅㄞˊ",
+"accepted": [
+"ㄅㄞˊ"
+],
+"phrase": "白色",
+"bank": "二拼",
+"lesson": "二拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "北",
+"zhuyin": "ㄅㄟˇ",
+"accepted": [
+"ㄅㄟˇ"
+],
+"phrase": "北方",
+"bank": "二拼",
+"lesson": "二拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "寶",
+"zhuyin": "ㄅㄠˇ",
+"accepted": [
+"ㄅㄠˇ"
+],
+"phrase": "寶貝",
+"bank": "二拼",
+"lesson": "二拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "搬",
+"zhuyin": "ㄅㄢ",
+"accepted": [
+"ㄅㄢ"
+],
+"phrase": "搬家",
+"bank": "二拼",
+"lesson": "二拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "幫",
+"zhuyin": "ㄅㄤ",
+"accepted": [
+"ㄅㄤ"
+],
+"phrase": "幫忙",
+"bank": "二拼",
+"lesson": "二拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "布",
+"zhuyin": "ㄅㄨˋ",
+"accepted": [
+"ㄅㄨˋ"
+],
+"phrase": "布丁",
+"bank": "二拼",
+"lesson": "二拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "半",
+"zhuyin": "ㄅㄢˋ",
+"accepted": [
+"ㄅㄢˋ"
+],
+"phrase": "半天",
+"bank": "二拼",
+"lesson": "二拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "波",
+"zhuyin": "ㄅㄛ",
+"accepted": [
+"ㄅㄛ"
+],
+"phrase": "波浪",
+"bank": "二拼",
+"lesson": "二拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "筆",
+"zhuyin": "ㄅㄧˇ",
+"accepted": [
+"ㄅㄧˇ"
+],
+"phrase": "筆記",
+"bank": "二拼",
+"lesson": "二拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "爬",
+"zhuyin": "ㄆㄚˊ",
+"accepted": [
+"ㄆㄚˊ"
+],
+"phrase": "爬山",
+"bank": "二拼",
+"lesson": "二拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "拍",
+"zhuyin": "ㄆㄞ",
+"accepted": [
+"ㄆㄞ"
+],
+"phrase": "拍手",
+"bank": "二拼",
+"lesson": "二拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "跑",
+"zhuyin": "ㄆㄠˇ",
+"accepted": [
+"ㄆㄠˇ"
+],
+"phrase": "跑步",
+"bank": "二拼",
+"lesson": "二拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "朋",
+"zhuyin": "ㄆㄥˊ",
+"accepted": [
+"ㄆㄥˊ"
+],
+"phrase": "朋友",
+"bank": "二拼",
+"lesson": "二拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "皮",
+"zhuyin": "ㄆㄧˊ",
+"accepted": [
+"ㄆㄧˊ"
+],
+"phrase": "皮球",
+"bank": "二拼",
+"lesson": "二拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "葡",
+"zhuyin": "ㄆㄨˊ",
+"accepted": [
+"ㄆㄨˊ"
+],
+"phrase": "葡萄",
+"bank": "二拼",
+"lesson": "二拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "噴",
+"zhuyin": "ㄆㄣ",
+"accepted": [
+"ㄆㄣ"
+],
+"phrase": "噴水",
+"bank": "二拼",
+"lesson": "二拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "破",
+"zhuyin": "ㄆㄛˋ",
+"accepted": [
+"ㄆㄛˋ"
+],
+"phrase": "破洞",
+"bank": "二拼",
+"lesson": "二拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "旁",
+"zhuyin": "ㄆㄤˊ",
+"accepted": [
+"ㄆㄤˊ"
+],
+"phrase": "旁邊",
+"bank": "二拼",
+"lesson": "二拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "配",
+"zhuyin": "ㄆㄟˋ",
+"accepted": [
+"ㄆㄟˋ"
+],
+"phrase": "配合",
+"bank": "二拼",
+"lesson": "二拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "馬",
+"zhuyin": "ㄇㄚˇ",
+"accepted": [
+"ㄇㄚˇ"
+],
+"phrase": "馬路",
+"bank": "二拼",
+"lesson": "二拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "買",
+"zhuyin": "ㄇㄞˇ",
+"accepted": [
+"ㄇㄞˇ"
+],
+"phrase": "買菜",
+"bank": "二拼",
+"lesson": "二拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "貓",
+"zhuyin": "ㄇㄠ",
+"accepted": [
+"ㄇㄠ"
+],
+"phrase": "貓咪",
+"bank": "二拼",
+"lesson": "二拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "門",
+"zhuyin": "ㄇㄣˊ",
+"accepted": [
+"ㄇㄣˊ"
+],
+"phrase": "門口",
+"bank": "二拼",
+"lesson": "二拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "夢",
+"zhuyin": "ㄇㄥˋ",
+"accepted": [
+"ㄇㄥˋ"
+],
+"phrase": "夢想",
+"bank": "二拼",
+"lesson": "二拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "米",
+"zhuyin": "ㄇㄧˇ",
+"accepted": [
+"ㄇㄧˇ"
+],
+"phrase": "米飯",
+"bank": "二拼",
+"lesson": "二拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "木",
+"zhuyin": "ㄇㄨˋ",
+"accepted": [
+"ㄇㄨˋ"
+],
+"phrase": "木頭",
+"bank": "二拼",
+"lesson": "二拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "美",
+"zhuyin": "ㄇㄟˇ",
+"accepted": [
+"ㄇㄟˇ"
+],
+"phrase": "美麗",
+"bank": "二拼",
+"lesson": "二拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "忙",
+"zhuyin": "ㄇㄤˊ",
+"accepted": [
+"ㄇㄤˊ"
+],
+"phrase": "忙碌",
+"bank": "二拼",
+"lesson": "二拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "毛",
+"zhuyin": "ㄇㄠˊ",
+"accepted": [
+"ㄇㄠˊ"
+],
+"phrase": "毛巾",
+"bank": "二拼",
+"lesson": "二拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "發",
+"zhuyin": "ㄈㄚ",
+"accepted": [
+"ㄈㄚ"
+],
+"phrase": "發芽",
+"bank": "二拼",
+"lesson": "二拼・ㄈ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "飛",
+"zhuyin": "ㄈㄟ",
+"accepted": [
+"ㄈㄟ"
+],
+"phrase": "飛機",
+"bank": "二拼",
+"lesson": "二拼・ㄈ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "飯",
+"zhuyin": "ㄈㄢˋ",
+"accepted": [
+"ㄈㄢˋ"
+],
+"phrase": "飯菜",
+"bank": "二拼",
+"lesson": "二拼・ㄈ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "分",
+"zhuyin": "ㄈㄣ",
+"accepted": [
+"ㄈㄣ"
+],
+"phrase": "分享",
+"bank": "二拼",
+"lesson": "二拼・ㄈ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "風",
+"zhuyin": "ㄈㄥ",
+"accepted": [
+"ㄈㄥ"
+],
+"phrase": "風車",
+"bank": "二拼",
+"lesson": "二拼・ㄈ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "房",
+"zhuyin": "ㄈㄤˊ",
+"accepted": [
+"ㄈㄤˊ"
+],
+"phrase": "房間",
+"bank": "二拼",
+"lesson": "二拼・ㄈ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "父",
+"zhuyin": "ㄈㄨˋ",
+"accepted": [
+"ㄈㄨˋ"
+],
+"phrase": "父親",
+"bank": "二拼",
+"lesson": "二拼・ㄈ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "放",
+"zhuyin": "ㄈㄤˋ",
+"accepted": [
+"ㄈㄤˋ"
+],
+"phrase": "放學",
+"bank": "二拼",
+"lesson": "二拼・ㄈ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "粉",
+"zhuyin": "ㄈㄣˇ",
+"accepted": [
+"ㄈㄣˇ"
+],
+"phrase": "粉紅",
+"bank": "二拼",
+"lesson": "二拼・ㄈ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "肥",
+"zhuyin": "ㄈㄟˊ",
+"accepted": [
+"ㄈㄟˊ"
+],
+"phrase": "肥皂",
+"bank": "二拼",
+"lesson": "二拼・ㄈ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "大",
+"zhuyin": "ㄉㄚˋ",
+"accepted": [
+"ㄉㄚˋ"
+],
+"phrase": "大人",
+"bank": "二拼",
+"lesson": "二拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "打",
+"zhuyin": "ㄉㄚˇ",
+"accepted": [
+"ㄉㄚˇ"
+],
+"phrase": "打球",
+"bank": "二拼",
+"lesson": "二拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "帶",
+"zhuyin": "ㄉㄞˋ",
+"accepted": [
+"ㄉㄞˋ"
+],
+"phrase": "帶路",
+"bank": "二拼",
+"lesson": "二拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "刀",
+"zhuyin": "ㄉㄠ",
+"accepted": [
+"ㄉㄠ"
+],
+"phrase": "刀叉",
+"bank": "二拼",
+"lesson": "二拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "豆",
+"zhuyin": "ㄉㄡˋ",
+"accepted": [
+"ㄉㄡˋ"
+],
+"phrase": "豆漿",
+"bank": "二拼",
+"lesson": "二拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "單",
+"zhuyin": "ㄉㄢ",
+"accepted": [
+"ㄉㄢ"
+],
+"phrase": "單車",
+"bank": "二拼",
+"lesson": "二拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "燈",
+"zhuyin": "ㄉㄥ",
+"accepted": [
+"ㄉㄥ"
+],
+"phrase": "燈光",
+"bank": "二拼",
+"lesson": "二拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "地",
+"zhuyin": "ㄉㄧˋ",
+"accepted": [
+"ㄉㄧˋ"
+],
+"phrase": "地圖",
+"bank": "二拼",
+"lesson": "二拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "讀",
+"zhuyin": "ㄉㄨˊ",
+"accepted": [
+"ㄉㄨˊ"
+],
+"phrase": "讀書",
+"bank": "二拼",
+"lesson": "二拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "當",
+"zhuyin": "ㄉㄤ",
+"accepted": [
+"ㄉㄤ"
+],
+"phrase": "當心",
+"bank": "二拼",
+"lesson": "二拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "太",
+"zhuyin": "ㄊㄞˋ",
+"accepted": [
+"ㄊㄞˋ"
+],
+"phrase": "太陽",
+"bank": "二拼",
+"lesson": "二拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "逃",
+"zhuyin": "ㄊㄠˊ",
+"accepted": [
+"ㄊㄠˊ"
+],
+"phrase": "逃跑",
+"bank": "二拼",
+"lesson": "二拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "頭",
+"zhuyin": "ㄊㄡˊ",
+"accepted": [
+"ㄊㄡˊ"
+],
+"phrase": "頭髮",
+"bank": "二拼",
+"lesson": "二拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "湯",
+"zhuyin": "ㄊㄤ",
+"accepted": [
+"ㄊㄤ"
+],
+"phrase": "湯圓",
+"bank": "二拼",
+"lesson": "二拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "糖",
+"zhuyin": "ㄊㄤˊ",
+"accepted": [
+"ㄊㄤˊ"
+],
+"phrase": "糖果",
+"bank": "二拼",
+"lesson": "二拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "踢",
+"zhuyin": "ㄊㄧ",
+"accepted": [
+"ㄊㄧ"
+],
+"phrase": "踢球",
+"bank": "二拼",
+"lesson": "二拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "土",
+"zhuyin": "ㄊㄨˇ",
+"accepted": [
+"ㄊㄨˇ"
+],
+"phrase": "土地",
+"bank": "二拼",
+"lesson": "二拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "圖",
+"zhuyin": "ㄊㄨˊ",
+"accepted": [
+"ㄊㄨˊ"
+],
+"phrase": "圖書",
+"bank": "二拼",
+"lesson": "二拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "談",
+"zhuyin": "ㄊㄢˊ",
+"accepted": [
+"ㄊㄢˊ"
+],
+"phrase": "談天",
+"bank": "二拼",
+"lesson": "二拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "疼",
+"zhuyin": "ㄊㄥˊ",
+"accepted": [
+"ㄊㄥˊ"
+],
+"phrase": "疼痛",
+"bank": "二拼",
+"lesson": "二拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "拿",
+"zhuyin": "ㄋㄚˊ",
+"accepted": [
+"ㄋㄚˊ"
+],
+"phrase": "拿走",
+"bank": "二拼",
+"lesson": "二拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "奶",
+"zhuyin": "ㄋㄞˇ",
+"accepted": [
+"ㄋㄞˇ"
+],
+"phrase": "奶茶",
+"bank": "二拼",
+"lesson": "二拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "腦",
+"zhuyin": "ㄋㄠˇ",
+"accepted": [
+"ㄋㄠˇ"
+],
+"phrase": "腦袋",
+"bank": "二拼",
+"lesson": "二拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "男",
+"zhuyin": "ㄋㄢˊ",
+"accepted": [
+"ㄋㄢˊ"
+],
+"phrase": "男生",
+"bank": "二拼",
+"lesson": "二拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "能",
+"zhuyin": "ㄋㄥˊ",
+"accepted": [
+"ㄋㄥˊ"
+],
+"phrase": "能力",
+"bank": "二拼",
+"lesson": "二拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "你",
+"zhuyin": "ㄋㄧˇ",
+"accepted": [
+"ㄋㄧˇ"
+],
+"phrase": "你好",
+"bank": "二拼",
+"lesson": "二拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "努",
+"zhuyin": "ㄋㄨˇ",
+"accepted": [
+"ㄋㄨˇ"
+],
+"phrase": "努力",
+"bank": "二拼",
+"lesson": "二拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "女",
+"zhuyin": "ㄋㄩˇ",
+"accepted": [
+"ㄋㄩˇ"
+],
+"phrase": "女生",
+"bank": "二拼",
+"lesson": "二拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "內",
+"zhuyin": "ㄋㄟˋ",
+"accepted": [
+"ㄋㄟˋ"
+],
+"phrase": "內心",
+"bank": "二拼",
+"lesson": "二拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "南",
+"zhuyin": "ㄋㄢˊ",
+"accepted": [
+"ㄋㄢˊ"
+],
+"phrase": "南方",
+"bank": "二拼",
+"lesson": "二拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "拉",
+"zhuyin": "ㄌㄚ",
+"accepted": [
+"ㄌㄚ"
+],
+"phrase": "拉手",
+"bank": "二拼",
+"lesson": "二拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "來",
+"zhuyin": "ㄌㄞˊ",
+"accepted": [
+"ㄌㄞˊ"
+],
+"phrase": "來回",
+"bank": "二拼",
+"lesson": "二拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "老",
+"zhuyin": "ㄌㄠˇ",
+"accepted": [
+"ㄌㄠˇ"
+],
+"phrase": "老師",
+"bank": "二拼",
+"lesson": "二拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "樓",
+"zhuyin": "ㄌㄡˊ",
+"accepted": [
+"ㄌㄡˊ"
+],
+"phrase": "樓梯",
+"bank": "二拼",
+"lesson": "二拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "藍",
+"zhuyin": "ㄌㄢˊ",
+"accepted": [
+"ㄌㄢˊ"
+],
+"phrase": "藍色",
+"bank": "二拼",
+"lesson": "二拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "冷",
+"zhuyin": "ㄌㄥˇ",
+"accepted": [
+"ㄌㄥˇ"
+],
+"phrase": "冷水",
+"bank": "二拼",
+"lesson": "二拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "力",
+"zhuyin": "ㄌㄧˋ",
+"accepted": [
+"ㄌㄧˋ"
+],
+"phrase": "力氣",
+"bank": "二拼",
+"lesson": "二拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "路",
+"zhuyin": "ㄌㄨˋ",
+"accepted": [
+"ㄌㄨˋ"
+],
+"phrase": "路口",
+"bank": "二拼",
+"lesson": "二拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "綠",
+"zhuyin": "ㄌㄩˋ",
+"accepted": [
+"ㄌㄩˋ"
+],
+"phrase": "綠色",
+"bank": "二拼",
+"lesson": "二拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "浪",
+"zhuyin": "ㄌㄤˋ",
+"accepted": [
+"ㄌㄤˋ"
+],
+"phrase": "浪花",
+"bank": "二拼",
+"lesson": "二拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "歌",
+"zhuyin": "ㄍㄜ",
+"accepted": [
+"ㄍㄜ"
+],
+"phrase": "歌聲",
+"bank": "二拼",
+"lesson": "二拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "改",
+"zhuyin": "ㄍㄞˇ",
+"accepted": [
+"ㄍㄞˇ"
+],
+"phrase": "改變",
+"bank": "二拼",
+"lesson": "二拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "高",
+"zhuyin": "ㄍㄠ",
+"accepted": [
+"ㄍㄠ"
+],
+"phrase": "高山",
+"bank": "二拼",
+"lesson": "二拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "狗",
+"zhuyin": "ㄍㄡˇ",
+"accepted": [
+"ㄍㄡˇ"
+],
+"phrase": "狗屋",
+"bank": "二拼",
+"lesson": "二拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "跟",
+"zhuyin": "ㄍㄣ",
+"accepted": [
+"ㄍㄣ"
+],
+"phrase": "跟隨",
+"bank": "二拼",
+"lesson": "二拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "剛",
+"zhuyin": "ㄍㄤ",
+"accepted": [
+"ㄍㄤ"
+],
+"phrase": "剛好",
+"bank": "二拼",
+"lesson": "二拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "古",
+"zhuyin": "ㄍㄨˇ",
+"accepted": [
+"ㄍㄨˇ"
+],
+"phrase": "古代",
+"bank": "二拼",
+"lesson": "二拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "給",
+"zhuyin": "ㄍㄟˇ",
+"accepted": [
+"ㄍㄟˇ"
+],
+"phrase": "給你",
+"bank": "二拼",
+"lesson": "二拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "更",
+"zhuyin": "ㄍㄥˋ",
+"accepted": [
+"ㄍㄥˋ"
+],
+"phrase": "更好",
+"bank": "二拼",
+"lesson": "二拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "骨",
+"zhuyin": "ㄍㄨˇ",
+"accepted": [
+"ㄍㄨˇ"
+],
+"phrase": "骨頭",
+"bank": "二拼",
+"lesson": "二拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "卡",
+"zhuyin": "ㄎㄚˇ",
+"accepted": [
+"ㄎㄚˇ"
+],
+"phrase": "卡片",
+"bank": "二拼",
+"lesson": "二拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "開",
+"zhuyin": "ㄎㄞ",
+"accepted": [
+"ㄎㄞ"
+],
+"phrase": "開門",
+"bank": "二拼",
+"lesson": "二拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "考",
+"zhuyin": "ㄎㄠˇ",
+"accepted": [
+"ㄎㄠˇ"
+],
+"phrase": "考試",
+"bank": "二拼",
+"lesson": "二拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "口",
+"zhuyin": "ㄎㄡˇ",
+"accepted": [
+"ㄎㄡˇ"
+],
+"phrase": "口水",
+"bank": "二拼",
+"lesson": "二拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "看",
+"zhuyin": "ㄎㄢˋ",
+"accepted": [
+"ㄎㄢˋ"
+],
+"phrase": "看書",
+"bank": "二拼",
+"lesson": "二拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "肯",
+"zhuyin": "ㄎㄣˇ",
+"accepted": [
+"ㄎㄣˇ"
+],
+"phrase": "肯定",
+"bank": "二拼",
+"lesson": "二拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "可",
+"zhuyin": "ㄎㄜˇ",
+"accepted": [
+"ㄎㄜˇ"
+],
+"phrase": "可以",
+"bank": "二拼",
+"lesson": "二拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "哭",
+"zhuyin": "ㄎㄨ",
+"accepted": [
+"ㄎㄨ"
+],
+"phrase": "哭泣",
+"bank": "二拼",
+"lesson": "二拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "苦",
+"zhuyin": "ㄎㄨˇ",
+"accepted": [
+"ㄎㄨˇ"
+],
+"phrase": "苦瓜",
+"bank": "二拼",
+"lesson": "二拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "客",
+"zhuyin": "ㄎㄜˋ",
+"accepted": [
+"ㄎㄜˋ"
+],
+"phrase": "客人",
+"bank": "二拼",
+"lesson": "二拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "喝",
+"zhuyin": "ㄏㄜ",
+"accepted": [
+"ㄏㄜ"
+],
+"phrase": "喝水",
+"bank": "二拼",
+"lesson": "二拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "孩",
+"zhuyin": "ㄏㄞˊ",
+"accepted": [
+"ㄏㄞˊ"
+],
+"phrase": "孩童",
+"bank": "二拼",
+"lesson": "二拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "好",
+"zhuyin": "ㄏㄠˇ",
+"accepted": [
+"ㄏㄠˇ"
+],
+"phrase": "好人",
+"bank": "二拼",
+"lesson": "二拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "寒",
+"zhuyin": "ㄏㄢˊ",
+"accepted": [
+"ㄏㄢˊ"
+],
+"phrase": "寒冷",
+"bank": "二拼",
+"lesson": "二拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "很",
+"zhuyin": "ㄏㄣˇ",
+"accepted": [
+"ㄏㄣˇ"
+],
+"phrase": "很好",
+"bank": "二拼",
+"lesson": "二拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "黑",
+"zhuyin": "ㄏㄟ",
+"accepted": [
+"ㄏㄟ"
+],
+"phrase": "黑色",
+"bank": "二拼",
+"lesson": "二拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "河",
+"zhuyin": "ㄏㄜˊ",
+"accepted": [
+"ㄏㄜˊ"
+],
+"phrase": "河水",
+"bank": "二拼",
+"lesson": "二拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "湖",
+"zhuyin": "ㄏㄨˊ",
+"accepted": [
+"ㄏㄨˊ"
+],
+"phrase": "湖水",
+"bank": "二拼",
+"lesson": "二拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "海",
+"zhuyin": "ㄏㄞˇ",
+"accepted": [
+"ㄏㄞˇ"
+],
+"phrase": "海邊",
+"bank": "二拼",
+"lesson": "二拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "後",
+"zhuyin": "ㄏㄡˋ",
+"accepted": [
+"ㄏㄡˋ"
+],
+"phrase": "後面",
+"bank": "二拼",
+"lesson": "二拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "雞",
+"zhuyin": "ㄐㄧ",
+"accepted": [
+"ㄐㄧ"
+],
+"phrase": "雞蛋",
+"bank": "二拼",
+"lesson": "二拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "幾",
+"zhuyin": "ㄐㄧˇ",
+"accepted": [
+"ㄐㄧˇ"
+],
+"phrase": "幾個",
+"bank": "二拼",
+"lesson": "二拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "記",
+"zhuyin": "ㄐㄧˋ",
+"accepted": [
+"ㄐㄧˋ"
+],
+"phrase": "記得",
+"bank": "二拼",
+"lesson": "二拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "急",
+"zhuyin": "ㄐㄧˊ",
+"accepted": [
+"ㄐㄧˊ"
+],
+"phrase": "急忙",
+"bank": "二拼",
+"lesson": "二拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "句",
+"zhuyin": "ㄐㄩˋ",
+"accepted": [
+"ㄐㄩˋ"
+],
+"phrase": "句號",
+"bank": "二拼",
+"lesson": "二拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "舉",
+"zhuyin": "ㄐㄩˇ",
+"accepted": [
+"ㄐㄩˇ"
+],
+"phrase": "舉手",
+"bank": "二拼",
+"lesson": "二拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "居",
+"zhuyin": "ㄐㄩ",
+"accepted": [
+"ㄐㄩ"
+],
+"phrase": "居住",
+"bank": "二拼",
+"lesson": "二拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "橘",
+"zhuyin": "ㄐㄩˊ",
+"accepted": [
+"ㄐㄩˊ"
+],
+"phrase": "橘色",
+"bank": "二拼",
+"lesson": "二拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "積",
+"zhuyin": "ㄐㄧ",
+"accepted": [
+"ㄐㄧ"
+],
+"phrase": "積木",
+"bank": "二拼",
+"lesson": "二拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "季",
+"zhuyin": "ㄐㄧˋ",
+"accepted": [
+"ㄐㄧˋ"
+],
+"phrase": "季節",
+"bank": "二拼",
+"lesson": "二拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "七",
+"zhuyin": "ㄑㄧ",
+"accepted": [
+"ㄑㄧ"
+],
+"phrase": "七天",
+"bank": "二拼",
+"lesson": "二拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "騎",
+"zhuyin": "ㄑㄧˊ",
+"accepted": [
+"ㄑㄧˊ"
+],
+"phrase": "騎車",
+"bank": "二拼",
+"lesson": "二拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "起",
+"zhuyin": "ㄑㄧˇ",
+"accepted": [
+"ㄑㄧˇ"
+],
+"phrase": "起床",
+"bank": "二拼",
+"lesson": "二拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "汽",
+"zhuyin": "ㄑㄧˋ",
+"accepted": [
+"ㄑㄧˋ"
+],
+"phrase": "汽車",
+"bank": "二拼",
+"lesson": "二拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "去",
+"zhuyin": "ㄑㄩˋ",
+"accepted": [
+"ㄑㄩˋ"
+],
+"phrase": "去年",
+"bank": "二拼",
+"lesson": "二拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "取",
+"zhuyin": "ㄑㄩˇ",
+"accepted": [
+"ㄑㄩˇ"
+],
+"phrase": "取消",
+"bank": "二拼",
+"lesson": "二拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "區",
+"zhuyin": "ㄑㄩ",
+"accepted": [
+"ㄑㄩ"
+],
+"phrase": "區域",
+"bank": "二拼",
+"lesson": "二拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "棋",
+"zhuyin": "ㄑㄧˊ",
+"accepted": [
+"ㄑㄧˊ"
+],
+"phrase": "棋盤",
+"bank": "二拼",
+"lesson": "二拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "氣",
+"zhuyin": "ㄑㄧˋ",
+"accepted": [
+"ㄑㄧˋ"
+],
+"phrase": "氣球",
+"bank": "二拼",
+"lesson": "二拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "曲",
+"zhuyin": "ㄑㄩ",
+"accepted": [
+"ㄑㄩ"
+],
+"phrase": "曲線",
+"bank": "二拼",
+"lesson": "二拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "西",
+"zhuyin": "ㄒㄧ",
+"accepted": [
+"ㄒㄧ"
+],
+"phrase": "西瓜",
+"bank": "二拼",
+"lesson": "二拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "洗",
+"zhuyin": "ㄒㄧˇ",
+"accepted": [
+"ㄒㄧˇ"
+],
+"phrase": "洗手",
+"bank": "二拼",
+"lesson": "二拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "喜",
+"zhuyin": "ㄒㄧˇ",
+"accepted": [
+"ㄒㄧˇ"
+],
+"phrase": "喜歡",
+"bank": "二拼",
+"lesson": "二拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "戲",
+"zhuyin": "ㄒㄧˋ",
+"accepted": [
+"ㄒㄧˋ"
+],
+"phrase": "戲劇",
+"bank": "二拼",
+"lesson": "二拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "需",
+"zhuyin": "ㄒㄩ",
+"accepted": [
+"ㄒㄩ"
+],
+"phrase": "需要",
+"bank": "二拼",
+"lesson": "二拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "許",
+"zhuyin": "ㄒㄩˇ",
+"accepted": [
+"ㄒㄩˇ"
+],
+"phrase": "許多",
+"bank": "二拼",
+"lesson": "二拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "習",
+"zhuyin": "ㄒㄧˊ",
+"accepted": [
+"ㄒㄧˊ"
+],
+"phrase": "習慣",
+"bank": "二拼",
+"lesson": "二拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "細",
+"zhuyin": "ㄒㄧˋ",
+"accepted": [
+"ㄒㄧˋ"
+],
+"phrase": "細心",
+"bank": "二拼",
+"lesson": "二拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "吸",
+"zhuyin": "ㄒㄧ",
+"accepted": [
+"ㄒㄧ"
+],
+"phrase": "吸管",
+"bank": "二拼",
+"lesson": "二拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "虛",
+"zhuyin": "ㄒㄩ",
+"accepted": [
+"ㄒㄩ"
+],
+"phrase": "虛心",
+"bank": "二拼",
+"lesson": "二拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "炸",
+"zhuyin": "ㄓㄚˋ",
+"accepted": [
+"ㄓㄚˋ"
+],
+"phrase": "炸雞",
+"bank": "二拼",
+"lesson": "二拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "摘",
+"zhuyin": "ㄓㄞ",
+"accepted": [
+"ㄓㄞ"
+],
+"phrase": "摘花",
+"bank": "二拼",
+"lesson": "二拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "找",
+"zhuyin": "ㄓㄠˇ",
+"accepted": [
+"ㄓㄠˇ"
+],
+"phrase": "找到",
+"bank": "二拼",
+"lesson": "二拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "週",
+"zhuyin": "ㄓㄡ",
+"accepted": [
+"ㄓㄡ"
+],
+"phrase": "週末",
+"bank": "二拼",
+"lesson": "二拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "站",
+"zhuyin": "ㄓㄢˋ",
+"accepted": [
+"ㄓㄢˋ"
+],
+"phrase": "站立",
+"bank": "二拼",
+"lesson": "二拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "真",
+"zhuyin": "ㄓㄣ",
+"accepted": [
+"ㄓㄣ"
+],
+"phrase": "真心",
+"bank": "二拼",
+"lesson": "二拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "張",
+"zhuyin": "ㄓㄤ",
+"accepted": [
+"ㄓㄤ"
+],
+"phrase": "張開",
+"bank": "二拼",
+"lesson": "二拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "正",
+"zhuyin": "ㄓㄥˋ",
+"accepted": [
+"ㄓㄥˋ"
+],
+"phrase": "正確",
+"bank": "二拼",
+"lesson": "二拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "豬",
+"zhuyin": "ㄓㄨ",
+"accepted": [
+"ㄓㄨ"
+],
+"phrase": "豬肉",
+"bank": "二拼",
+"lesson": "二拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "煮",
+"zhuyin": "ㄓㄨˇ",
+"accepted": [
+"ㄓㄨˇ"
+],
+"phrase": "煮飯",
+"bank": "二拼",
+"lesson": "二拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "茶",
+"zhuyin": "ㄔㄚˊ",
+"accepted": [
+"ㄔㄚˊ"
+],
+"phrase": "茶杯",
+"bank": "二拼",
+"lesson": "二拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "拆",
+"zhuyin": "ㄔㄞ",
+"accepted": [
+"ㄔㄞ"
+],
+"phrase": "拆開",
+"bank": "二拼",
+"lesson": "二拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "炒",
+"zhuyin": "ㄔㄠˇ",
+"accepted": [
+"ㄔㄠˇ"
+],
+"phrase": "炒飯",
+"bank": "二拼",
+"lesson": "二拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "抽",
+"zhuyin": "ㄔㄡ",
+"accepted": [
+"ㄔㄡ"
+],
+"phrase": "抽屜",
+"bank": "二拼",
+"lesson": "二拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "唱",
+"zhuyin": "ㄔㄤˋ",
+"accepted": [
+"ㄔㄤˋ"
+],
+"phrase": "唱歌",
+"bank": "二拼",
+"lesson": "二拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "城",
+"zhuyin": "ㄔㄥˊ",
+"accepted": [
+"ㄔㄥˊ"
+],
+"phrase": "城市",
+"bank": "二拼",
+"lesson": "二拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "出",
+"zhuyin": "ㄔㄨ",
+"accepted": [
+"ㄔㄨ"
+],
+"phrase": "出門",
+"bank": "二拼",
+"lesson": "二拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "車",
+"zhuyin": "ㄔㄜ",
+"accepted": [
+"ㄔㄜ"
+],
+"phrase": "車站",
+"bank": "二拼",
+"lesson": "二拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "沉",
+"zhuyin": "ㄔㄣˊ",
+"accepted": [
+"ㄔㄣˊ"
+],
+"phrase": "沉重",
+"bank": "二拼",
+"lesson": "二拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "臭",
+"zhuyin": "ㄔㄡˋ",
+"accepted": [
+"ㄔㄡˋ"
+],
+"phrase": "臭味",
+"bank": "二拼",
+"lesson": "二拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "沙",
+"zhuyin": "ㄕㄚ",
+"accepted": [
+"ㄕㄚ"
+],
+"phrase": "沙灘",
+"bank": "二拼",
+"lesson": "二拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "曬",
+"zhuyin": "ㄕㄞˋ",
+"accepted": [
+"ㄕㄞˋ"
+],
+"phrase": "曬衣",
+"bank": "二拼",
+"lesson": "二拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "少",
+"zhuyin": "ㄕㄠˇ",
+"accepted": [
+"ㄕㄠˇ"
+],
+"phrase": "少年",
+"bank": "二拼",
+"lesson": "二拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "手",
+"zhuyin": "ㄕㄡˇ",
+"accepted": [
+"ㄕㄡˇ"
+],
+"phrase": "手指",
+"bank": "二拼",
+"lesson": "二拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "山",
+"zhuyin": "ㄕㄢ",
+"accepted": [
+"ㄕㄢ"
+],
+"phrase": "山上",
+"bank": "二拼",
+"lesson": "二拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "身",
+"zhuyin": "ㄕㄣ",
+"accepted": [
+"ㄕㄣ"
+],
+"phrase": "身體",
+"bank": "二拼",
+"lesson": "二拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "上",
+"zhuyin": "ㄕㄤˋ",
+"accepted": [
+"ㄕㄤˋ"
+],
+"phrase": "上學",
+"bank": "二拼",
+"lesson": "二拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "生",
+"zhuyin": "ㄕㄥ",
+"accepted": [
+"ㄕㄥ"
+],
+"phrase": "生日",
+"bank": "二拼",
+"lesson": "二拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "書",
+"zhuyin": "ㄕㄨ",
+"accepted": [
+"ㄕㄨ"
+],
+"phrase": "書本",
+"bank": "二拼",
+"lesson": "二拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "蛇",
+"zhuyin": "ㄕㄜˊ",
+"accepted": [
+"ㄕㄜˊ"
+],
+"phrase": "蛇類",
+"bank": "二拼",
+"lesson": "二拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "熱",
+"zhuyin": "ㄖㄜˋ",
+"accepted": [
+"ㄖㄜˋ"
+],
+"phrase": "熱水",
+"bank": "二拼",
+"lesson": "二拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "繞",
+"zhuyin": "ㄖㄠˋ",
+"accepted": [
+"ㄖㄠˋ"
+],
+"phrase": "繞路",
+"bank": "二拼",
+"lesson": "二拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "肉",
+"zhuyin": "ㄖㄡˋ",
+"accepted": [
+"ㄖㄡˋ"
+],
+"phrase": "肉片",
+"bank": "二拼",
+"lesson": "二拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "染",
+"zhuyin": "ㄖㄢˇ",
+"accepted": [
+"ㄖㄢˇ"
+],
+"phrase": "染色",
+"bank": "二拼",
+"lesson": "二拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "人",
+"zhuyin": "ㄖㄣˊ",
+"accepted": [
+"ㄖㄣˊ"
+],
+"phrase": "人類",
+"bank": "二拼",
+"lesson": "二拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "讓",
+"zhuyin": "ㄖㄤˋ",
+"accepted": [
+"ㄖㄤˋ"
+],
+"phrase": "讓開",
+"bank": "二拼",
+"lesson": "二拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "扔",
+"zhuyin": "ㄖㄥ",
+"accepted": [
+"ㄖㄥ"
+],
+"phrase": "扔掉",
+"bank": "二拼",
+"lesson": "二拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "如",
+"zhuyin": "ㄖㄨˊ",
+"accepted": [
+"ㄖㄨˊ"
+],
+"phrase": "如果",
+"bank": "二拼",
+"lesson": "二拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "入",
+"zhuyin": "ㄖㄨˋ",
+"accepted": [
+"ㄖㄨˋ"
+],
+"phrase": "入口",
+"bank": "二拼",
+"lesson": "二拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "忍",
+"zhuyin": "ㄖㄣˇ",
+"accepted": [
+"ㄖㄣˇ"
+],
+"phrase": "忍耐",
+"bank": "二拼",
+"lesson": "二拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "雜",
+"zhuyin": "ㄗㄚˊ",
+"accepted": [
+"ㄗㄚˊ"
+],
+"phrase": "雜誌",
+"bank": "二拼",
+"lesson": "二拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "再",
+"zhuyin": "ㄗㄞˋ",
+"accepted": [
+"ㄗㄞˋ"
+],
+"phrase": "再見",
+"bank": "二拼",
+"lesson": "二拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "早",
+"zhuyin": "ㄗㄠˇ",
+"accepted": [
+"ㄗㄠˇ"
+],
+"phrase": "早上",
+"bank": "二拼",
+"lesson": "二拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "走",
+"zhuyin": "ㄗㄡˇ",
+"accepted": [
+"ㄗㄡˇ"
+],
+"phrase": "走路",
+"bank": "二拼",
+"lesson": "二拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "讚",
+"zhuyin": "ㄗㄢˋ",
+"accepted": [
+"ㄗㄢˋ"
+],
+"phrase": "讚美",
+"bank": "二拼",
+"lesson": "二拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "怎",
+"zhuyin": "ㄗㄣˇ",
+"accepted": [
+"ㄗㄣˇ"
+],
+"phrase": "怎樣",
+"bank": "二拼",
+"lesson": "二拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "髒",
+"zhuyin": "ㄗㄤ",
+"accepted": [
+"ㄗㄤ"
+],
+"phrase": "髒亂",
+"bank": "二拼",
+"lesson": "二拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "增",
+"zhuyin": "ㄗㄥ",
+"accepted": [
+"ㄗㄥ"
+],
+"phrase": "增加",
+"bank": "二拼",
+"lesson": "二拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "足",
+"zhuyin": "ㄗㄨˊ",
+"accepted": [
+"ㄗㄨˊ"
+],
+"phrase": "足球",
+"bank": "二拼",
+"lesson": "二拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "祖",
+"zhuyin": "ㄗㄨˇ",
+"accepted": [
+"ㄗㄨˇ"
+],
+"phrase": "祖母",
+"bank": "二拼",
+"lesson": "二拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "擦",
+"zhuyin": "ㄘㄚ",
+"accepted": [
+"ㄘㄚ"
+],
+"phrase": "擦乾",
+"bank": "二拼",
+"lesson": "二拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "猜",
+"zhuyin": "ㄘㄞ",
+"accepted": [
+"ㄘㄞ"
+],
+"phrase": "猜謎",
+"bank": "二拼",
+"lesson": "二拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "草",
+"zhuyin": "ㄘㄠˇ",
+"accepted": [
+"ㄘㄠˇ"
+],
+"phrase": "草地",
+"bank": "二拼",
+"lesson": "二拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "湊",
+"zhuyin": "ㄘㄡˋ",
+"accepted": [
+"ㄘㄡˋ"
+],
+"phrase": "湊巧",
+"bank": "二拼",
+"lesson": "二拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "餐",
+"zhuyin": "ㄘㄢ",
+"accepted": [
+"ㄘㄢ"
+],
+"phrase": "餐廳",
+"bank": "二拼",
+"lesson": "二拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "藏",
+"zhuyin": "ㄘㄤˊ",
+"accepted": [
+"ㄘㄤˊ"
+],
+"phrase": "藏起",
+"bank": "二拼",
+"lesson": "二拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "層",
+"zhuyin": "ㄘㄥˊ",
+"accepted": [
+"ㄘㄥˊ"
+],
+"phrase": "層次",
+"bank": "二拼",
+"lesson": "二拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "粗",
+"zhuyin": "ㄘㄨ",
+"accepted": [
+"ㄘㄨ"
+],
+"phrase": "粗心",
+"bank": "二拼",
+"lesson": "二拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "醋",
+"zhuyin": "ㄘㄨˋ",
+"accepted": [
+"ㄘㄨˋ"
+],
+"phrase": "醋瓶",
+"bank": "二拼",
+"lesson": "二拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "廁",
+"zhuyin": "ㄘㄜˋ",
+"accepted": [
+"ㄘㄜˋ"
+],
+"phrase": "廁所",
+"bank": "二拼",
+"lesson": "二拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "灑",
+"zhuyin": "ㄙㄚˇ",
+"accepted": [
+"ㄙㄚˇ"
+],
+"phrase": "灑水",
+"bank": "二拼",
+"lesson": "二拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "賽",
+"zhuyin": "ㄙㄞˋ",
+"accepted": [
+"ㄙㄞˋ"
+],
+"phrase": "賽跑",
+"bank": "二拼",
+"lesson": "二拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "掃",
+"zhuyin": "ㄙㄠˇ",
+"accepted": [
+"ㄙㄠˇ"
+],
+"phrase": "掃地",
+"bank": "二拼",
+"lesson": "二拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "搜",
+"zhuyin": "ㄙㄡ",
+"accepted": [
+"ㄙㄡ"
+],
+"phrase": "搜尋",
+"bank": "二拼",
+"lesson": "二拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "三",
+"zhuyin": "ㄙㄢ",
+"accepted": [
+"ㄙㄢ"
+],
+"phrase": "三角",
+"bank": "二拼",
+"lesson": "二拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "森",
+"zhuyin": "ㄙㄣ",
+"accepted": [
+"ㄙㄣ"
+],
+"phrase": "森林",
+"bank": "二拼",
+"lesson": "二拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "桑",
+"zhuyin": "ㄙㄤ",
+"accepted": [
+"ㄙㄤ"
+],
+"phrase": "桑樹",
+"bank": "二拼",
+"lesson": "二拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "速",
+"zhuyin": "ㄙㄨˋ",
+"accepted": [
+"ㄙㄨˋ"
+],
+"phrase": "速度",
+"bank": "二拼",
+"lesson": "二拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "色",
+"zhuyin": "ㄙㄜˋ",
+"accepted": [
+"ㄙㄜˋ"
+],
+"phrase": "色彩",
+"bank": "二拼",
+"lesson": "二拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "傘",
+"zhuyin": "ㄙㄢˇ",
+"accepted": [
+"ㄙㄢˇ"
+],
+"phrase": "傘下",
+"bank": "二拼",
+"lesson": "二拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "冰",
+"zhuyin": "ㄅㄧㄥ",
+"accepted": [
+"ㄅㄧㄥ"
+],
+"phrase": "冰塊",
+"bank": "三拼",
+"lesson": "三拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "表",
+"zhuyin": "ㄅㄧㄠˇ",
+"accepted": [
+"ㄅㄧㄠˇ"
+],
+"phrase": "表演",
+"bank": "三拼",
+"lesson": "三拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "邊",
+"zhuyin": "ㄅㄧㄢ",
+"accepted": [
+"ㄅㄧㄢ"
+],
+"phrase": "邊緣",
+"bank": "三拼",
+"lesson": "三拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "變",
+"zhuyin": "ㄅㄧㄢˋ",
+"accepted": [
+"ㄅㄧㄢˋ"
+],
+"phrase": "變化",
+"bank": "三拼",
+"lesson": "三拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "別",
+"zhuyin": "ㄅㄧㄝˊ",
+"accepted": [
+"ㄅㄧㄝˊ"
+],
+"phrase": "別人",
+"bank": "三拼",
+"lesson": "三拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "病",
+"zhuyin": "ㄅㄧㄥˋ",
+"accepted": [
+"ㄅㄧㄥˋ"
+],
+"phrase": "病人",
+"bank": "三拼",
+"lesson": "三拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "餅",
+"zhuyin": "ㄅㄧㄥˇ",
+"accepted": [
+"ㄅㄧㄥˇ"
+],
+"phrase": "餅乾",
+"bank": "三拼",
+"lesson": "三拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "標",
+"zhuyin": "ㄅㄧㄠ",
+"accepted": [
+"ㄅㄧㄠ"
+],
+"phrase": "標記",
+"bank": "三拼",
+"lesson": "三拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "鞭",
+"zhuyin": "ㄅㄧㄢ",
+"accepted": [
+"ㄅㄧㄢ"
+],
+"phrase": "鞭炮",
+"bank": "三拼",
+"lesson": "三拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "賓",
+"zhuyin": "ㄅㄧㄣ",
+"accepted": [
+"ㄅㄧㄣ"
+],
+"phrase": "賓客",
+"bank": "三拼",
+"lesson": "三拼・ㄅ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "飄",
+"zhuyin": "ㄆㄧㄠ",
+"accepted": [
+"ㄆㄧㄠ"
+],
+"phrase": "飄浮",
+"bank": "三拼",
+"lesson": "三拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "票",
+"zhuyin": "ㄆㄧㄠˋ",
+"accepted": [
+"ㄆㄧㄠˋ"
+],
+"phrase": "票價",
+"bank": "三拼",
+"lesson": "三拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "漂",
+"zhuyin": "ㄆㄧㄠ",
+"accepted": [
+"ㄆㄧㄠ"
+],
+"phrase": "漂亮",
+"bank": "三拼",
+"lesson": "三拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "片",
+"zhuyin": "ㄆㄧㄢˋ",
+"accepted": [
+"ㄆㄧㄢˋ"
+],
+"phrase": "片刻",
+"bank": "三拼",
+"lesson": "三拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "騙",
+"zhuyin": "ㄆㄧㄢˋ",
+"accepted": [
+"ㄆㄧㄢˋ"
+],
+"phrase": "騙人",
+"bank": "三拼",
+"lesson": "三拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "拼",
+"zhuyin": "ㄆㄧㄣ",
+"accepted": [
+"ㄆㄧㄣ"
+],
+"phrase": "拼圖",
+"bank": "三拼",
+"lesson": "三拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "品",
+"zhuyin": "ㄆㄧㄣˇ",
+"accepted": [
+"ㄆㄧㄣˇ"
+],
+"phrase": "品嚐",
+"bank": "三拼",
+"lesson": "三拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "蘋",
+"zhuyin": "ㄆㄧㄥˊ",
+"accepted": [
+"ㄆㄧㄥˊ"
+],
+"phrase": "蘋果",
+"bank": "三拼",
+"lesson": "三拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "平",
+"zhuyin": "ㄆㄧㄥˊ",
+"accepted": [
+"ㄆㄧㄥˊ"
+],
+"phrase": "平安",
+"bank": "三拼",
+"lesson": "三拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "偏",
+"zhuyin": "ㄆㄧㄢ",
+"accepted": [
+"ㄆㄧㄢ"
+],
+"phrase": "偏心",
+"bank": "三拼",
+"lesson": "三拼・ㄆ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "苗",
+"zhuyin": "ㄇㄧㄠˊ",
+"accepted": [
+"ㄇㄧㄠˊ"
+],
+"phrase": "苗條",
+"bank": "三拼",
+"lesson": "三拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "秒",
+"zhuyin": "ㄇㄧㄠˇ",
+"accepted": [
+"ㄇㄧㄠˇ"
+],
+"phrase": "秒針",
+"bank": "三拼",
+"lesson": "三拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "廟",
+"zhuyin": "ㄇㄧㄠˋ",
+"accepted": [
+"ㄇㄧㄠˋ"
+],
+"phrase": "廟會",
+"bank": "三拼",
+"lesson": "三拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "棉",
+"zhuyin": "ㄇㄧㄢˊ",
+"accepted": [
+"ㄇㄧㄢˊ"
+],
+"phrase": "棉花",
+"bank": "三拼",
+"lesson": "三拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "麵",
+"zhuyin": "ㄇㄧㄢˋ",
+"accepted": [
+"ㄇㄧㄢˋ"
+],
+"phrase": "麵包",
+"bank": "三拼",
+"lesson": "三拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "面",
+"zhuyin": "ㄇㄧㄢˋ",
+"accepted": [
+"ㄇㄧㄢˋ"
+],
+"phrase": "面前",
+"bank": "三拼",
+"lesson": "三拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "明",
+"zhuyin": "ㄇㄧㄥˊ",
+"accepted": [
+"ㄇㄧㄥˊ"
+],
+"phrase": "明天",
+"bank": "三拼",
+"lesson": "三拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "名",
+"zhuyin": "ㄇㄧㄥˊ",
+"accepted": [
+"ㄇㄧㄥˊ"
+],
+"phrase": "名字",
+"bank": "三拼",
+"lesson": "三拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "民",
+"zhuyin": "ㄇㄧㄣˊ",
+"accepted": [
+"ㄇㄧㄣˊ"
+],
+"phrase": "民眾",
+"bank": "三拼",
+"lesson": "三拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "滅",
+"zhuyin": "ㄇㄧㄝˋ",
+"accepted": [
+"ㄇㄧㄝˋ"
+],
+"phrase": "滅火",
+"bank": "三拼",
+"lesson": "三拼・ㄇ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "跌",
+"zhuyin": "ㄉㄧㄝ",
+"accepted": [
+"ㄉㄧㄝ"
+],
+"phrase": "跌倒",
+"bank": "三拼",
+"lesson": "三拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "釣",
+"zhuyin": "ㄉㄧㄠˋ",
+"accepted": [
+"ㄉㄧㄠˋ"
+],
+"phrase": "釣魚",
+"bank": "三拼",
+"lesson": "三拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "掉",
+"zhuyin": "ㄉㄧㄠˋ",
+"accepted": [
+"ㄉㄧㄠˋ"
+],
+"phrase": "掉落",
+"bank": "三拼",
+"lesson": "三拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "電",
+"zhuyin": "ㄉㄧㄢˋ",
+"accepted": [
+"ㄉㄧㄢˋ"
+],
+"phrase": "電話",
+"bank": "三拼",
+"lesson": "三拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "點",
+"zhuyin": "ㄉㄧㄢˇ",
+"accepted": [
+"ㄉㄧㄢˇ"
+],
+"phrase": "點心",
+"bank": "三拼",
+"lesson": "三拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "頂",
+"zhuyin": "ㄉㄧㄥˇ",
+"accepted": [
+"ㄉㄧㄥˇ"
+],
+"phrase": "頂樓",
+"bank": "三拼",
+"lesson": "三拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "定",
+"zhuyin": "ㄉㄧㄥˋ",
+"accepted": [
+"ㄉㄧㄥˋ"
+],
+"phrase": "定時",
+"bank": "三拼",
+"lesson": "三拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "多",
+"zhuyin": "ㄉㄨㄛ",
+"accepted": [
+"ㄉㄨㄛ"
+],
+"phrase": "多少",
+"bank": "三拼",
+"lesson": "三拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "短",
+"zhuyin": "ㄉㄨㄢˇ",
+"accepted": [
+"ㄉㄨㄢˇ"
+],
+"phrase": "短褲",
+"bank": "三拼",
+"lesson": "三拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "對",
+"zhuyin": "ㄉㄨㄟˋ",
+"accepted": [
+"ㄉㄨㄟˋ"
+],
+"phrase": "對面",
+"bank": "三拼",
+"lesson": "三拼・ㄉ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "跳",
+"zhuyin": "ㄊㄧㄠˋ",
+"accepted": [
+"ㄊㄧㄠˋ"
+],
+"phrase": "跳舞",
+"bank": "三拼",
+"lesson": "三拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "條",
+"zhuyin": "ㄊㄧㄠˊ",
+"accepted": [
+"ㄊㄧㄠˊ"
+],
+"phrase": "條紋",
+"bank": "三拼",
+"lesson": "三拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "天",
+"zhuyin": "ㄊㄧㄢ",
+"accepted": [
+"ㄊㄧㄢ"
+],
+"phrase": "天空",
+"bank": "三拼",
+"lesson": "三拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "甜",
+"zhuyin": "ㄊㄧㄢˊ",
+"accepted": [
+"ㄊㄧㄢˊ"
+],
+"phrase": "甜點",
+"bank": "三拼",
+"lesson": "三拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "聽",
+"zhuyin": "ㄊㄧㄥ",
+"accepted": [
+"ㄊㄧㄥ"
+],
+"phrase": "聽話",
+"bank": "三拼",
+"lesson": "三拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "停",
+"zhuyin": "ㄊㄧㄥˊ",
+"accepted": [
+"ㄊㄧㄥˊ"
+],
+"phrase": "停車",
+"bank": "三拼",
+"lesson": "三拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "鐵",
+"zhuyin": "ㄊㄧㄝˇ",
+"accepted": [
+"ㄊㄧㄝˇ"
+],
+"phrase": "鐵門",
+"bank": "三拼",
+"lesson": "三拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "拖",
+"zhuyin": "ㄊㄨㄛ",
+"accepted": [
+"ㄊㄨㄛ"
+],
+"phrase": "拖地",
+"bank": "三拼",
+"lesson": "三拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "團",
+"zhuyin": "ㄊㄨㄢˊ",
+"accepted": [
+"ㄊㄨㄢˊ"
+],
+"phrase": "團體",
+"bank": "三拼",
+"lesson": "三拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "推",
+"zhuyin": "ㄊㄨㄟ",
+"accepted": [
+"ㄊㄨㄟ"
+],
+"phrase": "推車",
+"bank": "三拼",
+"lesson": "三拼・ㄊ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "鳥",
+"zhuyin": "ㄋㄧㄠˇ",
+"accepted": [
+"ㄋㄧㄠˇ"
+],
+"phrase": "鳥巢",
+"bank": "三拼",
+"lesson": "三拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "年",
+"zhuyin": "ㄋㄧㄢˊ",
+"accepted": [
+"ㄋㄧㄢˊ"
+],
+"phrase": "年紀",
+"bank": "三拼",
+"lesson": "三拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "念",
+"zhuyin": "ㄋㄧㄢˋ",
+"accepted": [
+"ㄋㄧㄢˋ"
+],
+"phrase": "念書",
+"bank": "三拼",
+"lesson": "三拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "牛",
+"zhuyin": "ㄋㄧㄡˊ",
+"accepted": [
+"ㄋㄧㄡˊ"
+],
+"phrase": "牛奶",
+"bank": "三拼",
+"lesson": "三拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "扭",
+"zhuyin": "ㄋㄧㄡˇ",
+"accepted": [
+"ㄋㄧㄡˇ"
+],
+"phrase": "扭動",
+"bank": "三拼",
+"lesson": "三拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "檸",
+"zhuyin": "ㄋㄧㄥˊ",
+"accepted": [
+"ㄋㄧㄥˊ"
+],
+"phrase": "檸檬",
+"bank": "三拼",
+"lesson": "三拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "您",
+"zhuyin": "ㄋㄧㄣˊ",
+"accepted": [
+"ㄋㄧㄣˊ"
+],
+"phrase": "您好",
+"bank": "三拼",
+"lesson": "三拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "娘",
+"zhuyin": "ㄋㄧㄤˊ",
+"accepted": [
+"ㄋㄧㄤˊ"
+],
+"phrase": "娘家",
+"bank": "三拼",
+"lesson": "三拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "挪",
+"zhuyin": "ㄋㄨㄛˊ",
+"accepted": [
+"ㄋㄨㄛˊ"
+],
+"phrase": "挪動",
+"bank": "三拼",
+"lesson": "三拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "暖",
+"zhuyin": "ㄋㄨㄢˇ",
+"accepted": [
+"ㄋㄨㄢˇ"
+],
+"phrase": "暖氣",
+"bank": "三拼",
+"lesson": "三拼・ㄋ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "兩",
+"zhuyin": "ㄌㄧㄤˇ",
+"accepted": [
+"ㄌㄧㄤˇ"
+],
+"phrase": "兩個",
+"bank": "三拼",
+"lesson": "三拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "涼",
+"zhuyin": "ㄌㄧㄤˊ",
+"accepted": [
+"ㄌㄧㄤˊ"
+],
+"phrase": "涼快",
+"bank": "三拼",
+"lesson": "三拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "臉",
+"zhuyin": "ㄌㄧㄢˇ",
+"accepted": [
+"ㄌㄧㄢˇ"
+],
+"phrase": "臉頰",
+"bank": "三拼",
+"lesson": "三拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "練",
+"zhuyin": "ㄌㄧㄢˋ",
+"accepted": [
+"ㄌㄧㄢˋ"
+],
+"phrase": "練習",
+"bank": "三拼",
+"lesson": "三拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "六",
+"zhuyin": "ㄌㄧㄡˋ",
+"accepted": [
+"ㄌㄧㄡˋ"
+],
+"phrase": "六月",
+"bank": "三拼",
+"lesson": "三拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "流",
+"zhuyin": "ㄌㄧㄡˊ",
+"accepted": [
+"ㄌㄧㄡˊ"
+],
+"phrase": "流水",
+"bank": "三拼",
+"lesson": "三拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "鈴",
+"zhuyin": "ㄌㄧㄥˊ",
+"accepted": [
+"ㄌㄧㄥˊ"
+],
+"phrase": "鈴聲",
+"bank": "三拼",
+"lesson": "三拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "鄰",
+"zhuyin": "ㄌㄧㄣˊ",
+"accepted": [
+"ㄌㄧㄣˊ"
+],
+"phrase": "鄰居",
+"bank": "三拼",
+"lesson": "三拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "聊",
+"zhuyin": "ㄌㄧㄠˊ",
+"accepted": [
+"ㄌㄧㄠˊ"
+],
+"phrase": "聊天",
+"bank": "三拼",
+"lesson": "三拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "鑼",
+"zhuyin": "ㄌㄨㄛˊ",
+"accepted": [
+"ㄌㄨㄛˊ"
+],
+"phrase": "鑼鼓",
+"bank": "三拼",
+"lesson": "三拼・ㄌ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "瓜",
+"zhuyin": "ㄍㄨㄚ",
+"accepted": [
+"ㄍㄨㄚ"
+],
+"phrase": "瓜果",
+"bank": "三拼",
+"lesson": "三拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "掛",
+"zhuyin": "ㄍㄨㄚˋ",
+"accepted": [
+"ㄍㄨㄚˋ"
+],
+"phrase": "掛號",
+"bank": "三拼",
+"lesson": "三拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "國",
+"zhuyin": "ㄍㄨㄛˊ",
+"accepted": [
+"ㄍㄨㄛˊ"
+],
+"phrase": "國家",
+"bank": "三拼",
+"lesson": "三拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "果",
+"zhuyin": "ㄍㄨㄛˇ",
+"accepted": [
+"ㄍㄨㄛˇ"
+],
+"phrase": "果汁",
+"bank": "三拼",
+"lesson": "三拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "怪",
+"zhuyin": "ㄍㄨㄞˋ",
+"accepted": [
+"ㄍㄨㄞˋ"
+],
+"phrase": "怪物",
+"bank": "三拼",
+"lesson": "三拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "拐",
+"zhuyin": "ㄍㄨㄞˇ",
+"accepted": [
+"ㄍㄨㄞˇ"
+],
+"phrase": "拐彎",
+"bank": "三拼",
+"lesson": "三拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "關",
+"zhuyin": "ㄍㄨㄢ",
+"accepted": [
+"ㄍㄨㄢ"
+],
+"phrase": "關門",
+"bank": "三拼",
+"lesson": "三拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "光",
+"zhuyin": "ㄍㄨㄤ",
+"accepted": [
+"ㄍㄨㄤ"
+],
+"phrase": "光亮",
+"bank": "三拼",
+"lesson": "三拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "貴",
+"zhuyin": "ㄍㄨㄟˋ",
+"accepted": [
+"ㄍㄨㄟˋ"
+],
+"phrase": "貴重",
+"bank": "三拼",
+"lesson": "三拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "滾",
+"zhuyin": "ㄍㄨㄣˇ",
+"accepted": [
+"ㄍㄨㄣˇ"
+],
+"phrase": "滾動",
+"bank": "三拼",
+"lesson": "三拼・ㄍ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "誇",
+"zhuyin": "ㄎㄨㄚ",
+"accepted": [
+"ㄎㄨㄚ"
+],
+"phrase": "誇獎",
+"bank": "三拼",
+"lesson": "三拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "跨",
+"zhuyin": "ㄎㄨㄚˋ",
+"accepted": [
+"ㄎㄨㄚˋ"
+],
+"phrase": "跨步",
+"bank": "三拼",
+"lesson": "三拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "快",
+"zhuyin": "ㄎㄨㄞˋ",
+"accepted": [
+"ㄎㄨㄞˋ"
+],
+"phrase": "快樂",
+"bank": "三拼",
+"lesson": "三拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "寬",
+"zhuyin": "ㄎㄨㄢ",
+"accepted": [
+"ㄎㄨㄢ"
+],
+"phrase": "寬大",
+"bank": "三拼",
+"lesson": "三拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "款",
+"zhuyin": "ㄎㄨㄢˇ",
+"accepted": [
+"ㄎㄨㄢˇ"
+],
+"phrase": "款式",
+"bank": "三拼",
+"lesson": "三拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "狂",
+"zhuyin": "ㄎㄨㄤˊ",
+"accepted": [
+"ㄎㄨㄤˊ"
+],
+"phrase": "狂風",
+"bank": "三拼",
+"lesson": "三拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "礦",
+"zhuyin": "ㄎㄨㄤˋ",
+"accepted": [
+"ㄎㄨㄤˋ"
+],
+"phrase": "礦石",
+"bank": "三拼",
+"lesson": "三拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "虧",
+"zhuyin": "ㄎㄨㄟ",
+"accepted": [
+"ㄎㄨㄟ"
+],
+"phrase": "虧本",
+"bank": "三拼",
+"lesson": "三拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "困",
+"zhuyin": "ㄎㄨㄣˋ",
+"accepted": [
+"ㄎㄨㄣˋ"
+],
+"phrase": "困難",
+"bank": "三拼",
+"lesson": "三拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "空",
+"zhuyin": "ㄎㄨㄥ",
+"accepted": [
+"ㄎㄨㄥ"
+],
+"phrase": "空氣",
+"bank": "三拼",
+"lesson": "三拼・ㄎ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "花",
+"zhuyin": "ㄏㄨㄚ",
+"accepted": [
+"ㄏㄨㄚ"
+],
+"phrase": "花朵",
+"bank": "三拼",
+"lesson": "三拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "畫",
+"zhuyin": "ㄏㄨㄚˋ",
+"accepted": [
+"ㄏㄨㄚˋ"
+],
+"phrase": "畫圖",
+"bank": "三拼",
+"lesson": "三拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "火",
+"zhuyin": "ㄏㄨㄛˇ",
+"accepted": [
+"ㄏㄨㄛˇ"
+],
+"phrase": "火車",
+"bank": "三拼",
+"lesson": "三拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "活",
+"zhuyin": "ㄏㄨㄛˊ",
+"accepted": [
+"ㄏㄨㄛˊ"
+],
+"phrase": "活動",
+"bank": "三拼",
+"lesson": "三拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "壞",
+"zhuyin": "ㄏㄨㄞˋ",
+"accepted": [
+"ㄏㄨㄞˋ"
+],
+"phrase": "壞人",
+"bank": "三拼",
+"lesson": "三拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "歡",
+"zhuyin": "ㄏㄨㄢ",
+"accepted": [
+"ㄏㄨㄢ"
+],
+"phrase": "歡喜",
+"bank": "三拼",
+"lesson": "三拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "換",
+"zhuyin": "ㄏㄨㄢˋ",
+"accepted": [
+"ㄏㄨㄢˋ"
+],
+"phrase": "換衣",
+"bank": "三拼",
+"lesson": "三拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "黃",
+"zhuyin": "ㄏㄨㄤˊ",
+"accepted": [
+"ㄏㄨㄤˊ"
+],
+"phrase": "黃色",
+"bank": "三拼",
+"lesson": "三拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "灰",
+"zhuyin": "ㄏㄨㄟ",
+"accepted": [
+"ㄏㄨㄟ"
+],
+"phrase": "灰色",
+"bank": "三拼",
+"lesson": "三拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "回",
+"zhuyin": "ㄏㄨㄟˊ",
+"accepted": [
+"ㄏㄨㄟˊ"
+],
+"phrase": "回家",
+"bank": "三拼",
+"lesson": "三拼・ㄏ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "家",
+"zhuyin": "ㄐㄧㄚ",
+"accepted": [
+"ㄐㄧㄚ"
+],
+"phrase": "家人",
+"bank": "三拼",
+"lesson": "三拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "假",
+"zhuyin": "ㄐㄧㄚˇ",
+"accepted": [
+"ㄐㄧㄚˇ"
+],
+"phrase": "假日",
+"bank": "三拼",
+"lesson": "三拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "街",
+"zhuyin": "ㄐㄧㄝ",
+"accepted": [
+"ㄐㄧㄝ"
+],
+"phrase": "街道",
+"bank": "三拼",
+"lesson": "三拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "姐",
+"zhuyin": "ㄐㄧㄝˇ",
+"accepted": [
+"ㄐㄧㄝˇ"
+],
+"phrase": "姐妹",
+"bank": "三拼",
+"lesson": "三拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "交",
+"zhuyin": "ㄐㄧㄠ",
+"accepted": [
+"ㄐㄧㄠ"
+],
+"phrase": "交通",
+"bank": "三拼",
+"lesson": "三拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "腳",
+"zhuyin": "ㄐㄧㄠˇ",
+"accepted": [
+"ㄐㄧㄠˇ"
+],
+"phrase": "腳步",
+"bank": "三拼",
+"lesson": "三拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "九",
+"zhuyin": "ㄐㄧㄡˇ",
+"accepted": [
+"ㄐㄧㄡˇ"
+],
+"phrase": "九月",
+"bank": "三拼",
+"lesson": "三拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "舊",
+"zhuyin": "ㄐㄧㄡˋ",
+"accepted": [
+"ㄐㄧㄡˋ"
+],
+"phrase": "舊衣",
+"bank": "三拼",
+"lesson": "三拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "見",
+"zhuyin": "ㄐㄧㄢˋ",
+"accepted": [
+"ㄐㄧㄢˋ"
+],
+"phrase": "見面",
+"bank": "三拼",
+"lesson": "三拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "金",
+"zhuyin": "ㄐㄧㄣ",
+"accepted": [
+"ㄐㄧㄣ"
+],
+"phrase": "金色",
+"bank": "三拼",
+"lesson": "三拼・ㄐ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "恰",
+"zhuyin": "ㄑㄧㄚˋ",
+"accepted": [
+"ㄑㄧㄚˋ"
+],
+"phrase": "恰好",
+"bank": "三拼",
+"lesson": "三拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "切",
+"zhuyin": "ㄑㄧㄝˋ",
+"accepted": [
+"ㄑㄧㄝˋ"
+],
+"phrase": "切菜",
+"bank": "三拼",
+"lesson": "三拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "橋",
+"zhuyin": "ㄑㄧㄠˊ",
+"accepted": [
+"ㄑㄧㄠˊ"
+],
+"phrase": "橋梁",
+"bank": "三拼",
+"lesson": "三拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "秋",
+"zhuyin": "ㄑㄧㄡ",
+"accepted": [
+"ㄑㄧㄡ"
+],
+"phrase": "秋天",
+"bank": "三拼",
+"lesson": "三拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "球",
+"zhuyin": "ㄑㄧㄡˊ",
+"accepted": [
+"ㄑㄧㄡˊ"
+],
+"phrase": "球場",
+"bank": "三拼",
+"lesson": "三拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "前",
+"zhuyin": "ㄑㄧㄢˊ",
+"accepted": [
+"ㄑㄧㄢˊ"
+],
+"phrase": "前面",
+"bank": "三拼",
+"lesson": "三拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "錢",
+"zhuyin": "ㄑㄧㄢˊ",
+"accepted": [
+"ㄑㄧㄢˊ"
+],
+"phrase": "錢包",
+"bank": "三拼",
+"lesson": "三拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "親",
+"zhuyin": "ㄑㄧㄣ",
+"accepted": [
+"ㄑㄧㄣ"
+],
+"phrase": "親人",
+"bank": "三拼",
+"lesson": "三拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "青",
+"zhuyin": "ㄑㄧㄥ",
+"accepted": [
+"ㄑㄧㄥ"
+],
+"phrase": "青蛙",
+"bank": "三拼",
+"lesson": "三拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "晴",
+"zhuyin": "ㄑㄧㄥˊ",
+"accepted": [
+"ㄑㄧㄥˊ"
+],
+"phrase": "晴天",
+"bank": "三拼",
+"lesson": "三拼・ㄑ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "蝦",
+"zhuyin": "ㄒㄧㄚ",
+"accepted": [
+"ㄒㄧㄚ"
+],
+"phrase": "蝦仁",
+"bank": "三拼",
+"lesson": "三拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "下",
+"zhuyin": "ㄒㄧㄚˋ",
+"accepted": [
+"ㄒㄧㄚˋ"
+],
+"phrase": "下雨",
+"bank": "三拼",
+"lesson": "三拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "鞋",
+"zhuyin": "ㄒㄧㄝˊ",
+"accepted": [
+"ㄒㄧㄝˊ"
+],
+"phrase": "鞋帶",
+"bank": "三拼",
+"lesson": "三拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "寫",
+"zhuyin": "ㄒㄧㄝˇ",
+"accepted": [
+"ㄒㄧㄝˇ"
+],
+"phrase": "寫字",
+"bank": "三拼",
+"lesson": "三拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "小",
+"zhuyin": "ㄒㄧㄠˇ",
+"accepted": [
+"ㄒㄧㄠˇ"
+],
+"phrase": "小狗",
+"bank": "三拼",
+"lesson": "三拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "笑",
+"zhuyin": "ㄒㄧㄠˋ",
+"accepted": [
+"ㄒㄧㄠˋ"
+],
+"phrase": "笑話",
+"bank": "三拼",
+"lesson": "三拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "休",
+"zhuyin": "ㄒㄧㄡ",
+"accepted": [
+"ㄒㄧㄡ"
+],
+"phrase": "休息",
+"bank": "三拼",
+"lesson": "三拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "先",
+"zhuyin": "ㄒㄧㄢ",
+"accepted": [
+"ㄒㄧㄢ"
+],
+"phrase": "先生",
+"bank": "三拼",
+"lesson": "三拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "新",
+"zhuyin": "ㄒㄧㄣ",
+"accepted": [
+"ㄒㄧㄣ"
+],
+"phrase": "新年",
+"bank": "三拼",
+"lesson": "三拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "香",
+"zhuyin": "ㄒㄧㄤ",
+"accepted": [
+"ㄒㄧㄤ"
+],
+"phrase": "香蕉",
+"bank": "三拼",
+"lesson": "三拼・ㄒ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "抓",
+"zhuyin": "ㄓㄨㄚ",
+"accepted": [
+"ㄓㄨㄚ"
+],
+"phrase": "抓住",
+"bank": "三拼",
+"lesson": "三拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "桌",
+"zhuyin": "ㄓㄨㄛ",
+"accepted": [
+"ㄓㄨㄛ"
+],
+"phrase": "桌面",
+"bank": "三拼",
+"lesson": "三拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "磚",
+"zhuyin": "ㄓㄨㄢ",
+"accepted": [
+"ㄓㄨㄢ"
+],
+"phrase": "磚頭",
+"bank": "三拼",
+"lesson": "三拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "轉",
+"zhuyin": "ㄓㄨㄢˇ",
+"accepted": [
+"ㄓㄨㄢˇ"
+],
+"phrase": "轉彎",
+"bank": "三拼",
+"lesson": "三拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "裝",
+"zhuyin": "ㄓㄨㄤ",
+"accepted": [
+"ㄓㄨㄤ"
+],
+"phrase": "裝水",
+"bank": "三拼",
+"lesson": "三拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "追",
+"zhuyin": "ㄓㄨㄟ",
+"accepted": [
+"ㄓㄨㄟ"
+],
+"phrase": "追趕",
+"bank": "三拼",
+"lesson": "三拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "準",
+"zhuyin": "ㄓㄨㄣˇ",
+"accepted": [
+"ㄓㄨㄣˇ"
+],
+"phrase": "準備",
+"bank": "三拼",
+"lesson": "三拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "中",
+"zhuyin": "ㄓㄨㄥ",
+"accepted": [
+"ㄓㄨㄥ"
+],
+"phrase": "中午",
+"bank": "三拼",
+"lesson": "三拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "鐘",
+"zhuyin": "ㄓㄨㄥ",
+"accepted": [
+"ㄓㄨㄥ"
+],
+"phrase": "鐘聲",
+"bank": "三拼",
+"lesson": "三拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "撞",
+"zhuyin": "ㄓㄨㄤˋ",
+"accepted": [
+"ㄓㄨㄤˋ"
+],
+"phrase": "撞到",
+"bank": "三拼",
+"lesson": "三拼・ㄓ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "戳",
+"zhuyin": "ㄔㄨㄛ",
+"accepted": [
+"ㄔㄨㄛ"
+],
+"phrase": "戳破",
+"bank": "三拼",
+"lesson": "三拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "穿",
+"zhuyin": "ㄔㄨㄢ",
+"accepted": [
+"ㄔㄨㄢ"
+],
+"phrase": "穿衣",
+"bank": "三拼",
+"lesson": "三拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "船",
+"zhuyin": "ㄔㄨㄢˊ",
+"accepted": [
+"ㄔㄨㄢˊ"
+],
+"phrase": "船隻",
+"bank": "三拼",
+"lesson": "三拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "床",
+"zhuyin": "ㄔㄨㄤˊ",
+"accepted": [
+"ㄔㄨㄤˊ"
+],
+"phrase": "床鋪",
+"bank": "三拼",
+"lesson": "三拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "窗",
+"zhuyin": "ㄔㄨㄤ",
+"accepted": [
+"ㄔㄨㄤ"
+],
+"phrase": "窗戶",
+"bank": "三拼",
+"lesson": "三拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "吹",
+"zhuyin": "ㄔㄨㄟ",
+"accepted": [
+"ㄔㄨㄟ"
+],
+"phrase": "吹風",
+"bank": "三拼",
+"lesson": "三拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "春",
+"zhuyin": "ㄔㄨㄣ",
+"accepted": [
+"ㄔㄨㄣ"
+],
+"phrase": "春天",
+"bank": "三拼",
+"lesson": "三拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "衝",
+"zhuyin": "ㄔㄨㄥ",
+"accepted": [
+"ㄔㄨㄥ"
+],
+"phrase": "衝刺",
+"bank": "三拼",
+"lesson": "三拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "炊",
+"zhuyin": "ㄔㄨㄟ",
+"accepted": [
+"ㄔㄨㄟ"
+],
+"phrase": "炊煙",
+"bank": "三拼",
+"lesson": "三拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "純",
+"zhuyin": "ㄔㄨㄣˊ",
+"accepted": [
+"ㄔㄨㄣˊ"
+],
+"phrase": "純白",
+"bank": "三拼",
+"lesson": "三拼・ㄔ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "刷",
+"zhuyin": "ㄕㄨㄚ",
+"accepted": [
+"ㄕㄨㄚ"
+],
+"phrase": "刷牙",
+"bank": "三拼",
+"lesson": "三拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "耍",
+"zhuyin": "ㄕㄨㄚˇ",
+"accepted": [
+"ㄕㄨㄚˇ"
+],
+"phrase": "耍賴",
+"bank": "三拼",
+"lesson": "三拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "說",
+"zhuyin": "ㄕㄨㄛ",
+"accepted": [
+"ㄕㄨㄛ"
+],
+"phrase": "說話",
+"bank": "三拼",
+"lesson": "三拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "摔",
+"zhuyin": "ㄕㄨㄞ",
+"accepted": [
+"ㄕㄨㄞ"
+],
+"phrase": "摔倒",
+"bank": "三拼",
+"lesson": "三拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "帥",
+"zhuyin": "ㄕㄨㄞˋ",
+"accepted": [
+"ㄕㄨㄞˋ"
+],
+"phrase": "帥氣",
+"bank": "三拼",
+"lesson": "三拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "雙",
+"zhuyin": "ㄕㄨㄤ",
+"accepted": [
+"ㄕㄨㄤ"
+],
+"phrase": "雙手",
+"bank": "三拼",
+"lesson": "三拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "水",
+"zhuyin": "ㄕㄨㄟˇ",
+"accepted": [
+"ㄕㄨㄟˇ"
+],
+"phrase": "水果",
+"bank": "三拼",
+"lesson": "三拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "睡",
+"zhuyin": "ㄕㄨㄟˋ",
+"accepted": [
+"ㄕㄨㄟˋ"
+],
+"phrase": "睡覺",
+"bank": "三拼",
+"lesson": "三拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "順",
+"zhuyin": "ㄕㄨㄣˋ",
+"accepted": [
+"ㄕㄨㄣˋ"
+],
+"phrase": "順利",
+"bank": "三拼",
+"lesson": "三拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "爽",
+"zhuyin": "ㄕㄨㄤˇ",
+"accepted": [
+"ㄕㄨㄤˇ"
+],
+"phrase": "爽快",
+"bank": "三拼",
+"lesson": "三拼・ㄕ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "若",
+"zhuyin": "ㄖㄨㄛˋ",
+"accepted": [
+"ㄖㄨㄛˋ"
+],
+"phrase": "若是",
+"bank": "三拼",
+"lesson": "三拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "弱",
+"zhuyin": "ㄖㄨㄛˋ",
+"accepted": [
+"ㄖㄨㄛˋ"
+],
+"phrase": "弱小",
+"bank": "三拼",
+"lesson": "三拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "軟",
+"zhuyin": "ㄖㄨㄢˇ",
+"accepted": [
+"ㄖㄨㄢˇ"
+],
+"phrase": "軟糖",
+"bank": "三拼",
+"lesson": "三拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "瑞",
+"zhuyin": "ㄖㄨㄟˋ",
+"accepted": [
+"ㄖㄨㄟˋ"
+],
+"phrase": "瑞士",
+"bank": "三拼",
+"lesson": "三拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "容",
+"zhuyin": "ㄖㄨㄥˊ",
+"accepted": [
+"ㄖㄨㄥˊ"
+],
+"phrase": "容易",
+"bank": "三拼",
+"lesson": "三拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "融",
+"zhuyin": "ㄖㄨㄥˊ",
+"accepted": [
+"ㄖㄨㄥˊ"
+],
+"phrase": "融化",
+"bank": "三拼",
+"lesson": "三拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "榮",
+"zhuyin": "ㄖㄨㄥˊ",
+"accepted": [
+"ㄖㄨㄥˊ"
+],
+"phrase": "榮譽",
+"bank": "三拼",
+"lesson": "三拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "銳",
+"zhuyin": "ㄖㄨㄟˋ",
+"accepted": [
+"ㄖㄨㄟˋ"
+],
+"phrase": "銳利",
+"bank": "三拼",
+"lesson": "三拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "閏",
+"zhuyin": "ㄖㄨㄣˋ",
+"accepted": [
+"ㄖㄨㄣˋ"
+],
+"phrase": "閏年",
+"bank": "三拼",
+"lesson": "三拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "絨",
+"zhuyin": "ㄖㄨㄥˊ",
+"accepted": [
+"ㄖㄨㄥˊ"
+],
+"phrase": "絨毛",
+"bank": "三拼",
+"lesson": "三拼・ㄖ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "作",
+"zhuyin": "ㄗㄨㄛˋ",
+"accepted": [
+"ㄗㄨㄛˋ"
+],
+"phrase": "作業",
+"bank": "三拼",
+"lesson": "三拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "坐",
+"zhuyin": "ㄗㄨㄛˋ",
+"accepted": [
+"ㄗㄨㄛˋ"
+],
+"phrase": "坐下",
+"bank": "三拼",
+"lesson": "三拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "左",
+"zhuyin": "ㄗㄨㄛˇ",
+"accepted": [
+"ㄗㄨㄛˇ"
+],
+"phrase": "左手",
+"bank": "三拼",
+"lesson": "三拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "昨",
+"zhuyin": "ㄗㄨㄛˊ",
+"accepted": [
+"ㄗㄨㄛˊ"
+],
+"phrase": "昨天",
+"bank": "三拼",
+"lesson": "三拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "嘴",
+"zhuyin": "ㄗㄨㄟˇ",
+"accepted": [
+"ㄗㄨㄟˇ"
+],
+"phrase": "嘴巴",
+"bank": "三拼",
+"lesson": "三拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "最",
+"zhuyin": "ㄗㄨㄟˋ",
+"accepted": [
+"ㄗㄨㄟˋ"
+],
+"phrase": "最好",
+"bank": "三拼",
+"lesson": "三拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "尊",
+"zhuyin": "ㄗㄨㄣ",
+"accepted": [
+"ㄗㄨㄣ"
+],
+"phrase": "尊重",
+"bank": "三拼",
+"lesson": "三拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "總",
+"zhuyin": "ㄗㄨㄥˇ",
+"accepted": [
+"ㄗㄨㄥˇ"
+],
+"phrase": "總是",
+"bank": "三拼",
+"lesson": "三拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "遵",
+"zhuyin": "ㄗㄨㄣ",
+"accepted": [
+"ㄗㄨㄣ"
+],
+"phrase": "遵守",
+"bank": "三拼",
+"lesson": "三拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "宗",
+"zhuyin": "ㄗㄨㄥ",
+"accepted": [
+"ㄗㄨㄥ"
+],
+"phrase": "宗教",
+"bank": "三拼",
+"lesson": "三拼・ㄗ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "搓",
+"zhuyin": "ㄘㄨㄛ",
+"accepted": [
+"ㄘㄨㄛ"
+],
+"phrase": "搓手",
+"bank": "三拼",
+"lesson": "三拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "錯",
+"zhuyin": "ㄘㄨㄛˋ",
+"accepted": [
+"ㄘㄨㄛˋ"
+],
+"phrase": "錯誤",
+"bank": "三拼",
+"lesson": "三拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "挫",
+"zhuyin": "ㄘㄨㄛˋ",
+"accepted": [
+"ㄘㄨㄛˋ"
+],
+"phrase": "挫折",
+"bank": "三拼",
+"lesson": "三拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "催",
+"zhuyin": "ㄘㄨㄟ",
+"accepted": [
+"ㄘㄨㄟ"
+],
+"phrase": "催促",
+"bank": "三拼",
+"lesson": "三拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "翠",
+"zhuyin": "ㄘㄨㄟˋ",
+"accepted": [
+"ㄘㄨㄟˋ"
+],
+"phrase": "翠綠",
+"bank": "三拼",
+"lesson": "三拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "脆",
+"zhuyin": "ㄘㄨㄟˋ",
+"accepted": [
+"ㄘㄨㄟˋ"
+],
+"phrase": "脆餅",
+"bank": "三拼",
+"lesson": "三拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "村",
+"zhuyin": "ㄘㄨㄣ",
+"accepted": [
+"ㄘㄨㄣ"
+],
+"phrase": "村莊",
+"bank": "三拼",
+"lesson": "三拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "存",
+"zhuyin": "ㄘㄨㄣˊ",
+"accepted": [
+"ㄘㄨㄣˊ"
+],
+"phrase": "存錢",
+"bank": "三拼",
+"lesson": "三拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "寸",
+"zhuyin": "ㄘㄨㄣˋ",
+"accepted": [
+"ㄘㄨㄣˋ"
+],
+"phrase": "寸步",
+"bank": "三拼",
+"lesson": "三拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "聰",
+"zhuyin": "ㄘㄨㄥ",
+"accepted": [
+"ㄘㄨㄥ"
+],
+"phrase": "聰明",
+"bank": "三拼",
+"lesson": "三拼・ㄘ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "縮",
+"zhuyin": "ㄙㄨㄛ",
+"accepted": [
+"ㄙㄨㄛ"
+],
+"phrase": "縮小",
+"bank": "三拼",
+"lesson": "三拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "所",
+"zhuyin": "ㄙㄨㄛˇ",
+"accepted": [
+"ㄙㄨㄛˇ"
+],
+"phrase": "所以",
+"bank": "三拼",
+"lesson": "三拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "鎖",
+"zhuyin": "ㄙㄨㄛˇ",
+"accepted": [
+"ㄙㄨㄛˇ"
+],
+"phrase": "鎖門",
+"bank": "三拼",
+"lesson": "三拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "酸",
+"zhuyin": "ㄙㄨㄢ",
+"accepted": [
+"ㄙㄨㄢ"
+],
+"phrase": "酸味",
+"bank": "三拼",
+"lesson": "三拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "算",
+"zhuyin": "ㄙㄨㄢˋ",
+"accepted": [
+"ㄙㄨㄢˋ"
+],
+"phrase": "算數",
+"bank": "三拼",
+"lesson": "三拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "雖",
+"zhuyin": "ㄙㄨㄟ",
+"accepted": [
+"ㄙㄨㄟ"
+],
+"phrase": "雖然",
+"bank": "三拼",
+"lesson": "三拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "隨",
+"zhuyin": "ㄙㄨㄟˊ",
+"accepted": [
+"ㄙㄨㄟˊ"
+],
+"phrase": "隨便",
+"bank": "三拼",
+"lesson": "三拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "歲",
+"zhuyin": "ㄙㄨㄟˋ",
+"accepted": [
+"ㄙㄨㄟˋ"
+],
+"phrase": "歲月",
+"bank": "三拼",
+"lesson": "三拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "孫",
+"zhuyin": "ㄙㄨㄣ",
+"accepted": [
+"ㄙㄨㄣ"
+],
+"phrase": "孫女",
+"bank": "三拼",
+"lesson": "三拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "損",
+"zhuyin": "ㄙㄨㄣˇ",
+"accepted": [
+"ㄙㄨㄣˇ"
+],
+"phrase": "損壞",
+"bank": "三拼",
+"lesson": "三拼・ㄙ",
+"group": "",
+"confirmed": true
+},
+{
+"char": "泳",
+"zhuyin": "ㄩㄥˇ",
+"accepted": [
+"ㄩㄥˇ"
+],
+"phrase": "游泳",
+"bank": "四上",
+"lesson": "四上第一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "串",
+"zhuyin": "ㄔㄨㄢˋ",
+"accepted": [
+"ㄔㄨㄢˋ"
+],
+"phrase": "一串",
+"bank": "四上",
+"lesson": "四上第一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "般",
+"zhuyin": "ㄅㄢ",
+"accepted": [
+"ㄅㄢ"
+],
+"phrase": "一般",
+"bank": "四上",
+"lesson": "四上第一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "姿",
+"zhuyin": "ㄗ",
+"accepted": [
+"ㄗ"
+],
+"phrase": "姿勢",
+"bank": "四上",
+"lesson": "四上第一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "溜",
+"zhuyin": "ㄌㄧㄡ",
+"accepted": [
+"ㄌㄧㄡ",
+"ㄌㄧㄡˋ"
+],
+"phrase": "溜冰",
+"bank": "四上",
+"lesson": "四上第一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "耳",
+"zhuyin": "ㄦˇ",
+"accepted": [
+"ㄦˇ"
+],
+"phrase": "耳朵",
+"bank": "四上",
+"lesson": "四上第一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "鷹",
+"zhuyin": "ㄧㄥ",
+"accepted": [
+"ㄧㄥ"
+],
+"phrase": "老鷹",
+"bank": "四上",
+"lesson": "四上第一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "滑",
+"zhuyin": "ㄏㄨㄚˊ",
+"accepted": [
+"ㄏㄨㄚˊ"
+],
+"phrase": "滑翔",
+"bank": "四上",
+"lesson": "四上第一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "遨",
+"zhuyin": "ㄠˊ",
+"accepted": [
+"ㄠˊ"
+],
+"phrase": "遨遊",
+"bank": "四上",
+"lesson": "四上第一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "緩",
+"zhuyin": "ㄏㄨㄢˇ",
+"accepted": [
+"ㄏㄨㄢˇ"
+],
+"phrase": "緩慢",
+"bank": "四上",
+"lesson": "四上第一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "陀",
+"zhuyin": "ㄊㄨㄛˊ",
+"accepted": [
+"ㄊㄨㄛˊ"
+],
+"phrase": "陀螺",
+"bank": "四上",
+"lesson": "四上第一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "螺",
+"zhuyin": "ㄌㄨㄛˊ",
+"accepted": [
+"ㄌㄨㄛˊ"
+],
+"phrase": "螺旋",
+"bank": "四上",
+"lesson": "四上第一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "轉",
+"zhuyin": "ㄓㄨㄢˇ",
+"accepted": [
+"ㄓㄨㄢˇ"
+],
+"phrase": "轉動",
+"bank": "四上",
+"lesson": "四上第一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "躍",
+"zhuyin": "ㄩㄝˋ",
+"accepted": [
+"ㄩㄝˋ"
+],
+"phrase": "跳躍",
+"bank": "四上",
+"lesson": "四上第一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "煩",
+"zhuyin": "ㄈㄢˊ",
+"accepted": [
+"ㄈㄢˊ"
+],
+"phrase": "煩惱",
+"bank": "四上",
+"lesson": "四上第一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "招",
+"zhuyin": "ㄓㄠ",
+"accepted": [
+"ㄓㄠ"
+],
+"phrase": "招手",
+"bank": "四上",
+"lesson": "四上第二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "湯",
+"zhuyin": "ㄊㄤ",
+"accepted": [
+"ㄊㄤ"
+],
+"phrase": "喝湯",
+"bank": "四上",
+"lesson": "四上第二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "拋",
+"zhuyin": "ㄆㄠ",
+"accepted": [
+"ㄆㄠ"
+],
+"phrase": "拋球",
+"bank": "四上",
+"lesson": "四上第二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "糧",
+"zhuyin": "ㄌㄧㄤˊ",
+"accepted": [
+"ㄌㄧㄤˊ"
+],
+"phrase": "糧食",
+"bank": "四上",
+"lesson": "四上第二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "姐",
+"zhuyin": "ㄐㄧㄝˇ",
+"accepted": [
+"ㄐㄧㄝˇ"
+],
+"phrase": "姐姐",
+"bank": "四上",
+"lesson": "四上第二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "爭",
+"zhuyin": "ㄓㄥ",
+"accepted": [
+"ㄓㄥ"
+],
+"phrase": "爭吵",
+"bank": "四上",
+"lesson": "四上第二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "警",
+"zhuyin": "ㄐㄧㄥˇ",
+"accepted": [
+"ㄐㄧㄥˇ"
+],
+"phrase": "警察",
+"bank": "四上",
+"lesson": "四上第二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "偷",
+"zhuyin": "ㄊㄡ",
+"accepted": [
+"ㄊㄡ"
+],
+"phrase": "小偷",
+"bank": "四上",
+"lesson": "四上第二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "則",
+"zhuyin": "ㄗㄜˊ",
+"accepted": [
+"ㄗㄜˊ"
+],
+"phrase": "規則",
+"bank": "四上",
+"lesson": "四上第二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "繩",
+"zhuyin": "ㄕㄥˊ",
+"accepted": [
+"ㄕㄥˊ"
+],
+"phrase": "繩子",
+"bank": "四上",
+"lesson": "四上第二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "依",
+"zhuyin": "ㄧ",
+"accepted": [
+"ㄧ"
+],
+"phrase": "依靠",
+"bank": "四上",
+"lesson": "四上第二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "捨",
+"zhuyin": "ㄕㄜˇ",
+"accepted": [
+"ㄕㄜˇ"
+],
+"phrase": "捨不得",
+"bank": "四上",
+"lesson": "四上第二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "束",
+"zhuyin": "ㄕㄨˋ",
+"accepted": [
+"ㄕㄨˋ"
+],
+"phrase": "結束",
+"bank": "四上",
+"lesson": "四上第二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "暫",
+"zhuyin": "ㄗㄢˋ",
+"accepted": [
+"ㄗㄢˋ"
+],
+"phrase": "暫時",
+"bank": "四上",
+"lesson": "四上第二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "幸",
+"zhuyin": "ㄒㄧㄥˋ",
+"accepted": [
+"ㄒㄧㄥˋ"
+],
+"phrase": "幸福",
+"bank": "四上",
+"lesson": "四上第二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "社",
+"zhuyin": "ㄕㄜˋ",
+"accepted": [
+"ㄕㄜˋ"
+],
+"phrase": "社會",
+"bank": "四上",
+"lesson": "四上第三課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "邀",
+"zhuyin": "ㄧㄠ",
+"accepted": [
+"ㄧㄠ"
+],
+"phrase": "邀請",
+"bank": "四上",
+"lesson": "四上第三課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "與",
+"zhuyin": "ㄩˇ",
+"accepted": [
+"ㄩˇ",
+"ㄩˋ"
+],
+"phrase": "參與",
+"bank": "四上",
+"lesson": "四上第三課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "遙",
+"zhuyin": "ㄧㄠˊ",
+"accepted": [
+"ㄧㄠˊ"
+],
+"phrase": "遙遠",
+"bank": "四上",
+"lesson": "四上第三課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "投",
+"zhuyin": "ㄊㄡˊ",
+"accepted": [
+"ㄊㄡˊ"
+],
+"phrase": "投球",
+"bank": "四上",
+"lesson": "四上第三課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "熟",
+"zhuyin": "ㄕㄡˊ",
+"accepted": [
+"ㄕㄡˊ",
+"ㄕㄨˊ"
+],
+"phrase": "熟悉",
+"bank": "四上",
+"lesson": "四上第三課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "巧",
+"zhuyin": "ㄑㄧㄠˇ",
+"accepted": [
+"ㄑㄧㄠˇ"
+],
+"phrase": "技巧",
+"bank": "四上",
+"lesson": "四上第三課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "彈",
+"zhuyin": "ㄊㄢˊ",
+"accepted": [
+"ㄊㄢˊ"
+],
+"phrase": "彈琴",
+"bank": "四上",
+"lesson": "四上第三課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "曾",
+"zhuyin": "ㄘㄥˊ",
+"accepted": [
+"ㄘㄥˊ"
+],
+"phrase": "曾經",
+"bank": "四上",
+"lesson": "四上第三課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "揮",
+"zhuyin": "ㄏㄨㄟ",
+"accepted": [
+"ㄏㄨㄟ"
+],
+"phrase": "揮手",
+"bank": "四上",
+"lesson": "四上第三課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "彼",
+"zhuyin": "ㄅㄧˇ",
+"accepted": [
+"ㄅㄧˇ"
+],
+"phrase": "彼此",
+"bank": "四上",
+"lesson": "四上第三課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "秒",
+"zhuyin": "ㄇㄧㄠˇ",
+"accepted": [
+"ㄇㄧㄠˇ"
+],
+"phrase": "秒針",
+"bank": "四上",
+"lesson": "四上第三課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "喧",
+"zhuyin": "ㄒㄩㄢ",
+"accepted": [
+"ㄒㄩㄢ"
+],
+"phrase": "喧鬧",
+"bank": "四上",
+"lesson": "四上第三課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "優",
+"zhuyin": "ㄧㄡ",
+"accepted": [
+"ㄧㄡ"
+],
+"phrase": "優秀",
+"bank": "四上",
+"lesson": "四上第三課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "弧",
+"zhuyin": "ㄏㄨˊ",
+"accepted": [
+"ㄏㄨˊ"
+],
+"phrase": "弧線",
+"bank": "四上",
+"lesson": "四上第三課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "偕",
+"zhuyin": "ㄒㄧㄝˊ",
+"accepted": [
+"ㄒㄧㄝˊ"
+],
+"phrase": "偕同",
+"bank": "四上",
+"lesson": "四上第四課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "醫",
+"zhuyin": "ㄧ",
+"accepted": [
+"ㄧ"
+],
+"phrase": "醫生",
+"bank": "四上",
+"lesson": "四上第四課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "命",
+"zhuyin": "ㄇㄧㄥˋ",
+"accepted": [
+"ㄇㄧㄥˋ"
+],
+"phrase": "生命",
+"bank": "四上",
+"lesson": "四上第四課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "奉",
+"zhuyin": "ㄈㄥˋ",
+"accepted": [
+"ㄈㄥˋ"
+],
+"phrase": "奉獻",
+"bank": "四上",
+"lesson": "四上第四課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "獻",
+"zhuyin": "ㄒㄧㄢˋ",
+"accepted": [
+"ㄒㄧㄢˋ"
+],
+"phrase": "貢獻",
+"bank": "四上",
+"lesson": "四上第四課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "療",
+"zhuyin": "ㄌㄧㄠˊ",
+"accepted": [
+"ㄌㄧㄠˊ"
+],
+"phrase": "治療",
+"bank": "四上",
+"lesson": "四上第四課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "衛",
+"zhuyin": "ㄨㄟˋ",
+"accepted": [
+"ㄨㄟˋ"
+],
+"phrase": "衛生",
+"bank": "四上",
+"lesson": "四上第四課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "藥",
+"zhuyin": "ㄧㄠˋ",
+"accepted": [
+"ㄧㄠˋ"
+],
+"phrase": "藥水",
+"bank": "四上",
+"lesson": "四上第四課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "治",
+"zhuyin": "ㄓˋ",
+"accepted": [
+"ㄓˋ"
+],
+"phrase": "治病",
+"bank": "四上",
+"lesson": "四上第四課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "翻",
+"zhuyin": "ㄈㄢ",
+"accepted": [
+"ㄈㄢ"
+],
+"phrase": "翻山",
+"bank": "四上",
+"lesson": "四上第四課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "嶺",
+"zhuyin": "ㄌㄧㄥˇ",
+"accepted": [
+"ㄌㄧㄥˇ"
+],
+"phrase": "山嶺",
+"bank": "四上",
+"lesson": "四上第四課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "捐",
+"zhuyin": "ㄐㄩㄢ",
+"accepted": [
+"ㄐㄩㄢ"
+],
+"phrase": "捐款",
+"bank": "四上",
+"lesson": "四上第四課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "宿",
+"zhuyin": "ㄙㄨˋ",
+"accepted": [
+"ㄙㄨˋ"
+],
+"phrase": "宿舍",
+"bank": "四上",
+"lesson": "四上第四課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "堂",
+"zhuyin": "ㄊㄤˊ",
+"accepted": [
+"ㄊㄤˊ"
+],
+"phrase": "教堂",
+"bank": "四上",
+"lesson": "四上第四課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "濃",
+"zhuyin": "ㄋㄨㄥˊ",
+"accepted": [
+"ㄋㄨㄥˊ"
+],
+"phrase": "濃厚",
+"bank": "四上",
+"lesson": "四上第四課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "凱",
+"zhuyin": "ㄎㄞˇ",
+"accepted": [
+"ㄎㄞˇ"
+],
+"phrase": "凱旋",
+"bank": "四上",
+"lesson": "四上第五課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "勒",
+"zhuyin": "ㄌㄜˋ",
+"accepted": [
+"ㄌㄜˋ"
+],
+"phrase": "海倫凱勒",
+"bank": "四上",
+"lesson": "四上第五課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "業",
+"zhuyin": "ㄧㄝˋ",
+"accepted": [
+"ㄧㄝˋ"
+],
+"phrase": "作業",
+"bank": "四上",
+"lesson": "四上第五課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "勵",
+"zhuyin": "ㄌㄧˋ",
+"accepted": [
+"ㄌㄧˋ"
+],
+"phrase": "鼓勵",
+"bank": "四上",
+"lesson": "四上第五課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "寧",
+"zhuyin": "ㄋㄧㄥˊ",
+"accepted": [
+"ㄋㄧㄥˊ"
+],
+"phrase": "寧靜",
+"bank": "四上",
+"lesson": "四上第五課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "視",
+"zhuyin": "ㄕˋ",
+"accepted": [
+"ㄕˋ"
+],
+"phrase": "視力",
+"bank": "四上",
+"lesson": "四上第五課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "注",
+"zhuyin": "ㄓㄨˋ",
+"accepted": [
+"ㄓㄨˋ"
+],
+"phrase": "注意",
+"bank": "四上",
+"lesson": "四上第五課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "憑",
+"zhuyin": "ㄆㄧㄥˊ",
+"accepted": [
+"ㄆㄧㄥˊ"
+],
+"phrase": "憑著",
+"bank": "四上",
+"lesson": "四上第五課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "蓓",
+"zhuyin": "ㄅㄟˋ",
+"accepted": [
+"ㄅㄟˋ"
+],
+"phrase": "蓓蕾",
+"bank": "四上",
+"lesson": "四上第五課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "蕾",
+"zhuyin": "ㄌㄟˇ",
+"accepted": [
+"ㄌㄟˇ"
+],
+"phrase": "花蕾",
+"bank": "四上",
+"lesson": "四上第五課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "何",
+"zhuyin": "ㄏㄜˊ",
+"accepted": [
+"ㄏㄜˊ"
+],
+"phrase": "如何",
+"bank": "四上",
+"lesson": "四上第五課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "毯",
+"zhuyin": "ㄊㄢˇ",
+"accepted": [
+"ㄊㄢˇ"
+],
+"phrase": "地毯",
+"bank": "四上",
+"lesson": "四上第五課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "適",
+"zhuyin": "ㄕˋ",
+"accepted": [
+"ㄕˋ"
+],
+"phrase": "適合",
+"bank": "四上",
+"lesson": "四上第五課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "繽",
+"zhuyin": "ㄅㄧㄣ",
+"accepted": [
+"ㄅㄧㄣ"
+],
+"phrase": "繽紛",
+"bank": "四上",
+"lesson": "四上第五課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "盡",
+"zhuyin": "ㄐㄧㄣˋ",
+"accepted": [
+"ㄐㄧㄣˋ"
+],
+"phrase": "盡力",
+"bank": "四上",
+"lesson": "四上第五課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "秀",
+"zhuyin": "ㄒㄧㄡˋ",
+"accepted": [
+"ㄒㄧㄡˋ"
+],
+"phrase": "優秀",
+"bank": "四上",
+"lesson": "四上第六課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "稱",
+"zhuyin": "ㄔㄥ",
+"accepted": [
+"ㄔㄥ"
+],
+"phrase": "稱讚",
+"bank": "四上",
+"lesson": "四上第六課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "朗",
+"zhuyin": "ㄌㄤˇ",
+"accepted": [
+"ㄌㄤˇ"
+],
+"phrase": "晴朗",
+"bank": "四上",
+"lesson": "四上第六課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "登",
+"zhuyin": "ㄉㄥ",
+"accepted": [
+"ㄉㄥ"
+],
+"phrase": "登山",
+"bank": "四上",
+"lesson": "四上第六課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "穆",
+"zhuyin": "ㄇㄨˋ",
+"accepted": [
+"ㄇㄨˋ"
+],
+"phrase": "穆朗瑪峰",
+"bank": "四上",
+"lesson": "四上第六課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "瑪",
+"zhuyin": "ㄇㄚˇ",
+"accepted": [
+"ㄇㄚˇ"
+],
+"phrase": "穆朗瑪峰",
+"bank": "四上",
+"lesson": "四上第六課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "峰",
+"zhuyin": "ㄈㄥ",
+"accepted": [
+"ㄈㄥ"
+],
+"phrase": "山峰",
+"bank": "四上",
+"lesson": "四上第六課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "母",
+"zhuyin": "ㄇㄨˇ",
+"accepted": [
+"ㄇㄨˇ"
+],
+"phrase": "母親",
+"bank": "四上",
+"lesson": "四上第六課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "酷",
+"zhuyin": "ㄎㄨˋ",
+"accepted": [
+"ㄎㄨˋ"
+],
+"phrase": "酷寒",
+"bank": "四上",
+"lesson": "四上第六課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "磨",
+"zhuyin": "ㄇㄛˊ",
+"accepted": [
+"ㄇㄛˊ"
+],
+"phrase": "磨練",
+"bank": "四上",
+"lesson": "四上第六課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "攀",
+"zhuyin": "ㄆㄢ",
+"accepted": [
+"ㄆㄢ"
+],
+"phrase": "攀登",
+"bank": "四上",
+"lesson": "四上第六課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "氧",
+"zhuyin": "ㄧㄤˇ",
+"accepted": [
+"ㄧㄤˇ"
+],
+"phrase": "氧氣",
+"bank": "四上",
+"lesson": "四上第六課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "訓",
+"zhuyin": "ㄒㄩㄣˋ",
+"accepted": [
+"ㄒㄩㄣˋ"
+],
+"phrase": "訓練",
+"bank": "四上",
+"lesson": "四上第六課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "谷",
+"zhuyin": "ㄍㄨˇ",
+"accepted": [
+"ㄍㄨˇ"
+],
+"phrase": "山谷",
+"bank": "四上",
+"lesson": "四上第六課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "響",
+"zhuyin": "ㄒㄧㄤˇ",
+"accepted": [
+"ㄒㄧㄤˇ"
+],
+"phrase": "響亮",
+"bank": "四上",
+"lesson": "四上第六課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "薄",
+"zhuyin": "ㄅㄛˊ",
+"accepted": [
+"ㄅㄛˊ",
+"ㄅㄠˊ"
+],
+"phrase": "薄餅",
+"bank": "四上",
+"lesson": "四上第七課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "烙",
+"zhuyin": "ㄌㄠˋ",
+"accepted": [
+"ㄌㄠˋ",
+"ㄌㄨㄛˋ"
+],
+"phrase": "烙餅",
+"bank": "四上",
+"lesson": "四上第七課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "沾",
+"zhuyin": "ㄓㄢ",
+"accepted": [
+"ㄓㄢ"
+],
+"phrase": "沾醬",
+"bank": "四上",
+"lesson": "四上第七課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "咖",
+"zhuyin": "ㄎㄚ",
+"accepted": [
+"ㄎㄚ"
+],
+"phrase": "咖哩",
+"bank": "四上",
+"lesson": "四上第七課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "哩",
+"zhuyin": "ㄌㄧˇ",
+"accepted": [
+"ㄌㄧˇ",
+"ㄌㄧ"
+],
+"phrase": "咖哩",
+"bank": "四上",
+"lesson": "四上第七課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "印",
+"zhuyin": "ㄧㄣˋ",
+"accepted": [
+"ㄧㄣˋ"
+],
+"phrase": "印度",
+"bank": "四上",
+"lesson": "四上第七課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "甩",
+"zhuyin": "ㄕㄨㄞˇ",
+"accepted": [
+"ㄕㄨㄞˇ"
+],
+"phrase": "甩動",
+"bank": "四上",
+"lesson": "四上第七課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "材",
+"zhuyin": "ㄘㄞˊ",
+"accepted": [
+"ㄘㄞˊ"
+],
+"phrase": "材料",
+"bank": "四上",
+"lesson": "四上第七課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "醬",
+"zhuyin": "ㄐㄧㄤˋ",
+"accepted": [
+"ㄐㄧㄤˋ"
+],
+"phrase": "醬油",
+"bank": "四上",
+"lesson": "四上第七課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "義",
+"zhuyin": "ㄧˋ",
+"accepted": [
+"ㄧˋ"
+],
+"phrase": "義大利",
+"bank": "四上",
+"lesson": "四上第七課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "麵",
+"zhuyin": "ㄇㄧㄢˋ",
+"accepted": [
+"ㄇㄧㄢˋ"
+],
+"phrase": "麵包",
+"bank": "四上",
+"lesson": "四上第七課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "郁",
+"zhuyin": "ㄩˋ",
+"accepted": [
+"ㄩˋ"
+],
+"phrase": "濃郁",
+"bank": "四上",
+"lesson": "四上第七課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "壽",
+"zhuyin": "ㄕㄡˋ",
+"accepted": [
+"ㄕㄡˋ"
+],
+"phrase": "壽司",
+"bank": "四上",
+"lesson": "四上第七課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "醋",
+"zhuyin": "ㄘㄨˋ",
+"accepted": [
+"ㄘㄨˋ"
+],
+"phrase": "白醋",
+"bank": "四上",
+"lesson": "四上第七課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "未",
+"zhuyin": "ㄨㄟˋ",
+"accepted": [
+"ㄨㄟˋ"
+],
+"phrase": "未來",
+"bank": "四上",
+"lesson": "四上第七課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "臨",
+"zhuyin": "ㄌㄧㄣˊ",
+"accepted": [
+"ㄌㄧㄣˊ"
+],
+"phrase": "面臨",
+"bank": "四上",
+"lesson": "四上第八課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "樓",
+"zhuyin": "ㄌㄡˊ",
+"accepted": [
+"ㄌㄡˊ"
+],
+"phrase": "大樓",
+"bank": "四上",
+"lesson": "四上第八課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "頸",
+"zhuyin": "ㄐㄧㄥˇ",
+"accepted": [
+"ㄐㄧㄥˇ"
+],
+"phrase": "長頸鹿",
+"bank": "四上",
+"lesson": "四上第八課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "代",
+"zhuyin": "ㄉㄞˋ",
+"accepted": [
+"ㄉㄞˋ"
+],
+"phrase": "現代",
+"bank": "四上",
+"lesson": "四上第八課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "濟",
+"zhuyin": "ㄐㄧˋ",
+"accepted": [
+"ㄐㄧˋ",
+"ㄐㄧˇ"
+],
+"phrase": "經濟",
+"bank": "四上",
+"lesson": "四上第八課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "阻",
+"zhuyin": "ㄗㄨˇ",
+"accepted": [
+"ㄗㄨˇ"
+],
+"phrase": "阻擋",
+"bank": "四上",
+"lesson": "四上第八課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "尼",
+"zhuyin": "ㄋㄧˊ",
+"accepted": [
+"ㄋㄧˊ"
+],
+"phrase": "阻尼器",
+"bank": "四上",
+"lesson": "四上第八課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "器",
+"zhuyin": "ㄑㄧˋ",
+"accepted": [
+"ㄑㄧˋ"
+],
+"phrase": "機器",
+"bank": "四上",
+"lesson": "四上第八課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "震",
+"zhuyin": "ㄓㄣˋ",
+"accepted": [
+"ㄓㄣˋ"
+],
+"phrase": "地震",
+"bank": "四上",
+"lesson": "四上第八課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "京",
+"zhuyin": "ㄐㄧㄥ",
+"accepted": [
+"ㄐㄧㄥ"
+],
+"phrase": "東京",
+"bank": "四上",
+"lesson": "四上第八課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "晴",
+"zhuyin": "ㄑㄧㄥˊ",
+"accepted": [
+"ㄑㄧㄥˊ"
+],
+"phrase": "晴天",
+"bank": "四上",
+"lesson": "四上第八課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "塔",
+"zhuyin": "ㄊㄚˇ",
+"accepted": [
+"ㄊㄚˇ"
+],
+"phrase": "鐵塔",
+"bank": "四上",
+"lesson": "四上第八課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "訊",
+"zhuyin": "ㄒㄩㄣˋ",
+"accepted": [
+"ㄒㄩㄣˋ"
+],
+"phrase": "資訊",
+"bank": "四上",
+"lesson": "四上第八課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "吉",
+"zhuyin": "ㄐㄧˊ",
+"accepted": [
+"ㄐㄧˊ"
+],
+"phrase": "吉祥",
+"bank": "四上",
+"lesson": "四上第八課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "橋",
+"zhuyin": "ㄑㄧㄠˊ",
+"accepted": [
+"ㄑㄧㄠˊ"
+],
+"phrase": "大橋",
+"bank": "四上",
+"lesson": "四上第八課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "佛",
+"zhuyin": "ㄈㄛˊ",
+"accepted": [
+"ㄈㄛˊ"
+],
+"phrase": "佛像",
+"bank": "四上",
+"lesson": "四上第九課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "泰",
+"zhuyin": "ㄊㄞˋ",
+"accepted": [
+"ㄊㄞˋ"
+],
+"phrase": "泰國",
+"bank": "四上",
+"lesson": "四上第九課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "廟",
+"zhuyin": "ㄇㄧㄠˋ",
+"accepted": [
+"ㄇㄧㄠˋ"
+],
+"phrase": "寺廟",
+"bank": "四上",
+"lesson": "四上第九課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "華",
+"zhuyin": "ㄏㄨㄚˊ",
+"accepted": [
+"ㄏㄨㄚˊ"
+],
+"phrase": "華麗",
+"bank": "四上",
+"lesson": "四上第九課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "尚",
+"zhuyin": "ㄕㄤˋ",
+"accepted": [
+"ㄕㄤˋ"
+],
+"phrase": "時尚",
+"bank": "四上",
+"lesson": "四上第九課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "逛",
+"zhuyin": "ㄍㄨㄤˋ",
+"accepted": [
+"ㄍㄨㄤˋ"
+],
+"phrase": "逛街",
+"bank": "四上",
+"lesson": "四上第九課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "埃",
+"zhuyin": "ㄞ",
+"accepted": [
+"ㄞ"
+],
+"phrase": "埃及",
+"bank": "四上",
+"lesson": "四上第九課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "羅",
+"zhuyin": "ㄌㄨㄛˊ",
+"accepted": [
+"ㄌㄨㄛˊ"
+],
+"phrase": "羅馬",
+"bank": "四上",
+"lesson": "四上第九課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "勢",
+"zhuyin": "ㄕˋ",
+"accepted": [
+"ㄕˋ"
+],
+"phrase": "地勢",
+"bank": "四上",
+"lesson": "四上第九課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "窪",
+"zhuyin": "ㄨㄚ",
+"accepted": [
+"ㄨㄚ"
+],
+"phrase": "低窪",
+"bank": "四上",
+"lesson": "四上第九課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "堤",
+"zhuyin": "ㄊㄧˊ",
+"accepted": [
+"ㄊㄧˊ",
+"ㄉㄧ"
+],
+"phrase": "堤防",
+"bank": "四上",
+"lesson": "四上第九課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "防",
+"zhuyin": "ㄈㄤˊ",
+"accepted": [
+"ㄈㄤˊ"
+],
+"phrase": "防止",
+"bank": "四上",
+"lesson": "四上第九課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "潮",
+"zhuyin": "ㄔㄠˊ",
+"accepted": [
+"ㄔㄠˊ"
+],
+"phrase": "潮水",
+"bank": "四上",
+"lesson": "四上第九課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "鬱",
+"zhuyin": "ㄩˋ",
+"accepted": [
+"ㄩˋ"
+],
+"phrase": "鬱金香",
+"bank": "四上",
+"lesson": "四上第九課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "划",
+"zhuyin": "ㄏㄨㄚˊ",
+"accepted": [
+"ㄏㄨㄚˊ"
+],
+"phrase": "划船",
+"bank": "四上",
+"lesson": "四上第九課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "幻",
+"zhuyin": "ㄏㄨㄢˋ",
+"accepted": [
+"ㄏㄨㄢˋ"
+],
+"phrase": "幻想",
+"bank": "四上",
+"lesson": "四上第十課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "旋",
+"zhuyin": "ㄒㄩㄢˊ",
+"accepted": [
+"ㄒㄩㄢˊ"
+],
+"phrase": "旋轉",
+"bank": "四上",
+"lesson": "四上第十課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "扁",
+"zhuyin": "ㄅㄧㄢˇ",
+"accepted": [
+"ㄅㄧㄢˇ"
+],
+"phrase": "扁平",
+"bank": "四上",
+"lesson": "四上第十課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "瞬",
+"zhuyin": "ㄕㄨㄣˋ",
+"accepted": [
+"ㄕㄨㄣˋ"
+],
+"phrase": "瞬間",
+"bank": "四上",
+"lesson": "四上第十課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "驗",
+"zhuyin": "ㄧㄢˋ",
+"accepted": [
+"ㄧㄢˋ"
+],
+"phrase": "實驗",
+"bank": "四上",
+"lesson": "四上第十課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "牙",
+"zhuyin": "ㄧㄚˊ",
+"accepted": [
+"ㄧㄚˊ"
+],
+"phrase": "牙齒",
+"bank": "四上",
+"lesson": "四上第十課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "芝",
+"zhuyin": "ㄓ",
+"accepted": [
+"ㄓ"
+],
+"phrase": "芝麻",
+"bank": "四上",
+"lesson": "四上第十課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "盜",
+"zhuyin": "ㄉㄠˋ",
+"accepted": [
+"ㄉㄠˋ"
+],
+"phrase": "強盜",
+"bank": "四上",
+"lesson": "四上第十課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "邁",
+"zhuyin": "ㄇㄞˋ",
+"accepted": [
+"ㄇㄞˋ"
+],
+"phrase": "邁開",
+"bank": "四上",
+"lesson": "四上第十課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "困",
+"zhuyin": "ㄎㄨㄣˋ",
+"accepted": [
+"ㄎㄨㄣˋ"
+],
+"phrase": "困難",
+"bank": "四上",
+"lesson": "四上第十課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "龐",
+"zhuyin": "ㄆㄤˊ",
+"accepted": [
+"ㄆㄤˊ"
+],
+"phrase": "龐大",
+"bank": "四上",
+"lesson": "四上第十課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "搓",
+"zhuyin": "ㄘㄨㄛ",
+"accepted": [
+"ㄘㄨㄛ"
+],
+"phrase": "搓手",
+"bank": "四上",
+"lesson": "四上第十課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "榮",
+"zhuyin": "ㄖㄨㄥˊ",
+"accepted": [
+"ㄖㄨㄥˊ"
+],
+"phrase": "光榮",
+"bank": "四上",
+"lesson": "四上第十課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "富",
+"zhuyin": "ㄈㄨˋ",
+"accepted": [
+"ㄈㄨˋ"
+],
+"phrase": "豐富",
+"bank": "四上",
+"lesson": "四上第十課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "遍",
+"zhuyin": "ㄅㄧㄢˋ",
+"accepted": [
+"ㄅㄧㄢˋ"
+],
+"phrase": "普遍",
+"bank": "四上",
+"lesson": "四上第十課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "背",
+"zhuyin": "ㄅㄟ",
+"accepted": [
+"ㄅㄟ",
+"ㄅㄟˋ"
+],
+"phrase": "背包",
+"bank": "四上",
+"lesson": "四上第十一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "錶",
+"zhuyin": "ㄅㄧㄠˇ",
+"accepted": [
+"ㄅㄧㄠˇ"
+],
+"phrase": "手錶",
+"bank": "四上",
+"lesson": "四上第十一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "掉",
+"zhuyin": "ㄉㄧㄠˋ",
+"accepted": [
+"ㄉㄧㄠˋ"
+],
+"phrase": "掉下",
+"bank": "四上",
+"lesson": "四上第十一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "深",
+"zhuyin": "ㄕㄣ",
+"accepted": [
+"ㄕㄣ"
+],
+"phrase": "深夜",
+"bank": "四上",
+"lesson": "四上第十一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "鎖",
+"zhuyin": "ㄙㄨㄛˇ",
+"accepted": [
+"ㄙㄨㄛˇ"
+],
+"phrase": "鎖門",
+"bank": "四上",
+"lesson": "四上第十一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "鑰",
+"zhuyin": "ㄧㄠˋ",
+"accepted": [
+"ㄧㄠˋ"
+],
+"phrase": "鑰匙",
+"bank": "四上",
+"lesson": "四上第十一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "匙",
+"zhuyin": "ㄔˊ",
+"accepted": [
+"ㄔˊ",
+"ㄕ˙",
+"ㄕ"
+],
+"phrase": "湯匙",
+"bank": "四上",
+"lesson": "四上第十一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "汁",
+"zhuyin": "ㄓ",
+"accepted": [
+"ㄓ"
+],
+"phrase": "果汁",
+"bank": "四上",
+"lesson": "四上第十一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "示",
+"zhuyin": "ㄕˋ",
+"accepted": [
+"ㄕˋ"
+],
+"phrase": "表示",
+"bank": "四上",
+"lesson": "四上第十一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "迫",
+"zhuyin": "ㄆㄛˋ",
+"accepted": [
+"ㄆㄛˋ"
+],
+"phrase": "急迫",
+"bank": "四上",
+"lesson": "四上第十一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "袋",
+"zhuyin": "ㄉㄞˋ",
+"accepted": [
+"ㄉㄞˋ"
+],
+"phrase": "口袋",
+"bank": "四上",
+"lesson": "四上第十一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "哭",
+"zhuyin": "ㄎㄨ",
+"accepted": [
+"ㄎㄨ"
+],
+"phrase": "哭泣",
+"bank": "四上",
+"lesson": "四上第十一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "盒",
+"zhuyin": "ㄏㄜˊ",
+"accepted": [
+"ㄏㄜˊ"
+],
+"phrase": "盒子",
+"bank": "四上",
+"lesson": "四上第十一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "扇",
+"zhuyin": "ㄕㄢˋ",
+"accepted": [
+"ㄕㄢˋ"
+],
+"phrase": "扇子",
+"bank": "四上",
+"lesson": "四上第十一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "遲",
+"zhuyin": "ㄔˊ",
+"accepted": [
+"ㄔˊ"
+],
+"phrase": "遲到",
+"bank": "四上",
+"lesson": "四上第十一課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "妻",
+"zhuyin": "ㄑㄧ",
+"accepted": [
+"ㄑㄧ"
+],
+"phrase": "妻子",
+"bank": "四上",
+"lesson": "四上第十二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "耐",
+"zhuyin": "ㄋㄞˋ",
+"accepted": [
+"ㄋㄞˋ"
+],
+"phrase": "耐心",
+"bank": "四上",
+"lesson": "四上第十二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "革",
+"zhuyin": "ㄍㄜˊ",
+"accepted": [
+"ㄍㄜˊ"
+],
+"phrase": "皮革",
+"bank": "四上",
+"lesson": "四上第十二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "賣",
+"zhuyin": "ㄇㄞˋ",
+"accepted": [
+"ㄇㄞˋ"
+],
+"phrase": "買賣",
+"bank": "四上",
+"lesson": "四上第十二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "倍",
+"zhuyin": "ㄅㄟˋ",
+"accepted": [
+"ㄅㄟˋ"
+],
+"phrase": "加倍",
+"bank": "四上",
+"lesson": "四上第十二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "謎",
+"zhuyin": "ㄇㄧˊ",
+"accepted": [
+"ㄇㄧˊ"
+],
+"phrase": "謎語",
+"bank": "四上",
+"lesson": "四上第十二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "鐘",
+"zhuyin": "ㄓㄨㄥ",
+"accepted": [
+"ㄓㄨㄥ"
+],
+"phrase": "時鐘",
+"bank": "四上",
+"lesson": "四上第十二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "敲",
+"zhuyin": "ㄑㄧㄠ",
+"accepted": [
+"ㄑㄧㄠ"
+],
+"phrase": "敲門",
+"bank": "四上",
+"lesson": "四上第十二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "靈",
+"zhuyin": "ㄌㄧㄥˊ",
+"accepted": [
+"ㄌㄧㄥˊ"
+],
+"phrase": "靈感",
+"bank": "四上",
+"lesson": "四上第十二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "鎚",
+"zhuyin": "ㄔㄨㄟˊ",
+"accepted": [
+"ㄔㄨㄟˊ"
+],
+"phrase": "鐵鎚",
+"bank": "四上",
+"lesson": "四上第十二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "嘖",
+"zhuyin": "ㄗㄜˊ",
+"accepted": [
+"ㄗㄜˊ"
+],
+"phrase": "嘖嘖",
+"bank": "四上",
+"lesson": "四上第十二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "足",
+"zhuyin": "ㄗㄨˊ",
+"accepted": [
+"ㄗㄨˊ"
+],
+"phrase": "足球",
+"bank": "四上",
+"lesson": "四上第十二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "蹈",
+"zhuyin": "ㄉㄠˋ",
+"accepted": [
+"ㄉㄠˋ",
+"ㄉㄠˇ"
+],
+"phrase": "舞蹈",
+"bank": "四上",
+"lesson": "四上第十二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "蹦",
+"zhuyin": "ㄅㄥˋ",
+"accepted": [
+"ㄅㄥˋ"
+],
+"phrase": "蹦跳",
+"bank": "四上",
+"lesson": "四上第十二課",
+"group": "",
+"confirmed": true
+},
+{
+"char": "內",
+"zhuyin": "ㄋㄟˋ",
+"accepted": [
+"ㄋㄟˋ"
+],
+"phrase": "內心",
+"bank": "四上",
+"lesson": "四上第十二課",
+"group": "",
+"confirmed": true
+}
+]

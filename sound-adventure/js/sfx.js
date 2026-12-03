@@ -86,6 +86,7 @@ var Sound = (function () {
   function word(ch, phrase, rate) {
     if (muted) return Promise.resolve();
     var idx = window.AUDIO_INDEX || {};
+    if (phrase && phrase !== true && idx['p/' + phrase]) return speakFile('audio/phrases/' + encodeURIComponent(phrase) + '.mp3', rate);
     var key = phrase ? ch + '_p' : ch;
     if (idx[key]) return speakFile('audio/words/' + encodeURIComponent(key) + '.mp3', rate);
     return speakText(phrase && phrase !== true ? phrase + '的' + ch : ch, (rate || 1) * 0.7);
