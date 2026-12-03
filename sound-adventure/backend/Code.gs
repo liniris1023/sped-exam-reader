@@ -13,7 +13,7 @@
  *   FOLDER_ID       自動產生的私人錄音資料夾
  *   GEMINI_API_KEY  （選填）設定後，瀏覽器無法辨識時改由後臺用 Gemini 聽錄音
  *   RETENTION_DAYS  （選填）錄音保存天數，搭配 purgeOldRecordings 每日觸發條件自動刪除
- *   GEMINI_MODEL    （選填）Gemini 模型名稱，預設 gemini-3.5-flash-lite；請依 ai.google.dev/pricing 目前提供的模型調整
+ *   GEMINI_MODEL    （自動）可用的 Gemini 模型，系統會自動選擇並記住
  */
 
 function setup() {
@@ -50,12 +50,17 @@ function doGet() {
 function doPost(e) {
   var body;
   try { body = JSON.parse(e.postData.contents); } catch (x) { return json_({ ok: false, error: '資料格式錯誤' }); }
+  // 語音辨識相關：不碰試算表、不上鎖，回應最快
+  if (body.action === 'asr' || body.action === 'asrStatus' || body.action === 'setAsrKey') {
+    try { return json_({ ok: true, data: asrAction_(body.action, body.payload || {}) }); }
+    catch (err) { return json_({ ok: false, error: String(err.message || err) }); }
+  }
   var write = !/^(ping|studentList|me|myTasks|myWords|freeWords|listStudents|listWords|listTasks|progress|listAttempts|getAudio|overview|wordInfo)$/.test(body.action);
   var lock = write ? LockService.getScriptLock() : null;
   try {
     if (lock) lock.waitLock(25000);
     var core = Core.create({ store: sheetStore(), hash: hash_, sign: sign_, verify: verify_, putAudio: putAudio_, getAudio: getAudio_,
-      serverAsr: serverAsr_, deleteAudio: deleteAudio_, mode: 'cloud' });
+      serverAsr: null, deleteAudio: deleteAudio_, mode: 'cloud' }); // 後臺辨識改由前端呼叫 asr（不佔用鎖）
     var data = core.handle(body.action, body.payload || {});
     return json_({ ok: true, data: data });
   } catch (err) {
@@ -170,22 +175,61 @@ function purgeOldRecordings() {
 }
 
 // ---------- 後臺語音辨識（選用：Gemini 聽錄音） ----------
-function serverAsr_(b64, mime, target) {
+var ASR_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest'];
+function geminiCall_(key, parts, model) {
   var props = PropertiesService.getScriptProperties();
-  var key = props.getProperty('GEMINI_API_KEY');
-  if (!key || !b64) return null;
-  var model = props.getProperty('GEMINI_MODEL') || 'gemini-3.5-flash-lite';
-  var prompt = '這是臺灣國小學生唸一個國字的錄音（臺灣華語）。請只根據聲音判斷他實際唸出的音，不要猜測他想唸的字。' +
-    '只輸出 JSON：{"text":"最像的一個繁體中文字","zhuyin":"含聲調的注音，例如 ㄈㄤˇ；聽不清楚就留空","clear":true或false}';
-  try {
-    var res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+  var list = model ? [model] : [props.getProperty('GEMINI_MODEL')].concat(ASR_MODELS).filter(function (m, i, a) { return m && a.indexOf(m) === i; });
+  var last = '';
+  for (var i = 0; i < list.length; i++) {
+    var res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + list[i] + ':generateContent', {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': key },
-      payload: JSON.stringify({ contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: (mime || 'audio/webm').split(';')[0], data: b64 } }] }],
-        generationConfig: { temperature: 0, responseMimeType: 'application/json' } })
+      payload: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0, maxOutputTokens: 1024, responseMimeType: 'application/json' } })
     });
-    var j = JSON.parse(res.getContentText());
-    var out = JSON.parse(j.candidates[0].content.parts[0].text);
-    if (!out.clear) return { text: '', zhuyin: '', confidence: 0.2 };
-    return { text: out.text || '', zhuyin: out.zhuyin || '', confidence: 0.7 };
-  } catch (e) { return null; }
+    var code = res.getResponseCode(), txt = res.getContentText();
+    if (code === 200) {
+      if (props.getProperty('GEMINI_MODEL') !== list[i]) props.setProperty('GEMINI_MODEL', list[i]); // 記住可用的模型，下次直接用
+      var j = JSON.parse(txt);
+      return { model: list[i], text: j.candidates[0].content.parts.map(function (p) { return p.text || ''; }).join('') };
+    }
+    last = code + ' ' + txt.slice(0, 200);
+    if (code === 400 || code === 401 || code === 403) break; // 金鑰錯誤，不必再試其他模型
+  }
+  throw new Error('Gemini 無法使用：' + last);
+}
+/** 聽一段錄音。kind：char 單字、phrase 語詞（n 個字）、symbol 注音符號名稱 */
+function serverAsr_(b64, mime, target, opt) {
+  opt = opt || {};
+  var key = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  if (!key || !b64) return null;
+  var kind = opt.kind || 'char', n = Number(opt.n) || 1;
+  var what = kind === 'symbol' ? '一個注音符號的名稱（例如 ㄅ 唸「ㄅㄛ」、ㄓ 唸「ㄓ」）'
+    : kind === 'phrase' ? '一個 ' + n + ' 個字的語詞' : '一個國字';
+  var prompt = '這是臺灣國小學生朗讀的錄音（臺灣華語，孩子的聲音，可能有停頓、拉長音或背景噪音）。他要唸的是' + what + '。' +
+    '請只根據聲音寫出他「實際唸出的音」，不要猜他想唸的字，也不要更正發音。' +
+    '只輸出 JSON：{"text":"聽到的繁體中文字（同音字即可）","zhuyin":"每個音節的注音含聲調，用空白分開，例如 ㄈㄤˇ ㄨㄣˋ","clear":true 或 false（沒聽到人聲或完全聽不清楚就是 false）}';
+  try {
+    var r = geminiCall_(key, [{ text: prompt }, { inline_data: { mime_type: (mime || 'audio/webm').split(';')[0], data: b64 } }]);
+    var out = JSON.parse(r.text.replace(/^[^{]*/, '').replace(/[^}]*$/, ''));
+    if (!out.clear) return { text: '', zhuyin: '', confidence: 0.2, model: r.model };
+    return { text: String(out.text || ''), zhuyin: String(out.zhuyin || ''), confidence: 0.75, model: r.model };
+  } catch (e) { return { error: String(e.message || e) }; }
+}
+function asrAction_(action, p) {
+  var auth = verify_(p.token);
+  if (!auth) throw new Error('請重新登入');
+  var props = PropertiesService.getScriptProperties();
+  if (action === 'asr') {
+    if (!props.getProperty('GEMINI_API_KEY')) return { disabled: true };
+    var r = serverAsr_(p.b64, p.mime, p.target, { kind: p.kind, n: p.n });
+    return r || { disabled: true };
+  }
+  if (auth.role !== 'teacher') throw new Error('沒有權限');
+  if (action === 'asrStatus') return { enabled: !!props.getProperty('GEMINI_API_KEY'), model: props.getProperty('GEMINI_MODEL') || '' };
+  // setAsrKey：老師貼上金鑰，先測試能用才儲存；空白＝關閉
+  var key = String(p.key || '').trim();
+  if (!key) { props.deleteProperty('GEMINI_API_KEY'); return { enabled: false }; }
+  if (!/^[\w-]{20,}$/.test(key)) throw new Error('金鑰格式不對，請整段複製');
+  var t = geminiCall_(key, [{ text: '只輸出 JSON：{"ok":true}' }]);
+  props.setProperty('GEMINI_API_KEY', key);
+  return { enabled: true, model: t.model };
 }

@@ -308,9 +308,37 @@
   }
   function saveLook() { renderMe(); call('saveLook', { heroId: S.me.heroId, petId: S.me.petId }).catch(handleErr); }
 
+  // 麥克風測試：顯示音量、瀏覽器辨識、AI 後臺辨識的結果與速度，方便找出平板的問題
+  function micTest() {
+    var sp = Voice.support(), ua = navigator.userAgent;
+    var dev = /iPad|Macintosh.*Mobile|iPhone/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iPad／iPhone' : /Android/.test(ua) ? 'Android' : '電腦';
+    var br = /EdgA?\//.test(ua) ? 'Edge' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : '其他';
+    modal('<h2>🎤 麥克風測試</h2><div style="font-size:19px;line-height:1.7">' +
+      '<div>裝置：' + dev + '・' + br + '　錄音：' + (sp.mic && sp.recorder ? '✅' : '❌') + '　瀏覽器辨識：' + (sp.asr ? (Voice.asrAvailable() ? '✅' : '⚠️ 已停用') : '❌ 不支援') + '</div>' +
+      '<div style="margin:10px 0">音量：<span style="display:inline-block;width:70%;height:22px;background:#eee;border-radius:11px;vertical-align:middle;overflow:hidden"><span id="mtBar" style="display:block;height:100%;width:0;background:#3aa655"></span></span></div>' +
+      '<p style="margin:6px 0">按下「開始測試」後，唸「<b>八月</b>」。</p>' +
+      '<div id="mtOut" style="background:#fff8e6;border-radius:12px;padding:10px;min-height:90px"></div>' +
+      '<div style="text-align:center;margin-top:10px"><button class="btn" id="mtGo">▶ 開始測試</button></div></div>');
+    var out = $('#mtOut');
+    function line(t) { out.innerHTML += '<div>' + t + '</div>'; }
+    $('#mtGo').onclick = function () {
+      Voice.prime(); out.innerHTML = ''; this.disabled = true; var btn = this, t0 = Date.now();
+      line('🔴 正在聽…（說完會自動停止）');
+      Voice.start({ maxSec: 5, onLevel: function (v) { var b = $('#mtBar'); if (b) b.style.width = Math.min(100, v * 600) + '%'; } }).then(function (r) {
+        line('音量峰值：' + r.peak + (r.levelKnown ? (r.silent ? ' ❌ 幾乎沒收到聲音' : ' ✅ 有收到聲音') : '（無法偵測音量）'));
+        line('瀏覽器辨識（' + ((Date.now() - t0) / 1000).toFixed(1) + ' 秒）：' + (r.alternatives.length ? '✅ ' + esc(r.alternatives.map(function (a) { return a.text; }).join('、')) : '❌ 沒有結果' + (r.asrError ? '（' + esc(r.asrError) + '）' : '')));
+        if (API.mode !== 'cloud') { btn.disabled = false; return; }
+        var t1 = Date.now(); line('🤖 AI 後臺辨識中…');
+        r.audio.then(function (a) { return API.call('asr', { token: S.token, b64: a.b64, mime: a.mime, target: '八', kind: 'phrase', n: 2 }); }).then(function (x) {
+          line(x.disabled ? '🤖 AI 後臺辨識：⚠️ 老師還沒設定（老師端「總覽」可以開啟）' : x.error ? '🤖 AI 後臺辨識：❌ ' + esc(x.error) : '🤖 AI 後臺辨識（' + ((Date.now() - t1) / 1000).toFixed(1) + ' 秒）：✅ ' + esc((x.text || '（聽不清楚）') + ' ' + (x.zhuyin || '')));
+        }, function (e) { line('🤖 AI 後臺辨識：❌ ' + esc(e.message)); }).then(function () { btn.disabled = false; });
+      }, function (e) { line('❌ ' + esc(e.message)); btn.disabled = false; });
+    };
+  }
   function openSettings() {
     var a = JSON.parse(localStorage.getItem('sv-anim') || '{}').mode || 'full';
     modal('<h2>⚙️ 設定</h2><div style="display:grid;gap:12px;font-size:22px">' +
+      '<button class="btn green" id="stMic" style="min-height:52px;font-size:22px">🎤 麥克風測試</button>' +
       '<label><input type="checkbox" id="stSfx" ' + (Sound.enabled ? 'checked' : '') + ' style="width:28px;height:28px"> 遊戲音效</label>' +
       '<label><input type="checkbox" id="stBgm" ' + (Sound.bgmOn ? 'checked' : '') + ' style="width:28px;height:28px"> 背景音樂</label>' +
       '<label><input type="checkbox" id="stVoice" ' + (Sound.voiceOn ? 'checked' : '') + ' style="width:28px;height:28px"> 語音引導</label>' +
@@ -320,6 +348,7 @@
     $('#stSfx').onchange = function () { Sound.enabled = this.checked; };
     $('#stVoice').onchange = function () { Sound.voiceOn = this.checked; };
     $('#stBgm').onchange = function () { Sound.bgmOn = this.checked; };
+    $('#stMic').onclick = function () { Voice.prime(); Sound.unlock(); micTest(); };
     $('#stAnim').onchange = function () { localStorage.setItem('sv-anim', JSON.stringify({ mode: this.value })); applyBodyPrefs(); };
   }
 
@@ -471,32 +500,59 @@
     if (p.au) return R.audio; if (p.zy) return R.zhuyin;
     return p.n === 1 ? R.first : p.n === 2 ? R.second : R.third;
   }
+  // 後臺 AI 再聽一次（Gemini）：瀏覽器沒聽到或判定不對時才用；沒設定金鑰就略過
+  function serverListen(w, r) {
+    if (API.mode !== 'cloud' || S.asrServer === false || r.silent) return Promise.resolve(null);
+    var zb = zyBank(w), kind = zb === '注音' ? 'symbol' : phraseMode(w) ? 'phrase' : 'char';
+    return r.audio.then(function (a) {
+      if (!a.b64) return null;
+      return Promise.race([
+        API.call('asr', { token: S.token, b64: a.b64, mime: a.mime, target: w.char, kind: kind, n: kind === 'phrase' ? w.phrase.length : 1 }),
+        new Promise(function (res) { setTimeout(function () { res(null); }, 9000); })]);
+    }).then(function (x) {
+      if (!x) return null;
+      if (x.disabled) { S.asrServer = false; return null; }
+      if (x.error) return null;
+      var heard = '', zs = String(x.zhuyin || '').trim().split(/\s+/);
+      if (kind === 'symbol') heard = zs[0] || '';
+      else if (kind === 'phrase' && zs.length === w.phrase.length) heard = zs[w.phrase.indexOf(w.char)] || '';
+      else if (kind === 'char') heard = zs[0] || '';
+      return { text: x.text || '', heard: heard };
+    }, function () { return null; });
+  }
   function afterRecord(g, r, resp) {
     if (G !== g || g.ended) return;
     $('#gCard').classList.remove('listening');
     setState('judging'); setMic('busy'); setStatus('正在辨識…', 'busy');
     var w = cur(), p = g.per[g.idx]; p.n++;
-    var j = Judge.judge(w.char, w.accepted, r.alternatives, { strictness: g.st.strictness, phrase: w.phrase || '' });
-    if (!r.alternatives.length) j.result = r.silent ? 'no_speech' : (r.asrError || API.mode === 'cloud') ? 'uncertain' : 'no_speech';
+    var opt = { strictness: g.st.strictness, phrase: w.phrase || '' };
+    var j = Judge.judge(w.char, w.accepted, r.alternatives, opt);
     var attempt = { attemptId: Core.uid('a_') + Math.random().toString(36).slice(2, 8), sessionId: g.sessionId, taskId: g.opt.taskId, mode: g.mode,
       wordId: w.wordId, char: w.char, alternatives: r.alternatives, asrError: r.asrError, silent: r.silent,
       usedZhuyin: p.zy, usedAudio: p.au, responseMs: resp, totalWords: g.words.length, audioMs: r.durationMs, audioMime: r.mime, clientAt: new Date().toISOString() };
-    // 音檔在背景收尾後才放進待上傳佇列；遊戲不等它
-    var sent = r.audio.then(function (a) {
-      attempt.audioMime = a.mime; attempt.audioMs = a.durMs || attempt.audioMs;
-      if (a.b64) attempt.audioB64 = a.b64; // 小測驗：每次唸讀都保存錄音給老師聽
-      return API.queueAttempt(S.token, attempt);
-    });
-    var waitServer = API.mode === 'cloud' && !r.alternatives.length && !r.silent;
-    var go = function (res) { showResult(g, res, w); };
-    if (waitServer) {
-      setStatus('正在請後臺辨識…', 'busy');
-      Promise.race([sent, new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, 15000); })])
-        .then(function (sr) { go(sr.attempt.aiResult); }, function () { go(j.result); });
-      return;
+    function finishWith(res) {
+      // 音檔在背景收尾後才放進待上傳佇列；遊戲不等它
+      r.audio.then(function (a) {
+        attempt.audioMime = a.mime; attempt.audioMs = a.durMs || attempt.audioMs;
+        if (a.b64) attempt.audioB64 = a.b64; // 小測驗：每次唸讀都保存錄音給老師聽
+        return API.queueAttempt(S.token, attempt);
+      }).catch(function () {});
+      showResult(g, res, w);
     }
-    sent.catch(function () {});
-    go(j.result);
+    if (Judge.isCorrect(j.result)) return finishWith(j.result);
+    if (r.silent) return finishWith('no_speech');
+    setStatus('🤖 AI 再仔細聽一次…', 'busy');
+    serverListen(w, r).then(function (sv) {
+      if (G !== g || g.ended) return;
+      if (sv && (sv.text || sv.heard)) {
+        var alts = r.alternatives.concat(sv.text ? [{ text: sv.text, confidence: 0.75, engine: 'gemini' }] : []);
+        var j2 = Judge.judge(w.char, w.accepted, alts, Object.assign({ heardZhuyin: sv.heard }, opt));
+        attempt.alternatives = alts;
+        return finishWith(j2.result);
+      }
+      if (!r.alternatives.length) return finishWith(r.levelKnown && !r.silent ? 'uncertain' : r.asrError ? 'uncertain' : 'no_speech');
+      finishWith(j.result);
+    });
   }
   function showResult(g, res, w) {
     if (G !== g || g.ended) return;
@@ -628,7 +684,7 @@
   }
 
   // ---------- 提示與按鈕 ----------
-  $('#bMic').onclick = function () { Sound.unlock(); if (!G) return; if (G.state === 'demo') return toast('示範播完再唸喔'); record(); };
+  $('#bMic').onclick = function () { Sound.unlock(); Voice.prime(); if (!G) return; if (G.state === 'demo') return toast('示範播完再唸喔'); record(); };
   $('#bZy').onclick = function () {
     if (!G || G.state === 'recording' || G.st.zhuyinHint !== true) return;
     var p = G.per[G.idx]; p.zy = true; $('#gZy').textContent = cur().zhuyin; Sound.play('tap');

@@ -25,6 +25,7 @@ var Voice = (function () {
         stream = s;
         try {
           ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+          if (ctx.state !== 'running') ctx.resume();
           analyser = ctx.createAnalyser(); analyser.fftSize = 1024;
           ctx.createMediaStreamSource(s).connect(analyser);
         } catch (e) { analyser = null; }
@@ -45,20 +46,30 @@ var Voice = (function () {
     return new Promise(function (res) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(',')[1] || ''); }; r.readAsDataURL(blob); });
   }
 
+  // 必須在按鈕點擊的當下呼叫：解鎖音訊環境（iPad/手機若在非點擊時建立會被暫停，音量偵測就永遠是 0）
+  function prime() {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state !== 'running') ctx.resume();
+    } catch (e) {}
+  }
+  var FATAL = { 'not-allowed': 1, 'service-not-allowed': 1, 'audio-capture': 1, 'language-not-supported': 1, 'network': 1 };
+  var netFails = 0;
   /**
-   * 開始一次唸讀。回傳 Promise：{ blob, b64, mime, durationMs, alternatives, asrError, silent, peak }
-   * opt: { maxSec, onLevel(v), onInterim(text), useAsr }
+   * 開始一次唸讀。先回傳判定用資料（不等音檔）：{ alternatives, asrError, early, silent, peak, durationMs, audio:Promise, mime }
+   * opt: { maxSec, onLevel(v), onInterim(text) → true 表示已唸對可提前結束, useAsr }
    */
   function start(opt) {
     opt = opt || {};
     if (current) current.stop();
     return ensureMic().then(function (s) {
-      if (ctx && ctx.state === 'suspended') ctx.resume();
+      if (ctx && ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
       return new Promise(function (resolve) {
-        var mime = pickMime(), chunks = [], t0 = performance.now(), alts = [], asrError = '', peak = 0, voiced = 0;
-        var rec = null, recog = null, done = false, raf = 0, silenceSince = 0, heard = false, early = false, maxT = 0;
+        var mime = pickMime(), chunks = [], t0 = performance.now(), alts = [], asrError = '', peak = 0, voiced = 0, lastInterim = '';
+        var rec = null, recog = null, done = false, raf = 0, silenceSince = 0, heard = false, early = false, maxT = 0, asrOn = false, restarts = 0;
+        var maxMs = (opt.maxSec || 6) * 1000;
         var audioResolve; var audio = new Promise(function (r) { audioResolve = r; });
-        try { rec = mime ? new MediaRecorder(s, { mimeType: mime, audioBitsPerSecond: 48000 }) : new MediaRecorder(s); }
+        try { rec = mime ? new MediaRecorder(s, { mimeType: mime, audioBitsPerSecond: 64000 }) : new MediaRecorder(s); }
         catch (e) { rec = new MediaRecorder(s); }
         rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
         rec.onstop = function () {
@@ -67,55 +78,74 @@ var Voice = (function () {
           var durMs = Math.round(performance.now() - t0);
           blobToB64(blob).then(function (b64) { audioResolve({ blob: blob, b64: b64, mime: type, durMs: durMs }); });
         };
-        // 判定結果先回傳（不等音檔），音檔另外以 audio Promise 交付，讓遊戲反應更即時
+        function levelOk() { return !!(analyser && ctx && ctx.state === 'running'); }
         function finish() {
           if (done) return; done = true; cancelAnimationFrame(raf); clearTimeout(maxT);
           try { if (recog) recog.abort(); } catch (e) {}
-          // 唸對提前結束時多錄 0.7 秒，避免截掉字尾
-          setTimeout(function () { try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {} }, early ? 700 : 200);
+          // 辨識器沒給最終結果時，保留最後的即時結果
+          if (!alts.length && lastInterim) alts.push({ text: lastInterim, confidence: 0.5, interim: true });
+          // 唸對提前結束時多錄 0.6 秒，避免截掉字尾
+          setTimeout(function () { try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {} }, early ? 600 : 150);
           current = null;
-          resolve({ alternatives: alts, asrError: asrError, early: early, silent: peak < 0.02 || voiced < 3,
+          var lv = levelOk();
+          resolve({ alternatives: alts, asrError: asrError, early: early,
+            silent: lv ? (peak < 0.012 || voiced < 3) : false, levelKnown: lv,
             peak: Math.round(peak * 1000) / 1000, durationMs: Math.round(performance.now() - t0), audio: audio,
             mime: rec.mimeType || mime || 'audio/webm' });
         }
         current = { stop: function () {
-          if (recog) { try { recog.stop(); } catch (e) {} setTimeout(finish, 900); } else finish();
+          if (recog && asrOn) { try { recog.stop(); } catch (e) {} setTimeout(finish, 700); } else finish();
         } };
         rec.start(200);
-        var useAsr = SR && opt.useAsr !== false && !asrDisabled;
-        if (useAsr) {
-          recog = new SR();
+        function startRecog() {
+          recog = new SR(); asrOn = true;
           recog.lang = 'zh-TW'; recog.interimResults = true; recog.maxAlternatives = 5; recog.continuous = false;
           recog.onresult = function (e) {
             var interim = '';
             for (var i = e.resultIndex; i < e.results.length; i++) {
               var r = e.results[i];
-              if (r.isFinal) { for (var k = 0; k < r.length; k++) alts.push({ text: r[k].transcript, confidence: r[k].confidence || null }); }
+              if (r.isFinal) { for (var k = 0; k < r.length; k++) if (r[k].transcript) alts.push({ text: r[k].transcript, confidence: r[k].confidence || null }); }
               else interim += r[0].transcript;
             }
             if (done) return;
+            if (interim) lastInterim = interim;
             if (alts.length) { finish(); return; } // 一有最終結果就立刻判定
-            // 即時結果已經是正確讀音 → 立刻結束（「一唸對就跳」）
-            if (interim && opt.onInterim && opt.onInterim(interim)) {
+            if (interim && opt.onInterim && opt.onInterim(interim)) { // 即時結果已唸對 → 立刻結束
               alts.push({ text: interim, confidence: null, interim: true }); early = true; finish();
             }
           };
           recog.onerror = function (e) {
             asrError = e.error || 'error';
-            if (e.error === 'audio-capture' || e.error === 'service-not-allowed') asrDisabled = true;
+            if (e.error === 'network') netFails++;
+            if (FATAL[e.error] && (e.error !== 'network' || netFails >= 2)) asrDisabled = true;
           };
-          recog.onend = function () { setTimeout(finish, 80); };
-          try { recog.start(); } catch (e) { asrError = 'start-failed'; recog = null; }
-        } else if (!SR) asrError = 'unsupported';
+          recog.onend = function () {
+            asrOn = false;
+            if (done) return;
+            if (alts.length) { finish(); return; }
+            var left = maxMs - (performance.now() - t0);
+            // 小朋友常常停頓才開口：辨識器先結束了就重新開始聽，直到時間到
+            // 已經說完（有聲音且安靜一陣子）就不再等，直接交給後臺 AI 辨識
+            var spokeAndStopped = levelOk() && heard && silenceSince && performance.now() - silenceSince > 400;
+            if (spokeAndStopped) { finish(); return; }
+            if (!FATAL[asrError] && left > 1200 && restarts < 6) { restarts++; try { startRecog(); return; } catch (x) {} }
+            // 辨識器不能用：改靠音量判斷，說完 0.8 秒後結束（交給後臺辨識）
+            if (!levelOk()) { if (heard || left < 300) finish(); else setTimeout(function () { if (!done) finish(); }, Math.max(0, left)); }
+          };
+          try { recog.start(); } catch (e) { asrError = 'start-failed'; asrOn = false; }
+        }
+        var useAsr = SR && opt.useAsr !== false && !asrDisabled;
+        if (useAsr) startRecog(); else if (!SR) asrError = 'unsupported'; else if (asrDisabled) asrError = asrError || 'disabled';
         function tick() {
           var v = level(); peak = Math.max(peak, v);
-          if (v > 0.035) { voiced++; heard = true; silenceSince = 0; } else if (heard && !silenceSince) silenceSince = performance.now();
+          if (v > 0.03) { voiced++; heard = true; silenceSince = 0; } else if (heard && !silenceSince) silenceSince = performance.now();
           if (opt.onLevel) opt.onLevel(v);
-          if (!recog && heard && silenceSince && performance.now() - silenceSince > 1200) { finish(); return; }
+          // 沒有辨識器在聽時，用音量判斷「說完了」
+          if (!asrOn && heard && silenceSince && performance.now() - silenceSince > 800) { finish(); return; }
           raf = requestAnimationFrame(tick);
         }
         tick();
-        maxT = setTimeout(function () { current && current.stop(); }, (opt.maxSec || 6) * 1000);
+        maxT = setTimeout(function () { current && current.stop(); }, maxMs);
       });
     });
   }
@@ -127,6 +157,6 @@ var Voice = (function () {
   }
   window.addEventListener('pagehide', leave);
   document.addEventListener('visibilitychange', function () { if (document.hidden) leave(); });
-  return { support: support, ensureMic: ensureMic, start: start, stop: stop, leave: leave, blobToB64: blobToB64,
+  return { support: support, ensureMic: ensureMic, prime: prime, start: start, stop: stop, leave: leave, blobToB64: blobToB64,
     isRecording: function () { return !!current; }, asrAvailable: function () { return !!SR && !asrDisabled; } };
 })();

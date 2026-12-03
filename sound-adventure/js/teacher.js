@@ -95,7 +95,7 @@
     return Promise.all([call('overview'), call('progress')]).then(function (r) {
       var o = r[0], p = r[1];
       var st = {}; p.forEach(function (x) { st[x.status] = (st[x.status] || 0) + 1; });
-      $('#main').innerHTML = '<h1>📊 班級總覽</h1><div class="cards">' +
+      $('#main').innerHTML = '<h1>📊 班級總覽</h1><div class="box" id="asrBox"><h3>🤖 AI 語音辨識（Gemini）</h3><p class="muted">讀取中…</p></div><div class="cards">' +
         kpi('學生人數', o.students) + kpi('今日練習人數', o.todayActive) + kpi('本週唸讀次數', o.weekAttempts) + kpi('待評閱錄音', o.toReview) +
         kpi('首次獨立正確率', pct(o.firstIndependent.num, o.firstIndependent.den), '分母＝每個字的第一次唸讀') +
         kpi('AI 無法辨識比例', pct(o.uncertain, o.totalAttempts), '含無法確認、沒收到聲音') +
@@ -103,9 +103,27 @@
         '</div><div class="box"><h3>常錯生字（AI 或老師判定錯誤的次數）</h3>' +
         (o.commonWrong.length ? o.commonWrong.map(function (x) { return '<span class="ch" style="margin-right:14px">' + esc(x.char) + '<small class="muted">×' + x.n + '</small></span>'; }).join('') : '<span class="muted">目前沒有</span>') +
         '</div><div class="box"><h3>各學生闖關進度</h3>' + progressTable(p) + '</div>';
-      bindProgress();
+      bindProgress(); asrBox();
     });
   };
+  // 後臺 AI 語音辨識：平板瀏覽器聽不到或聽錯時，由 Gemini 再聽一次錄音（準確很多，約 2～4 秒）
+  function asrBox() {
+    var box = $('#asrBox'); if (!box) return;
+    if (API.mode !== 'cloud') { box.innerHTML = '<h3>🤖 AI 語音辨識（Gemini）</h3><p class="muted">本機展示版不能使用，部署雲端後臺後才可以開啟。</p>'; return; }
+    call('asrStatus').then(function (st) {
+      box.innerHTML = '<h3>🤖 AI 語音辨識（Gemini）：' + (st.enabled ? '<span style="color:#2e8b3d">✅ 已開啟</span>' + (st.model ? ' <small class="muted">' + esc(st.model) + '</small>' : '') : '<span style="color:#c0392b">⚠️ 尚未開啟</span>') + '</h3>' +
+        '<p style="margin:4px 0">開啟後，平板瀏覽器沒聽到或聽錯時，會把錄音交給 Gemini 再聽一次，辨識小朋友的聲音準確很多。</p>' +
+        (st.enabled ? '' : '<ol style="margin:4px 0 8px 18px;line-height:1.7"><li>用老師自己的 Google 帳號開啟 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></li><li>按「Create API key／建立 API 金鑰」，複製那一長串金鑰</li><li>貼到下面的框，按「儲存並測試」</li></ol>') +
+        '<div class="bar"><input id="asrKey" type="password" placeholder="' + (st.enabled ? '要更換金鑰再貼上；清空後儲存＝關閉' : '貼上 Gemini API 金鑰') + '" style="flex:1;min-width:260px"><button class="b" id="asrSave">儲存並測試</button></div><p class="muted" id="asrMsg">金鑰只存在你自己的 Apps Script 後臺（指令碼屬性），不會出現在網站上。</p>';
+      $('#asrSave').onclick = function () {
+        var k = $('#asrKey').value.trim(), m = $('#asrMsg');
+        if (!k && !st.enabled) { m.textContent = '請先貼上金鑰'; return; }
+        m.textContent = '測試中…'; this.disabled = true;
+        call('setAsrKey', { key: k }).then(function (r) { m.textContent = r.enabled ? '✅ 已開啟（' + (r.model || '') + '）' : '已關閉'; setTimeout(asrBox, 1200); },
+          function (e) { m.textContent = '❌ ' + e.message; $('#asrSave').disabled = false; });
+      };
+    }).catch(function (e) { box.innerHTML = '<h3>🤖 AI 語音辨識</h3><p class="muted">無法讀取：' + esc(e.message) + '</p>'; });
+  }
   function kpi(t, v, s) { return '<div class="kpi"><small>' + t + '</small><b>' + v + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</div>'; }
   function progressTable(p) {
     if (!p.length) return '<p class="muted">還沒有派送任務。</p>';
