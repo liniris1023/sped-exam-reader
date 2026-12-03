@@ -52,7 +52,30 @@ main{max-width:1200px;margin:auto;padding:19px clamp(12px,4vw,36px) 34px}.statio
 .gallery-tile img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px}
 .gallery-tile span{padding-bottom:3px}
 @media(max-width:630px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.prize-board{max-width:min(360px,94%)}.tray{max-width:360px;margin-inline:auto}}
-</style>
+
+/* Larger targets for the main exercise actions. */
+#listen, #check, #next, #rhymeHint {
+  min-height: 60px;
+  padding: 10px 18px;
+  font-size: clamp(19px, 2.2vw, 23px);
+  font-weight: 850;
+  line-height: 1.25;
+}
+#listen, #check, #next { min-width: 132px; }
+#rhymeHint {
+  background: #f1e6ff;
+  color: var(--deep);
+  border: 2px solid #9d79c8;
+}
+#rhymeHint[aria-expanded="true"] {
+  background: var(--deep);
+  color: white;
+}
+@media (max-width: 690px) {
+  #listen, #check, #rhymeHint { flex: 1 0 100%; min-width: 0; }
+  #next { flex: 1 0 100%; }
+}
+  </style>
 </head>
 <body>
 <header><div class="top"><div class="brand"><span class="logo" aria-hidden="true">ㄅ</span><div><h1>注音拼圖樂園</h1><p class="subtitle">三拼練習</p></div></div><button type="button" class="pill" id="prizeLink">看拼圖</button></div></header>
