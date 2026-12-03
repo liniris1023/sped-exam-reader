@@ -366,12 +366,12 @@
   // ---------- 學生管理 ----------
   VIEWS.students = function () {
     return call('listStudents').then(function (list) {
-      $('#main').innerHTML = '<h1>👥 學生管理</h1><div class="note">學生登入：點自己的名字 → 選挑戰人物就開始（有設定登入碼的學生才需要輸入）。建議使用代號或暱稱，不要用真實全名。<b>錄音同意</b>沒勾選的學生，網站仍會辨識唸讀，但不會保存錄音。</div><div class="bar"><button class="b ok" id="sAdd">＋ 新增學生</button></div>' +
-        '<div class="tw"><table><tr><th>代號</th><th>組別</th><th>遊戲模式</th><th>錄音方式</th><th>提示</th><th>嚴格度</th><th>老師覆核</th><th>錄音同意</th><th>金幣</th><th>等級</th><th>登入</th><th>帳號</th><th></th></tr>' +
+      $('#main').innerHTML = '<h1>👥 學生管理</h1><div class="note">學生登入：點自己的名字 → 選挑戰人物就開始，不需要登入碼。每次唸讀都會保存錄音，老師可在「錄音紀錄」播放。</div><div class="bar"><button class="b ok" id="sAdd">＋ 新增學生</button></div>' +
+        '<div class="tw"><table><tr><th>代號</th><th>組別</th><th>遊戲模式</th><th>錄音方式</th><th>提示</th><th>嚴格度</th><th>老師覆核</th><th>金幣</th><th>等級</th><th>帳號</th><th></th></tr>' +
         list.map(function (s) {
           var st = Object.assign({}, Core.DEFAULT_STUDENT_SETTINGS, s.settings || {});
           return '<tr><td><img src="img/' + esc(s.heroId) + '.png" style="height:40px;vertical-align:middle"> <b>' + esc(s.nickname) + '</b></td><td>' + LEVEL[s.abilityLevel] + '</td><td>' + st.modes.map(function (m) { return MODE[m]; }).join('、') + '</td><td>' + (st.recordMode === 'auto' ? '自動' : '手動') + '</td>' +
-            '<td>' + (st.zhuyinHint ? '注音 ' : '') + (st.audioHint ? '示範' : '') + '</td><td>' + ({ lenient: '寬鬆', normal: '一般', strict: '嚴格' })[st.strictness] + '</td><td>' + (st.needReview ? '需要' : '—') + '</td><td>' + (s.consent ? '✅' : '❌') + '</td><td>' + s.wallet.coins + '</td><td>Lv.' + s.wallet.level + '</td><td>' + (s.needCode ? '🔢 登入碼' : '👆 點名字') + '</td><td>' + (s.active === false ? '停用' : '啟用') + '</td>' +
+            '<td>' + (st.zhuyinHint ? '注音 ' : '') + (st.audioHint ? '示範' : '') + '</td><td>' + ({ lenient: '寬鬆', normal: '一般', strict: '嚴格' })[st.strictness] + '</td><td>' + (st.needReview ? '需要' : '—') + '</td><td>' + s.wallet.coins + '</td><td>Lv.' + s.wallet.level + '</td><td>' + (s.active === false ? '停用' : '啟用') + '</td>' +
             '<td><button class="b alt ed" data-id="' + esc(s.studentId) + '">編輯</button> <button class="b alt rec" data-id="' + esc(s.studentId) + '">紀錄</button></td></tr>';
         }).join('') + '</table></div>';
       $('#sAdd').onclick = function () { editStudent({}); };
@@ -383,8 +383,6 @@
     var st = Object.assign({}, Core.DEFAULT_STUDENT_SETTINGS, s.settings || {});
     dlg('<h2>' + (s.studentId ? '編輯學生' : '新增學生') + '</h2><div class="form">' +
       '<label>冒險者代號<input id="eN" value="' + esc(s.nickname || '') + '" maxlength="20"></label>' +
-      '<label>登入碼（數字，可不設）' + (s.studentId ? '<small class="muted">留空＝不修改' + (s.needCode ? '' : '（目前：點名字直接進入）') + '</small>' : '<small class="muted">留空＝學生點名字就能進入</small>') + '<input id="eC" inputmode="numeric" maxlength="8" placeholder="不設定也可以"></label>' +
-      (s.studentId && s.needCode ? '<label class="chk"><input type="checkbox" id="eNC"> 取消登入碼（改成點名字直接進入）</label>' : '') +
       '<label>唸讀方式<select id="eRM"><option value="phrase">唸語詞（目標字標紅）</option><option value="char">只唸單字</option></select></label>' +
       '<label>能力組別<select id="eL"><option value="low">低組</option><option value="mid">中組</option><option value="high">高組</option></select></label>' +
       '<label>角色<select id="eH">' + [1, 2, 3, 4, 5, 6].map(function (i) { return '<option value="hero' + i + '">角色 ' + i + '</option>'; }).join('') + '</select></label>' +
@@ -395,16 +393,15 @@
       '<label class="chk"><input type="checkbox" id="eZ" ' + (st.zhuyinHint ? 'checked' : '') + '> 開放注音提示（測驗建議不開）</label><label class="chk"><input type="checkbox" id="eA" ' + (st.audioHint ? 'checked' : '') + '> 開放語音示範</label>' +
       '<label class="chk"><input type="checkbox" id="eF" ' + (st.freePractice !== false ? 'checked' : '') + '> 開放自由練習</label><label class="chk"><input type="checkbox" id="eQ" ' + (st.needReview ? 'checked' : '') + '> 唸對也要老師覆核才算</label>' +
       '<label class="chk"><input type="checkbox" id="eLow" ' + (st.lowStim ? 'checked' : '') + '> 低視覺負荷模式</label><label class="chk"><input type="checkbox" id="eSim" ' + (st.simpleHome ? 'checked' : '') + '> 簡化首頁</label>' +
-      '<label class="chk"><input type="checkbox" id="eCo" ' + (s.consent ? 'checked' : '') + '> 已取得家長錄音同意</label><label class="chk"><input type="checkbox" id="eAc" ' + (s.active !== false ? 'checked' : '') + '> 帳號啟用</label>' +
+      '<label class="chk"><input type="checkbox" id="eAc" ' + (s.active !== false ? 'checked' : '') + '> 帳號啟用</label>' +
       '</div><p><button class="b ok big" id="eSave">💾 儲存</button></p>');
     $('#eL').value = s.abilityLevel || 'mid'; $('#eH').value = s.heroId || 'hero1'; $('#eR').value = st.recordMode; $('#eS').value = st.strictness; $('#eRM').value = st.readMode || 'phrase';
     $('#eSave').onclick = function () {
       var modes = []; if ($('#eT').checked) modes.push('treasure'); if ($('#eB').checked) modes.push('boss'); if (!modes.length) modes = ['treasure'];
-      var data = { studentId: s.studentId, nickname: $('#eN').value.trim(), code: $('#eC').value.trim(), abilityLevel: $('#eL').value, heroId: $('#eH').value, petId: s.petId,
-        consent: $('#eCo').checked, active: $('#eAc').checked, noCode: !!($('#eNC') && $('#eNC').checked),
+      var data = { studentId: s.studentId, nickname: $('#eN').value.trim(), abilityLevel: $('#eL').value, heroId: $('#eH').value, petId: s.petId,
+        consent: true, active: $('#eAc').checked, noCode: true,
         settings: Object.assign({}, st, { modes: modes, recordMode: $('#eR').value, strictness: $('#eS').value, maxRecordSec: +$('#eM').value || 6, readMode: $('#eRM').value, zhuyinHint: $('#eZ').checked, audioHint: $('#eA').checked,
           freePractice: $('#eF').checked, needReview: $('#eQ').checked, lowStim: $('#eLow').checked, simpleHome: $('#eSim').checked }) };
-      if (data.code && !/^\d{3,8}$/.test(data.code)) return toast('登入碼請用 3～8 位數字');
       call('saveStudent', { student: data }).then(function () { closeDlg(); toast('已儲存'); go('students'); }).catch(fail);
     };
   }

@@ -148,7 +148,6 @@
       var first = menu.firstChild; if (first && n) first.innerHTML = '<span class="ic">📜</span>今日任務（' + n + '）';
       if (S.pendingTask) { var tk = t.filter(function (x) { return x.taskId === S.pendingTask; })[0]; S.pendingTask = null; if (tk) startTask(tk); }
     }).catch(handleErr);
-    if (!S.me.consent) toast('老師還沒設定錄音同意：唸讀會辨識，但不會保存錄音', 3500);
   }
   function updateSync() {
     API.pending().then(function (n) {
@@ -444,7 +443,7 @@
     // 音檔在背景收尾後才放進待上傳佇列；遊戲不等它
     var sent = r.audio.then(function (a) {
       attempt.audioMime = a.mime; attempt.audioMs = a.durMs || attempt.audioMs;
-      if (S.me.consent && a.b64) attempt.audioB64 = a.b64;
+      if (a.b64) attempt.audioB64 = a.b64; // 小測驗：每次唸讀都保存錄音給老師聽
       return API.queueAttempt(S.token, attempt);
     });
     var waitServer = API.mode === 'cloud' && !r.alternatives.length && !r.silent;
