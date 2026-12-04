@@ -125,6 +125,7 @@ body{background:linear-gradient(var(--sky) 0 76%,var(--grass) 76% 78%,#6abf4b 78
 .bigspk{border:none;background:var(--teal);color:#fff;border-radius:22px;padding:12px 18px;font-size:calc(22px*var(--k));font-weight:900;font-family:inherit;box-shadow:0 5px 0 #0d7363;display:flex;align-items:center;gap:8px}
 .bigspk .ic{font-size:34px}
 .tipbtn{border:2px dashed #ffb347;background:#fff8ec;border-radius:16px;padding:8px 12px;font-size:16px;font-weight:900;font-family:inherit;color:#b0600a}
+.tippic{height:64px;vertical-align:middle}
 .tipzy{font-size:calc(34px*var(--k));font-weight:900;color:var(--teal);letter-spacing:4px}
 .bighouse{margin:34px auto 0;max-width:260px;min-height:150px;padding-top:26px}
 /* 送字回家 */
@@ -526,7 +527,7 @@ const SKILL_USES=[0,0,1,2,3];
 const EGG_PRICE=30;
 const QUEST_POOL=[{id:'hit',t:'答對 {n} 題',n:15},{id:'pass',t:'過 {n} 關',n:2},{id:'rec',t:'錄音送給老師 {n} 個字',n:3},{id:'write',t:'練好 {n} 個字（描2寫2）',n:2},{id:'combo',t:'連續答對 {n} 次',n:5},{id:'feed',t:'餵精靈吃東西 {n} 次',n:2}];
 const FOODS=[{e:"🍎",n:"蘋果",p:2,x:8},{e:"🥛",n:"牛奶",p:4,x:18},{e:"🍰",n:"蛋糕",p:8,x:40}];
-const STEPS=[["看圖寫字","描 2 次、自己寫 2 次"],["送字回家","聽聲音，把字拖進家"],["火眼金睛","聽聲音，找出寫對的字"],["泡泡射擊","聽聲音，戳破對的字"],["打地鼠","聽聲音，打對的字"],["綜合大挑戰","四種題目大考驗"],["念念看","錄音送給老師"]];
+const STEPS=[["看圖寫字","描 2 次、自己寫 2 次"],["送字回家","聽聲音，把字拖進家"],["火眼金睛","聽聲音，找出寫對的字"],["泡泡射擊","聽聲音，戳破對的字"],["打地鼠","聽聲音，打對的字"],["綜合大挑戰","聽音選字＋聽音寫字"],["念念看","錄音送給老師"]];
 const ROUNDS=["描①","描②","自己寫①","自己寫②"];
 
 /* ====== 工具 ====== */
@@ -557,7 +558,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=id=>document.getElementById(id);
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const pick=(arr,n,not)=>shuffle(arr.filter(x=>x!==not)).slice(0,n);
-function go(id){if(id!=='s-bub'&&typeof bubStop==='function')bubStop();if(id!=='s-mole'&&typeof moleStop==='function')moleStop();document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);refresh()}
+function go(id){const gr=$('gear');if(gr)gr.style.display=['s-login','s-map','s-group','s-pet','s-dex','s-egg'].includes(id)?'block':'none';if(id!=='s-bub'&&typeof bubStop==='function')bubStop();if(id!=='s-mole'&&typeof moleStop==='function')moleStop();document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);refresh()}
 function refresh(){document.querySelectorAll('.cn').forEach(e=>e.textContent=st.coins||0);document.querySelectorAll('.pet-hud').forEach(e=>e.src=petSrc());if(st.pets)hudXP()}
 function setProg(id,i,n){$(id).style.width=(i/n*100)+'%'}
 function stageOf(x){let s=0;for(let i=0;i<STAGE_XP.length;i++)if(x>=STAGE_XP[i])s=i;return s}
@@ -644,6 +645,7 @@ function useSkill(){if(skillLeft<=0)return;const id=document.querySelector('.scr
   if(id==='s-bub')t=[...document.querySelectorAll('.bub:not(.pop)')].filter(x=>x.dataset.c===bubT);
   if(id==='s-mole')t=[...document.querySelectorAll('.mole.up')].filter(x=>x.dataset.c===moleT);
   if(id==='s-quiz')t=[...document.querySelectorAll('#q-opts .opt')].filter(b=>(b.getAttribute('onclick')||'').includes("'"+qCur.c+"'"));
+  if(id==='s-quiz'&&qCur&&qCur.t===1&&qWriter){skillLeft--;drawSkill();petAct('hop');tone(1568,.1,'sine',.08);qWriter.showOutline();setTimeout(()=>qWriter&&qWriter.hideOutline(),2500);ttsSay(petName()+'幫你看一下字的樣子');logEv('精靈技能','',null,'使用閃亮提示');return}
   if(!t.length){ttsSay('等一下再用技能');return}
   skillLeft--;drawSkill();petAct('hop');tone(1568,.1,'sine',.08);setTimeout(()=>tone(2093,.15,'sine',.08),100);
   t.forEach(x=>{x.classList.remove('glow');void x.offsetWidth;x.classList.add('glow');setTimeout(()=>x.classList.remove('glow'),2600)});
@@ -768,7 +770,7 @@ function freeDone(){const size=parseInt($('hw').style.width)||300;if(fdrawn<size
 const LOOK={日:"目曰白",月:"用丹",山:"出凶",水:"永冰",火:"大八",木:"本禾未",雨:"兩而",土:"士工",石:"右古",人:"入八",大:"太犬",天:"夫大",夫:"天失",目:"日自且",耳:"且自",牙:"互可",舌:"古吉",心:"必",足:"走是",手:"毛牛",眉:"看首",身:"自射",林:"材森",森:"林",果:"東里",竹:"行什",田:"由甲申",米:"未半",衣:"表",巾:"市币",門:"鬥問",戶:"尸",刀:"力刃",弓:"己引",車:"軍東",舟:"丹",井:"并",皿:"血四",犬:"大太",牛:"午生",羊:"半",馬:"鳥",兔:"免",虎:"處",鹿:"麗",鼠:"鳥",多:"夕名",少:"小",長:"表",高:"亮京",小:"少",上:"土止",下:"卞不",左:"右在",右:"左石",出:"山",入:"人八",外:"夕",生:"牛主",虫:"中",羽:"弱",魚:"角魯",貝:"見具"};
 const SYM=new Set([..."山大米田井小門木林森天夫目日巾皿雨羊果土竹羽高出車貝"]);
 /* ====== 聽音找字：題目列 ====== */
-function listenBar(id,c){$(id).innerHTML=`<button class="bigspk" onclick="sayFind('${c}')"><span class="ic">🔊</span>再聽一次</button><button class="tipbtn" onclick="this.outerHTML='<span class=tipzy>'+ZY['${c}']+'</span>'">💡 看注音提示</button>`;setTimeout(()=>sayFind(c),250)}
+function listenBar(id,c){$(id).innerHTML=`<button class="bigspk" onclick="sayFind('${c}')"><span class="ic">🔊</span>再聽一次</button><button class="tipbtn" onclick="this.outerHTML='<img class=tippic src=img/p_${c}.webp alt=>'">💡 看圖提示</button>`;setTimeout(()=>sayFind(c),250)}
 /* ====== 2 送字回家（拖拉） ====== */
 let homeQ=[],homeI=0,homeC='',homeMiss=0,dragEl=null,dragSrc=null,dragOff=[0,0];
 function homeStart(){homeQ=shuffle(chars);homeI=0;go('s-home');homeShow()}
@@ -857,26 +859,42 @@ function moleTap(m){if(!m.classList.contains('up')||moleBusy)return;
 function moleStop(){clearTimeout(moleTimer)}
 
 /* ====== 6 綜合大挑戰 ====== */
-const T2=(t,x)=>QT[t].opt==='zy'?ZY[x]:x;
-const QT=[
- {n:'聽音找字',ask:c=>`<button class="bigspk" style="margin:6px auto" onclick="sayFind('${c}')"><span class="ic">🔊</span>再聽一次</button>`,opt:'char',speak:c=>'F'},
- {n:'聽音找字',ask:c=>`<button class="bigspk" style="margin:6px auto" onclick="sayFind('${c}')"><span class="ic">🔊</span>再聽一次</button>`,opt:'char',speak:c=>'F'},
- {n:'看注音選字',ask:c=>`<div class="zy" style="font-size:calc(56px*var(--k))">${ZY[c]}</div>`,opt:'char',speak:null},
- {n:'看字選注音',ask:c=>`<div class="big kai" style="font-size:calc(110px*var(--k))">${c}</div>`,opt:'zy',speak:null},
- {n:'古字猜今字',ask:c=>ancSvg(c,140),opt:'char',speak:null}];
-let qList=[],qI=0,qCur=null,qMiss=0;
-function qStart(){qList=[];const n=Math.max(8,chars.length*2);let last=-1;
-  for(let i=0;i<n;i++){let t;do{t=Math.floor(Math.random()*QT.length)}while(QT[t].n===(QT[last]||{}).n);last=t;qList.push({t,c:chars[i%chars.length]})}
-  qList=shuffle(qList);qI=0;go('s-quiz');qShow()}
-function qShow(){qCur=qList[qI];qMiss=0;const T=QT[qCur.t],c=qCur.c;setProg('q-prog',qI,qList.length);
-  $('q-type').textContent=T.n;$('q-ask').innerHTML=T.ask(c);
-  const opts=shuffle([c,...pick(chars,2,c)]);const box=$('q-opts');box.className='opts'+(T.opt==='pic'?' pics':'');
-  box.innerHTML=opts.map(x=>`<button class="opt ${T.opt==='zy'?'zyopt':T.opt==='char'?'kai':''}" onclick="qPick(this,'${x}')">${T.opt==='pic'?`<img src="img/p_${x}.webp" alt="">`:T.opt==='zy'?ZY[x]:x}</button>`).join('');
-  if(T.speak)setTimeout(()=>sayFind(c),300)}
+const T2=(t,x)=>x;
+const QT=[{n:'聽音選字'},{n:'聽音寫字'}];
+let qList=[],qI=0,qCur=null,qMiss=0,qWriter=null,qfc=null,qfd=0;
+function qStart(){const a=chars.map(c=>({t:0,c})),b=chars.map(c=>({t:1,c}));
+  qList=[];const A=shuffle(a),B=shuffle(b);for(let i=0;i<chars.length;i++){qList.push(A[i],B[i])}
+  qI=0;go('s-quiz');qShow()}
+function qShow(){qCur=qList[qI];qMiss=0;const c=qCur.c;setProg('q-prog',qI,qList.length);
+  $('q-type').textContent=qCur.t?'✏️ 聽音寫字':'👆 聽音選字';
+  $('q-ask').innerHTML=`<button class="bigspk" style="margin:6px auto" onclick="sayFind('${c}')"><span class="ic">🔊</span>再聽一次</button><button class="tipbtn" style="margin-top:6px" onclick="this.outerHTML='<img class=tippic src=img/p_${c}.webp alt=>'">💡 看圖提示</button>`;
+  const box=$('q-opts');
+  if(qCur.t===0){box.className='opts';const opts=shuffle([c,...pick(chars,2,c)]);
+    box.innerHTML=opts.map(x=>`<button class="opt kai" onclick="qPick(this,'${x}')">${x}</button>`).join('')}
+  else qWrite(c);
+  setTimeout(()=>sayFind(c),300)}
 function qPick(b,x){if(b.disabled)return;
-  if(x===qCur.c){logEv('綜合大挑戰',qCur.c,true,QT[qCur.t].n+(qMiss?`，試了 ${qMiss+1} 次`:''));b.classList.add('good');document.querySelectorAll('#q-opts .opt').forEach(o=>o.disabled=true);if(!qMiss)hit(b,1);else{petAct('hop');ding()}say(x+'，答對了');
-    setTimeout(()=>{if(qI<qList.length-1){qI++;qShow()}else{setProg('q-prog',1,1);finishStep(5,'四種題目都過關了')}},1300)}
-  else{logEv('綜合大挑戰',qCur.c,false,`${QT[qCur.t].n}，選了「${T2(qCur.t,x)}」`);qMiss++;miss();b.classList.add('badc','bad');b.disabled=true;say('再想一想')}}
+  if(x===qCur.c){logEv('綜合大挑戰',qCur.c,true,'聽音選字'+(qMiss?`，試了 ${qMiss+1} 次`:''));b.classList.add('good');document.querySelectorAll('#q-opts .opt').forEach(o=>o.disabled=true);if(!qMiss)hit(b,1);else{petAct('hop');ding()}say(x);qNext()}
+  else{logEv('綜合大挑戰',qCur.c,false,`聽音選字，選了「${x}」`);qMiss++;miss();b.classList.add('badc','bad');b.disabled=true;ttsSay('不是這個，再聽一次');setTimeout(()=>sayFind(qCur.c),1300)}}
+function qNext(){setTimeout(()=>{if(qI<qList.length-1){qI++;qShow()}else{setProg('q-prog',1,1);finishStep(5,'聽音選字、聽音寫字都過關了')}},1400)}
+function qWrite(c){const box=$('q-opts');box.className='';const size=Math.min(window.innerWidth-56,320);const free=FREE_TRACE.has(c);
+  box.innerHTML=`<div class="hint" id="qw-hint">聽到的字，自己寫出來！寫錯會出現提示</div><div class="card" style="padding:8px;margin-top:6px"><div id="qhw" style="margin:0 auto;position:relative;width:${size}px;height:${size}px;background:#fff;border-radius:16px;touch-action:none"><svg width="${size}" height="${size}" style="position:absolute;left:0;top:0"><g stroke="#f3c79a" stroke-dasharray="8 8" stroke-width="2"><line x1="0" y1="${size/2}" x2="${size}" y2="${size/2}"/><line x1="${size/2}" y1="0" x2="${size/2}" y2="${size}"/></g><rect x="1.5" y="1.5" width="${size-3}" height="${size-3}" fill="none" stroke="#e08a3a" stroke-width="3" rx="12"/></svg><div id="qhw-in" style="position:relative"></div></div></div>
+    <div class="row2"><button class="btn gray" onclick="qWrite('${c}')">↺ 重寫</button>${free?`<button class="btn" onclick="qFreeDone()">我寫好了 ✓</button>`:`<button class="btn teal" onclick="qShowAns()">🙋 看答案</button>`}</div>`;
+  qWriter=HanziWriter.create($('qhw-in'),c,{width:size,height:size,padding:18,showOutline:false,showCharacter:false,strokeColor:'#ff7a00',outlineColor:'#ffd2a8',drawingColor:'#3a2a1a',drawingWidth:22,highlightColor:'#1fa892',
+    charDataLoader:(ch,done)=>fetch('https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/'+encodeURIComponent(ch)+'.json').then(r=>r.json()).then(done).catch(()=>{$('qw-hint').textContent='字的資料載入失敗，請檢查網路'})});
+  if(free){const cv=document.createElement('canvas');cv.style.cssText='position:absolute;left:0;top:0;z-index:2;touch-action:none';$('qhw').appendChild(cv);
+    const dpr=window.devicePixelRatio||1;cv.width=size*dpr;cv.height=size*dpr;cv.style.width=cv.style.height=size+'px';qfc=cv.getContext('2d');qfc.scale(dpr,dpr);qfc.lineCap=qfc.lineJoin='round';qfc.lineWidth=20;qfc.strokeStyle='#3a2a1a';qfd=0;
+    let dr=false,last=null;const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+    cv.onpointerdown=e=>{dr=true;last=pt(e);cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!dr)return;const p=pt(e);qfc.beginPath();qfc.moveTo(...last);qfc.lineTo(...p);qfc.stroke();qfd+=Math.hypot(p[0]-last[0],p[1]-last[1]);last=p};
+    cv.onpointerup=cv.onpointercancel=()=>{dr=false};return}
+  qWriter.quiz({showHintAfterMisses:1,leniency:1.2,highlightOnComplete:true,
+    onCorrectStroke:d=>{tone(880+d.strokeNum*80,.08);$('qw-hint').textContent=`第 ${d.strokeNum+1} 筆，寫對了！`},
+    onMistake:d=>{qMiss++;miss();$('qw-hint').textContent='這一筆不對，看綠色的提示';if(d.mistakesOnStroke>=2)qWriter.showOutline()},
+    onComplete:()=>{logEv('綜合大挑戰',c,qMiss===0,'聽音寫字'+(qMiss?`，寫錯 ${qMiss} 筆`:'，全對'));$('qw-hint').textContent=qMiss?'寫好了！':'全部寫對，好厲害！';if(!qMiss)hit($('qhw'),2);else{petAct('hop');ding()}say(c);qNext()}})}
+function qShowAns(){if(!qWriter)return;qMiss++;combo=0;qWriter.cancelQuiz();qWriter.hideCharacter();$('qw-hint').textContent='看筆順，再自己寫一次';logEv('綜合大挑戰',qCur.c,false,'聽音寫字，看了答案');
+  qWriter.animateCharacter({onComplete:()=>setTimeout(()=>{const c=qCur.c,m=qMiss;qWrite(c);qMiss=m},600)})}
+function qFreeDone(){const size=parseInt($('qhw').style.width)||300;if(qfd<size*.8){$('qw-hint').textContent='還沒寫完喔';oops();return}
+  qWriter.showOutline();$('qw-hint').textContent='跟正確的字比一比，一樣嗎？';logEv('綜合大挑戰',qCur.c,true,'聽音寫字（自由書寫，自己比對）');petAct('hop');ding();say(qCur.c);setTimeout(qNext,800)}
 
 /* ====== 7 念念看＋錄音 ====== */
 let rcI=0,rcCur='',mr=null,chunks=[],blob=null,stream=null,recT=null,recStart=0;
