@@ -558,7 +558,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=id=>document.getElementById(id);
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const pick=(arr,n,not)=>shuffle(arr.filter(x=>x!==not)).slice(0,n);
-function go(id){const gr=$('gear');if(gr)gr.style.display=['s-login','s-map','s-group','s-pet','s-dex','s-egg'].includes(id)?'block':'none';if(id!=='s-bub'&&typeof bubStop==='function')bubStop();if(id!=='s-mole'&&typeof moleStop==='function')moleStop();document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);refresh()}
+function go(id){stopIdle();const gr=$('gear');if(gr)gr.style.display=['s-login','s-map','s-group','s-pet','s-dex','s-egg'].includes(id)?'block':'none';if(id!=='s-bub'&&typeof bubStop==='function')bubStop();if(id!=='s-mole'&&typeof moleStop==='function')moleStop();document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0);refresh()}
 function refresh(){document.querySelectorAll('.cn').forEach(e=>e.textContent=st.coins||0);document.querySelectorAll('.pet-hud').forEach(e=>e.src=petSrc());if(st.pets)hudXP()}
 function setProg(id,i,n){$(id).style.width=(i/n*100)+'%'}
 function stageOf(x){let s=0;for(let i=0;i<STAGE_XP.length;i++)if(x>=STAGE_XP[i])s=i;return s}
@@ -717,6 +717,29 @@ function finishStep(i,msg){
   say(stars===3?'三顆星，太厲害了':'過關了，好棒');}
 function celeOk(){$('cele').classList.remove('on');openGroup();maybeEvolve()}
 
+/* ====== 寫字提醒：寫錯、停筆沒寫完、漏筆／多筆檢查 ====== */
+let idleT=null;
+function warnBox(boxId,hintId,msg,speak){const h=$(hintId);h.textContent=msg;h.style.color='#d32f2f';clearTimeout(h._ct);h._ct=setTimeout(()=>h.style.color='',2500);
+  const b=$(boxId);if(b){b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}if(speak)ttsSay(speak)}
+function armIdle(w,hintId,total,doneRef){clearTimeout(idleT);idleT=setTimeout(()=>{const left=total-doneRef();if(left>0&&doneRef()>0&&w){
+    warnBox(null,hintId,`還沒寫完喔！還少 ${left} 筆，看閃的地方`,`還少 ${left} 筆喔`);try{w.highlightStroke(doneRef())}catch(e){}armIdle(w,hintId,total,doneRef)}},5000)}
+function stopIdle(){clearTimeout(idleT);idleT=null}
+/* 自由書寫比對：每一筆的中心線有沒有被寫到、有沒有寫到字外面 */
+async function inkCheck(ch,canvas,size){const d=await hzData(ch);const ctx=canvas.getContext('2d');const dpr=canvas.width/size;
+  const img=ctx.getImageData(0,0,canvas.width,canvas.height).data;const pad=18,sc=(size-2*pad)/1024;
+  const X=x=>pad+x*sc,Y=y=>size-pad-124*sc-y*sc;const R=Math.max(10,40*sc);
+  const inked=(x,y)=>{for(let dx=-R;dx<=R;dx+=4)for(let dy=-R;dy<=R;dy+=4){if(dx*dx+dy*dy>R*R)continue;const px=Math.round((x+dx)*dpr),py=Math.round((y+dy)*dpr);if(px<0||py<0||px>=canvas.width||py>=canvas.height)continue;if(img[(py*canvas.width+px)*4+3]>40)return true}return false};
+  const missing=[];d.medians.forEach((m,i)=>{const pts=[];for(let k=0;k<m.length-1;k++){for(let t=0;t<1;t+=.25)pts.push([X(m[k][0]+(m[k+1][0]-m[k][0])*t),Y(m[k][1]+(m[k+1][1]-m[k][1])*t)])}pts.push([X(m[m.length-1][0]),Y(m[m.length-1][1])]);
+    const hit=pts.filter(p=>inked(p[0],p[1])).length/pts.length;if(hit<.55)missing.push(i)});
+  const all=d.medians.flatMap(m=>m.map(p=>[X(p[0]),Y(p[1])]));let tot=0,far=0;const F=70*sc;
+  for(let py=0;py<canvas.height;py+=6)for(let px=0;px<canvas.width;px+=6){if(img[(py*canvas.width+px)*4+3]>40){tot++;const x=px/dpr,y=py/dpr;if(!all.some(p=>(p[0]-x)**2+(p[1]-y)**2<F*F))far++}}
+  return {missing,extra:tot>20&&far/tot>.18,n:d.strokes.length}}
+async function freeCheck(w,ch,canvas,size,hintId,boxId){const r=await inkCheck(ch,canvas,size).catch(()=>null);if(!r)return true;
+  if(r.missing.length){w.showOutline();r.missing.forEach((i,k)=>setTimeout(()=>{try{w.highlightStroke(i)}catch(e){}},k*900));
+    warnBox(boxId,hintId,`漏掉 ${r.missing.length} 筆！看閃的地方，按「重寫」再寫一次`,`漏掉了${r.missing.length}筆，看看閃的地方`);return false}
+  if(r.extra){w.showOutline();warnBox(boxId,hintId,'有寫到字外面的筆畫喔，按「重寫」再寫一次','有多寫的地方喔');return false}
+  return true}
+
 /* ====== 1 看圖寫字：字總表 ====== */
 let curC='',evoT=[],wrR=0,writer=null,charMiss=0;
 function cw(){return st.cw[group]=st.cw[group]||{}}
@@ -744,17 +767,19 @@ function wrRound(){rMiss=0;
   if(free){setupFree(size);$('wr-hint').textContent=trace?'照課本筆順描，描好按下面的按鈕':'不看提示，自己寫寫看！';return}
   $('wr-hint').textContent=trace?'跟著灰色的字，一筆一筆描':'不看提示，自己寫！寫錯會出現提示';
   say(trace?'描一描':'自己寫寫看',1.1);
+  let wDone=0;const W=writer;
+  hzData(curC).then(dd=>armIdle(W,'wr-hint',dd.strokes.length,()=>wDone)).catch(()=>{});
   writer.quiz({showHintAfterMisses:1,highlightOnComplete:true,leniency:trace?1.4:1.2,
-    onCorrectStroke:d=>{tone(880+d.strokeNum*80,.08);$('wr-hint').textContent=`第 ${d.strokeNum+1} 筆，寫對了！`},
-    onMistake:d=>{miss();charMiss++;rMiss++;$('wr-hint').textContent=trace?'再試一次，看綠色的提示':'這一筆不對，看綠色的提示再寫'; if(!trace&&d.mistakesOnStroke>=2){writer.showOutline()}},
-    onComplete:()=>roundDone()});}
+    onCorrectStroke:d=>{wDone=d.strokeNum+1;tone(880+d.strokeNum*80,.08);$('wr-hint').style.color='';$('wr-hint').textContent=`第 ${d.strokeNum+1} 筆，寫對了！`+(d.strokesRemaining?`還有 ${d.strokesRemaining} 筆`:'');armIdle(W,'wr-hint',d.strokeNum+1+d.strokesRemaining,()=>wDone)},
+    onMistake:d=>{miss();charMiss++;rMiss++;warnBox('hw','wr-hint',`第 ${d.strokeNum+1} 筆寫錯了！${d.mistakesOnStroke>=2?'看淡淡的字和綠色提示':'看綠色的提示再寫'}`,d.mistakesOnStroke===1?`第${d.strokeNum+1}筆寫錯了`:'');if(!trace&&d.mistakesOnStroke>=2){writer.showOutline()}},
+    onComplete:()=>{stopIdle();roundDone()}});}
 function roundDone(){logEv('看圖寫字',curC,FREE_TRACE.has(curC)?true:rMiss===0,ROUNDS[wrR]+(FREE_TRACE.has(curC)?'（自由描寫）':rMiss?`，寫錯 ${rMiss} 筆`:'，全對'));$('wr-hint').textContent=['描得好！','描得真漂亮！','寫對了！好厲害！','太棒了，自己會寫了！'][wrR];hit($('hw'),wrR<2?1:2);
   const d=cw();d[curC]=Math.max(d[curC]||0,wrR+1);save();wrR++;
   setTimeout(()=>{if(wrR<4)wrRound();else charFinished()},1300)}
 function charFinished(){drawRounds();quest('write');say(curC+'，練好了');
   const d=cw();if(chars.every(c=>(d[c]||0)>=4)&&!(st.stars[group]||{})[0]){finishStep(0,'每個字都描好、也會自己寫了');return}
   setTimeout(openChars,600)}
-function wrDemo(){if(!writer)return;writer.cancelQuiz();writer.hideCharacter();writer.animateCharacter({onComplete:()=>setTimeout(wrRound,500)})}
+function wrDemo(){stopIdle();if(!writer)return;writer.cancelQuiz();writer.hideCharacter();writer.animateCharacter({onComplete:()=>setTimeout(wrRound,500)})}
 let fc=null,fdrawn=0;
 function setupFree(size){const box=$('hw');const c=document.createElement('canvas');c.style.cssText='position:absolute;left:0;top:0;z-index:2;touch-action:none';box.appendChild(c);
   const dpr=window.devicePixelRatio||1;c.width=size*dpr;c.height=size*dpr;c.style.width=c.style.height=size+'px';
@@ -763,8 +788,10 @@ function setupFree(size){const box=$('hw');const c=document.createElement('canva
   c.onpointerdown=e=>{drawing=true;last=pt(e);c.setPointerCapture(e.pointerId)};
   c.onpointermove=e=>{if(!drawing)return;const p=pt(e);fc.beginPath();fc.moveTo(...last);fc.lineTo(...p);fc.stroke();fdrawn+=Math.hypot(p[0]-last[0],p[1]-last[1]);last=p};
   c.onpointerup=c.onpointercancel=()=>{if(drawing)tone(900,.05);drawing=false}}
-function freeDone(){const size=parseInt($('hw').style.width)||300;if(fdrawn<size*.8){$('wr-hint').textContent='還沒寫完喔，再寫一寫';oops();return}
-  if(wrR>=2){writer.showOutline();$('wr-hint').textContent='跟課本的字比一比，一樣嗎？'}
+async function freeDone(){const size=parseInt($('hw').style.width)||300;if(fdrawn<size*.3){warnBox('hw','wr-hint','還沒寫完喔，再寫一寫','還沒寫完喔');oops();return}
+  const cv=$('hw').querySelector('canvas:not([class])')||[...$('hw').querySelectorAll('canvas')].pop();
+  const ok=await freeCheck(writer,curC,cv,size,'wr-hint','hw');if(!ok){rMiss++;miss();logEv('看圖寫字',curC,false,ROUNDS[wrR]+'（自由描寫）漏筆或多筆');return}
+  if(wrR>=2){writer.showOutline();$('wr-hint').textContent='每一筆都寫到了！跟課本的字比一比'}
   $('wr-done').style.display='none';setTimeout(roundDone,wrR>=2?1400:0)}
 
 const LOOK={日:"目曰白",月:"用丹",山:"出凶",水:"永冰",火:"大八",木:"本禾未",雨:"兩而",土:"士工",石:"右古",人:"入八",大:"太犬",天:"夫大",夫:"天失",目:"日自且",耳:"且自",牙:"互可",舌:"古吉",心:"必",足:"走是",手:"毛牛",眉:"看首",身:"自射",林:"材森",森:"林",果:"東里",竹:"行什",田:"由甲申",米:"未半",衣:"表",巾:"市币",門:"鬥問",戶:"尸",刀:"力刃",弓:"己引",車:"軍東",舟:"丹",井:"并",皿:"血四",犬:"大太",牛:"午生",羊:"半",馬:"鳥",兔:"免",虎:"處",鹿:"麗",鼠:"鳥",多:"夕名",少:"小",長:"表",高:"亮京",小:"少",上:"土止",下:"卞不",左:"右在",右:"左石",出:"山",入:"人八",外:"夕",生:"牛主",虫:"中",羽:"弱",魚:"角魯",貝:"見具"};
@@ -887,14 +914,17 @@ function qWrite(c){const box=$('q-opts');box.className='';const size=Math.min(wi
     let dr=false,last=null;const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
     cv.onpointerdown=e=>{dr=true;last=pt(e);cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!dr)return;const p=pt(e);qfc.beginPath();qfc.moveTo(...last);qfc.lineTo(...p);qfc.stroke();qfd+=Math.hypot(p[0]-last[0],p[1]-last[1]);last=p};
     cv.onpointerup=cv.onpointercancel=()=>{dr=false};return}
+  let qDone=0;const QW=qWriter;hzData(c).then(dd=>armIdle(QW,'qw-hint',dd.strokes.length,()=>qDone)).catch(()=>{});
   qWriter.quiz({showHintAfterMisses:1,leniency:1.2,highlightOnComplete:true,
-    onCorrectStroke:d=>{tone(880+d.strokeNum*80,.08);$('qw-hint').textContent=`第 ${d.strokeNum+1} 筆，寫對了！`},
-    onMistake:d=>{qMiss++;miss();$('qw-hint').textContent='這一筆不對，看綠色的提示';if(d.mistakesOnStroke>=2)qWriter.showOutline()},
-    onComplete:()=>{logEv('綜合大挑戰',c,qMiss===0,'聽音寫字'+(qMiss?`，寫錯 ${qMiss} 筆`:'，全對'));$('qw-hint').textContent=qMiss?'寫好了！':'全部寫對，好厲害！';if(!qMiss)hit($('qhw'),2);else{petAct('hop');ding()}say(c);qNext()}})}
-function qShowAns(){if(!qWriter)return;qMiss++;combo=0;qWriter.cancelQuiz();qWriter.hideCharacter();$('qw-hint').textContent='看筆順，再自己寫一次';logEv('綜合大挑戰',qCur.c,false,'聽音寫字，看了答案');
+    onCorrectStroke:d=>{qDone=d.strokeNum+1;tone(880+d.strokeNum*80,.08);$('qw-hint').style.color='';$('qw-hint').textContent=`第 ${d.strokeNum+1} 筆，寫對了！`+(d.strokesRemaining?`還有 ${d.strokesRemaining} 筆`:'');armIdle(QW,'qw-hint',d.strokeNum+1+d.strokesRemaining,()=>qDone)},
+    onMistake:d=>{qMiss++;miss();warnBox('qhw','qw-hint',`第 ${d.strokeNum+1} 筆寫錯了！${d.mistakesOnStroke>=2?'看淡淡的字和綠色提示':'看綠色的提示再寫'}`,d.mistakesOnStroke===1?`第${d.strokeNum+1}筆寫錯了`:'');if(d.mistakesOnStroke>=2)qWriter.showOutline()},
+    onComplete:()=>{stopIdle();logEv('綜合大挑戰',c,qMiss===0,'聽音寫字'+(qMiss?`，寫錯 ${qMiss} 筆`:'，全對'));$('qw-hint').textContent=qMiss?'寫好了！':'全部寫對，好厲害！';if(!qMiss)hit($('qhw'),2);else{petAct('hop');ding()}say(c);qNext()}})}
+function qShowAns(){stopIdle();if(!qWriter)return;qMiss++;combo=0;qWriter.cancelQuiz();qWriter.hideCharacter();$('qw-hint').textContent='看筆順，再自己寫一次';logEv('綜合大挑戰',qCur.c,false,'聽音寫字，看了答案');
   qWriter.animateCharacter({onComplete:()=>setTimeout(()=>{const c=qCur.c,m=qMiss;qWrite(c);qMiss=m},600)})}
-function qFreeDone(){const size=parseInt($('qhw').style.width)||300;if(qfd<size*.8){$('qw-hint').textContent='還沒寫完喔';oops();return}
-  qWriter.showOutline();$('qw-hint').textContent='跟正確的字比一比，一樣嗎？';logEv('綜合大挑戰',qCur.c,true,'聽音寫字（自由書寫，自己比對）');petAct('hop');ding();say(qCur.c);setTimeout(qNext,800)}
+async function qFreeDone(){const size=parseInt($('qhw').style.width)||300;if(qfd<size*.3){warnBox('qhw','qw-hint','還沒寫完喔','還沒寫完喔');oops();return}
+  const cv=[...$('qhw').querySelectorAll('canvas')].pop();const ok=await freeCheck(qWriter,qCur.c,cv,size,'qw-hint','qhw');
+  if(!ok){qMiss++;miss();logEv('綜合大挑戰',qCur.c,false,'聽音寫字（自由書寫）漏筆或多筆');return}
+  qWriter.showOutline();$('qw-hint').textContent='每一筆都寫到了！跟正確的字比一比';logEv('綜合大挑戰',qCur.c,true,'聽音寫字（自由書寫，自己比對）');petAct('hop');ding();say(qCur.c);setTimeout(qNext,800)}
 
 /* ====== 7 念念看＋錄音 ====== */
 let rcI=0,rcCur='',mr=null,chunks=[],blob=null,stream=null,recT=null,recStart=0;
