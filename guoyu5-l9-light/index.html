@@ -1,487 +1,601 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>小小力量將世界照亮（簡易版）</title>
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小小力量將世界照亮（簡易版）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@500;700;900&display=swap">
 <style>
-/* Theme: "light a little lamp" — night-blue header warming to candle amber; each paragraph is a lamp that lights up when finished */
+/* 版面：夜空色標題帶＋波浪邊、點燈路線、一個主要區塊（課文學習 或 一次一題的閱讀小測驗） */
 :root{
-  --bg:#fbf6ec; --card:#ffffff; --ink:#2a2733; --muted:#6c6677; --line:#eadfcb;
-  --ind:#33418f; --ind-d:#23306e; --ind-soft:#e6e9fa;
-  --amb:#f0a019; --amb-d:#c27c06; --amb-soft:#fff1d2;
-  --teal:#1e9a8a; --teal-d:#137264; --teal-soft:#daf3ee;
-  --rose:#df5866; --rose-d:#b33a48; --rose-soft:#fde3e5;
-  --read:#ffe58a; --shadow:rgba(60,45,20,.13);
+  --bg:#f6f4fc; --card:#ffffff; --ink:#1f2346; --muted:#5f6488; --line:#dddaf0;
+  --sky1:#1b2550; --sky2:#4b3a92; --onsky:#ffffff;
+  --sea:#3d55c4; --sea-d:#2a3e99; --sea-soft:#e3e8fb;
+  --rice:#2e9a63; --rice-d:#21764a; --rice-soft:#dff3e7;
+  --sun:#efaa22; --sun-d:#b97f07; --sun-soft:#fff1cf;
+  --coral:#dd5548; --coral-d:#ad3a2f; --coral-soft:#fde2de;
+  --plum:#7b52c4; --plum-soft:#efe6fb;
+  --pink:#d2487f; --pink-soft:#fde3ee; --teal:#1792a0; --teal-soft:#dcf3f5;
+  --road:#8a85ad; --read:#ffe68a; --shadow:rgba(30,30,90,.14);
   --f-text:"LXGW WenKai TC","BiauKai","DFKai-SB","標楷體","Kaiti TC",serif;
   --f-ui:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
 }
-*{box-sizing:border-box}[hidden]{display:none!important}
+*{box-sizing:border-box} [hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:20px;line-height:1.6}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:18px;line-height:1.6;
+  background-image:radial-gradient(circle at 1px 1px,rgba(123,82,196,.09) 1.3px,transparent 0);background-size:26px 26px}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:4px solid var(--amb);outline-offset:2px}
+img{max-width:100%}
+button:focus-visible,.clause:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .in{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
-/* header */
-.band{background:linear-gradient(115deg,#26306f 0%,#3b4aa3 45%,#c9762a 85%,#f0a019 100%);color:#fff;position:relative;padding-block:16px 40px;overflow:hidden}
-.band::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(3px 3px at 8% 30%,#fff8 50%,transparent 51%),radial-gradient(2px 2px at 20% 70%,#fff9 50%,transparent 51%),
-  radial-gradient(3px 3px at 33% 22%,#fff7 50%,transparent 51%),radial-gradient(2px 2px at 47% 60%,#fff8 50%,transparent 51%),
-  radial-gradient(2px 2px at 58% 18%,#fff6 50%,transparent 51%);pointer-events:none}
-.band::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+/* header band */
+.band{background:linear-gradient(120deg,var(--sky1),var(--sky2));color:var(--onsky);position:relative;padding-block:18px 46px;overflow:hidden}
+.band .stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,236,170,.9) 1.2px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.4px);background-size:90px 70px,53px 47px;background-position:12px 8px,30px 25px;opacity:.7}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:var(--bg);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q15 6 30 20 T60 20 T90 20 T120 20 V34 H0Z'/%3E%3C/svg%3E") 0 0/240px 34px repeat-x;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q15 6 30 20 T60 20 T90 20 T120 20 V34 H0Z'/%3E%3C/svg%3E") 0 0/240px 34px repeat-x}
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;position:relative}
-.lesson{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.lesson .no{background:var(--amb);color:#3b2600;font-weight:900;padding:4px 14px;border-radius:999px;font-size:17px;letter-spacing:.08em}
-.lesson h1{margin:0;font-family:var(--f-text);font-size:clamp(32px,5.4vw,50px);letter-spacing:.08em;line-height:1.15;text-shadow:0 3px 0 rgba(0,0,0,.2)}
-.right{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lesson{display:flex;align-items:center;gap:12px}
+.lesson .no{background:var(--sun);color:#3b2a00;font-weight:900;padding:3px 14px;border-radius:999px;font-size:17px;letter-spacing:.1em}
+.lesson h1{margin:0;font-family:var(--f-text);font-size:clamp(32px,5.4vw,48px);letter-spacing:.08em;line-height:1.1;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.lesson .lamp{font-size:34px;filter:drop-shadow(0 0 8px rgba(255,200,80,.8))}
 .modes{display:flex;background:rgba(255,255,255,.18);border-radius:999px;padding:5px;gap:4px}
-.modes button{border:0;background:none;color:#fff;font-weight:900;font-size:20px;padding:10px 22px;border-radius:999px;min-height:52px}
-.modes button[aria-pressed="true"]{background:#fff;color:var(--ind);box-shadow:0 3px 0 rgba(0,0,0,.18)}
-.pill{border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:8px 16px;font-size:18px;font-weight:900;min-height:52px}
+.modes button{border:0;background:none;color:var(--onsky);font-weight:900;font-size:18px;padding:8px 20px;border-radius:999px}
+.modes button[aria-pressed="true"]{background:var(--card);color:var(--sea);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;font-weight:700}
+.pill{border:2px solid rgba(255,255,255,.6);background:none;color:var(--onsky);border-radius:999px;padding:6px 14px;font-size:16px;font-weight:700;min-height:42px}
+.pill[aria-pressed="true"]{background:var(--card);color:var(--sea);border-color:var(--card)}
 
-.wrap{display:flex;flex-direction:column;gap:20px;padding-block:4px 70px}
+.wrap{display:flex;flex-direction:column;gap:20px;padding-block:6px 60px}
 
-/* lamp route */
-.route ol{list-style:none;margin:0;padding:4px 0;display:grid;grid-template-columns:repeat(7,1fr);position:relative}
-.route ol::before{content:"";position:absolute;left:7%;right:7%;top:34px;height:5px;border-radius:3px;background:repeating-linear-gradient(90deg,#d8c9a8 0 16px,transparent 16px 26px)}
-.stop button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:0}
-.lamp{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;background:var(--card);border:4px solid #cdbf9f;color:var(--muted);position:relative;transition:transform .15s,box-shadow .3s}
-.stop .nm{font-size:15px;font-weight:700;color:var(--muted);text-align:center;line-height:1.3}
-.stop[aria-current="true"] .lamp{border-color:var(--ind);color:var(--ind);transform:scale(1.12)}
+/* route */
+.route{overflow-x:auto;padding:4px 0 6px}
+.route ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(90px,1fr));position:relative;min-width:660px}
+.route ol::before{content:"";position:absolute;left:6%;right:6%;top:23px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--road) 0 18px,transparent 18px 28px)}
+.stop button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:0 2px}
+.dot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:19px;background:var(--card);border:4px solid var(--road);position:relative;transition:transform .15s;letter-spacing:-.02em}
+.stop .nm{font-size:15px;font-weight:700;color:var(--muted);white-space:nowrap}
+.stop button:hover .dot{transform:scale(1.08)}
+.stop[aria-current="true"] .dot{background:var(--sun);border-color:var(--sun-d);color:#3b2a00;transform:scale(1.15)}
 .stop[aria-current="true"] .nm{color:var(--ink)}
-.stop.done .lamp{background:radial-gradient(circle at 50% 40%,#fff6c8,#ffc93c 60%,#f0a019);border-color:var(--amb-d);color:#5a3a00;box-shadow:0 0 18px 4px #ffd25e}
-@media (max-width:640px){.lamp{width:46px;height:46px;font-size:20px}.route ol::before{top:25px}.stop .nm{display:none}}
+.ok{position:absolute;right:-9px;top:-9px;width:26px;height:26px;border-radius:50%;background:#fff7dc;display:none;place-items:center;font-size:15px;border:2px solid var(--sun)}
+.stop.done .ok{display:grid}
+.okf{position:absolute;left:-9px;top:-9px;width:26px;height:26px;border-radius:50%;background:#e3e8fb;display:none;place-items:center;font-size:14px;border:2px solid var(--sea)}
+.stop.fdone .okf{display:grid}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;padding:10px 20px;min-height:56px;font-weight:900;font-size:20px;background:var(--ind);color:#fff;box-shadow:0 5px 0 var(--ind-d);transition:transform .08s,box-shadow .08s}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ind-d)}
-.btn.soft{background:var(--ind-soft);color:var(--ind);box-shadow:0 5px 0 #c9cfee}
-.btn.amb{background:var(--amb);color:#3b2600;box-shadow:0 5px 0 var(--amb-d)}
-.btn.teal{background:var(--teal);box-shadow:0 5px 0 var(--teal-d)}
-.btn.rose{background:var(--rose);box-shadow:0 5px 0 var(--rose-d)}
-.btn[disabled]{opacity:.35;cursor:default}
-.btn svg,.spk svg{width:26px;height:26px;flex:none}
-.spk{flex:none;border:0;border-radius:18px;width:64px;height:64px;display:grid;place-items:center;background:var(--amb-soft);color:var(--amb-d);box-shadow:0 5px 0 #efd9a8;transition:transform .08s}
-.spk svg{width:34px;height:34px}
-.spk:active{transform:translateY(4px);box-shadow:0 1px 0 #efd9a8}
-.spk.playing{background:var(--amb);color:#fff}
-.spk.sm{width:54px;height:54px;border-radius:14px}
-.spk.sm svg{width:28px;height:28px}
+/* candy buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:9px 18px;font-weight:900;font-size:18px;background:var(--sea);color:#fff;box-shadow:0 4px 0 var(--sea-d);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sea-d)}
+.btn.soft{background:var(--sea-soft);color:var(--sea);box-shadow:0 4px 0 var(--line)}
+.btn.green{background:var(--rice);box-shadow:0 4px 0 var(--rice-d)}
+.btn.sun{background:var(--sun);color:#3b2a00;box-shadow:0 4px 0 var(--sun-d)}
+.btn.coral{background:var(--coral);box-shadow:0 4px 0 var(--coral-d)}
+.btn[disabled]{opacity:.35;cursor:default;transform:none}
+.btn svg{width:22px;height:22px;flex:none}
 
-.card{background:var(--card);border-radius:26px;box-shadow:0 8px 24px var(--shadow);padding:20px clamp(16px,3vw,30px) 24px}
 .ptitle{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.ptitle .tag{background:var(--ind);color:#fff;font-weight:900;border-radius:999px;padding:4px 18px;font-size:20px}
-.ptitle h2{margin:0;font-family:var(--f-text);font-size:clamp(30px,4.6vw,42px);flex:1;min-width:200px}
-.sec{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
-.sec h3{margin:0;font-size:24px;font-weight:900}
-.sec .hint{color:var(--muted);font-size:18px;font-weight:700}
+.ptitle .tag{background:var(--sea);color:#fff;font-weight:900;border-radius:999px;padding:3px 16px}
+.ptitle h2{margin:0;font-family:var(--f-text);font-size:clamp(26px,4.6vw,36px)}
 
-/* learn layout */
-.learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
-.learn .full{grid-column:1/-1}
-@media (max-width:760px){.learn{grid-template-columns:1fr}}
-.rgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:24px;align-items:start;margin-top:14px}
-@media (max-width:900px){.rgrid{grid-template-columns:1fr}.rgrid .pics{grid-template-columns:1fr 1fr}}
-.pics{display:grid;grid-template-columns:1fr;gap:12px}
-.pics figure{margin:0;border-radius:18px;overflow:hidden;border:3px solid var(--line);background:var(--card)}
-.pics img{display:block;width:100%;aspect-ratio:246/172;object-fit:cover}
-.pics figcaption{font-size:16px;font-weight:700;color:var(--muted);padding:4px 10px;text-align:center}
-.stars{display:flex;gap:6px;align-items:center}
-.star{border:0;background:none;padding:2px;width:56px;height:56px;color:#e3d6b8}
-.star svg{width:100%;height:100%}
-.star.on{color:var(--amb);animation:pop .35s}
-.lines{display:flex;flex-direction:column;gap:6px}
-.line{display:flex;align-items:center;gap:12px;border-radius:18px;padding:4px 8px;border:3px solid transparent;transition:background .2s}
-.line .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--teal-soft);color:var(--teal-d);font-weight:900;font-size:22px;display:grid;place-items:center}
-.line .tx{flex:1;font-family:var(--f-text);font-size:clamp(27px,2.9vw,38px);line-height:1.5;letter-spacing:.08em;cursor:pointer;border-radius:10px}
-.line.reading{background:var(--read)}
-.line.hinted{border-color:var(--rose);background:var(--rose-soft);animation:pulse 1s 2}
-@keyframes pulse{50%{transform:scale(1.02)}}
-.readall{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
-
-/* choice buttons */
-.qline{display:flex;gap:12px;align-items:center;margin-bottom:6px}
-.qline .qt{flex:1;font-size:clamp(26px,3.6vw,34px);font-weight:900;line-height:1.45}
-.choice{display:flex;align-items:center;gap:8px}
-.cbtn{flex:1;position:relative;white-space:nowrap;padding:0 14px;border:4px solid var(--line);background:var(--card);border-radius:22px;min-height:88px;font-family:var(--f-text);font-size:clamp(30px,4vw,40px);font-weight:700;box-shadow:0 5px 0 var(--line);transition:transform .08s}
-.cbtn:hover{border-color:var(--ind)}
-.cbtn:active{transform:translateY(3px)}
-.cbtn.right{border-color:var(--teal)!important;background:var(--teal-soft);animation:pop .3s}
-.cbtn.wrong{border-color:var(--rose)!important;background:var(--rose-soft);animation:shake .4s;opacity:.5}
-@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
-.fb{min-height:1.6em;font-weight:900;font-size:24px;text-align:center;margin-top:12px}
-.fb.good{color:var(--teal-d)}.fb.bad{color:var(--rose)}
-/* vocab colors (match worksheet: red / blue / brown) */
-.vc0{--vc:#c0394f;--vcs:#fde6ea}.vc1{--vc:#2f5fb0;--vcs:#e3ecfb}.vc2{--vc:#9a5a12;--vcs:#fbeedc}
-.vw{border:0;padding:0 4px;margin:0 1px;font:inherit;letter-spacing:inherit;color:var(--vc);font-weight:700;background:var(--vcs);border-radius:8px;box-shadow:inset 0 -4px 0 var(--vc);cursor:pointer}
-.vw:hover{filter:brightness(.95)}
-.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media (max-width:760px){.vgrid{grid-template-columns:1fr}}
-.vcard2{border:4px solid var(--vc);border-radius:22px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
-.vcard2 img{width:100%;aspect-ratio:304/158;object-fit:cover;display:block}
-.vb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
-.vrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.vcard2 .w,.mv .w{font-family:var(--f-text);font-size:clamp(36px,4vw,46px);font-weight:700;color:var(--vc);line-height:1.1;letter-spacing:.06em}
-.vcard2 .m,.mv .m{margin:0;font-size:22px;line-height:1.5;font-weight:700}
-.mv{border:4px solid var(--vc);border-radius:20px;overflow:hidden;margin-top:30px}
-.mv img{width:100%;display:block}
-.mv .w{font-size:56px}.mv .m{font-size:26px}
-/* fill */
-.fq{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 18px}
-.fnum{flex:none;width:46px;height:46px;border-radius:50%;background:var(--amb);color:#3b2600;font-weight:900;font-size:24px;display:grid;place-items:center}
-.fs{flex:1;font-family:var(--f-text);font-size:clamp(30px,4vw,42px);line-height:1.7;letter-spacing:.06em}
-.blank{display:inline-block;min-width:3.4em;border-bottom:4px solid var(--ind);margin:0 6px;text-align:center;color:var(--teal-d);font-weight:700}
-.blank.filled{background:var(--teal-soft);border-radius:8px 8px 0 0;animation:pop .3s}
-.fopts{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
-@media (max-width:560px){.fopts{grid-template-columns:1fr}}
-.fopts .cbtn{color:var(--vc);border-color:var(--vc)}
-.fhint{margin:10px 0 0;color:var(--muted);font-weight:700;font-size:18px}
-.fdone{display:flex;flex-direction:column;align-items:center;gap:14px;font-size:26px;font-weight:900;color:var(--teal-d);text-align:center;padding:6px 0}
-.fsum{font-family:var(--f-text);font-size:clamp(24px,3vw,30px);color:var(--ink);font-weight:400;display:flex;flex-direction:column;gap:4px}
-.fsum b{color:var(--teal-d);background:var(--teal-soft);border-radius:6px;padding:0 6px}
-/* rhetoric */
-.rhet{border:4px dashed var(--amb)}
-.rhrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.rex{font-family:var(--f-text);font-size:clamp(32px,4vw,42px);quotes:"「" "」";font-weight:700}
-.parts{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:14px 0}
-.pbox{border-radius:14px;padding:6px 16px;font-weight:900;font-size:26px;display:flex;flex-direction:column;align-items:center;line-height:1.3}
-.pbox small{font-size:15px;opacity:.85}
-.pb0{background:var(--ind-soft);color:var(--ind)}.pb1{background:var(--amb-soft);color:var(--amb-d)}.pb2{background:var(--rose-soft);color:var(--rose-d)}
-.parr{align-self:center;font-weight:900;color:var(--muted);font-size:24px}
-.rwhy{flex:1;margin:0;font-size:24px;line-height:1.6;font-weight:700}
-.line.rh .tx{text-decoration:underline wavy var(--amb);text-underline-offset:10px;text-decoration-thickness:3px}
+/* learn page */
+.paper{background:var(--card);border-radius:24px;box-shadow:0 8px 24px var(--shadow);padding:20px 22px 24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:840px){.paper{grid-template-columns:1fr}}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}
+.ptext{font-family:var(--f-text);font-size:clamp(26px,3.4vw,34px);line-height:2.1;letter-spacing:.07em}
+.ptext p{margin:0 0 .3em;text-indent:2em}
+.clause{border-radius:6px;cursor:pointer;transition:background .15s}
+.clause:hover{background:var(--sea-soft)}
+.clause.reading{background:var(--read)}
+.showr .seg[data-r]{cursor:help;text-decoration-line:underline;text-decoration-style:wavy;text-decoration-thickness:2px;text-underline-offset:9px;text-decoration-color:var(--u,var(--coral))}
+.ptext .seg.lit{background:var(--coral-soft);cursor:pointer;text-decoration-line:underline;text-decoration-style:wavy;text-decoration-thickness:2px;text-underline-offset:9px;text-decoration-color:var(--u,var(--coral))}
+.vw{border:0;background:var(--sun-soft);border-radius:8px;padding:0 3px;font:inherit;letter-spacing:inherit;color:var(--sea);font-weight:700;cursor:pointer;box-shadow:inset 0 -3px 0 var(--sun)}
+.vw:hover{background:var(--sun)}
+.legend{margin-top:18px;padding-top:14px;border-top:2px dashed var(--line);display:flex;flex-direction:column;gap:10px}
+.lrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lrow .lb{font-weight:900;font-size:16px;color:var(--muted);margin-right:4px}
+.chipb{border:0;border-radius:999px;padding:3px 14px;font-weight:900;font-size:16px;font-family:var(--f-ui)}
+.vchip{background:var(--sun-soft);color:var(--sea);font-size:18px}
+.t-sea{background:var(--sea-soft);color:var(--sea);--u:var(--sea)} .t-rice{background:var(--rice-soft);color:var(--rice);--u:var(--rice)}
+.t-sun{background:var(--sun-soft);color:var(--sun-d);--u:var(--sun)} .t-coral{background:var(--coral-soft);color:var(--coral);--u:var(--coral)}
+.t-plum{background:var(--plum-soft);color:var(--plum);--u:var(--plum)} .t-pink{background:var(--pink-soft);color:var(--pink);--u:var(--pink)}
+.t-teal{background:var(--teal-soft);color:var(--teal);--u:var(--teal)}
+.seg.t-sea,.seg.t-rice,.seg.t-sun,.seg.t-coral,.seg.t-plum,.seg.t-pink,.seg.t-teal{background:none;color:inherit}
+.ptext .seg.lit.t-sea,.ptext .seg.lit.t-rice,.ptext .seg.lit.t-sun,.ptext .seg.lit.t-coral,.ptext .seg.lit.t-plum,.ptext .seg.lit.t-pink,.ptext .seg.lit.t-teal{background:var(--sun-soft)}
+.scene{margin:0;border-radius:18px;overflow:hidden;border:3px solid var(--line);position:sticky;top:12px}
+.scene img{display:block;width:100%;height:auto;cursor:zoom-in}
+.scene figcaption{font-size:16px;color:var(--muted);padding:6px 12px;background:var(--card);display:flex;align-items:center;gap:8px;justify-content:space-between}
 .nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-
-/* quiz */
-.qcard{max-width:900px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.pdots{display:flex;gap:8px;flex-wrap:wrap}
-.pd{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;border:3px solid var(--line);color:var(--muted);background:var(--card)}
-.pd.now{border-color:var(--amb);background:var(--amb-soft);color:var(--ink)}
-.pd.good{background:var(--teal);border-color:var(--teal);color:#fff}
-.pd.meh{background:var(--amb);border-color:var(--amb);color:#3b2600}
-.qbody{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
-@media (max-width:700px){.qbody{grid-template-columns:1fr}.qbody img{max-width:320px;margin:0 auto}}
-.qbody img{width:100%;max-height:300px;object-fit:cover;border-radius:18px;border:3px solid var(--line);display:block}
-.opts{display:flex;flex-direction:column;gap:12px}
-.optrow{display:flex;gap:8px;align-items:center}
-.opt{flex:1;display:flex;gap:14px;align-items:center;text-align:left;border:4px solid var(--line);background:var(--card);border-radius:20px;padding:12px 16px;min-height:78px;font-size:clamp(24px,3vw,30px);font-weight:900;box-shadow:0 5px 0 var(--line);transition:transform .08s}
-.opt:hover{border-color:var(--ind)}
-.opt .l{flex:none;width:46px;height:46px;border-radius:14px;background:var(--ind-soft);color:var(--ind);display:grid;place-items:center;font-size:22px}
-.opt.right{border-color:var(--teal);background:var(--teal-soft)}
-.opt.right .l{background:var(--teal);color:#fff}
-.opt.wrong{border-color:var(--rose);background:var(--rose-soft);animation:shake .4s;opacity:.55}
-.opt.wrong .l{background:var(--rose);color:#fff}
-.qnav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.finish{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0}
-.finish h3{margin:0;font-size:clamp(32px,5vw,44px);font-family:var(--f-text)}
-.finish p{margin:0;font-size:24px}
-.bigstars{display:flex;gap:8px}
-.bigstars svg{width:60px;height:60px;color:var(--line)}
-.bigstars svg.on{color:var(--amb);animation:pop .4s backwards}
-@keyframes pop{from{transform:scale(.4);opacity:0}}
+.mini{border:0;background:var(--rice-soft);color:var(--rice);border-radius:10px;width:38px;height:34px;display:grid;place-items:center;flex:none}
+.mini svg{width:20px;height:20px}
 
 /* modal */
-.scrim{position:fixed;inset:0;z-index:20;background:rgba(20,20,45,.5);display:grid;place-items:center;padding:20px}
-.modal{background:var(--card);border-radius:26px;width:min(760px,100%);max-height:calc(100vh - 40px);overflow:auto;position:relative;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pop .2s}
-.modal .x{position:absolute;right:12px;top:10px;border:0;background:var(--bg);border-radius:50%;width:52px;height:52px;font-size:30px;line-height:1;color:var(--muted)}
-.modal h3{margin:0 0 14px;font-size:28px;font-weight:900}
-.vcard{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:center;border:3px solid var(--line);border-radius:20px;padding:12px;text-decoration:none;color:var(--ink);margin-bottom:12px}
-.vcard:hover{border-color:var(--rose)}
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(15,15,50,.5);display:grid;place-items:center;padding:20px;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.modal{background:var(--card);border-radius:24px;width:min(600px,100%);max-height:calc(100% - 20px);overflow:auto;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pop .22s cubic-bezier(.2,1.4,.5,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.modal .x{position:absolute;right:10px;top:8px;border:0;background:var(--card);border-radius:50%;width:44px;height:44px;font-size:28px;line-height:1;color:var(--muted);z-index:1}
+.modal.wide{width:min(920px,100%)}
+.modal.img{width:min(1000px,100%)} .modal.img img{display:block;width:100%}
+.mv{display:grid;grid-template-columns:230px 1fr;gap:0}
+@media (max-width:520px){.mv{grid-template-columns:1fr}}
+.mv img{width:100%;height:100%;min-height:230px;object-fit:cover;display:block}
+.mv .bd{padding:22px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.mv .kind{font-weight:900;color:var(--sun-d);font-size:15px;letter-spacing:.1em}
+.mv .word{font-family:var(--f-text);font-size:48px;font-weight:700;color:var(--sea);line-height:1.15}
+.mv .mean{font-size:24px;line-height:1.55;margin:0}
+.mr{padding:24px 24px 22px;display:flex;flex-direction:column;gap:16px}
+.mr h3{margin:0;font-size:26px;font-weight:900;color:var(--coral)}
+.ritem{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:start;border:3px solid var(--line);border-radius:20px;padding:14px}
+@media (max-width:600px){.ritem{grid-template-columns:1fr}}
+.ritem>img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block}
+.ritem.noimg{grid-template-columns:1fr}
+.ritem .rb{display:flex;flex-direction:column;gap:8px;min-width:0}
+.rdef{margin:0;font-size:17px;color:var(--muted);font-weight:700;background:var(--bg);border-radius:10px;padding:6px 10px}
+.rname{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rname .chipb{font-size:20px;padding:4px 16px}
+.clue{font-size:15px;color:var(--muted);font-weight:700}
+.rex{font-family:var(--f-text);font-size:25px;line-height:1.6;margin:0}
+.rex q{quotes:"「" "」"}
+.rwhy{margin:0;font-size:19px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts .btn{font-size:16px;padding:7px 14px}
+.stt{margin:0;font-family:var(--f-text);font-size:26px;line-height:1.3}
+.litbar{display:inline-flex;align-items:center;gap:6px}
+.struct{display:flex;gap:8px;flex-wrap:wrap}
+.struct span{flex:1 1 120px;border-radius:14px;padding:6px 10px;text-align:center;font-weight:900;font-size:17px}
+.struct small{display:block;font-weight:700;font-size:14px;opacity:.85}
+.vlist{display:flex;flex-direction:column;gap:14px}
+.vcard{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:center;border:3px solid var(--line);border-radius:20px;padding:12px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.vcard:hover{border-color:var(--rice);transform:translateY(-2px)}
 @media (max-width:600px){.vcard{grid-template-columns:1fr}}
 .vthumb{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#222}
-.vthumb img{width:100%;height:100%;object-fit:cover;display:block}
-.vthumb span{position:absolute;inset:0;margin:auto;width:68px;height:48px;border-radius:14px;background:#e62117;display:grid;place-items:center}
-.vthumb span svg{width:28px;height:28px;color:#fff}
-.vt{font-size:23px;font-weight:900;line-height:1.35}
-.vn{font-size:19px;color:var(--muted)}
-.vgo{font-weight:900;color:var(--rose);font-size:17px}
-.qrbox{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.1) brightness(.85)}
+.vthumb .play{position:absolute;inset:0;display:grid;place-items:center}
+.vthumb .play span{width:64px;height:46px;border-radius:14px;background:#e62117;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.vthumb .play svg{width:26px;height:26px;color:#fff}
+.vbd{display:flex;flex-direction:column;gap:6px;min-width:0}
+.vt{font-size:22px;font-weight:900;line-height:1.35}
+.vn{font-size:18px;color:var(--muted)}
+.vgo{font-weight:900;color:var(--rice);font-size:16px}
+.vtip{margin:0;font-size:15px;color:var(--muted)}
+
+/* quiz page */
+.qcard{background:var(--card);border-radius:26px;box-shadow:0 8px 24px var(--shadow);padding:22px clamp(16px,4vw,40px) 28px;display:flex;flex-direction:column;gap:18px;max-width:860px;width:100%;margin:0 auto}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pdots{display:flex;gap:8px}
+.pd{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;border:3px solid var(--line);color:var(--muted)}
+.pd.now{border-color:var(--sun);background:var(--sun-soft);color:var(--ink)}
+.pd.good{background:var(--rice);border-color:var(--rice);color:#fff}
+.pd.meh{background:var(--sun);border-color:var(--sun);color:#3b2a00}
+.qq{display:flex;gap:12px;align-items:flex-start}
+.qq .qt{flex:1;font-size:clamp(24px,3.6vw,31px);font-weight:900;line-height:1.45}
+.qspk{flex:none;border:0;background:var(--rice-soft);color:var(--rice);border-radius:14px;width:54px;height:50px;display:grid;place-items:center;box-shadow:0 4px 0 var(--line)}
+.qspk svg{width:28px;height:28px}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;border:3px solid var(--line);background:var(--card);border-radius:18px;padding:12px 16px;font-size:clamp(20px,2.8vw,25px);font-weight:700;box-shadow:0 4px 0 var(--line);transition:transform .08s}
+.opt:hover{border-color:var(--sea)}
+.opt:active{transform:translateY(2px)}
+.opt .l{flex:none;width:40px;height:40px;border-radius:12px;background:var(--sea-soft);color:var(--sea);display:grid;place-items:center;font-weight:900}
+.opt.right{border-color:var(--rice);background:var(--rice-soft);box-shadow:0 4px 0 var(--rice-d);animation:bounce .5s}
+.opt.right .l{background:var(--rice);color:#fff}
+.opt.wrong{border-color:var(--coral);background:var(--coral-soft);animation:shake .4s;opacity:.7}
+.opt.wrong .l{background:var(--coral);color:#fff}
+.opt[disabled]{cursor:default}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes bounce{40%{transform:scale(1.05)}70%{transform:scale(.98)}}
+.fb{min-height:1.6em;font-weight:900;font-size:22px;text-align:center}
+.fb.good{color:var(--rice)} .fb.bad{color:var(--coral)}
+.fb .btn{font-size:17px;padding:6px 14px;margin-left:6px;vertical-align:middle}
+/* fill page */
+.fsent{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fsent .fs{flex:1;font-family:var(--f-text);font-size:clamp(28px,4vw,40px);line-height:1.7;letter-spacing:.06em}
+.blank{display:inline-block;min-width:3.6em;border-bottom:4px solid var(--sea);margin:0 6px;text-align:center;color:var(--rice);font-weight:700}
+.blank.filled{background:var(--rice-soft);border-radius:8px 8px 0 0;animation:pop .3s}
+.wbox{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;border:3px dashed var(--line);border-radius:20px;padding:16px}
+.wopt{display:flex;align-items:center;gap:6px}
+.wbtn{border:3px solid var(--sea);background:var(--card);color:var(--sea);border-radius:18px;min-width:160px;min-height:72px;padding:6px 20px;font-family:var(--f-text);font-size:clamp(28px,3.6vw,36px);font-weight:700;box-shadow:0 4px 0 var(--line);transition:transform .08s}
+.wbtn:active{transform:translateY(2px)}
+.wbtn.right{border-color:var(--rice);background:var(--rice-soft);color:var(--rice);animation:bounce .5s}
+.wbtn.wrong{border-color:var(--coral);background:var(--coral-soft);color:var(--coral);animation:shake .4s;opacity:.6}
+.ptext mark{background:var(--read);border-radius:6px;padding:0 2px;color:inherit}
+.qrbox{padding:26px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .qrbox svg{width:min(340px,70vw);height:auto}
 .qrbox .url{font-size:15px;color:var(--muted);word-break:break-all}
-.notice{background:var(--amb-soft);border-radius:12px;padding:8px 14px;font-size:17px}
-#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
+.notice{background:var(--sun-soft);border-radius:12px;padding:8px 14px;font-size:16px;margin:0}
+.exp{display:flex;gap:10px;align-items:center;background:var(--rice-soft);border-radius:14px;padding:10px 14px;font-size:20px;font-weight:700}
+.qnav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.finish{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0}
+.finish h3{margin:0;font-size:clamp(30px,5vw,40px);font-family:var(--f-text)}
+.finish p{margin:0;font-size:20px}
+.stars{display:flex;gap:8px}
+.star{width:52px;height:52px;color:var(--line)}
+.star.on{color:var(--sun);animation:pop .4s backwards}
+.star.on:nth-child(2){animation-delay:.12s}.star.on:nth-child(3){animation-delay:.24s}.star.on:nth-child(4){animation-delay:.36s}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head><body>
-<header class="band"><div class="in bar">
-  <div class="lesson"><span class="no">第九課・簡易版</span><h1>小小力量將世界照亮</h1></div>
-  <div class="right">
-    <div class="modes" role="group" aria-label="切換">
-      <button id="mLearn" aria-pressed="true">📖 課文學習</button>
-      <button id="mQuiz" aria-pressed="false">✏️ 閱讀小測驗</button>
+</head>
+<body>
+<header class="band">
+  <div class="stars"></div>
+  <div class="in bar">
+    <div class="lesson"><span class="no">第九課・簡易版</span><h1>小小力量將世界照亮</h1><span class="lamp">🏮</span></div>
+    <div class="modes" role="group" aria-label="切換頁面">
+      <button id="m-learn" type="button" aria-pressed="true">課文學習</button>
+      <button id="m-fill" type="button" aria-pressed="false">閱讀填寫</button>
+      <button id="m-quiz" type="button" aria-pressed="false">閱讀小測驗</button>
     </div>
-    <button class="pill" id="qrBtn" aria-label="顯示 QR code">▦ QR</button>
+    <div class="tools">
+      <span>朗讀速度</span>
+      <button class="pill" data-rate="0.8" type="button">慢</button>
+      <button class="pill" data-rate="1" type="button" aria-pressed="true">中</button>
+      <button class="pill" data-rate="1.2" type="button">快</button>
+      <button class="pill" id="sfx" type="button" aria-pressed="true">音效 開</button>
+      <button class="pill" id="qrBtn" type="button">▦ QR</button>
+    </div>
   </div>
-</div></header>
-
-<main class="in wrap">
-  <section id="learnView">
-    <nav class="route" aria-label="段落"><ol id="route"></ol></nav>
-    <div id="para"></div>
-  </section>
-  <section id="quizView" hidden></section>
-</main>
+</header>
+<div class="in wrap">
+  <nav class="route" aria-label="課文段落"><ol id="route"></ol></nav>
+  <main id="main" style="display:flex;flex-direction:column;gap:20px"></main>
+</div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script src="lib/qrcode.js"></script>
+
 <script>
-const DATA={"C": {"paras": [{"lab": "1", "t": "小小力量改變世界", "s": ["臺灣國際兒童影展上，", "有一部紀錄片感動了許多觀眾，", "帶給大家正向能量。", "電影叫《我還小，但我能改變世界》。", "小主角們藉由成立兒童環保銀行、", "資助街友、發行報紙來幫助別人。", "只要願意跨出第一步，", "小小的力量也能將世界照亮。"], "cap": ["電影感動觀眾", "孩子們幫助別人"], "voc": [["紀錄片", "記錄真實事情的影片。"], ["資助", "用金錢或物品幫助別人。"], ["發行", "把報紙等提供給大家閱讀。"]], "fill": [{"pre": "感動許多觀眾的是", "post": "。", "a": "紀錄片", "o": ["資助", "紀錄片"], "ln": 2}, {"pre": "小主角們用金錢", "post": "街友。", "a": "資助", "o": ["資助", "紀錄片"], "ln": 6}], "v": 0}, {"lab": "2上", "t": "移工買票遇到困難", "s": ["民國一○五年，彰化南郭國小", "三位四年級女孩和老師探訪移工。", "她們發現，來自東南亞的移工", "在購買火車票時遇到了困難。", "他們看不懂中文，", "也無法和車站人員順利溝通。"], "cap": ["女孩和老師探訪移工", "移工看不懂售票機"], "voc": [["探訪", "到一個地方拜訪、了解別人。"], ["購買", "花錢買東西。"], ["溝通", "讓別人了解自己的意思。"]], "fill": [{"pre": "女孩和老師一起", "post": "移工。", "a": "探訪", "o": ["購買", "探訪"], "ln": 2}, {"pre": "移工在", "post": "火車票時遇到困難。", "a": "購買", "o": ["購買", "探訪"], "ln": 4}], "v": 1}, {"lab": "2下", "t": "女孩幫助移工", "s": ["女孩們協助收集各國語言的翻譯，", "製作小卡片，並寫信向鐵路局請願。", "最後，彰化車站增加了", "東南亞四國語言的購票說明，", "成為全國第一座移工友善車站。", "女孩們用心觀察，發現移工的需求，", "用實際行動帶給他們溫暖。"], "cap": ["寫信向鐵路局請願", "增加多國語言購票說明"], "voc": [["協助", "幫忙。"], ["翻譯", "把一種語言換成另一種語言。"], ["請願", "向有關單位提出請求。"]], "fill": [{"pre": "女孩們收集各國語言的", "post": "。", "a": "翻譯", "o": ["請願", "翻譯"], "ln": 1}, {"pre": "她們寫信向鐵路局", "post": "。", "a": "請願", "o": ["請願", "翻譯"], "ln": 2}], "v": 1}, {"lab": "3上", "t": "小萊恩想幫助非洲", "s": ["加拿大的小萊恩六歲時，", "做了一件改變許多人命運的事。", "老師告訴他，非洲有些國家十分貧困，", "許多人因為沒有乾淨的水喝而死亡。", "小萊恩很難過，決定努力賺錢，", "用捐款幫助非洲人開挖水井。"], "cap": ["缺少乾淨的水", "希望幫忙挖水井"], "voc": [["貧困", "生活缺少金錢或物資。"], ["捐款", "用金錢幫助需要的人。"], ["開挖", "開始挖出洞或水井。"]], "fill": [{"pre": "非洲有些國家十分", "post": "。", "a": "貧困", "o": ["捐款", "貧困"], "ln": 3}, {"pre": "小萊恩希望用", "post": "幫助非洲人。", "a": "捐款", "o": ["捐款", "貧困"], "ln": 6}], "v": 2}, {"lab": "3下", "t": "努力存錢", "s": ["小萊恩努力賺錢。", "他把零用錢存下來，", "也幫家人做雜務，", "幫鄰居送東西和打掃環境。", "經過四個多月的努力，", "他終於存到加幣七十元。"], "cap": ["幫忙打掃環境", "努力存到加幣七十元"], "voc": [["賺錢", "透過工作得到金錢。"], ["雜務", "生活中需要做的小事情。"], ["鄰居", "住在自己家附近的人。"]], "fill": [{"pre": "小萊恩幫家人做", "post": "。", "a": "雜務", "o": ["鄰居", "雜務"], "ln": 3}, {"pre": "他也幫", "post": "送東西。", "a": "鄰居", "o": ["鄰居", "雜務"], "ln": 4}], "v": 2}, {"lab": "4", "t": "大家一起幫助非洲", "s": ["沒想到，小萊恩的錢不夠，", "挖一口井至少需要加幣兩千元。", "他沒有放棄，繼續努力存錢。", "他的故事登上報紙，引起大家關注。", "大家紛紛響應，一起捐款，", "終於在烏干達挖了一口水井。", "二十多年後，他創立的萊恩之井基金會，", "仍幫助許多人獲得乾淨的水源。"], "cap": ["故事登上報紙", "大家一起完成水井"], "voc": [["不夠", "數量不足，還需要更多。"], ["響應", "支持並一起參加行動。"], ["水源", "可以取得水的地方。"]], "fill": [{"pre": "小萊恩的錢", "post": "，他繼續存錢。", "a": "不夠", "o": ["響應", "不夠"], "ln": 1}, {"pre": "大家紛紛", "post": "，一起捐款。", "a": "響應", "o": ["響應", "不夠"], "ln": 5}], "v": 2}, {"lab": "5", "t": "小小力量帶來希望", "s": ["在漆黑的夜裡，", "小小的火光也能帶來希望。", "我們就像微小的火光，", "也能帶給別人溫暖。", "只要用心觀察及感受，", "發現別人的需要，", "並勇敢付諸實行，", "小小力量也能將世界照亮。"], "cap": ["小火光帶來希望", "用實際行動幫助別人"], "voc": [["微小", "非常小。"], ["觀察", "仔細看，了解發生的事情。"], ["付諸實行", "把想法變成實際行動。"]], "fill": [{"pre": "我們就像", "post": "的火光。", "a": "微小", "o": ["付諸實行", "微小"], "ln": 3}, {"pre": "發現別人的需要，就勇敢", "post": "。", "a": "付諸實行", "o": ["付諸實行", "微小"], "ln": 7}], "rhet": {"name": "譬喻", "ln": 3, "ex": "我們就像微小的火光", "parts": [["我們", "被比的"], ["就像", "喻詞"], ["微小的火光", "比成"]], "why": "把「我們」比作「微小的火光」：我們雖然小，也能像火光一樣帶給別人溫暖和希望。"}, "v": 0}], "quiz": [{"q": "《我還小，但我能改變世界》是什麼？", "o": ["一部紀錄片", "一本漫畫", "一首歌"], "a": 0, "p": 1, "img": "p1_s1"}, {"q": "電影裡的小主角們，用什麼方法幫助別人？", "o": ["開一家餐廳", "資助街友、發行報紙", "參加跑步比賽"], "a": 1, "p": 1, "img": "p1_s2"}, {"q": "移工買火車票時，遇到什麼困難？", "o": ["看不懂中文", "火車開太慢", "忘了帶錢包"], "a": 0, "p": 2, "img": "p2_s2"}, {"q": "女孩們幫忙以後，彰化車站有什麼改變？", "o": ["多了很多火車", "蓋了一間商店", "增加四國語言的購票說明"], "a": 2, "p": 3, "img": "p3_s2"}, {"q": "小萊恩為什麼想幫非洲人挖水井？", "o": ["他想在家玩水", "許多人沒有乾淨的水喝", "老師要他寫作業"], "a": 1, "p": 4, "img": "p4_s1"}, {"q": "小萊恩用什麼方法存錢？", "o": ["幫鄰居送東西、打掃環境", "跟同學借錢", "把玩具賣掉"], "a": 0, "p": 5, "img": "p5_s1"}, {"q": "知道錢不夠的時候，小萊恩怎麼做？", "o": ["馬上放棄", "沒有放棄，繼續存錢", "把錢拿去買玩具"], "a": 1, "p": 6, "img": "p6_s1"}, {"q": "「我們就像微小的火光」，是把「我們」比作什麼？", "o": ["漆黑的夜", "一口水井", "微小的火光"], "a": 2, "p": 7, "img": "p7_s1"}, {"q": "這一課告訴我們什麼？", "o": ["小小力量也能將世界照亮", "只有大人能幫助別人", "幫助別人一點用也沒有"], "a": 0, "p": 7, "img": "p7_s2"}], "videos": [{"id": "aEAsVwXOwNM", "t": "《我還小，但我能改變世界》預告片", "n": "課文說的那部紀錄片：世界各地的孩子幫助別人。"}, {"id": "ndfhfLK3M2k", "t": "請幫我買張火車票（五國語版動畫）", "n": "用好幾種語言教大家怎麼買火車票。"}, {"id": "RO40WWOFjms", "t": "萊恩的故事（繁體版）", "n": "小萊恩存錢幫非洲挖水井的真實故事。"}], "say": {"good": ["答對了！", "好棒！", "你真厲害！", "完全正確！"], "hint": "再想一想！請看第{n}行。", "qhint": "再想一想！請回到「{t}」那一段找一找。", "fillDone": "兩題都完成了！這一段的小燈亮起來囉！", "done": "全部完成了！你的小小力量好棒！"}}, "A": {"第1段，小小力量改變世界": "90544ca40d", "臺灣國際兒童影展上，": "fead3b4217", "有一部紀錄片感動了許多觀眾，": "072ba4790f", "帶給大家正向能量。": "fa3fa49e77", "電影叫《我還小，但我能改變世界》。": "0f5528af3e", "小主角們藉由成立兒童環保銀行、": "b5a0c35bde", "資助街友、發行報紙來幫助別人。": "baadb2c660", "只要願意跨出第一步，": "eabf56a952", "小小的力量也能將世界照亮。": "138a45d5f6", "紀錄片": "72f065b593", "紀錄片。記錄真實事情的影片。": "2a921220dd", "資助": "b0cbe85b1d", "資助。用金錢或物品幫助別人。": "192f6e57fd", "發行": "6db8131523", "發行。把報紙等提供給大家閱讀。": "196f59d970", "感動許多觀眾的是，空格。": "32f169cb77", "小主角們用金錢，空格，街友。": "ddfdbc37a4", "第2段（上），移工買票遇到困難": "2b0a69eac9", "民國一○五年，彰化南郭國小": "3894ca3131", "三位四年級女孩和老師探訪移工。": "29a13addb1", "她們發現，來自東南亞的移工": "c66dcfbb62", "在購買火車票時遇到了困難。": "248bad1025", "他們看不懂中文，": "ae8348de99", "也無法和車站人員順利溝通。": "166ae4197f", "探訪": "6408d6334d", "探訪。到一個地方拜訪、了解別人。": "f0ff08ca37", "購買": "b97da34f31", "購買。花錢買東西。": "45721d4c07", "溝通": "5178531e18", "溝通。讓別人了解自己的意思。": "669cc2132a", "女孩和老師一起，空格，移工。": "be88ad0f00", "移工在，空格，火車票時遇到困難。": "d497e28a0a", "第2段（下），女孩幫助移工": "5cc91a3800", "女孩們協助收集各國語言的翻譯，": "8c2daeb209", "製作小卡片，並寫信向鐵路局請願。": "668d9d201e", "最後，彰化車站增加了": "1e9f329a1c", "東南亞四國語言的購票說明，": "eb5d3842ab", "成為全國第一座移工友善車站。": "5d5f690d7d", "女孩們用心觀察，發現移工的需求，": "2c0faf79cd", "用實際行動帶給他們溫暖。": "e5cf296222", "協助": "f816e7c168", "協助。幫忙。": "178bc98c74", "翻譯": "49337d874f", "翻譯。把一種語言換成另一種語言。": "f8a0e08e4e", "請願": "a1737bb176", "請願。向有關單位提出請求。": "55ff9b23fa", "女孩們收集各國語言的，空格。": "da9b665cb4", "她們寫信向鐵路局，空格。": "8af3751806", "第3段（上），小萊恩想幫助非洲": "050dfd4ab0", "加拿大的小萊恩六歲時，": "abad3d1c5e", "做了一件改變許多人命運的事。": "f44bc4b2c1", "老師告訴他，非洲有些國家十分貧困，": "1364f6b299", "許多人因為沒有乾淨的水喝而死亡。": "c8dd2ada59", "小萊恩很難過，決定努力賺錢，": "bdf657a09a", "用捐款幫助非洲人開挖水井。": "8cfa5a2814", "貧困": "5bcdcafde2", "貧困。生活缺少金錢或物資。": "97999511f6", "捐款": "73858499d3", "捐款。用金錢幫助需要的人。": "07b248e1fb", "開挖": "2ca246bb95", "開挖。開始挖出洞或水井。": "58d0877ecf", "非洲有些國家十分，空格。": "a429f9c8fc", "小萊恩希望用，空格，幫助非洲人。": "7bf0da5668", "第3段（下），努力存錢": "5cebc2050b", "小萊恩努力賺錢。": "29d4188fd7", "他把零用錢存下來，": "d208ae0abe", "也幫家人做雜務，": "e6512d3584", "幫鄰居送東西和打掃環境。": "86540353fd", "經過四個多月的努力，": "df8a3e24e6", "他終於存到加幣七十元。": "1c567b0aaa", "賺錢": "59507c902e", "賺錢。透過工作得到金錢。": "31eae5cf20", "雜務": "c6631f1933", "雜務。生活中需要做的小事情。": "22d02201b0", "鄰居": "53261f6fcf", "鄰居。住在自己家附近的人。": "9b725bc015", "小萊恩幫家人做，空格。": "f9331758d0", "他也幫，空格，送東西。": "6a8b37db5a", "第4段，大家一起幫助非洲": "ca49f642b6", "沒想到，小萊恩的錢不夠，": "cf1ec2d401", "挖一口井至少需要加幣兩千元。": "c78d184101", "他沒有放棄，繼續努力存錢。": "f1707b0deb", "他的故事登上報紙，引起大家關注。": "322630b4f9", "大家紛紛響應，一起捐款，": "61fd677630", "終於在烏干達挖了一口水井。": "2f4b395b67", "二十多年後，他創立的萊恩之井基金會，": "8d338f9a5f", "仍幫助許多人獲得乾淨的水源。": "47066252f8", "不夠": "bd512d85dd", "不夠。數量不足，還需要更多。": "01afe38ae7", "響應": "868d2fca09", "響應。支持並一起參加行動。": "85ca352674", "水源": "b2459bbad6", "水源。可以取得水的地方。": "eabcfbd237", "小萊恩的錢，空格，他繼續存錢。": "ce9d9a9e5c", "大家紛紛，空格，一起捐款。": "ee368a613d", "第5段，小小力量帶來希望": "991c144cd1", "在漆黑的夜裡，": "06adb22f72", "小小的火光也能帶來希望。": "df9b3f11d8", "我們就像微小的火光，": "8e09bd0eda", "也能帶給別人溫暖。": "7015409a55", "只要用心觀察及感受，": "08fbd26051", "發現別人的需要，": "c986cb553d", "並勇敢付諸實行，": "51ea95ae2e", "小小力量也能將世界照亮。": "6566053335", "微小": "8255d400b3", "微小。非常小。": "4ab7b84542", "觀察": "67be127c85", "觀察。仔細看，了解發生的事情。": "ff4788295b", "付諸實行": "4a4254f98a", "付諸實行。把想法變成實際行動。": "4507df9c66", "我們就像，空格，的火光。": "d605c4261a", "發現別人的需要，就勇敢，空格。": "8fbad4271b", "我們就像微小的火光": "3ac46b8925", "把「我們」比作「微小的火光」：我們雖然小，也能像火光一樣帶給別人溫暖和希望。": "ff9514df64", "《我還小，但我能改變世界》是什麼？": "b407f662c4", "一部紀錄片": "55f31e9d5e", "一本漫畫": "f8dd5ba88f", "一首歌": "5653ab1389", "電影裡的小主角們，用什麼方法幫助別人？": "2f2025b129", "開一家餐廳": "f7fb40a6ff", "資助街友、發行報紙": "9cda436011", "參加跑步比賽": "45907854ab", "移工買火車票時，遇到什麼困難？": "4b169acd28", "看不懂中文": "5ce0c99bc8", "火車開太慢": "a46aa0d5d6", "忘了帶錢包": "bb59a71aaf", "女孩們幫忙以後，彰化車站有什麼改變？": "1dacdcc546", "多了很多火車": "57375c2181", "蓋了一間商店": "cff74c558a", "增加四國語言的購票說明": "4f45d1c9ee", "小萊恩為什麼想幫非洲人挖水井？": "eba0fd60da", "他想在家玩水": "01f226140d", "許多人沒有乾淨的水喝": "eb3608d93b", "老師要他寫作業": "06bea49c9b", "小萊恩用什麼方法存錢？": "f0da1c7c32", "幫鄰居送東西、打掃環境": "6fc749d09b", "跟同學借錢": "8351c123a8", "把玩具賣掉": "c533fbb601", "知道錢不夠的時候，小萊恩怎麼做？": "3acaca2ece", "馬上放棄": "d149ee7bea", "沒有放棄，繼續存錢": "363acda8e2", "把錢拿去買玩具": "df174babca", "「我們就像微小的火光」，是把「我們」比作什麼？": "122a02d3b8", "漆黑的夜": "370c67102d", "一口水井": "dcf0184bea", "微小的火光": "6200570629", "這一課告訴我們什麼？": "4e8a3ad34f", "小小力量也能將世界照亮": "b34d1cc59b", "只有大人能幫助別人": "1b52ba3cd8", "幫助別人一點用也沒有": "098b98c83a", "答對了！": "774ed3c93b", "好棒！": "ecd353b7e4", "你真厲害！": "25ba0abbf9", "完全正確！": "51e971b7af", "兩題都完成了！這一段的小燈亮起來囉！": "493984a6ae", "全部完成了！你的小小力量好棒！": "7d13eb8425", "再想一想！請看第1行。": "c4c003c400", "再想一想！請看第2行。": "0d0d864cc5", "再想一想！請看第3行。": "49f6d5dd3b", "再想一想！請看第4行。": "44089b9817", "再想一想！請看第5行。": "680312dbf8", "再想一想！請看第6行。": "6a2208df0b", "再想一想！請看第7行。": "5627eb7fdd", "再想一想！請看第8行。": "fcfbcd75cd", "再想一想！請回到「小小力量改變世界」那一段找一找。": "da9ba37bb3", "再想一想！請回到「移工買票遇到困難」那一段找一找。": "ce9db16cbf", "再想一想！請回到「女孩幫助移工」那一段找一找。": "c880156522", "再想一想！請回到「小萊恩想幫助非洲」那一段找一找。": "ab4dfc9367", "再想一想！請回到「努力存錢」那一段找一找。": "7900b42702", "再想一想！請回到「大家一起幫助非洲」那一段找一找。": "7302196159", "再想一想！請回到「小小力量帶來希望」那一段找一找。": "61c5432844"}};
-const C=DATA.C, A=DATA.A;
-const $=s=>document.querySelector(s);
+const D={"RT": {"譬喻": ["t-teal", "用相似的東西來比喻"], "類疊": ["t-plum", "同一個字詞重複出現"], "排比": ["t-sun", "說法很像的句子排在一起"], "映襯": ["t-pink", "把相反的東西放在一起比"], "句型": ["t-sea", "常用的句子形式"], "結構": ["t-rice", "文章安排的方法"]}, "RDEF": {"譬喻": "譬喻是用相似的東西來比喻，讓文章更生動。", "類疊": "類疊是把同一個字或詞重複使用，讀起來更有節奏，意思也更強烈。", "排比": "排比是把三個以上說法很像的句子或詞組排在一起，讓意思更清楚、更有力量。", "映襯": "映襯是把兩種相反的東西放在一起比較，讓重點更明顯。", "句型": "句型是常用的句子形式，學會了可以自己造句。", "結構": "結構是作者安排文章內容的方法。"}, "P": [{"n": "1", "t": "小小力量改變世界", "s": "影展紀錄片", "text": ["臺灣國際兒童影展上，有一部{紀錄片}感動了許多觀眾，帶給大家正向能量。電影叫《我還小，但我能改變世界》。", "小主角們藉由成立兒童環保銀行、{資助}街友、{發行}報紙來幫助別人。只要願意跨出第一步，小小的力量也能將世界照亮。"], "v": [["紀錄片", "記錄真實事情的影片。", "p1_v0"], ["資助", "用金錢或物品幫助別人。", "p1_v1"], ["發行", "把報紙等提供給大家閱讀。", "p1_v2"]], "r": [["類疊", "疊字", ["小小的力量"], "「小小」是疊字，同一個字說兩次，讓人更感覺到力量真的很小，讀起來也很好聽。"], ["排比", "三個做法排排站", ["成立兒童環保銀行、資助街友、發行報紙"], "三個做法的說法很像，一個接一個排在一起，讓我們一次看到小主角們用了好多方法幫助別人。"], ["句型", "只要……也能……", ["只要願意跨出第一步，小小的力量也能將世界照亮"], "「只要……也能……」表示：只要做到前面的事，就會有後面的好結果。例如：只要每天練習，我也能把字寫得很漂亮。"]], "cap": "影展上的紀錄片感動了觀眾", "img": "p1_s1", "sup": [{"k": "小知識", "t": "什麼是紀錄片？", "b": "紀錄片拍的是真實的人和真實的事，不是編出來的故事。臺灣國際兒童影展會播放世界各國適合小朋友看的好電影。", "img": "p1_s2"}, {"k": "想一想", "t": "我的第一步", "b": "小主角們用不同的方法幫助別人。想一想，你可以跨出哪一小步？例如：幫同學撿東西、把垃圾丟進垃圾桶。"}], "fill": [{"pre": "感動許多觀眾的是", "post": "。", "a": "紀錄片", "o": ["資助", "紀錄片"], "f": "有一部紀錄片感動了許多觀眾"}, {"pre": "小主角們用金錢", "post": "街友。", "a": "資助", "o": ["資助", "紀錄片"], "f": "資助街友"}], "q": [["《我還小，但我能改變世界》是什麼？", ["一本漫畫", "一部紀錄片", "一首歌"], 1, "課文說：有一部紀錄片感動了許多觀眾，電影叫《我還小，但我能改變世界》。", "有一部紀錄片感動了許多觀眾"], ["電影裡的小主角們，用什麼方法幫助別人？", ["成立兒童環保銀行、資助街友、發行報紙", "開一家餐廳", "參加跑步比賽"], 0, "小主角們成立兒童環保銀行、資助街友、發行報紙來幫助別人。", "成立兒童環保銀行、資助街友、發行報紙"]], "vid": [{"id": "ROOcFoxrAjE", "t": "南一五上 第九課 小小力量將世界照亮", "n": "先聽一聽這一課在說什麼。", "pl": "課文影片"}, {"id": "kB5IhGLsA1o", "t": "【大愛影展】預告：我還小但我能改變世界", "n": "課文說的紀錄片，看看小主角們怎麼幫助別人。", "pl": "大愛電視"}, {"id": "aEAsVwXOwNM", "t": "《我還小，但我能改變世界》預告片", "n": "世界各地的孩子，用行動改變世界。", "pl": "Giloo紀實影音"}]}, {"n": "2上", "t": "移工買票遇到困難", "s": "發現問題", "text": ["民國一○五年，彰化南郭國小三位四年級女孩和老師{探訪}移工。她們發現，來自東南亞的移工在{購買}火車票時遇到了困難。他們看不懂中文，也無法和車站人員順利{溝通}。"], "v": [["探訪", "到一個地方拜訪、了解別人。", "p2_v0"], ["購買", "花錢買東西。", "p2_v1"], ["溝通", "讓別人了解自己的意思。", "p2_v2"]], "r": [["結構", "時間・地點・人物・事情", ["民國一○五年，彰化南郭國小三位四年級女孩和老師探訪移工"], "第一句就告訴我們：時間是民國一○五年，地點是彰化南郭國小，人物是三位女孩和老師，事情是探訪移工。"], ["句型", "……，也……", ["他們看不懂中文，也無法和車站人員順利溝通"], "用「也」把兩個困難接在一起：看不懂中文，還沒辦法和人溝通。例如：我會掃地，也會擦桌子。"]], "cap": "移工看不懂售票機上的字", "img": "p2_s2", "sup": [{"k": "小知識", "t": "什麼是移工？", "b": "移工是從別的國家來臺灣工作的人。很多移工來自東南亞，在工廠、工地或家裡辛苦工作，也要學習新的語言。", "img": "p2_s1"}, {"k": "想一想", "t": "換成是你呢？", "b": "如果你到了國外，看不懂車站的字，也聽不懂別人說的話，會有什麼感覺？這就是移工遇到的困難。"}], "fill": [{"pre": "女孩和老師一起", "post": "移工。", "a": "探訪", "o": ["購買", "探訪"], "f": "三位四年級女孩和老師探訪移工"}, {"pre": "移工在", "post": "火車票時遇到困難。", "a": "購買", "o": ["購買", "探訪"], "f": "在購買火車票時遇到了困難"}], "q": [["移工買火車票時，遇到什麼困難？", ["火車開太慢", "忘了帶錢包", "看不懂中文，也無法和車站人員溝通"], 2, "他們看不懂中文，也無法和車站人員順利溝通。", "他們看不懂中文，也無法和車站人員順利溝通"], ["這些移工是從哪裡來的？", ["東南亞", "加拿大", "非洲"], 0, "課文說：來自東南亞的移工。", "來自東南亞的移工"]], "vid": [{"id": "XDk8Xz2CfGA", "t": "孩子的力量翻轉移工困境", "n": "南郭國小學生發現移工買車票的困難。", "pl": "新彰化新聞"}, {"id": "RWlgLPyYu18", "t": "移起在台灣", "n": "南郭國小的孩子自己拍的影片。", "pl": "南郭國小資優班"}]}, {"n": "2下", "t": "女孩幫助移工", "s": "寫信請願", "text": ["女孩們{協助}收集各國語言的{翻譯}，製作小卡片，並寫信向鐵路局{請願}。最後，彰化車站增加了東南亞四國語言的購票說明，成為全國第一座移工友善車站。", "女孩們用心觀察，發現移工的需求，用實際行動帶給他們溫暖。"], "v": [["協助", "幫忙。", "p3_v0"], ["翻譯", "把一種語言換成另一種語言。", "p3_v1"], ["請願", "向有關單位提出請求。", "p3_v2"]], "r": [["句型", "……，……，並……", ["收集各國語言的翻譯，製作小卡片，並寫信向鐵路局請願"], "女孩們做了三件事：收集翻譯、做小卡片，並且寫信請願。「並」表示還要再加上一件事，一步比一步多。"], ["結構", "發現問題→行動→結果", ["最後，彰化車站增加了東南亞四國語言的購票說明"], "上一段發現問題，這一段女孩們採取行動，「最後」告訴我們結果：車站真的改變了。"]], "cap": "移工看懂說明，開心買車票", "img": "p3_s2", "sup": [{"k": "小知識", "t": "全國第一座移工友善車站", "b": "因為三位小學生寫信請願，彰化車站增加了東南亞四國語言的購票說明，成為全國第一座移工友善車站。", "img": "p3_s1"}, {"k": "想一想", "t": "小小行動，大大改變", "b": "女孩們先發現問題，再想辦法、動手做，最後車站真的改變了。一步一步做，小小的力量也能帶來大大的改變！"}], "fill": [{"pre": "女孩們收集各國語言的", "post": "。", "a": "翻譯", "o": ["請願", "翻譯"], "f": "收集各國語言的翻譯"}, {"pre": "她們寫信向鐵路局", "post": "。", "a": "請願", "o": ["請願", "翻譯"], "f": "並寫信向鐵路局請願"}], "q": [["女孩們寫信向誰請願？", ["醫院", "鐵路局", "警察局"], 1, "女孩們寫信向鐵路局請願，因為車站是鐵路局管理的。", "並寫信向鐵路局請願"], ["女孩們幫忙以後，彰化車站有什麼改變？", ["多了很多火車", "蓋了一間商店", "增加東南亞四國語言的購票說明"], 2, "彰化車站增加了東南亞四國語言的購票說明。", "彰化車站增加了東南亞四國語言的購票說明"]], "vid": [{"id": "ndfhfLK3M2k", "t": "請幫我買張火車票（五國語版動畫）", "n": "用好幾種語言教大家怎麼買火車票。", "pl": "兒童生活教育動畫"}, {"id": "XDk8Xz2CfGA", "t": "孩子的力量翻轉移工困境", "n": "車站因為孩子們的請願而改變。", "pl": "新彰化新聞"}]}, {"n": "3上", "t": "小萊恩想幫助非洲", "s": "想要幫忙", "text": ["加拿大的小萊恩六歲時，做了一件改變許多人命運的事。老師告訴他，非洲有些國家十分{貧困}，許多人因為沒有乾淨的水喝而死亡。小萊恩很難過，決定努力賺錢，用{捐款}幫助非洲人{開挖}水井。"], "v": [["貧困", "生活缺少金錢或物資。", "p4_v0"], ["捐款", "用金錢幫助需要的人。", "p4_v1"], ["開挖", "開始挖出洞或水井。", "p4_v2"]], "r": [["句型", "因為……而……", ["因為沒有乾淨的水喝而死亡"], "「因為……而……」前面說原因，後面說結果。例如：他因為生病而請假。"], ["結構", "先說結果，再說經過", ["做了一件改變許多人命運的事"], "作者先說萊恩做了一件了不起的事，讓我們好奇，再慢慢說出事情是怎麼開始的。"]], "cap": "非洲有些地方缺少乾淨的水", "img": "p4_s1", "sup": [{"k": "小知識", "t": "取水好辛苦", "b": "在非洲有些地方，小朋友每天要走很遠的路去提水，水還不一定乾淨，喝了容易生病。", "img": "p4_s2"}, {"k": "想一想", "t": "小萊恩為什麼想幫忙？", "b": "小萊恩知道別人沒有乾淨的水喝，覺得很難過。用心感受別人的辛苦，就是幫助別人的開始。"}], "fill": [{"pre": "非洲有些國家十分", "post": "。", "a": "貧困", "o": ["捐款", "貧困"], "f": "非洲有些國家十分貧困"}, {"pre": "小萊恩希望用", "post": "幫助非洲人。", "a": "捐款", "o": ["捐款", "貧困"], "f": "用捐款幫助非洲人開挖水井"}], "q": [["非洲有些人為什麼會死亡？", ["沒有乾淨的水喝", "天氣太冷", "沒有玩具"], 0, "許多人因為沒有乾淨的水喝而死亡。", "許多人因為沒有乾淨的水喝而死亡"], ["小萊恩想用什麼方法幫助非洲人？", ["寄衣服過去", "用捐款開挖水井", "唱歌給他們聽"], 1, "小萊恩決定努力賺錢，用捐款幫助非洲人開挖水井。", "用捐款幫助非洲人開挖水井"]], "vid": [{"id": "ufKaFzGtMFw", "t": "缺水孩童每天走6公里取水", "n": "非洲的孩子取水有多辛苦？", "pl": "台灣世界展望會"}, {"id": "KBAt5915v2c", "t": "辛巴威孩童取水只為活下去", "n": "沒有乾淨的水，生活好困難。", "pl": "大愛新聞"}]}, {"n": "3下", "t": "努力存錢", "s": "努力存錢", "text": ["小萊恩努力{賺錢}。他把零用錢存下來，也幫家人做{雜務}，幫{鄰居}送東西和打掃環境。經過四個多月的努力，他終於存到加幣七十元。"], "v": [["賺錢", "透過工作得到金錢。", "p5_v0"], ["雜務", "生活中需要做的小事情。", "p5_v1"], ["鄰居", "住在自己家附近的人。", "p5_v2"]], "r": [["句型", "……，也……", ["他把零用錢存下來，也幫家人做雜務"], "用「也」把兩種存錢的方法連起來，看出萊恩很努力。例如：我會幫媽媽洗碗，也會幫爸爸澆花。"], ["結構", "時間詞：經過……終於……", ["經過四個多月的努力，他終於存到加幣七十元"], "「經過四個多月」「終於」告訴我們存錢花了很久，萊恩一直沒有放棄。"]], "cap": "小萊恩幫忙打掃環境", "img": "p5_s1", "sup": [{"k": "小知識", "t": "加幣七十元有多少？", "b": "加幣是加拿大的錢。加幣七十元大約是新臺幣兩千元，對一個六歲的小孩來說，是很大的一筆錢。", "img": "p5_s2"}, {"k": "想一想", "t": "我也可以做雜務", "b": "萊恩幫家人做雜務、幫鄰居打掃。你在家可以幫忙做哪些雜務呢？例如：擦桌子、倒垃圾、摺衣服。"}], "fill": [{"pre": "小萊恩幫家人做", "post": "。", "a": "雜務", "o": ["鄰居", "雜務"], "f": "也幫家人做雜務"}, {"pre": "他也幫", "post": "送東西。", "a": "鄰居", "o": ["鄰居", "雜務"], "f": "幫鄰居送東西和打掃環境"}], "q": [["小萊恩用哪些方法存錢？", ["跟同學借錢", "存零用錢、幫家人做雜務、幫鄰居", "把玩具賣掉"], 1, "他把零用錢存下來，也幫家人做雜務，幫鄰居送東西和打掃環境。", "他把零用錢存下來"], ["小萊恩存錢存了多久？", ["一天", "四個多月", "十年"], 1, "經過四個多月的努力，他終於存到加幣七十元。", "經過四個多月的努力"]], "vid": [{"id": "RO40WWOFjms", "t": "萊恩的故事（繁體版）", "n": "六歲的萊恩怎麼開始存錢挖水井？", "pl": "故事影片"}, {"id": "ARYknKb4vRY", "t": "六歲男童赫傑克助非洲人民取水喝", "n": "郝廣才說萊恩之井的故事。", "pl": "中視新聞"}]}, {"n": "4", "t": "大家一起幫助非洲", "s": "大家幫忙", "text": ["沒想到，小萊恩的錢{不夠}，挖一口井至少需要加幣兩千元。他沒有放棄，繼續努力存錢。他的故事登上報紙，引起大家關注。大家紛紛{響應}，一起捐款，終於在烏干達挖了一口水井。", "二十多年後，他創立的萊恩之井基金會，仍幫助許多人獲得乾淨的{水源}。"], "v": [["不夠", "數量不足，還需要更多。", "p6_v0"], ["響應", "支持並一起參加行動。", "p6_v1"], ["水源", "可以取得水的地方。", "p6_v2"]], "r": [["類疊", "疊字", ["紛紛"], "「紛紛」是疊字，表示一個接著一個，很多人都來幫忙。"], ["句型", "沒想到……", ["沒想到，小萊恩的錢不夠"], "「沒想到」表示事情和原本想的不一樣，故事出現了轉折。例如：沒想到，今天突然下起大雨。"]], "cap": "大家一起完成水井", "img": "p6_s2", "sup": [{"k": "小知識", "t": "萊恩之井基金會", "b": "烏干達在非洲的東部。萊恩之井基金會到現在還在非洲幫忙挖水井，讓更多人喝到乾淨的水。", "img": "p6_s1"}, {"k": "想一想", "t": "一個人到很多人", "b": "一開始只有萊恩一個人努力，故事登上報紙後，大家紛紛響應。一個人的小小力量，可以變成很多人的大大力量！"}], "fill": [{"pre": "小萊恩的錢", "post": "，他繼續存錢。", "a": "不夠", "o": ["響應", "不夠"], "f": "小萊恩的錢不夠"}, {"pre": "大家紛紛", "post": "，一起捐款。", "a": "響應", "o": ["響應", "不夠"], "f": "大家紛紛響應"}], "q": [["知道錢不夠的時候，小萊恩怎麼做？", ["馬上放棄", "把錢拿去買玩具", "沒有放棄，繼續努力存錢"], 2, "他沒有放棄，繼續努力存錢。", "他沒有放棄，繼續努力存錢"], ["為什麼大家會一起捐款？", ["他的故事登上報紙，引起大家關注", "老師規定的", "捐款可以拿到獎品"], 0, "他的故事登上報紙，引起大家關注，大家紛紛響應。", "他的故事登上報紙，引起大家關注"]], "vid": [{"id": "ARYknKb4vRY", "t": "六歲男童赫傑克助非洲人民取水喝", "n": "大家怎麼一起幫助萊恩？", "pl": "中視新聞"}, {"id": "V5-6V_i6SLg", "t": "得來不易的希望水井", "n": "有了水井，村子變得不一樣。", "pl": "舊鞋救命"}]}, {"n": "5", "t": "小小力量帶來希望", "s": "小小火光", "text": ["在漆黑的夜裡，小小的火光也能帶來希望。我們就像{微小}的火光，也能帶給別人溫暖。", "只要用心{觀察}及感受，發現別人的需要，並勇敢{付諸實行}，小小力量也能將世界照亮。"], "v": [["微小", "非常小。", "p7_v0"], ["觀察", "仔細看，了解發生的事情。", "p7_v1"], ["付諸實行", "把想法變成實際行動。", "p7_v2"]], "r": [["譬喻", "把我們比作火光", ["我們就像微小的火光"], "「像」是喻詞。作者把「我們」比作「微小的火光」：我們雖然小，也能像火光一樣帶給別人溫暖和希望。"], ["映襯", "黑夜和火光", ["在漆黑的夜裡，小小的火光也能帶來希望"], "把漆黑的夜和小小的火光放在一起，夜越黑，火光看起來就越亮，讓人更感覺到希望。"], ["類疊", "疊字", ["小小的火光"], "「小小」是疊字，強調火光雖然很小，卻很重要。"]], "cap": "小小的火光帶來希望", "img": "p7_s1", "sup": [{"k": "想一想", "t": "生活中的小小火光", "b": "幫同學撿起掉落的東西、扶起跌倒的人、陪新同學一起玩、看到垃圾順手撿起來。你也可以是照亮別人的那道光！", "img": "p7_s2"}, {"k": "小知識", "t": "全課的結論", "b": "最後一段再說一次全課最重要的想法：只要用心觀察、發現別人的需要，再勇敢去做，小小力量也能將世界照亮。"}], "fill": [{"pre": "我們就像", "post": "的火光。", "a": "微小", "o": ["付諸實行", "微小"], "f": "我們就像微小的火光"}, {"pre": "發現別人的需要，就勇敢", "post": "。", "a": "付諸實行", "o": ["付諸實行", "微小"], "f": "並勇敢付諸實行"}], "q": [["「我們就像微小的火光」，是把「我們」比作什麼？", ["漆黑的夜", "微小的火光", "一口水井"], 1, "「像」是喻詞，把我們比作微小的火光。", "我們就像微小的火光"], ["怎麼做，小小力量也能將世界照亮？", ["用心觀察，發現別人的需要，勇敢去做", "什麼都不做", "等大人來幫忙"], 0, "只要用心觀察及感受，發現別人的需要，並勇敢付諸實行，小小力量也能將世界照亮。", "只要用心觀察及感受"]], "vid": [{"id": "jLbIvPhq17M", "t": "兒童生活教育動畫：助人與尊重", "n": "生活中可以怎麼幫助別人？", "pl": "兒童生活教育"}, {"id": "HAHQtNLzxl4", "t": "品格教育故事屋：助人", "n": "聽故事，想一想怎麼當小小的火光。", "pl": "蒲公英希望基金會"}, {"id": "2kAMU7_IDqE", "t": "5歲小女孩也能改變世界", "n": "年紀小，也能用行動幫助別人。", "pl": "GOOD TV"}]}], "AUD": {"答對了！": "774ed3c93b", "好棒！": "ecd353b7e4", "太厲害了！": "3022a8de7b", "完全正確！": "51e971b7af", "再想一想，回到課文找找看！": "3f286d55eb", "臺灣國際兒童影展上，": "fead3b4217", "有一部紀錄片感動了許多觀眾，": "072ba4790f", "帶給大家正向能量。": "fa3fa49e77", "電影叫《我還小，": "a8800324c1", "但我能改變世界》。": "1384809aa4", "小主角們藉由成立兒童環保銀行、資助街友、發行報紙來幫助別人。": "dab3c06f69", "只要願意跨出第一步，": "eabf56a952", "小小的力量也能將世界照亮。": "138a45d5f6", "紀錄片。記錄真實事情的影片。": "2a921220dd", "資助。用金錢或物品幫助別人。": "192f6e57fd", "發行。把報紙等提供給大家閱讀。": "196f59d970", "小小的力量": "3eda3fe862", "類疊，疊字。類疊是把同一個字或詞重複使用，讀起來更有節奏，意思也更強烈。小小是疊字，同一個字說兩次，讓人更感覺到力量真的很小，讀起來也很好聽。": "8d8c7d0af2", "成立兒童環保銀行、資助街友、發行報紙": "6ede357b0c", "排比，三個做法排排站。排比是把三個以上說法很像的句子或詞組排在一起，讓意思更清楚、更有力量。三個做法的說法很像，一個接一個排在一起，讓我們一次看到小主角們用了好多方法幫助別人。": "4692117a28", "只要願意跨出第一步，小小的力量也能將世界照亮": "9abd12e48a", "句型，只要……也能……。句型是常用的句子形式，學會了可以自己造句。只要……也能……表示：只要做到前面的事，就會有後面的好結果。例如：只要每天練習，我也能把字寫得很漂亮。": "e8b5285d4f", "影展上的紀錄片感動了觀眾": "bba4dc4f03", "什麼是紀錄片？。紀錄片拍的是真實的人和真實的事，不是編出來的故事。臺灣國際兒童影展會播放世界各國適合小朋友看的好電影。": "102dfd5798", "我的第一步。小主角們用不同的方法幫助別人。想一想，你可以跨出哪一小步？例如：幫同學撿東西、把垃圾丟進垃圾桶。": "6a8edba5ea", "《我還小，但我能改變世界》是什麼？。A，一本漫畫。B，一部紀錄片。C，一首歌": "44fda92c9d", "課文說：有一部紀錄片感動了許多觀眾，電影叫《我還小，但我能改變世界》。": "0b38af36af", "有一部紀錄片感動了許多觀眾": "9035c08af0", "電影裡的小主角們，用什麼方法幫助別人？。A，成立兒童環保銀行、資助街友、發行報紙。B，開一家餐廳。C，參加跑步比賽": "df9c31d0f2", "小主角們成立兒童環保銀行、資助街友、發行報紙來幫助別人。": "1d861b32b0", "挑戰完成！第一次就答對0題。完成了！再讀一次課文會更厲害喔！": "0b3d401e8d", "挑戰完成！第一次就答對1題。做得很好，再接再厲！": "425b599d39", "挑戰完成！第一次就答對2題。全部第一次就答對，太厲害了！": "4e9413f4ed", "感動許多觀眾的是，空格。": "32f169cb77", "資助": "b0cbe85b1d", "紀錄片": "72f065b593", "感動許多觀眾的是紀錄片。": "3dd2c19e98", "小主角們用金錢，空格，街友。": "ddfdbc37a4", "小主角們用金錢資助街友。": "e03210bb23", "資助街友": "84d40282dd", "閱讀填寫完成！第一次就答對0題。": "c5c5e5dcd3", "閱讀填寫完成！第一次就答對1題。": "43b1dc5292", "閱讀填寫完成！第一次就答對2題。": "12a1dea3f3", "民國一○五年，": "401d67659a", "彰化南郭國小三位四年級女孩和老師探訪移工。": "cdab1f40fb", "她們發現，": "cb227edfbf", "來自東南亞的移工在購買火車票時遇到了困難。": "c5049cd0b7", "他們看不懂中文，": "ae8348de99", "也無法和車站人員順利溝通。": "166ae4197f", "探訪。到一個地方拜訪、了解別人。": "f0ff08ca37", "購買。花錢買東西。": "45721d4c07", "溝通。讓別人了解自己的意思。": "669cc2132a", "民國一○五年，彰化南郭國小三位四年級女孩和老師探訪移工": "013d716aa9", "結構，時間・地點・人物・事情。結構是作者安排文章內容的方法。第一句就告訴我們：時間是民國一○五年，地點是彰化南郭國小，人物是三位女孩和老師，事情是探訪移工。": "340141ed75", "他們看不懂中文，也無法和車站人員順利溝通": "20a2434c2d", "句型，……，也……。句型是常用的句子形式，學會了可以自己造句。用也把兩個困難接在一起：看不懂中文，還沒辦法和人溝通。例如：我會掃地，也會擦桌子。": "2ef2cb3813", "移工看不懂售票機上的字": "1ef5ec956a", "什麼是移工？。移工是從別的國家來臺灣工作的人。很多移工來自東南亞，在工廠、工地或家裡辛苦工作，也要學習新的語言。": "8d0ec54244", "換成是你呢？。如果你到了國外，看不懂車站的字，也聽不懂別人說的話，會有什麼感覺？這就是移工遇到的困難。": "adc32ed5fa", "移工買火車票時，遇到什麼困難？。A，火車開太慢。B，忘了帶錢包。C，看不懂中文，也無法和車站人員溝通": "46b1990c8a", "他們看不懂中文，也無法和車站人員順利溝通。": "cffefeef26", "這些移工是從哪裡來的？。A，東南亞。B，加拿大。C，非洲": "521b26d439", "課文說：來自東南亞的移工。": "4f52fd344e", "來自東南亞的移工": "303fa82a6c", "女孩和老師一起，空格，移工。": "be88ad0f00", "購買": "b97da34f31", "探訪": "6408d6334d", "女孩和老師一起探訪移工。": "7f075b8b02", "三位四年級女孩和老師探訪移工": "a7efaff0ba", "移工在，空格，火車票時遇到困難。": "d497e28a0a", "移工在購買火車票時遇到困難。": "20f0bdf85b", "在購買火車票時遇到了困難": "acceae284d", "女孩們協助收集各國語言的翻譯，": "8c2daeb209", "製作小卡片，": "eb9c4bafa3", "並寫信向鐵路局請願。": "54ee9e14d2", "最後，": "0a4d233e92", "彰化車站增加了東南亞四國語言的購票說明，": "901f69df5b", "成為全國第一座移工友善車站。": "5d5f690d7d", "女孩們用心觀察，": "ba7882291e", "發現移工的需求，": "2201422610", "用實際行動帶給他們溫暖。": "e5cf296222", "協助。幫忙。": "178bc98c74", "翻譯。把一種語言換成另一種語言。": "f8a0e08e4e", "請願。向有關單位提出請求。": "55ff9b23fa", "收集各國語言的翻譯，製作小卡片，並寫信向鐵路局請願": "c4693b3c5e", "句型，……，……，並……。句型是常用的句子形式，學會了可以自己造句。女孩們做了三件事：收集翻譯、做小卡片，並且寫信請願。並表示還要再加上一件事，一步比一步多。": "f66f4af5a5", "最後，彰化車站增加了東南亞四國語言的購票說明": "0fe01b1856", "結構，發現問題→行動→結果。結構是作者安排文章內容的方法。上一段發現問題，這一段女孩們採取行動，最後告訴我們結果：車站真的改變了。": "89a90b51cd", "移工看懂說明，開心買車票": "c1a7c52744", "全國第一座移工友善車站。因為三位小學生寫信請願，彰化車站增加了東南亞四國語言的購票說明，成為全國第一座移工友善車站。": "ee702ec672", "小小行動，大大改變。女孩們先發現問題，再想辦法、動手做，最後車站真的改變了。一步一步做，小小的力量也能帶來大大的改變！": "6976bb8a29", "女孩們寫信向誰請願？。A，醫院。B，鐵路局。C，警察局": "b8741a5cd0", "女孩們寫信向鐵路局請願，因為車站是鐵路局管理的。": "8c9b217c92", "並寫信向鐵路局請願": "c336dd8901", "女孩們幫忙以後，彰化車站有什麼改變？。A，多了很多火車。B，蓋了一間商店。C，增加東南亞四國語言的購票說明": "93989f431a", "彰化車站增加了東南亞四國語言的購票說明。": "a00b30a6df", "彰化車站增加了東南亞四國語言的購票說明": "1c7cdf6b05", "女孩們收集各國語言的，空格。": "da9b665cb4", "請願": "a1737bb176", "翻譯": "49337d874f", "女孩們收集各國語言的翻譯。": "62696b5548", "收集各國語言的翻譯": "60d8bcd65a", "她們寫信向鐵路局，空格。": "8af3751806", "她們寫信向鐵路局請願。": "296b31401b", "加拿大的小萊恩六歲時，": "abad3d1c5e", "做了一件改變許多人命運的事。": "f44bc4b2c1", "老師告訴他，": "62cd72f9f5", "非洲有些國家十分貧困，": "f66a2f0fa5", "許多人因為沒有乾淨的水喝而死亡。": "c8dd2ada59", "小萊恩很難過，": "ab30b20905", "決定努力賺錢，": "9d70b64fd9", "用捐款幫助非洲人開挖水井。": "8cfa5a2814", "貧困。生活缺少金錢或物資。": "97999511f6", "捐款。用金錢幫助需要的人。": "07b248e1fb", "開挖。開始挖出洞或水井。": "58d0877ecf", "因為沒有乾淨的水喝而死亡": "622a066e78", "句型，因為……而……。句型是常用的句子形式，學會了可以自己造句。因為……而……前面說原因，後面說結果。例如：他因為生病而請假。": "3f618d97fb", "做了一件改變許多人命運的事": "466ed1b63f", "結構，先說結果，再說經過。結構是作者安排文章內容的方法。作者先說萊恩做了一件了不起的事，讓我們好奇，再慢慢說出事情是怎麼開始的。": "2131b55cd5", "非洲有些地方缺少乾淨的水": "93a39b5fb5", "取水好辛苦。在非洲有些地方，小朋友每天要走很遠的路去提水，水還不一定乾淨，喝了容易生病。": "acd52202b7", "小萊恩為什麼想幫忙？。小萊恩知道別人沒有乾淨的水喝，覺得很難過。用心感受別人的辛苦，就是幫助別人的開始。": "db9c8dafcb", "非洲有些人為什麼會死亡？。A，沒有乾淨的水喝。B，天氣太冷。C，沒有玩具": "b1d80a6f65", "許多人因為沒有乾淨的水喝而死亡": "783961abd5", "小萊恩想用什麼方法幫助非洲人？。A，寄衣服過去。B，用捐款開挖水井。C，唱歌給他們聽": "8a09f48378", "小萊恩決定努力賺錢，用捐款幫助非洲人開挖水井。": "8d17c913f0", "用捐款幫助非洲人開挖水井": "951e58a704", "非洲有些國家十分，空格。": "a429f9c8fc", "捐款": "73858499d3", "貧困": "5bcdcafde2", "非洲有些國家十分貧困。": "0a465271ec", "非洲有些國家十分貧困": "04d5bc0a1d", "小萊恩希望用，空格，幫助非洲人。": "7bf0da5668", "小萊恩希望用捐款幫助非洲人。": "ddd4ca2eb0", "小萊恩努力賺錢。": "29d4188fd7", "他把零用錢存下來，": "d208ae0abe", "也幫家人做雜務，": "e6512d3584", "幫鄰居送東西和打掃環境。": "86540353fd", "經過四個多月的努力，": "df8a3e24e6", "他終於存到加幣七十元。": "1c567b0aaa", "賺錢。透過工作得到金錢。": "31eae5cf20", "雜務。生活中需要做的小事情。": "22d02201b0", "鄰居。住在自己家附近的人。": "9b725bc015", "他把零用錢存下來，也幫家人做雜務": "da0b1c8fb0", "句型，……，也……。句型是常用的句子形式，學會了可以自己造句。用也把兩種存錢的方法連起來，看出萊恩很努力。例如：我會幫媽媽洗碗，也會幫爸爸澆花。": "4cae7f25ec", "經過四個多月的努力，他終於存到加幣七十元": "7b7fe8ce72", "結構，時間詞：經過……終於……。結構是作者安排文章內容的方法。經過四個多月終於告訴我們存錢花了很久，萊恩一直沒有放棄。": "b6752d8dd3", "小萊恩幫忙打掃環境": "99acf2dea0", "加幣七十元有多少？。加幣是加拿大的錢。加幣七十元大約是新臺幣兩千元，對一個六歲的小孩來說，是很大的一筆錢。": "6c68268b83", "我也可以做雜務。萊恩幫家人做雜務、幫鄰居打掃。你在家可以幫忙做哪些雜務呢？例如：擦桌子、倒垃圾、摺衣服。": "c8c337cd8c", "小萊恩用哪些方法存錢？。A，跟同學借錢。B，存零用錢、幫家人做雜務、幫鄰居。C，把玩具賣掉": "8c5bfcbd98", "他把零用錢存下來，也幫家人做雜務，幫鄰居送東西和打掃環境。": "5c5ac6ca9e", "他把零用錢存下來": "a025ed52e5", "小萊恩存錢存了多久？。A，一天。B，四個多月。C，十年": "1fa4ec634c", "經過四個多月的努力，他終於存到加幣七十元。": "2b621fd5c0", "經過四個多月的努力": "05f1c0c8d7", "小萊恩幫家人做，空格。": "f9331758d0", "鄰居": "53261f6fcf", "雜務": "c6631f1933", "小萊恩幫家人做雜務。": "36518e1f9f", "也幫家人做雜務": "53dc33cbea", "他也幫，空格，送東西。": "6a8b37db5a", "他也幫鄰居送東西。": "1953c5a6d4", "幫鄰居送東西和打掃環境": "a04b96329c", "沒想到，": "0d0de5a23b", "小萊恩的錢不夠，": "44413fd957", "挖一口井至少需要加幣兩千元。": "c78d184101", "他沒有放棄，": "bf1ece7c5c", "繼續努力存錢。": "e3dd973337", "他的故事登上報紙，": "c4e722a9e3", "引起大家關注。": "cc1c9bfee3", "大家紛紛響應，": "493b686a7c", "一起捐款，": "03caf71bf9", "終於在烏干達挖了一口水井。": "2f4b395b67", "二十多年後，": "8c21f7562d", "他創立的萊恩之井基金會，": "24e3d3f2e1", "仍幫助許多人獲得乾淨的水源。": "47066252f8", "不夠。數量不足，還需要更多。": "01afe38ae7", "響應。支持並一起參加行動。": "85ca352674", "水源。可以取得水的地方。": "eabcfbd237", "紛紛": "7d0cc7d9d0", "類疊，疊字。類疊是把同一個字或詞重複使用，讀起來更有節奏，意思也更強烈。紛紛是疊字，表示一個接著一個，很多人都來幫忙。": "014f525dab", "沒想到，小萊恩的錢不夠": "54a32ee1c4", "句型，沒想到……。句型是常用的句子形式，學會了可以自己造句。沒想到表示事情和原本想的不一樣，故事出現了轉折。例如：沒想到，今天突然下起大雨。": "7bff7427a1", "大家一起完成水井": "800b0d6914", "萊恩之井基金會。烏干達在非洲的東部。萊恩之井基金會到現在還在非洲幫忙挖水井，讓更多人喝到乾淨的水。": "8091f1dde8", "一個人到很多人。一開始只有萊恩一個人努力，故事登上報紙後，大家紛紛響應。一個人的小小力量，可以變成很多人的大大力量！": "4c53eb7bfb", "知道錢不夠的時候，小萊恩怎麼做？。A，馬上放棄。B，把錢拿去買玩具。C，沒有放棄，繼續努力存錢": "6e9a579b7a", "他沒有放棄，繼續努力存錢。": "f1707b0deb", "他沒有放棄，繼續努力存錢": "3a58619a6b", "為什麼大家會一起捐款？。A，他的故事登上報紙，引起大家關注。B，老師規定的。C，捐款可以拿到獎品": "34aecf9639", "他的故事登上報紙，引起大家關注，大家紛紛響應。": "482e5a87b7", "他的故事登上報紙，引起大家關注": "90d4f47b64", "小萊恩的錢，空格，他繼續存錢。": "ce9d9a9e5c", "響應": "868d2fca09", "不夠": "bd512d85dd", "小萊恩的錢不夠，他繼續存錢。": "0ffda5e1e0", "小萊恩的錢不夠": "c05732b074", "大家紛紛，空格，一起捐款。": "ee368a613d", "大家紛紛響應，一起捐款。": "ac9e33c5af", "大家紛紛響應": "ba217d5a3b", "在漆黑的夜裡，": "06adb22f72", "小小的火光也能帶來希望。": "df9b3f11d8", "我們就像微小的火光，": "8e09bd0eda", "也能帶給別人溫暖。": "7015409a55", "只要用心觀察及感受，": "08fbd26051", "發現別人的需要，": "c986cb553d", "並勇敢付諸實行，": "51ea95ae2e", "小小力量也能將世界照亮。": "6566053335", "微小。非常小。": "4ab7b84542", "觀察。仔細看，了解發生的事情。": "ff4788295b", "付諸實行。把想法變成實際行動。": "4507df9c66", "我們就像微小的火光": "3ac46b8925", "譬喻，把我們比作火光。譬喻是用相似的東西來比喻，讓文章更生動。像是喻詞。作者把我們比作微小的火光：我們雖然小，也能像火光一樣帶給別人溫暖和希望。": "cbfe556164", "在漆黑的夜裡，小小的火光也能帶來希望": "f22acab3f8", "映襯，黑夜和火光。映襯是把兩種相反的東西放在一起比較，讓重點更明顯。把漆黑的夜和小小的火光放在一起，夜越黑，火光看起來就越亮，讓人更感覺到希望。": "4a1e6524e5", "小小的火光": "0b8af17d10", "類疊，疊字。類疊是把同一個字或詞重複使用，讀起來更有節奏，意思也更強烈。小小是疊字，強調火光雖然很小，卻很重要。": "6ff2dbb271", "小小的火光帶來希望": "7983b4abcb", "生活中的小小火光。幫同學撿起掉落的東西、扶起跌倒的人、陪新同學一起玩、看到垃圾順手撿起來。你也可以是照亮別人的那道光！": "f98a27f87e", "全課的結論。最後一段再說一次全課最重要的想法：只要用心觀察、發現別人的需要，再勇敢去做，小小力量也能將世界照亮。": "cf64764fbe", "我們就像微小的火光，是把我們比作什麼？。A，漆黑的夜。B，微小的火光。C，一口水井": "79d8a07fc8", "像是喻詞，把我們比作微小的火光。": "5a91c9761e", "怎麼做，小小力量也能將世界照亮？。A，用心觀察，發現別人的需要，勇敢去做。B，什麼都不做。C，等大人來幫忙": "71b782801a", "只要用心觀察及感受，發現別人的需要，並勇敢付諸實行，小小力量也能將世界照亮。": "2911b37fbe", "只要用心觀察及感受": "04b127df20", "我們就像，空格，的火光。": "d605c4261a", "付諸實行": "4a4254f98a", "微小": "8255d400b3", "我們就像微小的火光。": "1be1ab2e61", "發現別人的需要，就勇敢，空格。": "8fbad4271b", "發現別人的需要，就勇敢付諸實行。": "d6f13e8c3e", "並勇敢付諸實行": "57b23b64d9"}};
+const P=D.P, RT=D.RT, RDEF=D.RDEF, AUD=D.AUD;
+const VID=P.map(p=>p.vid), SUP=P.map(p=>p.sup);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 12a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/><path d="M14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
-const STAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
-const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+const IMG=k=>'img/'+k+'.jpg';
+const LB=p=>{const m=String(p.n).match(/^(\d)(上|下)?$/);return '第'+m[1]+'段'+(m[2]?'（'+m[2]+'）':'');};
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
 
-/* ---------- audio ---------- */
-const au=new Audio(); let playTok=0, playBtn=null;
-function stopAudio(){playTok++;au.pause();if(playBtn){playBtn.classList.remove('playing');playBtn=null}document.querySelectorAll('.line.reading').forEach(e=>e.classList.remove('reading'))}
-function say(text,btn){
-  const k=A[text]; if(!k){console.warn('no audio',text);return Promise.resolve()}
-  stopAudio(); const tok=playTok;
-  if(btn){btn.classList.add('playing');playBtn=btn}
-  au.src='a/'+k+'.mp3';
-  return new Promise(res=>{
-    const end=()=>{au.onended=au.onerror=null;if(btn)btn.classList.remove('playing');res(tok===playTok)};
-    au.onended=end;au.onerror=end;au.play().catch(end);
-  });
+/* ---------- 朗讀：edge-tts 曉臻 mp3 優先，沒有才用瀏覽器語音 ---------- */
+let curAudio=null; const synth=window.speechSynthesis;
+let rate=1, voice=null, speakToken=0, stopHooks=[];
+function pickVoice(){ if(!synth) return; const vs=synth.getVoices();
+  voice=vs.find(v=>/HsiaoChen/i.test(v.name))||vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null; }
+if(synth){pickVoice(); synth.onvoiceschanged=pickVoice;}
+const key=s=>s.replace(/[「」]/g,'');
+function stopAll(){ speakToken++; if(synth) synth.cancel(); if(curAudio){curAudio.pause();curAudio=null;} stopHooks.forEach(f=>f()); stopHooks=[]; }
+function sayList(items,onEach,onDone,delay){
+  stopAll(); const tk=++speakToken; let i=0;
+  const next=()=>{ if(tk!==speakToken) return;
+    if(i>=items.length){ onEach&&onEach(-1); onDone&&onDone(); return; }
+    const h=AUD[key(items[i])];
+    const fallback=()=>{ if(tk!==speakToken) return; if(!synth){ i++; next(); return; }
+      const u=new SpeechSynthesisUtterance(key(items[i])); u.lang='zh-TW'; if(voice) u.voice=voice; u.rate=rate*.9;
+      u.onend=()=>{ if(tk===speakToken){i++;next();} }; u.onerror=()=>{ if(tk===speakToken){onEach&&onEach(-1);} }; synth.speak(u); };
+    onEach&&onEach(i);
+    if(!h){ fallback(); return; }
+    const a=new Audio('a/'+h+'.mp3'); curAudio=a; try{a.preservesPitch=true;}catch(e){} a.playbackRate=rate;
+    a.onended=()=>{ if(tk===speakToken){curAudio=null;i++;setTimeout(next,220);} };
+    a.onerror=()=>{ curAudio=null; fallback(); };
+    a.play().catch(()=>{ curAudio=null; fallback(); }); };
+  setTimeout(next,delay||60);
 }
-async function sayAll(list,onEach){
-  for(let i=0;i<list.length;i++){
-    const tok=playTok+1; onEach&&onEach(i);
-    const ok=await say(list[i]); if(!ok)return false;
-  }
-  onEach&&onEach(-1); return true;
-}
+const say=(t,done,delay)=>sayList([t],null,done,delay);
+document.querySelectorAll('.pill[data-rate]').forEach(b=>b.addEventListener('click',()=>{
+  rate=+b.dataset.rate; document.querySelectorAll('.pill[data-rate]').forEach(x=>x.setAttribute('aria-pressed',x===b)); if(curAudio) curAudio.playbackRate=rate;
+  try{localStorage.setItem('l9rates',rate)}catch(e){} }));
+try{const r=localStorage.getItem('l9rates'); if(r){const b=document.querySelector(`.pill[data-rate="${r}"]`); if(b) b.click();}}catch(e){}
 
-/* ---------- confetti ---------- */
-const fx=$('#fx'),fctx=fx.getContext('2d');let bits=[],fxOn=false;
-function confetti(n=60){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  fx.width=innerWidth;fx.height=innerHeight;
-  const cols=['#f0a019','#ffd25e','#1e9a8a','#df5866','#33418f'];
-  for(let i=0;i<n;i++)bits.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,c:cols[i%5],r:Math.random()*6+4,l:90});
-  if(!fxOn){fxOn=true;requestAnimationFrame(tick)}
-}
-function tick(){fctx.clearRect(0,0,fx.width,fx.height);bits=bits.filter(b=>b.l-->0);
-  for(const b of bits){b.vy+=.45;b.x+=b.vx;b.y+=b.vy;fctx.fillStyle=b.c;fctx.beginPath();fctx.arc(b.x,b.y,b.r,0,7);fctx.fill()}
-  if(bits.length)requestAnimationFrame(tick);else{fxOn=false;fctx.clearRect(0,0,fx.width,fx.height)}}
-const praise=()=>C.say.good[Math.floor(Math.random()*C.say.good.length)];
+/* ---------- 音效 ---------- */
+let AC=null, sfxOn=true;
+const sfxBtn=document.getElementById('sfx');
+sfxBtn.onclick=()=>{ sfxOn=!sfxOn; sfxBtn.setAttribute('aria-pressed',sfxOn); sfxBtn.textContent='音效 '+(sfxOn?'開':'關'); try{localStorage.setItem('l9sfxs',sfxOn?'1':'0')}catch(e){} };
+try{ if(localStorage.getItem('l9sfxs')==='0') sfxBtn.click(); }catch(e){}
+function tone(freq,start,dur,type,vol){ const o=AC.createOscillator(), g=AC.createGain(); o.type=type||'triangle'; o.frequency.value=freq;
+  const t=AC.currentTime+start; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol||.25,t+.015); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t+dur+.05); }
+function sfx(kind){ if(!sfxOn) return;
+  try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){ return; }
+  if(kind==='right'){ [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,i*.09,.35,'triangle',.22)); tone(1568,.36,.4,'sine',.12); }
+  else if(kind==='wrong'){ tone(330,0,.18,'square',.08); tone(247,.16,.3,'square',.08); }
+  else if(kind==='win'){ [523.25,659.25,783.99,659.25,783.99,1046.5].forEach((f,i)=>tone(f,i*.13,.3,'triangle',.22)); [1046.5,1318.5,1568].forEach(f=>tone(f,.8,.9,'sine',.1)); }
+  else if(kind==='pop'){ tone(880,0,.12,'sine',.12); } }
 
-/* ---------- state ---------- */
-const pname=lab=>lab.length>1?`第${lab[0]}段（${lab[1]}）`:`第${lab}段`;
-const fillsay=f=>(f.pre+'，空格，'+f.post.replace(/[。，]/g,'')).replace(/，$/,'')+'。';
-const VC=['vc0','vc1','vc2'];
-const st=C.paras.map(()=>({stars:0,fi:0,fwrong:[],done:false}));
-let cur=0;
+/* ---------- 彩帶 ---------- */
+const fx=document.getElementById('fx'), cx=fx.getContext('2d'); let parts=[], raf=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLORS=['#efaa22','#dd5548','#3d55c4','#2e9a63','#7b52c4','#ffd76b'];
+function resizeFx(){ const d=devicePixelRatio||1; fx.width=innerWidth*d; fx.height=innerHeight*d; cx.setTransform(d,0,0,d,0,0); }
+addEventListener('resize',resizeFx); resizeFx();
+function confetti(x,y,n,spread){ if(reduce) return;
+  for(let i=0;i<n;i++){ const a=-Math.PI/2+(Math.random()-.5)*(spread||2.2), v=6+Math.random()*9;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:5+Math.random()*6,c:COLORS[i%COLORS.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:0,shape:Math.random()<.3?1:0}); }
+  if(!raf) raf=requestAnimationFrame(tick); }
+function rain(){ for(let k=0;k<5;k++) setTimeout(()=>confetti(innerWidth*(.15+Math.random()*.7),innerHeight*.35,45,3.2),k*180); }
+function tick(){ cx.clearRect(0,0,innerWidth,innerHeight); parts=parts.filter(p=>p.life<160&&p.y<innerHeight+30);
+  parts.forEach(p=>{ p.life++; p.vy+=.28; p.vx*=.985; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.fillStyle=p.c; cx.globalAlpha=Math.min(1,(160-p.life)/40);
+    if(p.shape){cx.beginPath();cx.arc(0,0,p.r*.55,0,7);cx.fill();} else cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); cx.restore(); });
+  raf=parts.length?requestAnimationFrame(tick):0; if(!raf) cx.clearRect(0,0,innerWidth,innerHeight); }
 
-function renderRoute(){
-  $('#route').innerHTML=C.paras.map((p,i)=>`<li class="stop ${st[i].done?'done':''}" ${i===cur?'aria-current="true"':''}>
-    <button data-go="${i}" aria-label="${pname(p.lab)} ${esc(p.t)}"><span class="lamp">${esc(p.lab)}</span><span class="nm">${esc(p.t)}</span></button></li>`).join('');
-}
-$('#route').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goPara(+b.dataset.go)});
+/* ---------- 進度 ---------- */
+let done={}; try{done=JSON.parse(localStorage.getItem('l9dones')||'{}')}catch(e){done={}}
+let fdone={}; try{fdone=JSON.parse(localStorage.getItem('l9fdones')||'{}')}catch(e){fdone={}}
+const saveDone=()=>{try{localStorage.setItem('l9dones',JSON.stringify(done));localStorage.setItem('l9fdones',JSON.stringify(fdone))}catch(e){}};
+let mode='learn', cur=0;
 
-function markLine(t,p){
-  let h=esc(t);
-  p.voc.forEach(([w],k)=>{h=h.split(esc(w)).join(`<button class="vw ${VC[k]}" data-v="${k}">${esc(w)}</button>`)});
-  return h;
-}
-function goPara(i){cur=i;stopAudio();renderRoute();renderPara();scrollTo({top:0,behavior:'smooth'})}
+/* ---------- 路線 ---------- */
+const route=document.getElementById('route');
+P.forEach((p,i)=>{ const li=document.createElement('li'); li.className='stop'+(done[i]?' done':'')+(fdone[i]?' fdone':''); li.id='stop'+i;
+  li.innerHTML=`<button type="button" aria-label="${LB(p)} ${esc(p.t)}"><span class="dot">${p.n}<span class="okf" title="閱讀填寫完成">✏️</span><span class="ok" title="閱讀小測驗完成">🏮</span></span><span class="nm">${esc(p.s)}</span></button>`;
+  li.querySelector('button').onclick=()=>go(i,mode,true); route.appendChild(li); });
+document.getElementById('m-learn').onclick=()=>go(cur,'learn',true);
+document.getElementById('m-quiz').onclick=()=>go(cur,'quiz',true);
+document.getElementById('m-fill').onclick=()=>go(cur,'fill',true);
 
-function renderPara(){
-  const p=C.paras[cur],s=st[cur],n=cur+1,title=pname(p.lab);
-  $('#para').innerHTML=`
-  <div class="learn">
-    <article class="card full">
-     <div class="ptitle"><span class="tag">${title}</span><h2>${esc(p.t)}</h2>
-       <button class="spk" data-say="${title}，${esc(p.t)}" aria-label="念標題">${SPK}</button>
-       <button class="btn rose" id="vidBtn">${PLAY} 看影片</button></div>
-     <div class="rgrid"><div class="pics">${[1,2].map(k=>`<figure><img src="img/p${n}_s${k}.jpg" alt="${esc(p.cap[k-1])}"><figcaption>${esc(p.cap[k-1])}</figcaption></figure>`).join('')}</div>
-     <div>
-     <div class="sec"><h3>📖 讀一讀</h3><span class="hint">讀完一次，塗一顆：</span>
-       <div class="stars">${[0,1,2].map(k=>`<button class="star ${k<s.stars?'on':''}" data-star="${k}" aria-label="第${k+1}顆星">${STAR}</button>`).join('')}</div></div>
-     <div class="lines">${p.s.map((t,k)=>`<div class="line ${p.rhet&&p.rhet.ln===k+1?'rh':''}" id="ln${k}"><span class="n">${k+1}</span><span class="tx" data-say="${esc(t)}" data-ln="${k}">${markLine(t,p)}</span>
-        <button class="spk" data-say="${esc(t)}" data-ln="${k}" aria-label="念第${k+1}行">${SPK}</button></div>`).join('')}</div>
-     <div class="readall"><button class="btn amb" id="readAll">${SPK} 全部念一次</button><span class="hint" style="color:var(--muted);font-weight:700;align-self:center">點彩色的語詞，可以看圖卡</span></div>
-     </div></div>
-    </article>
-    ${p.rhet?`<article class="card full rhet">
-      <div class="sec"><h3>✨ 修辭小教室：${esc(p.rhet.name)}</h3><span class="hint">在第 ${p.rhet.ln} 行</span></div>
-      <div class="rhrow"><q class="rex">${esc(p.rhet.ex)}</q><button class="spk sm" data-say="${esc(p.rhet.ex)}" aria-label="念例句">${SPK}</button></div>
-      <div class="parts">${p.rhet.parts.map((x,k)=>`<span class="pbox pb${k}"><small>${esc(x[1])}</small>${esc(x[0])}</span>`).join('<span class="parr">＋</span>')}</div>
-      <div class="rhrow"><p class="rwhy">${esc(p.rhet.why)}</p><button class="spk sm" data-say="${esc(p.rhet.why)}" aria-label="念說明">${SPK}</button></div>
-    </article>`:''}
-    <article class="card full">
-     <div class="sec"><h3>🔤 重要語詞</h3><span class="hint">顏色和課文一樣，找一找！</span></div>
-     <div class="vgrid">${p.voc.map(([w,m],k)=>`<div class="vcard2 ${VC[k]}">
-        <img src="img/p${n}_v${k}.jpg" alt="${esc(w)}">
-        <div class="vb"><div class="vrow"><span class="w">${esc(w)}</span><button class="spk sm" data-say="${esc(w)}。${esc(m)}" aria-label="念語詞">${SPK}</button></div><p class="m">${esc(m)}</p></div></div>`).join('')}</div>
-    </article>
-    <article class="card full" id="fillCard"></article>
-  </div>
-  <div class="nav" style="margin-top:20px">
-    <button class="btn soft" id="prev" ${cur===0?'disabled':''}>◀ 上一段</button>
-    ${cur<C.paras.length-1?`<button class="btn" id="next">下一段 ▶</button>`:`<button class="btn teal" id="toQuiz">去做閱讀小測驗 ▶</button>`}
-  </div>`;
-  renderFill();
-  $('#vidBtn').onclick=()=>showVideos(p.v);
-  $('#prev').onclick=()=>cur>0&&goPara(cur-1);
-  if($('#next'))$('#next').onclick=()=>goPara(cur+1);
-  if($('#toQuiz'))$('#toQuiz').onclick=()=>setMode('quiz');
-  $('#readAll').onclick=()=>{
-    sayAll(p.s,i=>{document.querySelectorAll('.line').forEach((l,k)=>l.classList.toggle('reading',k===i));
-      if(i>=0)$('#ln'+i).scrollIntoView({behavior:'smooth',block:'nearest'})}).then(ok=>{
-      if(ok&&s.stars<3){s.stars++;renderStars()}})};
-}
-function renderStars(){document.querySelectorAll('.star').forEach((b,k)=>b.classList.toggle('on',k<st[cur].stars))}
-
-function renderFill(){
-  const p=C.paras[cur],s=st[cur],box=$('#fillCard');
-  const head=`<div class="sec"><h3>✏️ 選一選，填一填</h3><span class="hint">從詞語框選一個詞填入空格</span>
-    <div class="pdots" style="margin-left:auto">${p.fill.map((_,k)=>`<span class="pd ${k<s.fi?'good':''} ${k===s.fi?'now':''}">${k+1}</span>`).join('')}</div></div>`;
-  if(s.fi>=p.fill.length){
-    box.innerHTML=head+`<div class="fdone">🕯️ 兩題都完成了！這一段的小燈亮起來囉！
-      <div class="fsum">${p.fill.map(f=>`<div>${esc(f.pre)}<b>${esc(f.a)}</b>${esc(f.post)}</div>`).join('')}</div>
-      <button class="btn soft" id="fredo">🔄 再做一次</button></div>`;
-    $('#fredo').onclick=()=>{s.fi=0;s.fwrong=[];renderFill()};return;
-  }
-  const f=p.fill[s.fi];
-  box.innerHTML=head+`
-    <div class="fq"><span class="fnum">${s.fi+1}</span><span class="fs">${esc(f.pre)}<span class="blank" id="blank">　　　</span>${esc(f.post)}</span>
-      <button class="spk sm" data-say="${esc(fillsay(f))}" aria-label="念題目">${SPK}</button></div>
-    <div class="fopts">${f.o.map(o=>{const k=p.voc.findIndex(v=>v[0]===o);return`<div class="choice"><button class="cbtn ${VC[k]||''} ${s.fwrong.includes(o)?'wrong':''}" data-fo="${esc(o)}">${esc(o)}</button>
-      <button class="spk sm" data-say="${esc(o)}" aria-label="念選項">${SPK}</button></div>`}).join('')}</div>
-    <div class="fb" id="ffb" aria-live="polite"></div>
-    <p class="fhint">提示：看第 ${f.ln} 行</p>`;
-}
-function answerFill(o,btn){
-  const p=C.paras[cur],s=st[cur],f=p.fill[s.fi],fb=$('#ffb');
-  if(!f||btn.disabled)return;
-  document.querySelectorAll('.line').forEach(l=>l.classList.remove('hinted'));
-  if(o===f.a){
-    const w=praise();btn.classList.add('right');$('#blank').textContent=o;$('#blank').classList.add('filled');
-    fb.className='fb good';fb.textContent=w;document.querySelectorAll('[data-fo]').forEach(b=>b.disabled=true);
-    confetti(40);
-    say(w).then(()=>{s.fi++;s.fwrong=[];
-      if(s.fi>=p.fill.length){s.done=true;renderRoute();renderFill();say(C.say.fillDone);confetti(90);
-        if(st.every(x=>x.done))setTimeout(()=>{say(C.say.done);confetti(140)},2600)}
-      else renderFill()});
-  }else{
-    if(!s.fwrong.includes(o))s.fwrong.push(o);btn.classList.add('wrong');
-    const h=C.say.hint.replace('{n}',f.ln);fb.className='fb bad';fb.textContent=h;
-    const L=$('#ln'+(f.ln-1));L.classList.add('hinted');L.scrollIntoView({behavior:'smooth',block:'center'});
-    say(h);
-  }
-}
-function showVocab(k){
-  const p=C.paras[cur],[w,m]=p.voc[k];
-  openModal(`<div class="mv ${VC[k]}"><img src="img/p${cur+1}_v${k}.jpg" alt=""><div class="vb"><div class="vrow"><span class="w">${esc(w)}</span>
-    <button class="spk" data-mv="${esc(w)}。${esc(m)}" aria-label="念語詞">${SPK}</button></div><p class="m">${esc(m)}</p></div></div>`);
-  const b=$('#scrim [data-mv]');b.onclick=()=>say(b.dataset.mv,b);say(w+'。'+m,b);
+/* ---------- 課文切句 ---------- */
+function parsePara(src){ let plain='',vocab=[]; const re=/\{([^}]+)\}/g; let last=0,m;
+  while((m=re.exec(src))){ plain+=src.slice(last,m.index); const s=plain.length; plain+=m[1]; vocab.push({s,e:plain.length,key:m[1]}); last=re.lastIndex; }
+  return {plain:plain+src.slice(last),vocab}; }
+function clauseEnds(t){ const e=[]; for(let i=0;i<t.length;i++){ if('，。；！？：'.includes(t[i])){ let j=i+1; if(t[j]==='」') j++; e.push(j); i=j-1; } }
+  if(!e.length||e[e.length-1]!==t.length) e.push(t.length); return e; }
+function buildText(p){
+  const clauses=[]; let html='';
+  p.text.forEach(src=>{
+    const {plain,vocab}=parsePara(src), ends=clauseEnds(plain), rr=[];
+    p.r.forEach((r,ri)=>r[2].forEach(f=>{let k=plain.indexOf(f); while(k>=0){rr.push({s:k,e:k+f.length,id:ri}); k=plain.indexOf(f,k+1);} }));
+    const b=new Set([0,plain.length]); ends.forEach(e=>b.add(e)); vocab.forEach(v=>{b.add(v.s);b.add(v.e)}); rr.forEach(r=>{b.add(r.s);b.add(r.e)});
+    const pts=[...b].sort((a,c)=>a-c); let out='<p>', cs=0;
+    ends.forEach(ce=>{ const cid=clauses.length; clauses.push(plain.slice(cs,ce));
+      out+=`<span class="clause" data-c="${cid}" tabindex="0">`; let openV=null;
+      for(let k=0;k<pts.length-1;k++){ const a=pts[k],z=pts[k+1]; if(a<cs||z>ce) continue;
+        const v=vocab.find(v=>v.s<=a&&z<=v.e);
+        if(v!==openV){ if(openV) out+='</button>'; if(v) out+=`<button class="vw" data-k="${esc(v.key)}" type="button">`; openV=v; }
+        const ids=[...new Set(rr.filter(r=>r.s<=a&&z<=r.e).map(r=>r.id))];
+        const cls=ids.length?' '+RT[p.r[ids[0]][0]][0]:'';
+        out+=`<span class="seg${cls}"${ids.length?` data-r="${ids.join(' ')}"`:''}>${esc(plain.slice(a,z))}</span>`; }
+      if(openV) out+='</button>'; out+='</span>'; cs=ce; });
+    html+=out+'</p>'; });
+  return {html,clauses};
 }
 
-$('#para').addEventListener('click',e=>{
-  const vw=e.target.closest('[data-v]');if(vw){e.stopPropagation();showVocab(+vw.dataset.v);return}
-  const star=e.target.closest('[data-star]');
-  if(star){const k=+star.dataset.star,s=st[cur];s.stars=(s.stars===k+1)?k:k+1;renderStars();return}
-  const fo=e.target.closest('[data-fo]');if(fo){answerFill(fo.dataset.fo,fo);return}
-  const sp=e.target.closest('[data-say]');
-  if(sp){
-    const ln=sp.dataset.ln;
-    document.querySelectorAll('.line').forEach(l=>l.classList.remove('reading','hinted'));
-    const btn=sp.classList.contains('spk')?sp:null;
-    if(ln!=null){const L=$('#ln'+ln);L.classList.add('reading');
-      say(sp.dataset.say,btn||L.querySelector('.spk')).then(()=>L.classList.remove('reading'))}
-    else say(sp.dataset.say,btn);
-  }
-});
+/* ---------- 跳出框 ---------- */
+let scrim=null, lastFocus=null;
+function openModal(inner,cls){ closeModal(); lastFocus=document.activeElement;
+  scrim=document.createElement('div'); scrim.className='scrim';
+  scrim.innerHTML=`<div class="modal ${cls||''}" role="dialog" aria-modal="true"><button class="x" type="button" aria-label="關閉">×</button>${inner}</div>`;
+  document.body.appendChild(scrim);
+  scrim.addEventListener('click',e=>{ if(e.target===scrim||e.target.closest('.x')) closeModal(); });
+  scrim.querySelector('.x').focus(); return scrim.querySelector('.modal'); }
+function closeModal(){ if(!scrim) return; stopAll(); scrim.remove(); scrim=null; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
 
-/* ---------- videos ---------- */
-function showVideos(first){
-  const order=[first,...C.videos.map((_,i)=>i).filter(i=>i!==first)];
-  openModal(`<h3 style="color:var(--rose)">▶ 看影片</h3>${order.map((i,k)=>{const v=C.videos[i];return`
-   <a class="vcard" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
-    <span class="vthumb"><img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt=""><span>${PLAY}</span></span>
-    <span><span class="vt">${k===0?'⭐ ':''}${esc(v.t)}</span><br><span class="vn">${esc(v.n)}</span><br><span class="vgo">到 YouTube 觀看 ↗</span></span></a>`}).join('')}
-   <p class="notice">影片會在新分頁播放，看完關掉分頁就回到課文。</p>`);
+function vocabModal(pi,vi){
+  const v=P[pi].v[vi];
+  const m=openModal(`<div class="mv"><img src="${IMG(v[2])}" alt="${esc(v[0])}的插圖"><div class="bd"><span class="kind">重要語詞</span><span class="word">${esc(v[0])}</span><p class="mean">${esc(v[1])}</p><div class="acts"><button class="btn" type="button" id="mSay">${SPK}再聽一次</button></div></div></div>`);
+  const s=()=>say(`${v[0]}。${v[1]}`); m.querySelector('#mSay').onclick=s; sfx('pop'); s();
 }
-let lastFocus=null;
-function openModal(html){
-  closeModal();lastFocus=document.activeElement;
-  const s=document.createElement('div');s.className='scrim';s.id='scrim';
-  s.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><button class="x" aria-label="關閉">×</button>${html}</div>`;
-  s.addEventListener('click',e=>{if(e.target===s||e.target.closest('.x'))closeModal()});
-  document.body.append(s);s.querySelector('.x').focus();
+function rhetModal(pi,ids,onFind){
+  const p=P[pi];
+  const items=ids.map(ri=>{ const r=p.r[ri], rt=RT[r[0]]; return `<div class="ritem noimg">
+    <div class="rb"><div class="rname"><span class="chipb ${rt[0]}">${r[0]}${r[1]?'（'+r[1]+'）':''}</span><span class="clue">${rt[1]}</span></div>
+    <p class="rdef">${RDEF[r[0]]}</p>
+    <p class="rex">${r[2].map(s=>`<q>${esc(s)}</q>`).join('、')}</p><p class="rwhy">${esc(r[3])}</p>
+    <div class="acts"><button class="btn" type="button" data-ex="${ri}">${SPK}唸句子</button><button class="btn soft" type="button" data-why="${ri}">${SPK}聽說明</button>${onFind?`<button class="btn sun" type="button" data-find="${ri}">在課文中找</button>`:''}</div></div></div>`; }).join('');
+  const m=openModal(`<div class="mr"><h3>${LB(p)}・結構・句型・修辭</h3>
+    <div class="struct">${[...new Set(p.r.map(r=>r[0]))].map(k=>`<span class="${RT[k][0]}">${k}<small>${RT[k][1]}</small></span>`).join('')}</div>${items}</div>`,'wide');
+  const sayR=r=>say(`${r[0]}${r[1]?'，'+r[1]:''}。${RDEF[r[0]]}${r[3]}`);
+  m.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>say(p.r[+b.dataset.ex][2].join('。')));
+  m.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>sayR(p.r[+b.dataset.why]));
+  m.querySelectorAll('[data-find]').forEach(b=>b.onclick=()=>{ const ri=+b.dataset.find; closeModal(); onFind(ri); });
+  sfx('pop');
 }
-function closeModal(){const s=$('#scrim');if(s){s.remove();lastFocus&&lastFocus.focus()}}
-addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function videoModal(pi){
+  const cards=VID[pi].map(v=>`<a class="vcard" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">
+     <span class="vthumb"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" onerror="this.src='${IMG(P[pi].img)}'"><span class="play"><span>${PLAY}</span></span></span>
+     <span class="vbd"><span class="chipb t-rice" style="align-self:flex-start">${esc(v.pl)}</span><span class="vt">${esc(v.t)}</span><span class="vn">${esc(v.n)}</span><span class="vgo">到 YouTube 觀看 ↗</span></span></a>`).join('');
+  openModal(`<div class="mr"><h3 style="color:var(--rice)">${LB(P[pi])}・相關影片</h3><div class="vlist">${cards}</div><p class="vtip">影片會在新分頁的 YouTube 播放，看完關掉分頁就能回到課文。</p></div>`,'wide');
+  sfx('pop');
+}
+function supModal(pi){
+  const items=SUP[pi].map((s,k)=>`<div class="ritem${s.img?'':' noimg'}">${s.img?`<img src="${IMG(s.img)}" alt="">`:''}
+    <div class="rb"><div class="rname"><span class="chipb t-sun">${esc(s.k)}</span></div><h4 class="stt">${esc(s.t)}</h4>
+    <p class="rwhy">${esc(s.b)}</p><div class="acts"><button class="btn soft" type="button" data-s="${k}">${SPK}聽說明</button></div></div></div>`).join('');
+  const m=openModal(`<div class="mr"><h3 style="color:var(--sun-d)">${LB(P[pi])}・補充小知識</h3>${items}</div>`,'wide');
+  m.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ const s=SUP[pi][+b.dataset.s]; say(`${s.t}。${s.b}`); });
+  sfx('pop');
+}
 
+/* ---------- 看課文（提示用） ---------- */
+function textModal(pi,phrase){
+  const p=P[pi];
+  const html=p.text.map(src=>{ const t=esc(parsePara(src).plain); return '<p>'+(phrase?t.split(esc(phrase)).join('<mark>'+esc(phrase)+'</mark>'):t)+'</p>'; }).join('');
+  const m=openModal(`<div class="mr"><h3 style="color:var(--sea)">${LB(p)}・${esc(p.t)}</h3><div class="ptext">${html}</div>
+    <div class="acts">${phrase?`<button class="btn sun" type="button" id="tmSay">${SPK}念標出來的句子</button>`:''}</div><p class="vtip">讀完後按右上角 × 回到題目。</p></div>`,'wide');
+  const b=m.querySelector('#tmSay'); if(b) b.onclick=()=>say(phrase);
+  const mk=m.querySelector('mark'); if(mk) mk.scrollIntoView({block:'center'});
+}
 /* ---------- QR ---------- */
-$('#qrBtn').onclick=()=>{
-  const url=location.href.split('#')[0];let svg='';
-  try{const q=qrcode(0,'M');q.addData(url);q.make();svg=q.createSvgTag(8,2)}catch(e){svg='<p>無法產生 QR code</p>'}
+document.getElementById('qrBtn').onclick=()=>{
+  const url=location.href.split('#')[0]; let svg='';
+  try{const q=qrcode(0,'M'); q.addData(url); q.make(); svg=q.createSvgTag(8,2);}catch(e){svg='<p>無法產生 QR code</p>';}
   const local=!/^https?:/.test(location.protocol)||/localhost|127\.0\.0\.1/.test(location.host);
-  openModal(`<h3>📱 用平板掃一掃</h3><div class="qrbox">${svg}<div class="url">${esc(url)}</div>
-    ${local?'<p class="notice">這是電腦裡的檔案網址，放上 GitHub Pages 後，學生用平板掃描才打得開。</p>':''}</div>`);
+  openModal(`<div class="qrbox"><h3 style="margin:0;font-size:26px">📱 用平板掃一掃</h3>${svg}<div class="url">${esc(url)}</div>${local?'<p class="notice">這是電腦裡的檔案網址，放上 GitHub Pages 後學生才掃得開。</p>':''}</div>`);
 };
 
-/* ---------- quiz ---------- */
-const qz={i:0,res:C.quiz.map(()=>({tries:0,ok:false,wrong:[]})),done:false};
-function renderQuiz(){
-  const v=$('#quizView');
-  if(qz.done){
-    const good=qz.res.filter(r=>r.ok&&r.tries===1).length,total=C.quiz.length;
-    const n=good===total?3:good>=total*.6?2:1;
-    v.innerHTML=`<div class="card qcard"><div class="finish"><div class="bigstars">${[0,1,2].map(k=>`<svg viewBox="0 0 24 24" fill="currentColor" class="${k<n?'on':''}" style="animation-delay:${k*.15}s"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>`).join('')}</div>
-      <h3>全部完成！</h3><p>一次就答對 <b style="color:var(--teal-d);font-size:32px">${good}</b> / ${total} 題</p>
-      <div class="qnav"><button class="btn amb" id="again">🔄 再做一次</button><button class="btn soft" id="back">📖 回到課文</button></div></div></div>`;
-    $('#again').onclick=()=>{qz.i=0;qz.done=false;qz.res=C.quiz.map(()=>({tries:0,ok:false,wrong:[]}));renderQuiz()};
-    $('#back').onclick=()=>setMode('learn');
-    say(C.say.done);confetti(120);return;
+/* ---------- 閱讀填寫 ---------- */
+const fillSay=f=>{const post=f.post.replace(/[。，]/g,'');return f.pre+'，空格'+(post?'，'+post:'')+'。';};
+function renderFill(i){
+  const p=P[i], N=p.fill.length; const st={qi:0,first:[]};
+  main.innerHTML=`<div class="ptitle"><span class="tag">${LB(p)}</span><h2>${esc(p.t)}・閱讀填寫</h2></div><section class="qcard" id="fcard"></section>
+  <div class="nav"><button class="btn soft" id="back" type="button">← 回到課文</button><button class="btn sun" id="toQ" type="button">🏮 去做閱讀小測驗 →</button></div>`;
+  document.getElementById('back').onclick=()=>go(i,'learn',true);
+  document.getElementById('toQ').onclick=()=>go(i,'quiz',true);
+  const card=document.getElementById('fcard');
+  const dots=()=>`<div class="pdots">${p.fill.map((_,k)=>`<span class="pd ${k<st.qi?(st.first[k]?'good':'meh'):k===st.qi?'now':''}">${k+1}</span>`).join('')}</div>`;
+  function showQ(){
+    const f=p.fill[st.qi], qi=st.qi;
+    card.innerHTML=`<div class="qtop">${dots()}<span class="clue">選一選，填一填：第 ${qi+1} 題 / 共 ${N} 題</span></div>
+      <div class="fsent"><span class="fs">${esc(f.pre)}<span class="blank" id="blank">　　　</span>${esc(f.post)}</span><button class="qspk" type="button" id="fs" aria-label="唸題目">${SPK}</button></div>
+      <p class="clue" style="margin:0">從詞語框選一個詞，填進空格：</p>
+      <div class="wbox">${f.o.map((o,oi)=>`<span class="wopt"><button class="wbtn" type="button" data-oi="${oi}">${esc(o)}</button><button class="qspk" type="button" data-sw="${oi}" aria-label="唸語詞">${SPK}</button></span>`).join('')}</div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+      <div class="qnav"><button class="btn green" id="nextQ" type="button" hidden>${qi<N-1?'下一題 →':'看成績 →'}</button></div>`;
+    card.querySelector('#fs').onclick=()=>say(fillSay(f));
+    card.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>say(f.o[+b.dataset.sw]));
+    const fb=card.querySelector('#fb');
+    card.querySelectorAll('.wbtn').forEach(b=>b.onclick=()=>{
+      const o=f.o[+b.dataset.oi];
+      if(o===f.a){
+        if(st.first[qi]===undefined) st.first[qi]=true;
+        b.classList.add('right'); card.querySelectorAll('.wbtn').forEach(x=>x.disabled=true);
+        const bl=card.querySelector('#blank'); bl.textContent=o; bl.classList.add('filled');
+        const praise=PRAISE[Math.floor(Math.random()*4)]; fb.className='fb good'; fb.textContent=praise;
+        sfx('right'); const r=b.getBoundingClientRect(); confetti(r.left+r.width/2,r.top+r.height/2,60);
+        sayList([praise,f.pre+o+f.post],null,null,450);
+        const n=card.querySelector('#nextQ'); n.hidden=false; n.focus();
+        n.onclick=()=>{ st.qi++; st.qi<N?showQ():showEnd(); };
+      } else {
+        st.first[qi]=false; b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); b.disabled=true;
+        fb.className='fb bad'; fb.innerHTML='再想一想，回到課文找找看！ <button class="btn soft" type="button" data-look>📖 看課文</button>';
+        fb.querySelector('[data-look]').onclick=()=>textModal(i,f.f); sfx('wrong'); say('再想一想，回到課文找找看！',null,300);
+      }
+    });
   }
-  const q=C.quiz[qz.i],r=qz.res[qz.i];
-  v.innerHTML=`<div class="card qcard">
-    <div class="qtop"><div class="pdots">${C.quiz.map((_,k)=>{const x=qz.res[k];return`<span class="pd ${k===qz.i?'now':''} ${x.ok?(x.tries===1?'good':'meh'):''}">${k+1}</span>`}).join('')}</div>
-      <span style="font-weight:900;color:var(--muted)">第 ${qz.i+1} 題 / 共 ${C.quiz.length} 題</span></div>
-    <div class="qline"><span class="qt">${esc(q.q)}</span><button class="spk" data-qs="${esc(q.q)}" aria-label="念題目">${SPK}</button></div>
-    <div class="qbody"><img src="img/${q.img}.jpg" alt="">
-      <div class="opts">${q.o.map((o,k)=>`<div class="optrow"><button class="opt ${r.ok&&k===q.a?'right':''} ${r.wrong.includes(k)?'wrong':''}" data-o="${k}" ${r.ok?'disabled':''}><span class="l">${'ABC'[k]}</span>${esc(o)}</button>
-        <button class="spk sm" data-qs="${esc(o)}" aria-label="念選項">${SPK}</button></div>`).join('')}</div></div>
-    <div class="fb ${r.ok?'good':''}" id="qfb" aria-live="polite">${r.ok?'答對了！':''}</div>
-    <div class="qnav"><button class="btn soft" id="qprev" ${qz.i===0?'disabled':''}>◀ 上一題</button>
-      <button class="btn" id="qnext" ${r.ok?'':'disabled'}>${qz.i===C.quiz.length-1?'看成績 ★':'下一題 ▶'}</button></div>
-  </div>`;
-  $('#qprev').onclick=()=>{qz.i--;stopAudio();renderQuiz()};
-  $('#qnext').onclick=()=>{stopAudio();if(qz.i===C.quiz.length-1)qz.done=true;else qz.i++;renderQuiz()};
-}
-$('#quizView').addEventListener('click',e=>{
-  const sp=e.target.closest('[data-qs]');if(sp){say(sp.dataset.qs,sp);return}
-  const ob=e.target.closest('[data-o]');if(!ob||ob.disabled)return;
-  const k=+ob.dataset.o,q=C.quiz[qz.i],r=qz.res[qz.i],fb=$('#qfb');
-  if(r.ok||r.wrong.includes(k))return;
-  r.tries++;
-  if(k===q.a){r.ok=true;const w=praise();fb.className='fb good';fb.textContent=w;say(w);confetti();
-    ob.classList.add('right');document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
-    document.querySelectorAll('.pd')[qz.i].classList.add(r.tries===1?'good':'meh');$('#qnext').disabled=false;}
-  else{r.wrong.push(k);ob.classList.add('wrong');const h=C.say.qhint.replace('{t}',C.paras[q.p-1].t);
-    fb.className='fb bad';fb.innerHTML=`${esc(h)} <button class="btn soft" id="peek" style="min-height:46px;font-size:18px;margin-left:6px">📖 看「${esc(C.paras[q.p-1].t)}」</button>`;
-    say(h);$('#peek').onclick=()=>peekPara(q.p-1);}
-});
-function peekPara(i){
-  const p=C.paras[i];
-  openModal(`<h3>${pname(p.lab)}　${esc(p.t)}</h3><div class="lines">${p.s.map((t,k)=>`<div class="line"><span class="n">${k+1}</span><span class="tx">${esc(t)}</span><button class="spk" data-ps="${esc(t)}" aria-label="念">${SPK}</button></div>`).join('')}</div>
-   <p class="notice" style="margin-top:14px">讀完後按 × 回到題目。</p>`);
-  $('#scrim').addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(b)say(b.dataset.ps,b)});
+  function showEnd(){
+    const good=st.first.filter(Boolean).length;
+    fdone[i]=true; saveDone(); document.getElementById('stop'+i).classList.add('fdone');
+    card.innerHTML=`<div class="qtop">${dots()}</div><div class="finish"><h3>${LB(p)} 閱讀填寫完成！✏️</h3>
+      <div class="stars">${p.fill.map((_,k)=>`<span class="star ${k<good?'on':''}">${STAR}</span>`).join('')}</div>
+      <div class="ptext" style="font-size:clamp(24px,3vw,30px);line-height:1.8;text-align:left">${p.fill.map(f=>`<p style="text-indent:0">${esc(f.pre)}<mark>${esc(f.a)}</mark>${esc(f.post)}</p>`).join('')}</div>
+      <div class="qnav"><button class="btn soft" id="again" type="button">再做一次</button>${i<P.length-1?`<button class="btn" id="nextP" type="button">下一段填寫 →</button>`:''}<button class="btn sun" id="toQ2" type="button">🏮 去做閱讀小測驗</button></div></div>`;
+    sfx('win'); rain(); say('閱讀填寫完成！第一次就答對'+good+'題。',null,900);
+    card.querySelector('#again').onclick=()=>renderFill(i);
+    card.querySelector('#toQ2').onclick=()=>go(i,'quiz',true);
+    const np=card.querySelector('#nextP'); if(np) np.onclick=()=>go(i+1,'fill',true);
+  }
+  showQ();
 }
 
-/* ---------- modes ---------- */
-function setMode(m){
-  stopAudio();
-  $('#mLearn').setAttribute('aria-pressed',m==='learn');$('#mQuiz').setAttribute('aria-pressed',m==='quiz');
-  $('#learnView').hidden=m!=='learn';$('#quizView').hidden=m!=='quiz';
-  if(m==='quiz')renderQuiz();else{renderRoute();renderPara()}
-  scrollTo({top:0});
+/* ---------- 切換 ---------- */
+const main=document.getElementById('main');
+function go(i,m,scroll){
+  stopAll(); closeModal(); cur=i; mode=m;
+  document.getElementById('m-learn').setAttribute('aria-pressed',m==='learn');
+  document.getElementById('m-quiz').setAttribute('aria-pressed',m==='quiz');
+  document.getElementById('m-fill').setAttribute('aria-pressed',m==='fill');
+  document.querySelectorAll('.stop').forEach((s,k)=>s.setAttribute('aria-current',k===i));
+  try{history.replaceState(null,'',({quiz:'#q',fill:'#f',learn:'#p'})[m]+(i+1))}catch(e){}
+  ({learn:renderLearn,quiz:renderQuiz,fill:renderFill})[m](i);
+  if(scroll) main.scrollIntoView({block:'start',behavior:'smooth'});
 }
-$('#mLearn').onclick=()=>setMode('learn');$('#mQuiz').onclick=()=>setMode('quiz');
-setMode('learn');
+
+function renderLearn(i){
+  const p=P[i], T=buildText(p);
+  const vUsed=p.v.map((v,vi)=>`<button class="chipb vchip" type="button" data-vi="${vi}">${esc(v[0])}</button>`).join('');
+  main.innerHTML=`<div class="ptitle"><span class="tag">${LB(p)}</span><h2>${esc(p.t)}</h2></div>
+  <section class="paper">
+    <div>
+      <div class="controls">
+        <button class="btn" id="playAll" type="button">${SPK}朗讀課文</button>
+        <button class="btn soft" id="stopBtn" type="button">${STOP}停止</button>
+        <button class="btn coral" id="rBtn" type="button">🧱 結構・句型・修辭（${p.r.length}）</button>
+        <button class="btn green" id="vBtn" type="button">${PLAY}相關影片</button>
+        <button class="btn sun" id="sBtn" type="button">💡 補充小知識（${SUP[i].length}）</button>
+        <span class="litbar" id="litbar" hidden><button class="chipb t-coral" id="unlit" type="button">取消標示 ×</button></span>
+      </div>
+      <div class="ptext" id="ptext">${T.html}</div>
+      <div class="legend"><div class="lrow"><span class="lb">重要語詞</span>${vUsed}</div></div>
+    </div>
+    <figure class="scene"><img src="${IMG(p.img)}" alt="${LB(p)}情境插圖：${esc(p.cap)}" id="sceneImg"><figcaption><span>情境插圖：${esc(p.cap)}</span><button class="mini" id="capSay" type="button" aria-label="唸說明">${SPK}</button></figcaption></figure>
+  </section>
+  <div class="nav"><button class="btn soft" id="prev" type="button" ${i===0?'disabled':''}>← 上一段</button>
+    <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="toFill" type="button">✏️ 去做閱讀填寫</button><button class="btn sun" id="toQuiz" type="button">🏮 去做閱讀小測驗</button></span>
+    <button class="btn" id="next" type="button" ${i===P.length-1?'disabled':''}>下一段 →</button></div>`;
+  const ptext=document.getElementById('ptext'), clEls=[...ptext.querySelectorAll('.clause')];
+  const mark=k=>clEls.forEach((el,j)=>el.classList.toggle('reading',j===k));
+  document.getElementById('playAll').onclick=()=>{ sayList(T.clauses,k=>{mark(k); if(k>=0) clEls[k].scrollIntoView({block:'nearest',behavior:'smooth'});}); stopHooks.push(()=>mark(-1)); };
+  document.getElementById('stopBtn').onclick=stopAll;
+  const litbar=document.getElementById('litbar');
+  const setLit=ri=>{ ptext.querySelectorAll('.seg[data-r]').forEach(s=>s.classList.toggle('lit',ri>=0&&s.dataset.r.split(' ').includes(String(ri))));
+    litbar.hidden=ri<0; if(ri>=0){ const f=ptext.querySelector('.seg.lit'); if(f) f.scrollIntoView({block:'center',behavior:'smooth'}); } };
+  document.getElementById('unlit').onclick=()=>setLit(-1);
+  document.getElementById('vBtn').onclick=()=>videoModal(i);
+  document.getElementById('sBtn').onclick=()=>supModal(i);
+  document.getElementById('rBtn').onclick=()=>rhetModal(i,p.r.map((_,k)=>k),setLit);
+  document.getElementById('sceneImg').onclick=()=>{ openModal(`<img src="${IMG(p.img)}" alt="">`,'img'); say(p.cap); };
+  document.getElementById('capSay').onclick=()=>say(p.cap);
+  ptext.addEventListener('click',e=>{
+    const w=e.target.closest('.vw');
+    if(w){ vocabModal(i,p.v.findIndex(x=>x[0]===w.dataset.k)); return; }
+    const s=e.target.closest('.seg[data-r]');
+    if(s&&s.classList.contains('lit')){ rhetModal(i,s.dataset.r.split(' ').map(Number)); return; }
+    const c=e.target.closest('.clause'); if(!c) return; const k=+c.dataset.c;
+    sayList([T.clauses[k]],j=>mark(j===0?k:-1)); stopHooks.push(()=>mark(-1));
+  });
+  ptext.addEventListener('keydown',e=>{ const c=e.target.closest('.clause'); if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); const k=+c.dataset.c; sayList([T.clauses[k]],j=>mark(j===0?k:-1)); stopHooks.push(()=>mark(-1)); } });
+  main.querySelectorAll('.vchip').forEach(b=>b.onclick=()=>vocabModal(i,+b.dataset.vi));
+  document.getElementById('prev').onclick=()=>go(i-1,'learn',true);
+  document.getElementById('next').onclick=()=>go(i+1,'learn',true);
+  document.getElementById('toQuiz').onclick=()=>go(i,'quiz',true);
+  document.getElementById('toFill').onclick=()=>go(i,'fill',true);
+}
+
+const PRAISE=['答對了！','好棒！','太厲害了！','完全正確！'];
+function renderQuiz(i){
+  const p=P[i], N=p.q.length; const st={qi:0,first:[]};
+  main.innerHTML=`<div class="ptitle"><span class="tag">${LB(p)}</span><h2>${esc(p.t)}・閱讀小測驗</h2></div><section class="qcard" id="qcard"></section>
+  <div class="nav"><button class="btn soft" id="back" type="button">← 回到課文</button><span></span></div>`;
+  document.getElementById('back').onclick=()=>go(i,'learn',true);
+  const card=document.getElementById('qcard');
+  const dots=()=>`<div class="pdots">${p.q.map((_,k)=>`<span class="pd ${k<st.qi?(st.first[k]?'good':'meh'):k===st.qi?'now':''}">${k+1}</span>`).join('')}</div>`;
+  const readQ=q=>say(`${q[0]}。${q[1].map((o,k)=>'ABCD'[k]+'，'+o).join('。')}`);
+  function showQ(){
+    const q=p.q[st.qi], qi=st.qi;
+    card.innerHTML=`<div class="qtop">${dots()}<span class="clue">第 ${qi+1} 題 / 共 ${N} 題</span></div>
+      <div class="qq"><span class="qt">${esc(q[0])}</span><button class="qspk" type="button" id="qs" aria-label="唸題目">${SPK}</button></div>
+      <div class="opts">${q[1].map((o,oi)=>`<button class="opt" type="button" data-oi="${oi}"><span class="l">${'ABCD'[oi]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+      <div class="fb" id="fb" aria-live="polite"></div><div id="ex"></div>
+      <div class="qnav"><button class="btn green" id="nextQ" type="button" hidden>${qi<N-1?'下一題 →':'看成績 →'}</button></div>`;
+    card.querySelector('#qs').onclick=()=>readQ(q);
+    const fb=card.querySelector('#fb');
+    card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const oi=+b.dataset.oi;
+      if(oi===q[2]){
+        if(st.first[qi]===undefined) st.first[qi]=true;
+        b.classList.add('right'); card.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+        const praise=PRAISE[Math.floor(Math.random()*4)];
+        fb.className='fb good'; fb.textContent=praise;
+        card.querySelector('#ex').innerHTML=`<div class="exp"><span>💡 ${esc(q[3])}</span><button class="mini" id="exSay" type="button" aria-label="唸說明">${SPK}</button></div>`;
+        card.querySelector('#exSay').onclick=()=>say(q[3]);
+        sfx('right'); const r=b.getBoundingClientRect(); confetti(r.left+r.width/2,r.top+r.height/2,70);
+        sayList([praise,q[3]],null,null,450);
+        const n=card.querySelector('#nextQ'); n.hidden=false; n.focus();
+        n.onclick=()=>{ st.qi++; st.qi<N?showQ():showEnd(); };
+      } else {
+        st.first[qi]=false; b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); b.disabled=true;
+        fb.className='fb bad'; fb.innerHTML='再想一想，回到課文找找看！ <button class="btn soft" type="button" data-look>📖 看課文</button>'; fb.querySelector('[data-look]').onclick=()=>textModal(i,q[4]); sfx('wrong'); say('再想一想，回到課文找找看！',null,300);
+      }
+    });
+  }
+  function showEnd(){
+    const good=st.first.filter(Boolean).length;
+    done[i]=true; saveDone(); document.getElementById('stop'+i).classList.add('done');
+    const msg=good===N?'全部第一次就答對，太厲害了！':good>=N/2?'做得很好，再接再厲！':'完成了！再讀一次課文會更厲害喔！';
+    card.innerHTML=`<div class="qtop">${dots()}</div><div class="finish"><h3>${LB(p)} 挑戰完成！點亮一盞燈 🏮</h3>
+      <div class="stars">${p.q.map((_,k)=>`<span class="star ${k<good?'on':''}">${STAR}</span>`).join('')}</div>
+      <p>第一次就答對 <b>${good}</b> 題。${msg}</p>
+      <div class="qnav"><button class="btn soft" id="again" type="button">再做一次</button>${i<P.length-1?`<button class="btn sun" id="nextP" type="button">下一段測驗 →</button>`:''}</div></div>`;
+    sfx('win'); rain(); say(`挑戰完成！第一次就答對${good}題。${msg}`,null,900);
+    card.querySelector('#again').onclick=()=>renderQuiz(i);
+    const np=card.querySelector('#nextP'); if(np) np.onclick=()=>go(i+1,'quiz',true);
+  }
+  showQ();
+}
+
+const hm=location.hash.match(/^#([pqf])([1-7])$/);
+go(hm?+hm[2]-1:0, hm?({p:'learn',q:'quiz',f:'fill'})[hm[1]]:'learn', false);
 </script>
-</body></html>
+</body>
+</html>
