@@ -74,7 +74,7 @@ main{max-width:1200px;margin:auto;padding:19px clamp(12px,4vw,36px) 34px}.statio
 #banks .pill{min-height:40px;font-size:17px}
 #banks .pill[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:white}
 #teacherBtn{min-height:40px}
-#pieceSel{font:inherit;padding:6px 8px;border:1px solid #d7c8e8;border-radius:8px;background:white;color:var(--ink)}
+#pieceSel,#shapeSel,#modeSel{font:inherit;padding:6px 8px;border:1px solid #d7c8e8;border-radius:8px;background:white;color:var(--ink)}
 .chips,.quick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
 .chip{min-width:48px;height:46px;padding:0 8px;border:2px solid #cdbbe6;background:white;border-radius:10px;font-size:26px}
 .chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:white}
@@ -125,6 +125,9 @@ main{max-width:1200px;margin:auto;padding:19px clamp(12px,4vw,36px) 34px}.statio
 <div class="row"><h2 id="puzzleTitle">我的拼圖</h2><span id="prizeCount" class="prize-count"></span></div>
 <div class="picture-toolbar"><span id="pictureName"></span><button type="button" class="pill" id="choosePicture">選拼圖</button></div>
 <div class="picture-toolbar"><label for="pieceSel">拼圖片數</label><select id="pieceSel"></select></div>
+<div class="picture-toolbar"><label for="shapeSel">形狀</label><select id="shapeSel"></select></div>
+<div class="picture-toolbar"><label for="modeSel">遊戲模式</label><select id="modeSel"></select></div>
+<p id="timerBox" class="puzzle-status" role="timer" hidden></p>
 <div class="prize-board">
 <canvas id="board" width="512" height="512" role="img" aria-label="拼圖底圖"></canvas>
 <div id="puzzleSlots" class="puzzle-slots" aria-label="拼圖放置區"></div>
@@ -139,6 +142,7 @@ main{max-width:1200px;margin:auto;padding:19px clamp(12px,4vw,36px) 34px}.statio
 <dialog id="picturePicker" aria-labelledby="pickerTitle">
 <div class="row"><h2 id="pickerTitle">選一張喜歡的拼圖</h2><button class="pill" id="closePicker" type="button">關閉</button></div>
 <div class="theme-list" id="themes" aria-label="選擇拼圖主題"></div>
+<div class="quick"><button type="button" class="pill" id="randomPic">🎲 全圖庫隨機</button></div>
 <p class="sound-hint" id="galleryEmpty" hidden>這個系列還沒有圖片。請老師按「⚙ 老師設定」上傳，或把圖片放進 kuromi 資料夾。</p>
 <div class="gallery" id="gallery"></div>
 </dialog>
@@ -191,7 +195,7 @@ const defaultSel=()=>({zhuyin:SYM37.slice(),rhyme:RHYMES.slice(),shInit:[..."ㄅ
 const $=id=>document.getElementById(id);
 const button=(name,cls)=>Object.assign(document.createElement("button"),{textContent:name,className:cls,type:"button"});
 const state={
-  group:6,bank:"zhuyin",lastSan:0,theme:0,mode:"picture",voice:"",pieceCount:8,
+  group:6,bank:"zhuyin",lastSan:0,theme:0,mode:"picture",voice:"",pieceCount:8,shape:"jigsaw",gameMode:"unlock",randomPic:false,
   solved:Array.from({length:GCOUNT},()=>[]),
   pictures:Array.from({length:GCOUNT},()=>THEMES.map(()=>null)),chosen:false,placements:{},
   answers:Array.from({length:GCOUNT},()=>({})),
@@ -208,6 +212,9 @@ try {
     state.lastSan=INITIALS[saved.lastSan]?saved.lastSan:(INITIALS[saved.group]?saved.group:0);
     state.group=state.bank==="san"?state.lastSan:BANK_GROUP[state.bank];
     state.pieceCount=PIECE_OPTIONS.includes(saved.pieceCount)?saved.pieceCount:8;
+    state.shape=saved.shape==="rect"?"rect":"jigsaw";
+    state.gameMode=["unlock","tap","timed"].includes(saved.gameMode)?saved.gameMode:"unlock";
+    state.randomPic=Boolean(saved.randomPic);
     state.theme=saved.galleryVersion===2&&THEMES[saved.theme]?saved.theme:0;
     state.mode=saved.mode==="listen"?"listen":"picture";
     state.voice=saved.voice==="google"?"google":"";
@@ -322,6 +329,7 @@ function genQuestions(bank,n){
   });
 }
 function newRound(group){
+  resetTimer();
   const slot=state.gen[group-6];
   for(const key of Object.keys(state.placements))if(key.startsWith(group+"r"))delete state.placements[key];
   slot.round+=1;
@@ -333,7 +341,15 @@ function ensureGen(group){
   if(group<6)return;
   if(state.gen[group-6].qs.length!==state.pieceCount)newRound(group);
 }
+function randomPicture(){
+  const options=[];
+  ART.forEach((list,theme)=>list.forEach((_,i)=>options.push([theme,i])));
+  const [theme,i]=options[Math.floor(Math.random()*options.length)];
+  state.theme=theme;
+  state.pictures[state.group][theme]=i;
+}
 function ensurePicture(){
+  if(state.randomPic&&!stage().length&&!Object.keys(state.placements).some(k=>k.startsWith(setId()+"-")))randomPicture();
   const row=state.pictures[state.group];
   if(row[state.theme]===null){
     row[state.theme]=state.pictures.find(candidate=>candidate[state.theme]!==null)?.[state.theme]??0;
@@ -348,6 +364,7 @@ function nextOpen(start=0){
   return -1;
 }
 function selectQuestion(number){
+  if(number!==index||!timerEnd)index=number;
   index=number;
   picks=isGen()?item().rows.map(()=>""):["","",""];
   flags=[];hintOpen=false;
@@ -356,6 +373,7 @@ function selectQuestion(number){
   render();
 }
 function selectGroup(group){
+  resetTimer();
   state.group=group;state.lastSan=group;
   selectPiece(null);
   $("puzzleStatus").textContent="";
@@ -364,6 +382,7 @@ function selectGroup(group){
   selectQuestion(Math.max(0,nextOpen()));
 }
 function selectBank(bank){
+  resetTimer();
   state.bank=bank;
   if(bank==="san")state.group=state.lastSan;
   else{state.group=BANK_GROUP[bank];ensureGen(state.group);}
@@ -393,7 +412,9 @@ function rowOptions(key,values,selection){
     if(key===3)control.setAttribute("aria-label",TONE_NAMES[value]);
     if(value==="skip")control.setAttribute("aria-label","略過介音");
     control.setAttribute("aria-pressed",String(selection===value));
+    control.disabled=timeUp&&!isSolved();
     control.addEventListener("click",()=>{
+      startTimer();
       if(!isSolved()){
         picks[key-1]=value;
         flags=flags.filter(part=>part!==key);
@@ -422,7 +443,9 @@ function genRow(i,row,selection){
     control.classList.add(value==="1"?"small":"zhuyin");
     if(row.slot===3)control.setAttribute("aria-label",TONE_NAMES[value]);
     control.setAttribute("aria-pressed",String(selection===value));
+    control.disabled=timeUp&&!isSolved();
     control.addEventListener("click",()=>{
+      startTimer();
       if(!isSolved()){
         picks[i]=value;
         flags=flags.filter(part=>part!==row.slot);
@@ -491,9 +514,9 @@ function render(){
     rowOptions(1,hasAlternate()?[...q.medials,"skip"]:q.medials,current[0]),
     rowOptions(2,q.finals,current[1]),
     rowOptions(3,Object.keys(TONES),current[2])]));
-  $("check").disabled=solved;
-  $("clear").disabled=solved;
-  $("message").textContent=feedback||(solved?"這一題完成了！":gen?"選好答案後，按「拼好了」。":"依序選介音、韻母和聲調。");
+  $("check").disabled=solved||timeUp;
+  $("clear").disabled=solved||timeUp;
+  $("message").textContent=(timeUp&&!solved?"時間到！按「重練」再挑戰一次。":feedback)||(solved?"這一題完成了！":gen?"選好答案後，按「拼好了」。":"依序選介音、韻母和聲調。");
   $("feedback").dataset.state=feedbackType||(solved?"success":"");
   const finished=count===n&&placedPieces().length===n;
   $("next").hidden=!solved||(finished&&!gen&&state.group===5);
@@ -521,6 +544,9 @@ function render(){
     else control.removeAttribute("aria-current");
   });
   if($("pieceSel").value!==String(state.pieceCount))$("pieceSel").value=String(state.pieceCount);
+  $("modeSel").value=state.gameMode;
+  $("shapeSel").value=state.shape;
+  showTimer();
   renderPuzzle();
 }
 function prepareChime(){
@@ -748,19 +774,20 @@ function edge(path,x0,y0,x1,y1,bulge){
 }
 function buildPieces(n){
   [columns,rows]=GRID[n];
+  const k=state.shape==="rect"?0:1;
   width=side/columns;height=side/rows;
   pieces=Array.from({length:n},(_,position)=>{
     const col=position%columns,row=Math.floor(position/columns),x=col*width,y=row*height;
     const path=new Path2D();
     path.moveTo(x,y);
-    edge(path,x,y,x+width,y,row?-15*(col%2?1:-1):0);
-    edge(path,x+width,y,x+width,y+height,col<columns-1?15*((col+row)%2?1:-1):0);
-    edge(path,x+width,y+height,x,y+height,row<rows-1?15*(col%2?1:-1):0);
-    edge(path,x,y+height,x,y,col?15*((col+row)%2?1:-1):0);
+    edge(path,x,y,x+width,y,row?-15*k*(col%2?1:-1):0);
+    edge(path,x+width,y,x+width,y+height,col<columns-1?15*k*((col+row)%2?1:-1):0);
+    edge(path,x+width,y+height,x,y+height,row<rows-1?15*k*(col%2?1:-1):0);
+    edge(path,x,y+height,x,y,col?15*k*((col+row)%2?1:-1):0);
     path.closePath();
     return {x,y,path};
   });
-  builtFor=n;
+  builtFor=n+state.shape;
   const grid=$("puzzleSlots");
   grid.style.gridTemplateColumns=`repeat(${columns},1fr)`;
   grid.style.gridTemplateRows=`repeat(${rows},1fr)`;
@@ -787,13 +814,13 @@ function paintPiece(context,position,image){
 function renderPuzzle(){
   if(drag)return;
   const n=N();
-  if(builtFor!==n)buildPieces(n);
+  if(builtFor!==n+state.shape)buildPieces(n);
   const earned=earnedPieces(), placed=placedPieces();
   const image=getImage(activePicture()), complete=placed.length===n;
   $("prizeCount").textContent=`已拼 ${placed.length}／${n} 塊`;
   $("earnedCount").textContent=`已獲得 ${earned.length}／${n} 塊`;
   $("fill").style.width=`${placed.length*100/n}%`;
-  $("pictureName").textContent=ART[state.theme][pictureId()]?pname(state.theme,pictureId()):pname(0,0);
+  $("pictureName").textContent=(state.randomPic?"🎲 ":"")+(ART[state.theme][pictureId()]?pname(state.theme,pictureId()):pname(0,0));
   $("caption").textContent=complete?"太棒了！你拼出了一整張圖。":
     earned.length===placed.length?"答對一題，就能拿到一塊拼圖。":
     "把拼圖片拖進空格，也可以先點拼圖片，再點格子。";
@@ -864,7 +891,7 @@ function placePiece(target){
   ($("tray").firstElementChild || $("choosePicture")).focus({preventScroll:true});
 }
 function startDrag(event,position,miniature){
-  if(!event.isPrimary||event.button!==0||drag)return;
+  if(!event.isPrimary||event.button!==0||drag||state.gameMode==="tap")return;
   prepareChime();
   drag={position,miniature,pointer:event.pointerId,x:event.clientX,y:event.clientY,control:event.currentTarget,ghost:null};
   drag.control.setPointerCapture(event.pointerId);
@@ -901,6 +928,28 @@ function endDrag(event){
 function cancelDrag(event){
   if(drag?.pointer===event.pointerId)clearDrag();
 }
+/* ---- 限時魔法挑戰 ---- */
+let timerEnd=0,timerId=0,timeUp=false;
+const timerSeconds=()=>N()*30;
+function resetTimer(){clearInterval(timerId);timerId=0;timerEnd=0;timeUp=false;}
+function startTimer(){
+  if(state.gameMode!=="timed"||timerEnd||timeUp||doneList().length===N())return;
+  timerEnd=Date.now()+timerSeconds()*1000;
+  timerId=setInterval(()=>{
+    if(doneList().length===N()){clearInterval(timerId);return;}
+    if(Date.now()>=timerEnd){clearInterval(timerId);timerId=0;timeUp=true;render();return;}
+    showTimer();
+  },500);
+  showTimer();
+}
+function showTimer(){
+  const box=$("timerBox");
+  box.hidden=state.gameMode!=="timed";
+  if(box.hidden)return;
+  if(timeUp){box.textContent="⏰ 時間到！按下面「重練這一組」再挑戰一次。";document.querySelector(".settings").open=true;return;}
+  const left=timerEnd?Math.max(0,Math.ceil((timerEnd-Date.now())/1000)):timerSeconds();
+  box.textContent=`⏳ ${timerEnd?"剩下":"限時"} ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}${timerEnd?"":"（答第一題開始算時間）"}`;
+}
 let galleryTheme=0;
 function renderGallery(){
   for(const [i,tab] of [...$("themes").children].entries())tab.setAttribute("aria-pressed",String(i===galleryTheme));
@@ -917,6 +966,7 @@ function renderGallery(){
       state.theme=galleryTheme;
       state.pictures[state.group][galleryTheme]=i;
       state.chosen=true;
+      state.randomPic=false;
       selectPiece(null);
       $("puzzleStatus").textContent="";
       save();
@@ -953,6 +1003,26 @@ PIECE_OPTIONS.forEach(n=>{
   $("pieceSel").append(option);
 });
 $("pieceSel").value=String(state.pieceCount);
+[["unlock","答對解鎖拼圖"],["tap","點選配對拼圖"],["timed","限時魔法挑戰"]].forEach(([v,t])=>{
+  const o=document.createElement("option");o.value=v;o.textContent=t;$("modeSel").append(o);
+});
+[["jigsaw","拼圖形（有凸凹）"],["rect","長方形"]].forEach(([v,t])=>{
+  const o=document.createElement("option");o.value=v;o.textContent=t;$("shapeSel").append(o);
+});
+$("modeSel").onchange=event=>{
+  state.gameMode=event.target.value;
+  resetTimer();selectPiece(null);$("puzzleStatus").textContent="";
+  save();render();
+};
+$("shapeSel").onchange=event=>{
+  state.shape=event.target.value;
+  selectPiece(null);save();render();
+};
+$("randomPic").onclick=()=>{
+  state.randomPic=true;state.chosen=true;
+  randomPicture();selectPiece(null);$("puzzleStatus").textContent="";
+  save();renderPuzzle();$("picturePicker").close();
+};
 $("pieceSel").onchange=event=>{
   const value=Number(event.target.value);
   if(value===state.pieceCount)return;
@@ -983,9 +1053,9 @@ document.querySelectorAll(".slot").forEach((slot,i)=>{
 });
 $("pictureMode").onclick=()=>setMode("picture");
 $("listenMode").onclick=()=>setMode("listen");
-$("listen").onclick=()=>speak(isGen()?item().audio.slice():`${state.group}-${index}`);
+$("listen").onclick=()=>{startTimer();speak(isGen()?item().audio.slice():`${state.group}-${index}`);};
 $("testVoice").onclick=()=>speak("demo");
-$("check").onclick=submit;
+$("check").onclick=()=>{startTimer();submit();};
 $("replay").onclick=()=>speakAnswer(answeredValue());
 $("rhymeHint").onclick=()=>{
   hintOpen=!hintOpen;
@@ -1010,7 +1080,7 @@ $("next").onclick=()=>{
   $("listen").focus({preventScroll:true});
 };
 $("restart").onclick=()=>{
-  if(doneList().length&&!confirm(isGen()?"重練會重新出題，這一輪的拼圖進度會清除。要重練嗎？":"重練這一組會清除這組的拼圖進度。要重練嗎？"))return;
+  if(!timeUp&&doneList().length&&!confirm(isGen()?"重練會重新出題，這一輪的拼圖進度會清除。要重練嗎？":"重練這一組會清除這組的拼圖進度。要重練嗎？"))return;
   if(isGen())newRound(state.group);
   else{
     state.solved[state.group]=[];
@@ -1021,6 +1091,7 @@ $("restart").onclick=()=>{
   }
   selectPiece(null);
   $("puzzleStatus").textContent="";
+  resetTimer();
   ensurePicture();save();selectQuestion(0);
 };
 $("prizeLink").onclick=()=>$("prize").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"nearest"});
