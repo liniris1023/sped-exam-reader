@@ -694,6 +694,20 @@ function submit(){
   if(gen)speak(after,()=>{});
   else speak(after,()=>{});
 }
+let syllableChars=null;
+function charFor(syllable){
+  if(!syllableChars){
+    syllableChars={};
+    QUESTIONS.slice(0,10).forEach((list,g)=>(list||[]).forEach(q=>{
+      try{
+        const k=q.key,ch=(q.word||"")[q.at||0];
+        if(!ch||!k)return;
+        syllableChars[INITIALS[g]+(k[0]==="skip"?"":k[0])+k[1]+k[2]]=ch;
+      }catch{}
+    }));
+  }
+  return syllableChars[syllable]||"";
+}
 function speakAnswer(answer,after=[]){
   const [medial,final,tone]=answer;
   const onset=INITIALS[state.group];
@@ -701,7 +715,9 @@ function speakAnswer(answer,after=[]){
   const syllable=parts.join("")+tone;
   const segments=[...parts.map(symbol=>choiceAudio(0,symbol)),choiceAudio(3,tone)];
   const hasBlend=SYLLABLE_AUDIO.edge[syllable]||SYLLABLE_AUDIO.google[syllable];
-  speak([...segments,...(hasBlend?["blend-"+syllable]:[]),...after],()=>{},segments);
+  const ch=charFor(syllable);
+  const whole=hasBlend?"blend-"+syllable:"tts:"+(ch||parts.join("")+["","","ˊ","ˇ","ˋ","˙"][+tone||0]);
+  speak([whole,...after],()=>{},segments);
 }
 function showAudioNote(message){
   $("audioNote").textContent=message;
