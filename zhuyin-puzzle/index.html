@@ -1161,7 +1161,7 @@ document.querySelectorAll(".slot").forEach((slot,i)=>{
 });
 $("pictureMode").onclick=()=>setMode("picture");
 $("listenMode").onclick=()=>setMode("listen");
-$("listen").onclick=()=>{startTimer();speak(isGen()?(state.group===10&&item().audio.length===1?[item().audio[0],item().audio[0]]:item().audio.slice()):item().say?["tts:"+item().word+"的"+item().say]:`${state.group}-${index}`);};
+$("listen").onclick=()=>{startTimer();speak(isGen()?(state.group===10?[symAudio(item().reveal),symAudio(item().reveal)]:item().audio.slice()):item().say?["tts:"+item().word+"的"+item().say]:`${state.group}-${index}`);};
 $("testVoice").onclick=()=>speak("demo");
 $("check").onclick=()=>{startTimer();submit();};
 $("replay").onclick=()=>speakAnswer(answeredValue());
