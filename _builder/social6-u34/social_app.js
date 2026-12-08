@@ -2,7 +2,7 @@ const DATA=/*DATA*/;
 const RINFO=DATA.rinfo;
 const RQ=(()=>{ const v=(new URLSearchParams(location.search).get("r")||"").replace(/[^0-9]/g,""); return RINFO.some(x=>x.r===v)?v:""; })();
 const RI=RINFO.find(x=>x.r===RQ)||null;
-const SECS=RQ?DATA.secs.filter(s=>s.r===RQ):[], AUD=DATA.aud, NUM="12345", CIR="①②③④⑤", TF=["○","✕"], TFW=["對","錯"];
+const SECS=RQ?DATA.secs.filter(s=>s.r===RQ):[], AUD=DATA.aud, NUM="12345", CIR="①②③④⑤", TF=["○","✕"], TFW=["對","錯"], TFSAY={"○":"圈","✕":"叉","✓":"勾","╳":"叉"};
 const TITLE="六年級社會科　第三、四單元練習單"+(RI?"　第"+RQ+"回":"");
 const ITEMS=[];
 SECS.forEach((s,si)=>s.items.forEach((it,ii)=>{it.id=s.id+"_"+ii; it.si=si; it.ii=ii; it.t=it.t||s.type; ITEMS.push(it);}));
@@ -177,6 +177,7 @@ function renderQ(keepScroll){
   const readStem=(auto)=>{ const parts=[{segs:it.stemSay,el:$("stem")}];
     if(G&&((G.readEach!==false&&!G.once)||(auto&&it.gj===0))) parts.unshift({segs:G.ctxSay,el:$("ctx")});
     if(it.t==="match"){ const bs=[...document.querySelectorAll("[data-m]")]; G.bankSay.forEach((seg,k)=>parts.push({segs:[seg],el:bs[k]})); }
+    if(it.t==="tf"){ const bs=[...document.querySelectorAll("[data-tf]")]; symOf(it).forEach((c,k)=>parts.push({segs:[["zh",(TFSAY[c]||"圈")+"，"+TFW[k]]],el:bs[k]})); }
     if(it.optSay){ const bs=[...document.querySelectorAll("[data-k],[data-ck]")]; it.optSay.forEach((seg,k)=>parts.push({segs:seg,el:bs[k]})); }
     speak(parts); };
   $("stemSpk").onclick=()=>readStem(false);

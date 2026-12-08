@@ -331,4 +331,4 @@ def rsay(x):
     u = x["unit"].replace("・", "，")
     u = re.sub(r"第(\d+)課", lambda m: "第"+CN.get(m.group(1), {"1":"一","2":"二","3":"三","4":"四"}.get(m.group(1), m.group(1)))+"課", u)
     return "第"+CN[x["r"]]+"回，"+u+"，"+x["title"]
-def ui_extra(): return [rsay(x) for x in RINFO]
+def ui_extra(): return [rsay(x) for x in RINFO] + ["圈，對","叉，錯","勾，對"]
