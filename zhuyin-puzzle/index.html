@@ -365,7 +365,7 @@ function placeOrder(n){
 /* ---- 出題 ---- */
 function shuffle(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
 function pickN(pool,n){let out=[];while(out.length<n)out=out.concat(shuffle(pool));return out.slice(0,n);}
-function symAudio(sym){return SPEECH.moe["symbol-"+sym]?"symbol-"+sym:(SYM_REP[sym]?"tts:"+SYM_REP[sym]:"symbol-"+sym);}
+function symAudio(sym){return SPEECH.moe["symbol-"+sym]?"symbol-"+sym:(SYM_REP[sym]?"tts:"+SYM_REP[sym].slice(-1):"symbol-"+sym);}
 function genQuestions(bank,n){
   const d=defaultSel();
   if(bank==="zhuyin"){
