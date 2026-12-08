@@ -489,6 +489,7 @@ function rowOptions(key,values,selection){
         feedback="";feedbackType="";
         render();
         $("choices").querySelector(`[data-field="${key}"][data-value="${value}"]`).focus();
+        if(picks.every(Boolean)){speakAnswer(picks.slice());return;}
       }
       speak(choiceAudio(key,value));
     });
@@ -689,7 +690,7 @@ function submit(){
   const cheer="tts:"+CHEER[Math.floor(Math.random()*CHEER.length)];
   const after=correct?["chime","great"]:["oops","retry",cheer];
   if(gen)speak(after,()=>{});
-  else speakAnswer(answer,after);
+  else speak(after,()=>{});
 }
 function speakAnswer(answer,after=[]){
   const [medial,final,tone]=answer;
@@ -698,7 +699,7 @@ function speakAnswer(answer,after=[]){
   const syllable=parts.join("")+tone;
   const segments=[...parts.map(symbol=>choiceAudio(0,symbol)),choiceAudio(3,tone)];
   const hasBlend=SYLLABLE_AUDIO.edge[syllable]||SYLLABLE_AUDIO.google[syllable];
-  speak([...(hasBlend?["blend-"+syllable]:segments),...after],()=>{},segments);
+  speak([...segments,...(hasBlend?["blend-"+syllable]:[]),...after],()=>{},segments);
 }
 function showAudioNote(message){
   $("audioNote").textContent=message;
