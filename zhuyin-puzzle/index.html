@@ -650,6 +650,7 @@ function playOops(){
     note(330,.16,.3,"sine",.1);
   }catch{}
 }
+const PRAISE=["好厲害","真棒","你好厲害","太棒了","答對了，真棒"];
 const CHEER=["加油！你可以的","加油，再想一想","差一點點，加油"];
 function submit(){
   if(isSolved()||readingAnswer)return;
@@ -679,7 +680,7 @@ function submit(){
     state.answers[state.group][index]=answer;
     save();
     flags=[];
-    feedback=doneList().length===N()?"好棒！拼圖片集齊了，去拼圖吧！":"好棒！拿到一塊拼圖。";
+    feedback=doneList().length===N()?"好厲害！拼圖片集齊了，去拼圖吧！":"真棒！拿到一塊拼圖。";
     feedbackType="success";
   }else{
     flags=wrong;
@@ -688,7 +689,8 @@ function submit(){
   }
   render();
   const cheer="tts:"+CHEER[Math.floor(Math.random()*CHEER.length)];
-  const after=correct?["chime","great"]:["oops","retry",cheer];
+  const praise="tts:"+PRAISE[Math.floor(Math.random()*PRAISE.length)];
+  const after=correct?["chime",praise]:["oops","retry",cheer];
   if(gen)speak(after,()=>{});
   else speak(after,()=>{});
 }
