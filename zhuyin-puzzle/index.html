@@ -625,23 +625,34 @@ function prepareChime(){
     soundContext.resume().catch(()=>{});
   }catch{}
 }
+function note(hz,at,len,type="sine",gain=.14){
+  const tone=soundContext.createOscillator(),volume=soundContext.createGain();
+  const start=soundContext.currentTime+at;
+  tone.type=type;tone.frequency.value=hz;
+  volume.gain.setValueAtTime(.0001,start);
+  volume.gain.exponentialRampToValueAtTime(gain,start+.02);
+  volume.gain.exponentialRampToValueAtTime(.0001,start+len);
+  tone.connect(volume).connect(soundContext.destination);
+  tone.start(start);tone.stop(start+len+.03);
+}
 function playChime(){
   if(!soundContext)return;
   try{
-    [523,659,784].forEach((hz,i)=>{
-      const tone=soundContext.createOscillator(),volume=soundContext.createGain();
-      const start=soundContext.currentTime+i*.082;
-      tone.type="sine";tone.frequency.value=hz;
-      volume.gain.setValueAtTime(.0001,start);
-      volume.gain.exponentialRampToValueAtTime(.12,start+.015);
-      volume.gain.exponentialRampToValueAtTime(.0001,start+.16);
-      tone.connect(volume).connect(soundContext.destination);
-      tone.start(start);tone.stop(start+.18);
-    });
+    [523,659,784,1047].forEach((hz,i)=>note(hz,i*.09,.22,"triangle",.16));
+    [1568,2093].forEach((hz,i)=>note(hz,.36+i*.07,.2,"sine",.07));
   }catch{}
 }
+function playOops(){
+  if(!soundContext)return;
+  try{
+    note(392,0,.22,"sine",.1);
+    note(330,.16,.3,"sine",.1);
+  }catch{}
+}
+const CHEER=["加油！你可以的","加油，再想一想","差一點點，加油"];
 function submit(){
   if(isSolved()||readingAnswer)return;
+  prepareChime();
   const gen=isGen();
   if(picks.some(value=>!value)){
     flags=picks.flatMap((value,i)=>value?[]:[gen?item().rows[i].slot:i+1]);
@@ -671,12 +682,14 @@ function submit(){
     feedbackType="success";
   }else{
     flags=wrong;
-    feedback=`再想想，看看${wrong.map(i=>LABELS[i]).join("和")}。`;
+    feedback=`再試試看，加油！看看${wrong.map(i=>LABELS[i]).join("和")}。`;
     feedbackType="retry";
   }
   render();
-  if(gen)speak(correct?["chime","great"]:["retry"],()=>{});
-  else speakAnswer(answer,correct?["chime","great"]:["retry"]);
+  const cheer="tts:"+CHEER[Math.floor(Math.random()*CHEER.length)];
+  const after=correct?["chime","great"]:["oops","retry",cheer];
+  if(gen)speak(after,()=>{});
+  else speakAnswer(answer,after);
 }
 function speakAnswer(answer,after=[]){
   const [medial,final,tone]=answer;
@@ -759,7 +772,12 @@ function speak(keys,onComplete,fallback=[]){
     if(!key){finish(!anyFail);return;}
     if(key==="chime"){
       playChime();
-      setTimeout(()=>play(position+1),290);
+      setTimeout(()=>play(position+1),520);
+      return;
+    }
+    if(key==="oops"){
+      playOops();
+      setTimeout(()=>play(position+1),480);
       return;
     }
     if(key.startsWith("tts:")){
