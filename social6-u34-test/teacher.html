@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>六上社會三四單元練習單｜老師端（測試版）</title>
+<style>
+:root{--bg:#f3f5f9;--paper:#fff;--ink:#111827;--muted:#5b6472;--line:#c8cfdb;--accent:#0b4ea2;--ok:#176b3a;--bad:#b3261e;--warn:#fff4cc}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:.2rem 0 .6rem} h2{font-size:1.2rem;margin:1rem 0 .4rem}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+button,select,input{font:inherit} button{cursor:pointer}
+.btn{border:2px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;padding:.45rem 1rem;font-weight:800}
+.btn.ghost{background:#fff;color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+input[type=text],input[type=password],select{border:2px solid var(--line);border-radius:10px;padding:.45rem .7rem;background:#fff;min-width:9rem}
+table{border-collapse:collapse;width:100%} th,td{border:1px solid var(--line);padding:.35rem .5rem;text-align:center;font-size:.98rem}
+th{background:#eef2f8;position:sticky;top:0} td.l,th.l{text-align:left}
+.scroll{overflow:auto;max-height:70vh}
+.s100{background:#d9f3e2;font-weight:800}.s80{background:#eaf7ee}.s60{background:#fff7dd}.slow{background:#fde8e6}.none{color:#aaa}
+.tag{display:inline-block;padding:0 .45rem;border-radius:8px;background:#e8eefb;font-size:.85rem;font-weight:700}
+.tag.t{background:#ffe8c7}
+.msg{margin:.4rem 0;font-weight:700}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.tabs button{border:2px solid var(--accent);background:#fff;color:var(--accent);padding:.4rem 1rem;border-radius:10px;font-weight:800}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#fff}
+.note{background:var(--warn);border-radius:10px;padding:.5rem .8rem;font-size:.95rem}
+a{color:var(--accent);font-weight:800}
+#qr{display:inline-block;background:#fff;padding:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>老師端：六年級社會科　第三、四單元練習單</h1>
+  <div class="card" id="login">
+    <div class="row"><label for="key"><b>老師密碼</b></label><input id="key" type="password" autocomplete="current-password" placeholder="輸入老師密碼"><button class="btn" id="go" type="button">讀取成績</button></div>
+    <p class="msg" id="lmsg"></p>
+  </div>
+  <div id="main" hidden>
+    <div class="card">
+      <div class="row tabs"><button type="button" id="tabA" aria-pressed="true">全班總表</button><button type="button" id="tabB" aria-pressed="false">每次作答明細</button>
+        <button type="button" class="btn ghost" id="reload">重新整理</button><button type="button" class="btn ghost" id="csv">下載 CSV</button>
+        <label><input type="checkbox" id="showTest" checked> 也顯示測試版</label><span id="count" class="msg"></span></div>
+    </div>
+    <div class="card" id="viewA"><h2>全班總表（每位學生每一回最近一次的分數）</h2><p class="note">點分數可看那一次的作答情形（每一題對錯、簡要版／精細版 PDF）。</p><div class="scroll" id="matrix"></div></div>
+    <div class="card" id="viewB" hidden>
+      <div class="row"><select id="fr"><option value="">全部回數</option></select><input type="text" id="fn" placeholder="搜尋姓名"></div>
+      <div class="scroll" style="margin-top:.6rem"><table id="detail"></table></div>
+    </div>
+    <div class="card"><h2>用別的裝置（手機、平板）看成績</h2>
+      <p>用手機掃描下面的 QR Code，就能打開這個老師端，並自動帶入密碼（不用再輸入）。<b>這個 QR Code 含密碼，請不要貼在學生看得到的地方。</b></p>
+      <div id="qr"></div></div>
+  </div>
+</div>
+<script src="../social6-u34/lib/qrcode.min.js"></script>
+<script src="../cloud.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const RS=["10","11","12","13","14","15","16","17","18","19"];
+let KEY="", ROWS=[], view="A";
+try{ const h=location.hash.match(/k=([^&]+)/); if(h){ localStorage.setItem("u34-teacher-key",decodeURIComponent(h[1])); history.replaceState(null,"",location.pathname); } KEY=localStorage.getItem("u34-teacher-key")||""; }catch(e){}
+$("key").value=KEY;
+const clsOf=(sc,mx)=>{ const p=mx?sc/mx:0; return p>=1?"s100":p>=.8?"s80":p>=.6?"s60":"slow"; };
+function usable(){ return ROWS.filter(r=>$("showTest").checked||!r.test); }
+function render(){
+  const rows=usable(); $("count").textContent="共 "+rows.length+" 筆作答";
+  // matrix: latest per (name, r)
+  const latest={}, cnt={};
+  rows.forEach(r=>{ const k=r.name+"|"+r.r; cnt[k]=(cnt[k]||0)+1; const t=String(r.submitted); if(!latest[k]||t>=String(latest[k].submitted)) latest[k]=r; });
+  const names=[...new Set(rows.map(r=>r.name))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
+  let h='<table><tr><th class="l">姓名</th>'+RS.map(r=>`<th>第${r}回</th>`).join("")+"<th>已寫／平均</th></tr>";
+  names.forEach(n=>{ let sum=0,c=0; let tds=RS.map(r=>{ const x=latest[n+"|"+r]; if(!x) return '<td class="none">—</td>'; sum+=Number(x.score); c++;
+      return `<td class="${clsOf(x.score,x.max)}"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.score)}</a>${cnt[n+"|"+r]>1?` <small>×${cnt[n+"|"+r]}</small>`:""}</td>`; }).join("");
+    h+=`<tr><td class="l"><b>${esc(n)}</b></td>${tds}<td>${c} 回／${c?Math.round(sum/c):"—"}</td></tr>`; });
+  h+="</table>"; $("matrix").innerHTML=names.length?h:'<p class="msg">還沒有學生交卷。</p>';
+  // detail
+  const fr=$("fr").value, fn=$("fn").value.trim();
+  const list=rows.filter(r=>(!fr||r.r===fr)&&(!fn||String(r.name).includes(fn))).sort((a,b)=>String(b.submitted).localeCompare(String(a.submitted)));
+  $("detail").innerHTML='<tr><th class="l">姓名</th><th>回</th><th>版本</th><th>分數</th><th class="l">各大題</th><th>作答時間</th><th>交卷時間</th><th>作答情形</th></tr>'+list.map(r=>{
+    let secs=[]; try{ secs=JSON.parse(r.secs||"[]"); }catch(e){}
+    return `<tr><td class="l"><b>${esc(r.name)}</b></td><td>${esc(r.r)}</td><td>${r.test?'<span class="tag t">測試版</span>':'<span class="tag">正式版</span>'}</td><td class="${clsOf(r.score,r.max)}">${esc(r.score)} / ${esc(r.max)}</td>
+      <td class="l">${secs.map(s=>esc(s.n)+" "+s.got+"/"+s.max).join("；")}</td><td>${esc(r.mins)} 分</td><td>${esc(r.submitted)}</td><td><a href="${esc(r.link)}" target="_blank" rel="noopener">看每題作答</a></td></tr>`; }).join("");
+}
+async function load(key){
+  $("lmsg").className="msg"; $("lmsg").textContent="讀取中…";
+  try{
+    if(!window.CLOUD_URL) throw new Error("雲端還沒設定好（cloud.js 的 CLOUD_URL 是空的）。請先照說明部署 Apps Script。");
+    ROWS=await window.cloudList(key); KEY=key; try{ localStorage.setItem("u34-teacher-key",key); }catch(e){}
+    $("login").hidden=true; $("main").hidden=false;
+    const rs=[...new Set(ROWS.map(r=>r.r))].sort((a,b)=>a-b); $("fr").innerHTML='<option value="">全部回數</option>'+rs.map(r=>`<option value="${esc(r)}">第${esc(r)}回</option>`).join("");
+    render();
+    $("qr").innerHTML=""; new QRCode($("qr"),{text:location.origin+location.pathname+"#k="+encodeURIComponent(key),width:200,height:200});
+  }catch(e){ $("lmsg").className="msg bad"; $("lmsg").textContent=String(e.message||e); $("login").hidden=false; $("main").hidden=true; }
+}
+$("go").onclick=()=>load($("key").value.trim()); $("key").addEventListener("keydown",e=>{ if(e.key==="Enter") $("go").click(); });
+$("reload").onclick=()=>load(KEY);
+$("showTest").onchange=render; $("fr").onchange=render; $("fn").oninput=render;
+function tab(v){ view=v; $("viewA").hidden=v!=="A"; $("viewB").hidden=v!=="B"; $("tabA").setAttribute("aria-pressed",v==="A"); $("tabB").setAttribute("aria-pressed",v==="B"); }
+$("tabA").onclick=()=>tab("A"); $("tabB").onclick=()=>tab("B");
+$("csv").onclick=()=>{ const rows=usable(); const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  const out=["姓名,回,版本,分數,滿分,作答分鐘,交卷時間,各大題"].concat(rows.map(r=>[r.name,r.r,r.test?"測試版":"正式版",r.score,r.max,r.mins,r.submitted,r.secs].map(q).join(",")));
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["﻿"+out.join("\n")],{type:"text/csv"})); a.download="六上社會三四單元練習單_成績.csv"; a.click(); };
+if(KEY) load(KEY);
+</script>
+</body>
+</html>

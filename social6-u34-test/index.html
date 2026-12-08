@@ -469,6 +469,7 @@ function renderIndex(){
     <p style="margin:0;font-size:1.3rem;font-weight:900">請選擇要寫哪一回（每一回各自作答、各自交卷）。</p>
     <div class="rlist">${RINFO.map(x=>`<a class="rbtn" href="?r=${x.r}"><b>第 ${x.r} 回</b><span>${esc(x.unit)}</span><small>${esc(x.title)}</small></a>`).join("")}</div>
     <div class="qrbox"><div id="homeQR"></div><p>掃描 QR Code 打開這個報讀網站</p></div>
+    <p style="margin:0"><a href="teacher.html" style="font-size:1.1rem;font-weight:900">老師端：看全班成績與作答情形</a></p>
   </section>`;
   drawQR($("homeQR"),SITE_BASE,220); }
 /* ---------- question ---------- */
@@ -584,7 +585,7 @@ function renderDone(){
     <div class="row"><button class="big" id="pdf_brief" type="button" disabled>簡要版 PDF 製作中…</button><button class="big" id="pdf_full" type="button" disabled>精細版 PDF 製作中…</button>
       ${TEACHER?'<button class="ghost" id="leaveBtn" type="button">離開批改畫面</button>':'<button class="ghost" id="reviewBtn" type="button">回去修改答案</button>'}</div>
     <p class="status" id="pdfStatus" role="status"></p>
-    ${TEACHER?"":'<p class="status" id="cloudStatus" role="status"></p><div class="row" id="cloudRow"></div>'}
+    ${TEACHER?"":'<p class="status" id="resStatus" role="status"></p><p class="status" id="cloudStatus" role="status"></p><div class="row" id="cloudRow"></div>'}
     ${TEACHER?"":`<div class="qrbox"><div id="resQR"></div><p>老師用手機掃描，就能看到作答並下載 PDF</p></div>`}
     <p class="pdfnote" style="margin:0;font-size:.95rem;line-height:1.6"><b>簡要版</b>：分數＋每題對錯一覽，答錯的題目標紅色並附參考答案（約 1–2 頁）。<br><b>精細版</b>：每一題的題目、學生作答、參考答案與批改，適合存檔或檢討。</p>
     <details class="nav"${TEACHER?" open":""}><summary>看簡要版（分數＋對錯一覽）</summary><div class="sheetprev" id="prev_brief"></div></details>
@@ -794,7 +795,20 @@ async function cloudSend(force){
     if(r2){ r2.innerHTML='<button class="big" id="cloudRetry" type="button">重新上傳雲端</button>'; $("cloudRetry").onclick=()=>cloudSend(true); } }
   cloudBusy=false;
 }
-async function makePDFs(){ await makePDFs0(); if(!TEACHER&&view==="done") cloudSend(false); }
+function resultPayload(){ const secs=SECS.map(s=>({n:s.no+"、"+s.zh,got:s.items.reduce((t,it)=>t+score(it),0),max:s.pct}));
+  const mins=st.t0&&st.t1?Math.max(1,Math.round((st.t1-st.t0)/60000)):0;
+  return {exam:"六上社會三四單元練習單", r:RQ, test:IS_TEST, name:st.name||"未填姓名", score:secs.reduce((t,x)=>t+x.got,0), max:100, secs, answered:answered(), mins, t1:st.t1,
+    submitted:fmt(st.t1), link:SITE_URL+"#"+encodeRes()}; }
+async function sendResult(force){
+  const s=$("resStatus"); if(!s||TEACHER) return; const t1=st.t1;
+  if(!force&&st.upr===t1){ s.className="status ok"; s.textContent="☁ 成績已傳給老師。"; return; }
+  for(let k=0;k<20&&!window.cloudResult;k++) await new Promise(r=>setTimeout(r,250));
+  if(!window.cloudResult||!window.CLOUD_URL){ s.className="status"; s.textContent="（雲端還沒設定好，成績沒有自動傳給老師，請用下載按鈕交給老師。）"; return; }
+  s.className="status"; s.textContent="☁ 正在把成績傳給老師…";
+  try{ await window.cloudResult(resultPayload()); if(st.t1===t1){ st.upr=t1; save(); } const s2=$("resStatus"); if(s2){ s2.className="status ok"; s2.textContent="☁ 成績已傳給老師。"; } }
+  catch(e){ console.error(e); const s2=$("resStatus"); if(s2){ s2.className="status bad"; s2.textContent="☁ 成績沒有傳成功（可能是網路不穩），請按「重新傳成績」。"; s2.insertAdjacentHTML("afterend",'<div class="row" id="resRow"><button class="big" id="resRetry" type="button">重新傳成績</button></div>'); $("resRetry").onclick=()=>{ const r=$("resRow"); if(r)r.remove(); sendResult(true); }; } }
+}
+async function makePDFs(){ if(!TEACHER&&view==="done") sendResult(false); await makePDFs0(); if(!TEACHER&&view==="done") cloudSend(false); }
 function encodeRes(){ return encodeRes0()+(st.name?"~"+encodeURIComponent(st.name):""); }
 function decodeRes(h){ let nm=""; const k=h.indexOf("~"); if(k>=0){ try{nm=decodeURIComponent(h.slice(k+1));}catch(e){nm=h.slice(k+1);} h=h.slice(0,k); }
   const r=decodeRes0(h); if(r) r.name=nm; return r; }
