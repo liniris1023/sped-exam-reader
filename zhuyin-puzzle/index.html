@@ -180,11 +180,13 @@ const SYM_INIT=[..."ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘ
 const SYM_MED=[..."ㄧㄨㄩ"];
 const SYM_FIN=[..."ㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ"];
 const SYM37=[...SYM_INIT,...SYM_MED,...SYM_FIN];
-const SYM_REP={"ㄅ":"波","ㄆ":"坡","ㄇ":"摸","ㄈ":"佛","ㄉ":"得","ㄊ":"特","ㄋ":"訥","ㄌ":"樂","ㄍ":"哥","ㄎ":"科","ㄏ":"喝","ㄖ":"日","ㄗ":"資","ㄘ":"詞","ㄙ":"思","ㄜ":"鵝","ㄦ":"兒"};
+const SYM_REP={"ㄅ":"波浪的波","ㄆ":"山坡的坡","ㄇ":"撫摸的摸","ㄈ":"佛祖的佛","ㄉ":"得到的得","ㄊ":"特別的特","ㄋ":"木訥的訥","ㄌ":"快樂的樂","ㄍ":"哥哥的哥","ㄎ":"科學的科","ㄏ":"喝水的喝","ㄖ":"日出的日","ㄗ":"資料的資","ㄘ":"詞語的詞","ㄙ":"思考的思","ㄜ":"白鵝的鵝","ㄦ":"兒子的兒"};
 const RHYMES=["ㄧㄚ","ㄧㄝ","ㄧㄠ","ㄧㄡ","ㄧㄢ","ㄧㄣ","ㄧㄤ","ㄧㄥ","ㄨㄚ","ㄨㄛ","ㄨㄞ","ㄨㄟ","ㄨㄢ","ㄨㄣ","ㄨㄤ","ㄨㄥ","ㄩㄝ","ㄩㄢ","ㄩㄣ","ㄩㄥ"];
 const SH_RAW="ㄅ:ㄚ八1 ㄛ波1 ㄞ白2 ㄟ杯1 ㄠ包1 ㄢ班1 ㄣ本3 ㄤ幫1 ㄥ蹦4|ㄆ:ㄚ怕4 ㄛ坡1 ㄞ排2 ㄟ配4 ㄠ跑3 ㄢ盤2 ㄣ盆2 ㄤ胖4 ㄥ朋2|ㄇ:ㄚ媽1 ㄛ摸1 ㄞ買3 ㄟ妹4 ㄠ貓1 ㄡ某3 ㄢ慢4 ㄣ門2 ㄤ忙2 ㄥ夢4|ㄈ:ㄚ髮4 ㄛ佛2 ㄟ飛1 ㄡ否3 ㄢ飯4 ㄣ粉3 ㄤ房2 ㄥ風1|ㄉ:ㄚ大4 ㄜ得2 ㄞ袋4 ㄠ刀1 ㄡ豆4 ㄢ蛋4 ㄤ當1 ㄥ燈1|ㄊ:ㄚ他1 ㄜ特4 ㄞ太4 ㄠ桃2 ㄡ頭2 ㄢ彈2 ㄤ湯1 ㄥ疼2|ㄋ:ㄚ拿2 ㄞ奶3 ㄟ內4 ㄠ腦3 ㄢ難2 ㄣ嫩4 ㄥ能2|ㄌ:ㄚ拉1 ㄜ樂4 ㄞ來2 ㄟ淚4 ㄠ老3 ㄡ樓2 ㄢ藍2 ㄤ狼2 ㄥ冷3|ㄍ:ㄜ哥1 ㄞ蓋4 ㄟ給3 ㄠ高1 ㄡ狗3 ㄢ乾1 ㄣ跟1 ㄤ缸1 ㄥ更4|ㄎ:ㄚ卡3 ㄜ課4 ㄞ開1 ㄠ考3 ㄡ口3 ㄢ看4 ㄣ肯3 ㄤ康1 ㄥ坑1|ㄏ:ㄚ哈1 ㄜ河2 ㄞ海3 ㄟ黑1 ㄠ好3 ㄡ猴2 ㄢ寒2 ㄣ很3 ㄤ航2 ㄥ恆2|ㄗ:ㄚ雜2 ㄜ則2 ㄞ在4 ㄠ早3 ㄡ走3 ㄢ讚4 ㄣ怎3 ㄤ髒1 ㄥ增1|ㄘ:ㄚ擦1 ㄜ冊4 ㄞ菜4 ㄠ草3 ㄡ湊4 ㄢ蠶2 ㄤ藏2 ㄥ曾2|ㄙ:ㄚ灑3 ㄜ色4 ㄞ賽4 ㄠ掃3 ㄡ艘1 ㄢ三1 ㄣ森1 ㄤ桑1|ㄓ:ㄚ炸4 ㄜ這4 ㄞ摘1 ㄠ找3 ㄡ洲1 ㄢ站4 ㄣ真1 ㄤ長3 ㄥ正4|ㄔ:ㄚ茶2 ㄜ車1 ㄞ柴2 ㄠ吵3 ㄡ抽1 ㄢ蟬2 ㄣ沉2 ㄤ唱4 ㄥ城2|ㄕ:ㄚ沙1 ㄜ蛇2 ㄞ曬4 ㄠ少3 ㄡ手3 ㄢ山1 ㄣ身1 ㄤ上4 ㄥ生1|ㄖ:ㄜ熱4 ㄠ繞4 ㄡ肉4 ㄢ染3 ㄣ人2 ㄤ讓4 ㄥ扔1";
 const SHUANG=[];
 for(const part of SH_RAW.split("|")){const [i,rest]=part.split(":");for(const t of rest.split(" "))SHUANG.push({i,f:t[0],ch:t[1],tone:t[2]});}
+const SH_WORD={"八": "八個", "波": "波浪", "白": "白色", "杯": "杯子", "包": "書包", "班": "班級", "本": "課本", "幫": "幫忙", "蹦": "蹦跳", "怕": "害怕", "坡": "山坡", "排": "排隊", "配": "配合", "跑": "跑步", "盤": "盤子", "盆": "花盆", "胖": "肥胖", "朋": "朋友", "媽": "媽媽", "摸": "撫摸", "買": "購買", "妹": "妹妹", "貓": "小貓", "某": "某人", "慢": "快慢", "門": "大門", "忙": "忙碌", "夢": "做夢", "髮": "頭髮", "佛": "佛祖", "飛": "飛機", "否": "是否", "飯": "吃飯", "粉": "粉紅", "房": "房間", "風": "颳風", "大": "大小", "得": "得到", "袋": "口袋", "刀": "剪刀", "豆": "豆子", "蛋": "雞蛋", "當": "當然", "燈": "電燈", "他": "他們", "特": "特別", "太": "太陽", "桃": "桃子", "頭": "石頭", "彈": "彈琴", "湯": "喝湯", "疼": "疼痛", "拿": "拿起", "奶": "牛奶", "內": "內外", "腦": "電腦", "難": "困難", "嫩": "嫩芽", "能": "能力", "拉": "拉開", "樂": "快樂", "來": "來去", "淚": "眼淚", "老": "老師", "樓": "樓梯", "藍": "藍色", "狼": "野狼", "冷": "冷熱", "哥": "哥哥", "蓋": "蓋子", "給": "給予", "高": "高矮", "狗": "小狗", "乾": "乾淨", "跟": "跟著", "缸": "魚缸", "更": "更加", "卡": "卡片", "課": "上課", "開": "開關", "考": "考試", "口": "門口", "看": "看見", "肯": "肯定", "康": "健康", "坑": "水坑", "哈": "哈哈", "河": "河流", "海": "大海", "黑": "黑色", "好": "好人", "猴": "猴子", "寒": "寒冷", "很": "很好", "航": "航海", "恆": "永恆", "雜": "雜草", "則": "規則", "在": "現在", "早": "早上", "走": "走路", "讚": "稱讚", "怎": "怎麼", "髒": "骯髒", "增": "增加", "擦": "擦掉", "冊": "書冊", "菜": "青菜", "草": "小草", "湊": "湊合", "蠶": "蠶絲", "藏": "躲藏", "曾": "曾經", "灑": "灑水", "色": "顏色", "賽": "比賽", "掃": "打掃", "艘": "一艘", "三": "三個", "森": "森林", "桑": "桑葉", "炸": "爆炸", "這": "這個", "摘": "採摘", "找": "尋找", "洲": "亞洲", "站": "車站", "真": "真的", "長": "長大", "正": "正確", "茶": "喝茶", "車": "汽車", "柴": "木柴", "吵": "吵鬧", "抽": "抽屜", "蟬": "蟬鳴", "沉": "沉重", "唱": "唱歌", "城": "城市", "沙": "沙子", "蛇": "小蛇", "曬": "曬太陽", "少": "多少", "手": "雙手", "山": "高山", "身": "身體", "上": "上下", "生": "學生", "熱": "熱水", "繞": "繞圈", "肉": "牛肉", "染": "染色", "人": "大人", "讓": "讓座", "扔": "扔掉"};
+const shPhrase=ch=>SH_WORD[ch]?SH_WORD[ch]+"的"+ch:ch;
 const SH_INITS=[..."ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄗㄘㄙㄓㄔㄕㄖ"];
 const SH_FINS=[..."ㄚㄛㄜㄞㄟㄠㄡㄢㄣㄤㄥ"];
 const BANK_LIST=[["zhuyin","37注音"],["rhyme","結合韻"],["shuang","雙拼"],["san","三拼"]];
@@ -330,7 +332,7 @@ function genQuestions(bank,n){
     const inits=[...new Set([...ii,...SH_INITS])].filter(x=>x!==s.i);
     const iOthers=[...shuffle(inits.filter(x=>ii.includes(x))),...shuffle(inits.filter(x=>!ii.includes(x)))].slice(0,3);
     const fOthers=shuffle(SH_FINS.filter(x=>x!==s.f)).slice(0,3);
-    return {rows:[{slot:0,label:"聲母",opts:shuffle([s.i,...iOthers]),ans:s.i},{slot:2,label:"韻母",opts:shuffle([s.f,...fOthers]),ans:s.f},{slot:3,label:"聲調",opts:["1","2","3","4","5"],ans:s.tone}],audio:["tts:"+s.ch],reveal:s.ch};
+    return {rows:[{slot:0,label:"聲母",opts:shuffle([s.i,...iOthers]),ans:s.i},{slot:2,label:"韻母",opts:shuffle([s.f,...fOthers]),ans:s.f},{slot:3,label:"聲調",opts:["1","2","3","4","5"],ans:s.tone}],audio:["tts:"+shPhrase(s.ch)],reveal:s.ch};
   });
 }
 function newRound(group){
@@ -637,7 +639,9 @@ let ttsVoice=null;
 function pickVoice(){
   try{
     const vs=speechSynthesis.getVoices();
-    const score=v=>(/zh[-_]TW|cmn[-_]Hant[-_]TW/i.test(v.lang)?4:0)+(/Natural|Online|Neural|HsiaoChen|HsiaoYu|Yating|Mei-Jia/i.test(v.name)?2:0)+(/Taiwan|臺灣|台灣/i.test(v.name)?1:0);
+    const score=v=>(/zh[-_]TW|cmn[-_]Hant[-_]TW/i.test(v.lang)?20:/^zh|^cmn/i.test(v.lang)?5:0)
+      +(/Google/i.test(v.name)?10:0)+(/Taiwan|臺灣|台灣/i.test(v.name)?4:0)
+      +(/Natural|Online|Neural|HsiaoChen|HsiaoYu|Yating|Mei-Jia/i.test(v.name)?2:0);
     ttsVoice=vs.filter(v=>/^zh|^cmn/i.test(v.lang)||/Taiwan|臺灣|台灣|Chinese/i.test(v.name)).sort((a,b)=>score(b)-score(a))[0]||null;
   }catch{}
 }
@@ -647,7 +651,7 @@ function ttsPlay(text,done,fail){
     if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){fail();return;}
     if(!ttsVoice)pickVoice();
     const u=new SpeechSynthesisUtterance(text);
-    u.lang="zh-TW";u.rate=.8;
+    u.lang="zh-TW";u.rate=.85;
     if(ttsVoice)u.voice=ttsVoice;
     u.onend=done;u.onerror=fail;
     speechSynthesis.cancel();
@@ -698,7 +702,8 @@ function speak(keys,onComplete,fallback=[]){
       return;
     }
     if(key.startsWith("tts:")){
-      $("voiceStatus").textContent="播放中：瀏覽器語音";
+      if(!ttsVoice)pickVoice();
+      $("voiceStatus").textContent="播放中："+(ttsVoice?ttsVoice.name:"瀏覽器語音");
       ttsPlay(key.slice(4),
         ()=>{if(generation===audioGeneration)play(position+1);},
         ()=>{if(generation!==audioGeneration)return;anyFail=true;play(position+1);});
@@ -1058,7 +1063,7 @@ document.querySelectorAll(".slot").forEach((slot,i)=>{
 });
 $("pictureMode").onclick=()=>setMode("picture");
 $("listenMode").onclick=()=>setMode("listen");
-$("listen").onclick=()=>{startTimer();speak(isGen()?item().audio.slice():item().say?["tts:"+item().say]:`${state.group}-${index}`);};
+$("listen").onclick=()=>{startTimer();speak(isGen()?item().audio.slice():item().say?["tts:"+item().word+"的"+item().say]:`${state.group}-${index}`);};
 $("testVoice").onclick=()=>speak("demo");
 $("check").onclick=()=>{startTimer();submit();};
 $("replay").onclick=()=>speakAnswer(answeredValue());
