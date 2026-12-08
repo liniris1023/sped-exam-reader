@@ -95,7 +95,6 @@ function renderHome(){
     <h1>第 ${RQ} 回<br>報讀作答</h1>
     <p style="margin:0;font-size:1.5rem;font-weight:900;line-height:1.5">${esc(RI.unit)}<br>${esc(RI.title)}</p>
     <div class="facts"><span class="fact">${SECS.length} 大題</span><span class="fact">${ITEMS.length} 小題</span><span class="fact">滿分 100 分</span><span class="fact">全部在平板上作答</span></div>
-    ${nameHTML()}
     <div class="row">
       <button class="big" id="startBtn" type="button" style="font-size:1.8rem;min-height:5.5rem;padding-inline:2.4rem">${started?"繼續作答":"開始作答"}</button>
       ${started?'<button class="ghost" id="resetBtn" type="button">清除答案，重新作答</button>':""}
@@ -112,8 +111,8 @@ function renderHome(){
     <div class="qrbox"><div id="homeQR"></div><p>掃描 QR Code 打開這一回的報讀網站</p></div>
   </section>`;
   drawQR($("homeQR"),SITE_URL,220);
-  wireName(); $("toIndex").onclick=()=>{ stopSpeak(); location.href=location.pathname; };
-  $("startBtn").onclick=()=>{ if(!takeName())return; if(!st.t0){st.t0=Date.now();save();} show(st.t1?"done":"q"); window.scrollTo(0,0);};
+  $("toIndex").onclick=()=>{ stopSpeak(); location.href=location.pathname; };
+  $("startBtn").onclick=()=>{ if(!st.t0){st.t0=Date.now();save();} show(st.t1?"done":"q"); window.scrollTo(0,0);};
   if($("resetBtn")) $("resetBtn").onclick=()=>{ $("resetBox").innerHTML=`<div class="warnbox"><p>確定要清除全部答案嗎？清除後不能復原。</p>
       <div class="row"><button class="big" id="yesReset" type="button" style="background:var(--bad);color:#fff">確定清除</button><button class="ghost" id="noReset" type="button">不要清除</button></div></div>`;
     $("noReset").onclick=()=>{$("resetBox").innerHTML="";};
@@ -126,11 +125,12 @@ function renderIndex(){
     <p class="eyebrow">六年級　社會科</p>
     <h1>第三、四單元<br>練習單　報讀作答</h1>
     <p style="margin:0;font-size:1.3rem;font-weight:900">請選擇要寫哪一回（每一回各自作答、各自交卷）。</p>
-    <div class="rlist">${RINFO.map(x=>`<a class="rbtn" href="?r=${x.r}"><b>第 ${x.r} 回</b><span>${esc(x.unit)}</span><small>${esc(x.title)}</small></a>`).join("")}</div>
+    <div class="rlist">${RINFO.map((x,k)=>`<div class="rrow"><button class="speaker rspk" type="button" data-rs="${k}" aria-label="唸第${x.r}回的單元">${SPK}</button><a class="rbtn" href="?r=${x.r}"><b>第 ${x.r} 回</b><span>${esc(x.unit)}</span><small>${esc(x.title)}</small></a></div>`).join("")}</div>
     <div class="qrbox"><div id="homeQR"></div><p>掃描 QR Code 打開這個報讀網站</p></div>
     <p style="margin:0"><a href="teacher.html" style="font-size:1.1rem;font-weight:900">老師端：看全班成績與作答情形</a></p>
   </section>`;
-  drawQR($("homeQR"),SITE_BASE,220); }
+  drawQR($("homeQR"),SITE_BASE,220);
+  document.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>say1(RINFO[+b.dataset.rs].say)); }
 /* ---------- question ---------- */
 function secHead(s){
   return `<div class="sec">
@@ -239,7 +239,6 @@ function renderDone(){
   $("main").innerHTML=`<section class="screen">
     <div class="done-mark" aria-hidden="true">✓</div>
     <h1>${TEACHER?"老師批改：作答紀錄":"交卷完成"}</h1>
-    <p class="donename">姓名：${esc(st.name||"（沒有填）")}</p>
     <p style="margin:0;font-weight:700">六年級　第${RQ}回　已答 ${answered()} / ${ITEMS.length} 題　交卷 ${fmt(st.t1)}</p>
     <div class="row"><button class="big" id="pdf_brief" type="button" disabled>簡要版 PDF 製作中…</button><button class="big" id="pdf_full" type="button" disabled>精細版 PDF 製作中…</button>
       ${TEACHER?'<button class="ghost" id="leaveBtn" type="button">離開批改畫面</button>':'<button class="ghost" id="reviewBtn" type="button">回去修改答案</button>'}</div>
@@ -302,7 +301,7 @@ function sheetBlocks(){
   const mins=st.t0&&st.t1?Math.max(1,Math.round((st.t1-st.t0)/60000)):null;
   const B=[];
   B.push(`<div><div><h2>${TITLE}</h2><p class="sub">作答紀錄（精細版・報讀版・學生平板作答）</p></div>
-    <div class="who"><span>六年級</span><span>姓名 <b>${esc(st.name||"　　　　　")}</b></span></div>
+    <div class="who"><span>六年級</span></div>
     <div class="who" style="font-size:12.5px;font-weight:500"><span>交卷時間：${fmt(st.t1)}</span><span>作答時間：約 ${mins??"—"} 分鐘</span><span>已作答：${answered()} / ${ITEMS.length} 題</span></div></div>`);
   let auto=0;
   const rows=SECS.map(s=>{ const p=s.items.reduce((t,it)=>t+score(it),0); auto+=p;
@@ -348,7 +347,7 @@ function briefBlocks(){
     return s.items.reduce((t,it)=>t+BR.score(it),0)+"/"+s.pct; };
   const B=[];
   B.push(`<div><h2>${BR.title}　作答結果（簡要版）</h2>
-    <div class="who" style="margin-top:8px"><span>${BR.cls}</span><span>姓名：<b>${esc(st.name||"＿＿＿＿")}</b></span><span>交卷：${fmt(st.t1)}</span><span>作答時間：約 ${mins??"—"} 分鐘</span><span>已作答：${answered()} / ${ITEMS.length} 題</span></div>
+    <div class="who" style="margin-top:8px"><span>${BR.cls}</span><span>交卷：${fmt(st.t1)}</span><span>作答時間：約 ${mins??"—"} 分鐘</span><span>已作答：${answered()} / ${ITEMS.length} 題</span></div>
     <div style="display:flex;justify-content:center;align-items:baseline;gap:10px;margin-top:10px"><span style="font-size:18px;font-weight:900">${autoMax<100?"電腦批改":"分數"}</span><span style="font-size:46px;font-weight:900;line-height:1">${auto}</span><span style="font-size:18px;font-weight:700">/ ${autoMax}</span>${autoMax<100?`<span style="font-size:16px;font-weight:700;margin-left:14px">＋老師批改 ＿＿ / ${100-autoMax}　＝ 總分 ＿＿＿</span>`:""}</div>
     <div style="display:flex;justify-content:center;gap:6px 16px;flex-wrap:wrap;font-size:14px;font-weight:700;margin-top:6px">${SECS.map(s=>`<span>${_no(s)}${s.zh} ${secScore(s)}</span>`).join("")}</div>
     <p style="margin:6px 0 0;text-align:center;font-size:12.5px">黑字＝答對　<b style="color:${RED}">紅字＝答錯（→後面是參考答案）</b>　灰框＝請老師批改${BR.note?"　"+BR.note:""}</p></div>`);
@@ -443,7 +442,7 @@ async function cloudSend(force){
   if(!pdfBlobs.brief||!pdfBlobs.full){ s.className="status bad"; s.textContent="PDF 沒有做出來，不能上傳雲端。"; return; }
   cloudBusy=true; if(row) row.innerHTML="";
   s.className="status"; s.textContent="☁ 正在把作答 PDF 上傳到老師的雲端…請不要關掉這個畫面。";
-  const nm=st.name||"未填姓名", base=(IS_TEST&&!/測試/.test(PDF_BASE)?"【測試】":"")+nm+"_"+PDF_BASE, ts=stamp(t1);
+  const nm="學生", base=(IS_TEST&&!/測試/.test(PDF_BASE)?"【測試】":"")+nm+"_"+PDF_BASE, ts=stamp(t1);
   try{
     await window.cloudUpload({exam:PDF_BASE.split("_")[0], title:BR.title, name:nm, test:IS_TEST, site:SITE_URL, submitted:fmt(t1),
       files:[{name:`${base}_簡要版_${ts}.pdf`,blob:pdfBlobs.brief},{name:`${base}_精細版_${ts}.pdf`,blob:pdfBlobs.full}]});
@@ -456,7 +455,7 @@ async function cloudSend(force){
 }
 function resultPayload(){ const secs=SECS.map(s=>({n:s.no+"、"+s.zh,got:s.items.reduce((t,it)=>t+score(it),0),max:s.pct}));
   const mins=st.t0&&st.t1?Math.max(1,Math.round((st.t1-st.t0)/60000)):0;
-  return {exam:"六上社會三四單元練習單", r:RQ, test:IS_TEST, name:st.name||"未填姓名", score:secs.reduce((t,x)=>t+x.got,0), max:100, secs, answered:answered(), mins, t1:st.t1,
+  return {exam:"六上社會三四單元練習單", r:RQ, test:IS_TEST, name:"學生", score:secs.reduce((t,x)=>t+x.got,0), max:100, secs, answered:answered(), mins, t1:st.t1,
     submitted:fmt(st.t1), link:SITE_URL+"#"+encodeRes()}; }
 async function sendResult(force){
   const s=$("resStatus"); if(!s||TEACHER) return; const t1=st.t1;

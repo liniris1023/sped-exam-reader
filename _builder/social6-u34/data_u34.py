@@ -326,4 +326,9 @@ UI = ["你選的是對", "你選的是錯", "請先選一個答案，才能到�
       "你勾了", "你還沒有勾", "對", "錯", "請先輸入你的名字，才能開始作答。"] + \
      [f"你選的是{k}號" for k in range(1, 6)] + [f"勾了{k}號" for k in range(1, 6)] + \
      [f"取消{k}號" for k in range(1, 6)] + [f"{k}號" for k in range(1, 6)]
-def ui_extra(): return []
+CN = {"10":"十","11":"十一","12":"十二","13":"十三","14":"十四","15":"十五","16":"十六","17":"十七","18":"十八","19":"十九"}
+def rsay(x):
+    u = x["unit"].replace("・", "，")
+    u = re.sub(r"第(\d+)課", lambda m: "第"+CN.get(m.group(1), {"1":"一","2":"二","3":"三","4":"四"}.get(m.group(1), m.group(1)))+"課", u)
+    return "第"+CN[x["r"]]+"回，"+u+"，"+x["title"]
+def ui_extra(): return [rsay(x) for x in RINFO]

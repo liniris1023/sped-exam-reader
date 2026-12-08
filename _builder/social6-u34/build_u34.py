@@ -2,7 +2,7 @@ import sys, json, hashlib, asyncio, os, re, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import certifi; certifi.where = lambda: '/root/.ccr/ca-bundle.crt'
 import edge_tts
-from data_u34 import build, UI, ui_extra, RINFO
+from data_u34 import build, UI, ui_extra, RINFO, rsay
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = "/home/claude/sped-exam-reader"
@@ -55,7 +55,7 @@ for a_, b_ in [("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2c
 extra = open(os.path.join(HERE, "social_extra.css"), encoding="utf-8").read()
 head = head.replace('<div class="wrap">\n  <div class="tools"', "<style>\n" + extra + "\n</style>\n" + '<div class="wrap">\n  <div class="tools"', 1)
 js = open(os.path.join(HERE, "social_app.js"), encoding="utf-8").read()
-js = js.replace("/*DATA*/", json.dumps({"secs": secs, "aud": aud, "rinfo": RINFO}, ensure_ascii=False))
+js = js.replace("/*DATA*/", json.dumps({"secs": secs, "aud": aud, "rinfo": [dict(x, say=rsay(x)) for x in RINFO]}, ensure_ascii=False))
 open(f"{OUT}/index.html", "w", encoding="utf-8").write(head + "<script>\n" + js + "</script>\n\n</body></html>\n")
 print("clips", len(aud), "of", len(texts))
 

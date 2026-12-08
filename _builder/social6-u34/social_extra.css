@@ -33,3 +33,7 @@
 .rbtn span{font-size:1.1rem;font-weight:700}
 .rbtn small{font-size:1.25rem;font-weight:900;line-height:1.4}
 .rbtn:focus-visible,.rbtn:hover{background:var(--sel);outline:5px solid var(--accent)}
+.rrow{display:flex;gap:.6rem;align-items:stretch}
+.rrow .rbtn{flex:1}
+.rspk{flex:0 0 auto;width:5.5rem;min-height:8rem;border-radius:1.2rem;display:flex;align-items:center;justify-content:center}
+.rspk svg{width:3rem;height:3rem}
