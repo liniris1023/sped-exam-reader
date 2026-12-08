@@ -374,7 +374,7 @@ function genQuestions(bank,n){
       const cat=SYM_INIT.includes(s)?SYM_INIT:SYM_MED.includes(s)?SYM_MED:SYM_FIN;
       const same=shuffle(cat.filter(x=>x!==s));
       const others=[...same,...shuffle(SYM37.filter(x=>x!==s&&!same.includes(x)))].slice(0,3);
-      return {rows:[{slot:0,label:"注音",opts:shuffle([s,...others]),ans:s}],audio:[symAudio(s)],reveal:s};
+      return {rows:[{slot:0,label:"注音",opts:shuffle([s,...others]),ans:s}],audio:[symAudio(s),symAudio(s)],reveal:s};
     });
   }
   if(bank==="rhyme"){
@@ -1161,7 +1161,7 @@ document.querySelectorAll(".slot").forEach((slot,i)=>{
 });
 $("pictureMode").onclick=()=>setMode("picture");
 $("listenMode").onclick=()=>setMode("listen");
-$("listen").onclick=()=>{startTimer();speak(isGen()?item().audio.slice():item().say?["tts:"+item().word+"的"+item().say]:`${state.group}-${index}`);};
+$("listen").onclick=()=>{startTimer();speak(isGen()?(state.group===10&&item().audio.length===1?[item().audio[0],item().audio[0]]:item().audio.slice()):item().say?["tts:"+item().word+"的"+item().say]:`${state.group}-${index}`);};
 $("testVoice").onclick=()=>speak("demo");
 $("check").onclick=()=>{startTimer();submit();};
 $("replay").onclick=()=>speakAnswer(answeredValue());
