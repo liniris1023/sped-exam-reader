@@ -1,6 +1,6 @@
 /* 報讀網站共用：學生交卷後，把簡要版、精細版作答 PDF 上傳到老師的 Google 雲端資料夾。
    上傳網址（Google Apps Script 網頁應用程式）只要改這一行，所有報讀網站都會跟著換。 */
-window.CLOUD_URL = "";
+window.CLOUD_URL = "https://script.google.com/macros/s/AKfycbzbFLtkNkPaUsmylf1FxkTVKd_LL4JvdH2azdoHCf9ApQ4F-d5WCzetbFbEcSuVQNbdcQ/exec";
 window.CLOUD_FOLDER = "1WuNUMyN5rID8lUBLb58BLSZg1CB-Gm2h";
 
 window.cloudUpload = async function (payload) {
