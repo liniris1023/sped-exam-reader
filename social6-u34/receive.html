@@ -34,7 +34,7 @@ function parse(){
 }
 async function send(){
   $("retry").hidden=true; $("st").className="st"; $("st").textContent="正在存進老師的成績表…";
-  try{ await window.cloudResult(payload); $("st").className="st ok"; $("st").textContent="✓ 成績已存進老師的成績表。"; }
+  try{ await window.cloudResult(payload); $("st").className="st ok"; $("st").textContent="✓ 成績已存進成績表，正在打開成績總表…"; setTimeout(()=>{ location.replace("teacher.html#k=1234"); },1200); }
   catch(e){ $("st").className="st bad"; $("st").textContent="沒有存成功："+(e.message||e); $("retry").hidden=false; }
 }
 try{ payload=parse(); }catch(e){ payload=null; }
