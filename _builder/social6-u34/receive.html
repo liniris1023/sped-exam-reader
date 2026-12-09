@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>收成績｜社會作業簿</title>
+<style>
+body{margin:0;background:#f3f5f9;color:#111827;font:20px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.w{max-width:36rem;margin:0 auto;padding:20px}
+.card{background:#fff;border:3px solid #c8cfdb;border-radius:16px;padding:18px;margin-bottom:16px}
+h1{font-size:1.5rem;margin:.2rem 0}
+.big{font-size:3.4rem;font-weight:900;line-height:1.1}.big small{font-size:1.2rem;color:#5b6472}
+.st{font-weight:900;font-size:1.2rem;margin:.6rem 0}.ok{color:#176b3a}.bad{color:#b3261e}
+a.btn,button{display:block;text-align:center;font:inherit;font-weight:900;border:0;border-radius:12px;background:#0b4ea2;color:#fff;padding:.7rem 1rem;margin-top:.7rem;text-decoration:none;width:100%}
+.t{display:inline-block;background:#ffe8c7;border-radius:8px;padding:0 .5rem;font-size:.9rem}
+</style></head><body><div class="w">
+<div class="card"><h1>社會作業簿　收成績</h1>
+<div id="info"></div><div class="st" id="st">讀取中…</div>
+<button id="retry" hidden>重新傳一次</button>
+<a class="btn" id="tea" href="teacher.html">看全部成績（老師端）</a></div></div>
+<script src="../cloud.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function unb64u(t){t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";const s=atob(t);return new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0)));}
+const pad=n=>String(n).padStart(2,"0");
+const fmt=t=>{const d=new Date(t);return d.getFullYear()+"/"+pad(d.getMonth()+1)+"/"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes());};
+let payload=null;
+function parse(){
+  const h=(location.hash||"").slice(1); const q=new URLSearchParams(h.split("&").slice(1).join("&"));
+  const tok=h.split("&")[0]; if(!/^r[A-Za-z0-9_-]+$/.test(tok)) return null;
+  const p=unb64u(tok.slice(1)).split("|"); if(p[0]!=="2") return null;
+  const round=+p[1], t=parseInt(p[3],36), ans=p[4]||"", test=q.get("x")==="1";
+  return {exam:"社會作業簿",r:String(round),test,name:test?"測試":"學生",score:+q.get("s")||0,max:+q.get("m")||100,
+    secs:[],answered:[...ans].filter(c=>c!=="-").length,mins:0,t1:t,submitted:fmt(t),link:location.href,
+    wrong:(q.get("w")||"")};
+}
+async function send(){
+  $("retry").hidden=true; $("st").className="st"; $("st").textContent="正在存進老師的成績表…";
+  try{ await window.cloudResult(payload); $("st").className="st ok"; $("st").textContent="✓ 成績已存進老師的成績表。"; }
+  catch(e){ $("st").className="st bad"; $("st").textContent="沒有存成功："+(e.message||e); $("retry").hidden=false; }
+}
+try{ payload=parse(); }catch(e){ payload=null; }
+if(!payload){ $("st").className="st bad"; $("st").textContent="這不是成績的 QR Code。"; }
+else{
+  $("info").innerHTML=`<div>第 ${payload.r} 回　${payload.test?'<span class="t">測試</span>':"學生"}　${payload.submitted}</div><div class="big">${payload.score}<small> / ${payload.max} 分</small></div>`+(payload.wrong?`<div>答錯題號：${payload.wrong.split(",").join("、")}</div>`:`<div>全對</div>`);
+  $("retry").onclick=send; send();
+}
+</script></body></html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>六上社會三四單元練習單｜老師端（測試版）</title>
+<title>六上社會作業簿｜老師端</title>
 <style>
 :root{--bg:#f3f5f9;--paper:#fff;--ink:#111827;--muted:#5b6472;--line:#c8cfdb;--accent:#0b4ea2;--ok:#176b3a;--bad:#b3261e;--warn:#fff4cc}
 *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
@@ -33,7 +33,7 @@ a{color:var(--accent);font-weight:800}
 </head>
 <body>
 <div class="wrap">
-  <h1>老師端：六年級社會科　第三、四單元練習單</h1>
+  <h1>老師端：六年級社會作業簿　第1～19回</h1>
   <div class="card" id="login">
     <div class="row"><label for="key"><b>老師密碼</b></label><input id="key" type="password" autocomplete="current-password" placeholder="輸入老師密碼"><button class="btn" id="go" type="button">讀取成績</button></div>
     <p class="msg" id="lmsg"></p>
@@ -59,7 +59,7 @@ a{color:var(--accent);font-weight:800}
 <script>
 const $=id=>document.getElementById(id);
 const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const RS=["10","11","12","13","14","15","16","17","18","19"];
+const RS=["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19"];
 let KEY="", ROWS=[], view="A";
 try{ const h=location.hash.match(/k=([^&]+)/); if(h){ localStorage.setItem("u34-teacher-key",decodeURIComponent(h[1])); history.replaceState(null,"",location.pathname); } KEY=localStorage.getItem("u34-teacher-key")||""; }catch(e){}
 $("key").value=KEY;
