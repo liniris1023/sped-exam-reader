@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-10T23:52:02.000Z",
+ "updated": "2026-12-09T02:25:41.000Z",
  "sites": [
   {
    "id": "guoyu6-midterm",
@@ -130,6 +130,19 @@
    "test": "math5-midterm-test/",
    "note": "",
    "added": 1794354722889
+  },
+  {
+   "id": "social6-u34",
+   "title": "六上社會第三、四單元練習單報讀（作業簿第10～19回）",
+   "year": 115,
+   "grade": 6,
+   "term": "上",
+   "subject": "社會",
+   "type": "其他評量",
+   "url": "social6-u34/",
+   "test": "social6-u34-test/",
+   "note": "每回各自作答、交卷；成績上傳老師端",
+   "added": 1796783141793
   }
  ],
  "ignore": [
