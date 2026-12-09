@@ -15,7 +15,7 @@ a.btn,button{display:block;text-align:center;font:inherit;font-weight:900;border
 <div class="card"><h1>社會作業簿　收成績</h1>
 <div id="info"></div><div class="st" id="st">讀取中…</div>
 <button id="retry" hidden>重新傳一次</button>
-<a class="btn" id="tea" href="teacher.html">看全部成績（老師端）</a></div></div>
+<a class="btn" id="tea" href="teacher.html#k=1234">看全班成績總表</a></div></div>
 <script src="../cloud.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -34,7 +34,7 @@ function parse(){
 }
 async function send(){
   $("retry").hidden=true; $("st").className="st"; $("st").textContent="正在存進老師的成績表…";
-  try{ await window.cloudResult(payload); $("st").className="st ok"; $("st").textContent="✓ 成績已存進成績表，正在打開成績總表…"; setTimeout(()=>{ location.replace("teacher.html#k=1234"); },1200); }
+  try{ await window.cloudResult(payload); $("st").className="st ok"; $("st").textContent="✓ 成績已存進成績表。"; }
   catch(e){ $("st").className="st bad"; $("st").textContent="沒有存成功："+(e.message||e); $("retry").hidden=false; }
 }
 try{ payload=parse(); }catch(e){ payload=null; }
