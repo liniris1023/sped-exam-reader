@@ -204,7 +204,6 @@ function renderDone(){
   $("main").innerHTML=`<section class="screen">
     <div class="done-mark" aria-hidden="true">✓</div>
     <h1>${TEACHER?"老師批改：作答紀錄":"交卷完成"}</h1>
-    <p class="donename">姓名：${esc(st.name||"（沒有填）")}</p>
     <p style="margin:0;font-weight:700">六年丙班　已答 ${answered()} / ${ITEMS.length} 題　交卷 ${fmt(st.t1)}</p>
     <div class="row"><button class="big" id="pdf_brief" type="button" disabled>簡要版 PDF 製作中…</button><button class="big" id="pdf_full" type="button" disabled>精細版 PDF 製作中…</button>
       ${TEACHER?'<button class="ghost" id="leaveBtn" type="button">離開批改畫面</button>':'<button class="ghost" id="reviewBtn" type="button">回去修改答案</button>'}</div>
@@ -237,7 +236,7 @@ function sheetBlocks(){
   const mins=st.t0&&st.t1?Math.max(1,Math.round((st.t1-st.t0)/60000)):null;
   const B=[];
   B.push(`<div><div><h2>六上國語 第九課 空城計　閱讀測驗</h2><p class="sub">作答紀錄（報讀版・學生平板作答）</p></div>
-    <div class="who"><span>六年 <b>丙</b> 班</span><span>姓名 <b>${esc(st.name||"　　　　　")}</b></span></div>
+    <div class="who"><span>六年 <b>丙</b> 班</span></div>
     <div class="who" style="font-size:12.5px;font-weight:500"><span>交卷時間：${fmt(st.t1)}</span><span>作答時間：約 ${mins??"—"} 分鐘</span><span>已作答：${answered()} / ${ITEMS.length} 題</span></div></div>`);
   let auto=0;
   const rows=SECS.map(s=>{ const p=s.items.reduce((t,it)=>t+score(it),0); auto+=p;
@@ -283,7 +282,7 @@ function briefBlocks(){
     return s.items.reduce((t,it)=>t+BR.score(it),0)+"/"+s.pct; };
   const B=[];
   B.push(`<div><h2>${BR.title}　作答結果（簡要版）</h2>
-    <div class="who" style="margin-top:8px"><span>${BR.cls}</span><span>姓名：<b>${esc(st.name||"＿＿＿＿")}</b></span><span>交卷：${fmt(st.t1)}</span><span>作答時間：約 ${mins??"—"} 分鐘</span><span>已作答：${answered()} / ${ITEMS.length} 題</span></div>
+    <div class="who" style="margin-top:8px"><span>${BR.cls}</span><span>交卷：${fmt(st.t1)}</span><span>作答時間：約 ${mins??"—"} 分鐘</span><span>已作答：${answered()} / ${ITEMS.length} 題</span></div>
     <div style="display:flex;justify-content:center;align-items:baseline;gap:10px;margin-top:10px"><span style="font-size:18px;font-weight:900">${autoMax<100?"電腦批改":"分數"}</span><span style="font-size:46px;font-weight:900;line-height:1">${auto}</span><span style="font-size:18px;font-weight:700">/ ${autoMax}</span>${autoMax<100?`<span style="font-size:16px;font-weight:700;margin-left:14px">＋老師批改 ＿＿ / ${100-autoMax}　＝ 總分 ＿＿＿</span>`:""}</div>
     <div style="display:flex;justify-content:center;gap:6px 16px;flex-wrap:wrap;font-size:14px;font-weight:700;margin-top:6px">${SECS.map(s=>`<span>${_no(s)}${s.zh} ${secScore(s)}</span>`).join("")}</div>
     <p style="margin:6px 0 0;text-align:center;font-size:12.5px">黑字＝答對　<b style="color:${RED}">紅字＝答錯（→後面是參考答案）</b>　灰框＝請老師批改${BR.note?"　"+BR.note:""}</p></div>`);
@@ -355,13 +354,13 @@ const IS_TEST=/-test$/.test(KEY);
 </style>`);
   if(!window.cloudUpload){ const sc=document.createElement("script"); sc.src="../cloud.js?t="+Math.floor(Date.now()/60000); document.head.appendChild(sc); }
 }catch(e){} })();
-function nameHTML(){ return `<div class="namebox"><label for="nameIn">請輸入你的名字</label>
+function nameHTML(){ return ""; return `<div class="namebox"><label for="nameIn">請輸入你的名字</label>
       <input id="nameIn" type="text" maxlength="12" autocomplete="off" enterkeyhint="go" value="${esc(st.name||"")}" placeholder="例如：王小明">
       <p id="nameWarn" class="namewarn" role="alert"></p></div>`; }
 function wireName(){ const el=$("nameIn"); if(!el)return;
   el.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); const b=$("startBtn"); if(b)b.click(); } });
   el.addEventListener("input",()=>{ const w=$("nameWarn"); if(w)w.textContent=""; }); }
-function takeName(){ const el=$("nameIn"); const nm=((el&&el.value)||"").replace(/\s+/g,"").slice(0,12);
+function takeName(){ return true; const el=$("nameIn"); const nm=((el&&el.value)||"").replace(/\s+/g,"").slice(0,12);
   if(!nm){ const w=$("nameWarn"); if(w)w.textContent="請先輸入你的名字，才能開始作答。";
     if(el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); el.focus(); }
     try{ say1("請先輸入你的名字，才能開始作答。"); }catch(e){} return false; }
@@ -378,7 +377,7 @@ async function cloudSend(force){
   if(!pdfBlobs.brief||!pdfBlobs.full){ s.className="status bad"; s.textContent="PDF 沒有做出來，不能上傳雲端。"; return; }
   cloudBusy=true; if(row) row.innerHTML="";
   s.className="status"; s.textContent="☁ 正在把作答 PDF 上傳到老師的雲端…請不要關掉這個畫面。";
-  const nm=st.name||"未填姓名", base=(IS_TEST&&!/測試/.test(PDF_BASE)?"【測試】":"")+nm+"_"+PDF_BASE, ts=stamp(t1);
+  const nm=st.name||"六丙", base=(IS_TEST&&!/測試/.test(PDF_BASE)?"【測試】":"")+nm+"_"+PDF_BASE, ts=stamp(t1);
   try{
     await window.cloudUpload({exam:PDF_BASE.split("_")[0], title:BR.title, name:nm, test:IS_TEST, site:SITE_URL, submitted:fmt(t1),
       files:[{name:`${base}_簡要版_${ts}.pdf`,blob:pdfBlobs.brief},{name:`${base}_精細版_${ts}.pdf`,blob:pdfBlobs.full}]});

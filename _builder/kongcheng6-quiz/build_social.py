@@ -1,5 +1,5 @@
 import sys, json, hashlib, asyncio, os, re
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import certifi; certifi.where = lambda: '/root/.ccr/ca-bundle.crt'
 import edge_tts
 from data_social import build, UI, ui_extra
