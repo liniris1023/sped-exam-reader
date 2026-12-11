@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小六國語第九課｜成語朗讀教室</title>
+<style>
+:root{color-scheme:light;--ink:#111827;--blue:#0b2b67;--blue-hover:#061b43;--edge:#344365;--paper:#f1f4fb;--size:1.65rem;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}[hidden]{display:none!important}
+.top{border-bottom:3px solid var(--blue);background:white}header,main{width:min(100% - 1.5rem,54rem);margin:auto}
+header{padding:1rem 0}.course{margin:0;font-size:1.1rem;font-weight:750;color:#344365}
+h1{margin:.2rem 0 .8rem;font-size:clamp(1.8rem,6vw,3rem);line-height:1.25}
+.settings{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+label{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:1.15rem;font-weight:800}
+button,select,a.action{font:inherit;font-size:1.2rem;font-weight:800;min-height:3.75rem;min-width:3.75rem;border:2px solid var(--edge);border-radius:.65rem;padding:.48rem .82rem;color:var(--ink);background:white}
+button,a.action{cursor:pointer}button:disabled{background:#e5e9f0;color:#48566b;cursor:default}
+button:hover:not(:disabled),a.action:hover{background:#e7eefc}
+:focus-visible{outline:4px solid #a74300;outline-offset:4px}
+main{padding:1rem 0 2rem}.tabs,.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.tabs{margin-bottom:1rem}
+.tabs button[aria-pressed="true"]{background:var(--blue);color:white;border-color:var(--blue)}
+.card{background:white;border:2px solid var(--edge);border-radius:1rem;padding:clamp(.75rem,3vw,1.4rem);margin-bottom:.9rem}
+.pager .next{background:var(--blue);border-color:var(--blue);color:#fff}.pager .next:disabled{background:#e5e9f0;color:#48566b}.pager .next:hover:not(:disabled){background:var(--blue-hover)}
+.pager button{font-size:1.35rem;min-height:4rem}.progress{margin:.1rem 0 .9rem;font-weight:800;font-size:1.14rem;color:#344365}
+.reader{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(.55rem,2vw,.9rem);align-items:start;margin:.6rem 0 1.05rem}
+.speak{width:4rem;height:4rem;display:grid;place-items:center;padding:0;background:#e7eefc;color:var(--blue);flex:none}
+.speak svg{width:2rem;height:2rem;pointer-events:none}.speak[aria-pressed="true"]{background:#fff0b4;border-color:#865016;color:#613600}.reader .text{align-self:center;min-width:0;overflow-wrap:anywhere;font-size:var(--size);font-weight:750;line-height:1.52;margin:0}
+.reader h2.text{font-size:calc(var(--size) * 1.55);line-height:1.22}.reader .label{display:block;font-size:.68em;color:#344365;font-weight:800;margin-bottom:.18rem}
+body.large{--size:2.15rem}body.xlarge{--size:2.65rem}
+.option{font-size:inherit;text-align:left;min-height:4rem;white-space:normal;line-height:1.33;width:100%;padding:.65rem .75rem}
+.option .letter{font-size:.67em;margin-right:.6rem;color:#344365}.option.wrong{background:#fff1e3;border-color:#922e00}.option.right{background:#e0f3e4;border-color:#1b6433;color:#12391f}
+.story-head{display:flex;gap:.65rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:.8rem 0 .4rem;border-top:2px solid #cbd3e4;padding-top:.85rem}
+.story-head h3{margin:0;font-size:1.35rem}.story-head button{min-height:3.75rem}
+.story{padding:.5rem .6rem .1rem;border-radius:.7rem;background:#f1f4fb;border-left:4px solid var(--blue)}
+.story .reader{margin-bottom:.6rem}.story .reader.playing{background:#fff2c4;border-radius:.6rem}
+.feedback{margin:0}.feedback .text{font-size:calc(var(--size) * .83)}.extra{margin:.65rem 0 0}
+#voice-note{font-size:1.05rem;line-height:1.55;color:#344365;margin:.7rem 0 0}
+#google-listen{display:inline-flex;align-items:center;margin:.65rem 0 0}
+.skip{position:absolute;top:0;left:.75rem;background:white;color:var(--blue);padding:.7rem;transform:translateY(-120%);z-index:2}.skip:focus{transform:none}
+@media(max-width:420px){.settings{gap:.4rem}.settings select,.settings button{font-size:1.05rem;padding:.4rem .55rem}.speak{width:3.75rem;height:3.75rem}}
+</style>
+</head>
+<body>
+<a href="#page-title" class="skip">跳到本頁內容</a>
+<div class="top">
+<header>
+  <p class="course">小六國語・第九課</p>
+  <h1>成語朗讀教室</h1>
+  <div class="settings">
+    <label for="voice">語音
+      <select id="voice">
+        <option value="auto">自動選擇</option>
+        <option value="edge">曉臻</option>
+        <option value="google">Google 語音</option>
+      </select>
+    </label>
+    <button id="size" type="button" aria-label="放大文字，目前大字">放大文字</button>
+    <button id="stop" type="button">停止朗讀</button>
+  </div>
+  <p id="voice-note" role="status"></p>
+  <a id="google-listen" class="action" target="_blank" rel="noopener noreferrer" hidden>開啟 Google 翻譯並朗讀</a>
+</header>
+</div>
+<main>
+  <nav class="tabs" aria-label="學習方式">
+    <button id="lesson-tab" aria-pressed="true">學成語</button>
+    <button id="quiz-tab" aria-pressed="false">做練習</button>
+  </nav>
+  <article class="card" aria-labelledby="page-title">
+    <p class="progress" id="progress"></p>
+    <div class="reader">
+      <button class="speak" id="title-speak" aria-label="朗讀本頁標題" aria-pressed="false"></button>
+      <h2 class="text" id="page-title" tabindex="-1"></h2>
+    </div>
+    <div id="content"></div>
+  </article>
+  <nav class="pager" aria-label="翻頁">
+    <button id="previous">上一頁</button>
+    <button id="next" class="next">下一頁</button>
+  </nav>
+</main>
+<script>
+const idioms = [{"name":"一探究竟","meaning":"想弄清楚事情是怎麼回事。","tip":"跟著線索，找出原因。","lines":["咦？走廊上怎麼有一串泥腳印？","我跟著腳印走，看看是怎麼回事。","原來是你的鞋子沾到泥巴了！"],"question":"走廊傳來怪聲，小安想去看看是怎麼回事。","other":3,"clue":"想去看看是怎麼回事","example":"下課後，牆角傳來奇怪的聲音。我走過去一探究竟。","speakers":["小安","小安","小安"]},{"name":"不時之需","meaning":"臨時需要用到的時候。","tip":"先準備，臨時就用得上。","lines":["今天出太陽，你還要帶傘嗎？","先放在書包裡，下雨就用得上。","真的下雨了！還好我有帶傘。"],"question":"多帶一件外套，以備臨時降溫時使用。","other":3,"clue":"先帶外套，準備臨時用","example":"我在書包裡放一包面紙，以備不時之需。","speakers":["同學","小晴","小晴"]},{"name":"神機妙算","meaning":"很會推算，也能想出妙招。","tip":"看懂線索，推算出好辦法。","lines":["地圖上畫著樹，寶藏會在哪裡？","看！地圖上的路通到那棵大樹。","真的找到了！你真是神機妙算！"],"question":"阿姨料到遊戲規則會變，先想好妙招，果然贏了。","other":0,"clue":"料到變化，也想好妙招","example":"阿姨提前想到規則會變，還準備好好點子，真是神機妙算。","speakers":["同學","小宇","同學"]},{"name":"迫不得已","meaning":"受情況限制，只好這樣做。","tip":"本來有計畫，遇到阻礙，只好改變。","lines":["今天要在操場練習傳球！","雨太大，操場不能用了。","我們只好改到體育館練球。"],"question":"唯一的回家路封了，我們只好繞遠路。","other":1,"clue":"路封了，只好繞遠路","example":"雨下得太大，我們迫不得已，只好到室內練球。","speakers":["同學","老師","老師"]},{"name":"氣定神閒","meaning":"心情很平靜，做事很從容。","tip":"心情平靜，慢慢把事情做好。","lines":["下一位請小妤上台報告。","我先看看提示卡，再慢慢說。","大家好，我今天要介紹……"],"question":"輪到小如上台，她很平靜，慢慢地說完了。","other":5,"clue":"很平靜，慢慢說","example":"上台報告時，我依然氣定神閒。","speakers":["老師","小妤","小妤"]},{"name":"驚慌失措","meaning":"嚇得很慌，一時不知道怎麼辦。","tip":"事情突然發生，慌得不知道怎麼辦。","lines":["先寫這一題。","糟了！水杯打翻了！","課本全濕了！我該怎麼辦？"],"question":"眼鏡找不到，小芸急得不知道怎麼辦。","other":4,"clue":"急得不知道怎麼辦","example":"水杯突然打翻，小凱一時驚慌失措。","speakers":["小凱","小凱","小凱"]},{"name":"蜂擁而來","meaning":"許多人一下子湧過來。","tip":"很多人，同時朝同一個地方來。","lines":["熱騰騰的鬆餅開賣囉！","鬆餅開賣了！走，我們去買！","哇！大家一下子都跑過來了！"],"question":"表演一開始，大家一下子跑到舞台前。","other":7,"clue":"很多人一下子跑過去","example":"點心攤一開張，想買點心的人蜂擁而來。","speakers":["攤主","同學","攤主"]},{"name":"旁若無人","meaning":"只顧做自己的事，好像身旁沒有人。","tip":"只顧自己，沒有留意身旁的人。","lines":["這首歌真好聽！","啦啦啦～我要大聲唱！","他還在唱，都沒發現我們。"],"question":"妹妹顧著唱歌，好像身旁一個人也沒有。","other":6,"clue":"只顧唱歌，沒有留意旁人","example":"弟弟旁若無人地大聲哼歌。","speakers":["小哲","小哲","同學"]}];
+const clips = {};
+const byId = (id) => document.getElementById(id);
+const speakerIcon = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 6 8H3v8h3l5 4V4Z"/><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>';
+const selection = byId('voice');
+const note = byId('voice-note');
+const googleLink = byId('google-listen');
+const synth = window.speechSynthesis;
+const content = byId('content');
+const next = byId('next');
+const previous = byId('previous');
+const indexes = {lesson: 0, quiz: 0};
+const answers = Array(idioms.length).fill(null);
+let mode = 'lesson';
+let font = 0;
+let current = null;
+let soundRun = 0;
+
+function voices() {
+  const list = synth?.getVoices() ?? [];
+  const chinese = (voice) => /^(zh|cmn)(-|_|$)/i.test(voice.lang);
+  const taiwan = (voice) => /[-_]tw$/i.test(voice.lang);
+  const edge = list.find((voice) => taiwan(voice) && /曉臻|hsiao[\s-]*chen/i.test(voice.name));
+  const candidates = list.filter((voice) => chinese(voice) && /google/i.test(voice.name) && !/粵語|廣東話|cantonese|[-_]hk$/i.test(voice.name + ' ' + voice.lang));
+  const google = candidates.find(taiwan) ?? candidates[0];
+  return {edge, google};
+}
+function describeVoice() {
+  const {edge, google} = voices();
+  const label = selection.value === 'google' ? google : selection.value === 'edge' ? edge : edge ?? google;
+  if (selection.value !== 'google' && Object.keys(clips).length) note.textContent = '曉臻配音（edge-tts）';
+  else if (label) note.textContent = label === edge ? '目前使用瀏覽器的曉臻語音。'
+    : /[-_]tw$/i.test(label.lang) ? '目前使用 Google 台灣華語。' : '目前使用 Google 中文語音。';
+  else note.textContent = '點文字前的喇叭朗讀。這個瀏覽器若沒有可用語音，會提供 Google 翻譯連結。';
+}
+function finishSound() {
+  if (!current) return;
+  current.setAttribute('aria-pressed', 'false');
+  current.closest('.reader')?.classList.remove('playing');
+  current = null;
+}
+let audio = null;
+function stopSound() {
+  const run = ++soundRun;
+  if (audio) {
+    audio.pause();
+    audio = null;
+  }
+  synth?.cancel();
+  finishSound();
+  return run;
+}
+function externalSpeech(text, button) {
+  googleLink.href = 'https://translate.google.com/?' + new URLSearchParams({sl:'zh-TW',tl:'zh-CN',text,op:'translate'});
+  googleLink.hidden = false;
+  button.closest('.reader').after(googleLink);
+  note.textContent = '已準備好 Google 翻譯朗讀連結。';
+  googleLink.focus();
+}
+function speak(text, button, track, onFinish) {
+  const run = stopSound();
+  googleLink.hidden = true;
+  current = button;
+  button.setAttribute('aria-pressed', 'true');
+  button.closest('.reader').classList.add('playing');
+  const {edge, google} = voices();
+  const choice = selection.value;
+  const selected = choice === 'google' ? google : choice === 'edge' ? edge : edge ?? google;
+  const finish = () => {
+    if (run !== soundRun) return;
+    finishSound();
+    onFinish?.();
+  };
+  const speakWith = (voice) => {
+    if (run !== soundRun) return;
+    if (!voice || !synth || !window.SpeechSynthesisUtterance) {
+      finishSound();
+      externalSpeech(text, button);
+      return;
+    }
+    const sentence = new window.SpeechSynthesisUtterance(text);
+    sentence.voice = voice;
+    sentence.lang = voice.lang;
+    sentence.rate = .89;
+    sentence.onend = finish;
+    sentence.onerror = () => {
+      if (run !== soundRun) return;
+      if (choice === 'auto' && voice === edge && google) speakWith(google);
+      else {
+        finishSound();
+        externalSpeech(text, button);
+      }
+    };
+    synth.speak(sentence);
+  };
+  const clip = choice !== 'google' && clips[track];
+  if (clip) {
+    const playback = new Audio(clip);
+    audio = playback;
+    const complete = (callback) => {
+      if (run !== soundRun || audio !== playback) return;
+      audio = null;
+      callback();
+    };
+    const fallback = () => complete(() => speakWith(selected));
+    playback.onended = () => complete(finish);
+    playback.onerror = fallback;
+    playback.play().catch(fallback);
+  } else speakWith(selected);
+}
+function make(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+function reader(text, {label = '', track = '', option, status = false, speech = text} = {}) {
+  const row = make('div', status ? 'reader feedback' : 'reader');
+  const play = make('button', 'speak');
+  play.type = 'button';
+  play.innerHTML = speakerIcon;
+  play.setAttribute('aria-label', '朗讀' + (option ? '選項 ' + label : label || text));
+  play.setAttribute('aria-pressed', 'false');
+  play.onclick = () => speak(speech, play, track);
+  row.append(play);
+  if (option) {
+    const wrapper = make('div', 'text');
+    const answer = make('button', 'option');
+    answer.type = 'button';
+    answer.append(make('span', 'letter', label), document.createTextNode(text));
+    answer.onclick = () => grade(option, answer);
+    if (answers[indexes.quiz] === option.name) answer.classList.add(option.correct ? 'right' : 'wrong');
+    wrapper.append(answer);
+    row.append(wrapper);
+  } else {
+    const words = make('p', 'text');
+    if (label) words.append(make('span', 'label', label));
+    words.append(document.createTextNode(text));
+    row.append(words);
+  }
+  return row;
+}
+function lesson(row, i) {
+  content.append(reader(row.meaning, {label:'成語意思'}));
+  const title = make('h3', '', '校園故事');
+  const head = make('div', 'story-head');
+  const readAll = make('button', '', '連續朗讀故事');
+  const story = make('div', 'story');
+  const lines = row.lines.map((line, scene) => reader(line, {
+    label:'第 ' + (scene + 1) + ' 幕 · ' + row.speakers[scene],
+    track:i + '-scene-' + scene
+  }));
+  const readScene = (scene) => {
+    const play = lines[scene].querySelector('button');
+    speak(row.lines[scene], play, i + '-scene-' + scene, scene < 2 ? () => readScene(scene + 1) : undefined);
+  };
+  readAll.onclick = () => readScene(0);
+  head.append(title, readAll);
+  story.append(...lines);
+  content.append(head, story, reader(row.example, {label:'例句'}));
+}
+function quiz(row, i) {
+  const question = reader(row.question, {label:'請選出適合的成語'});
+  content.append(question);
+  const options = [row, idioms[row.other]];
+  if ([1,2,4,7].includes(i)) options.reverse();
+  for (const [position, option] of options.entries()) {
+    const label = position === 0 ? 'A' : 'B';
+    content.append(reader(option.name, {label, option:{name:option.name,correct:option === row}}));
+  }
+  const hint = make('button', '', '顯示線索');
+  const help = make('div', 'extra');
+  const feedback = make('div', 'extra');
+  hint.type = 'button';
+  hint.setAttribute('aria-expanded', 'false');
+  help.id = 'hint-content';
+  hint.setAttribute('aria-controls', help.id);
+  help.hidden = true;
+  hint.onclick = () => {
+    help.hidden = !help.hidden;
+    hint.textContent = help.hidden ? '顯示線索' : '收起線索';
+    hint.setAttribute('aria-expanded', String(!help.hidden));
+  };
+  help.append(reader(row.clue + '。', {label:'線索'}));
+  const message = make('p', 'progress');
+  message.setAttribute('role','status');
+  message.id = 'answer-message';
+  feedback.id = 'spoken-feedback';
+  content.append(hint, help, message, feedback);
+  if (answers[i] !== null) updateFeedback(answers[i] === row.name, row);
+}
+function updateFeedback(correct, row) {
+  const text = correct ? '答對了。' + row.meaning : '再試一次。線索是：' + row.clue + '。';
+  byId('answer-message').textContent = correct ? '答對了' : '再想一想';
+  byId('spoken-feedback').replaceChildren(reader(text, {status:true, label:'作答回饋'}));
+}
+function grade(option, selected) {
+  stopSound();
+  googleLink.hidden = true;
+  answers[indexes.quiz] = option.name;
+  content.querySelectorAll('.option').forEach((button) => button.classList.remove('right','wrong'));
+  selected.classList.add(option.correct ? 'right' : 'wrong');
+  updateFeedback(option.correct, idioms[indexes.quiz]);
+}
+function render({focus = false} = {}) {
+  stopSound();
+  googleLink.hidden = true;
+  content.replaceChildren();
+  const i = indexes[mode];
+  const row = idioms[i];
+  const title = byId('page-title');
+  const titlePlay = byId('title-speak');
+  const label = mode === 'lesson' ? row.name : '第 ' + (i+1) + ' 題';
+  title.textContent = label;
+  titlePlay.onclick = () => speak(label, titlePlay);
+  byId('progress').textContent = '第 ' + (i + 1) + ' / ' + idioms.length + ' 頁';
+  byId('lesson-tab').setAttribute('aria-pressed', String(mode === 'lesson'));
+  byId('quiz-tab').setAttribute('aria-pressed', String(mode === 'quiz'));
+  previous.disabled = i === 0;
+  next.disabled = mode === 'quiz' && i === idioms.length - 1;
+  next.textContent = mode === 'lesson' && i === idioms.length - 1 ? '下一頁 · 做練習' : '下一頁';
+  if (mode === 'lesson') lesson(row, i);
+  else quiz(row, i);
+  if (focus) title.focus();
+}
+byId('title-speak').innerHTML = speakerIcon;
+byId('lesson-tab').onclick = () => { mode = 'lesson'; render({focus:true}); };
+byId('quiz-tab').onclick = () => { mode = 'quiz'; render({focus:true}); };
+previous.onclick = () => {
+  if (!indexes[mode]) return;
+  indexes[mode]--;
+  render({focus:true});
+};
+next.onclick = () => {
+  if (indexes[mode] < idioms.length - 1) indexes[mode]++;
+  else if (mode === 'lesson') mode = 'quiz';
+  render({focus:true});
+};
+selection.onchange = () => { stopSound(); googleLink.hidden = true; describeVoice(); };
+byId('stop').onclick = () => { stopSound(); googleLink.hidden = true; };
+byId('size').onclick = () => {
+  const names = ['大字','更大字','特大字'];
+  font = (font + 1) % names.length;
+  document.body.classList.toggle('large', font === 1);
+  document.body.classList.toggle('xlarge', font === 2);
+  const sizeButton = byId('size');
+  sizeButton.textContent = font === 2 ? '回到大字' : '放大文字';
+  sizeButton.setAttribute('aria-label', sizeButton.textContent + '，目前' + names[font]);
+};
+synth?.addEventListener('voiceschanged', describeVoice);
+describeVoice();
+render();
+</script>
+</body>
+</html>
