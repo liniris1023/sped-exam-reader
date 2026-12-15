@@ -1,0 +1,42 @@
+name: zhuyin-distinguish-tts
+on:
+  push:
+    paths: ['.github/workflows/zhuyin-distinguish-tts.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install edge-tts
+      - name: Make mp3
+        run: |
+          python - <<'PY'
+          import json, os, asyncio, edge_tts
+          d='zhuyin-distinguish/audio'; P=json.load(open(d+'/_phrases.json',encoding='utf-8'))
+          sem=asyncio.Semaphore(4); fails=[]
+          async def one(k,v):
+              f=f'{d}/{k}.mp3'
+              if os.path.exists(f) and os.path.getsize(f)>800: return
+              async with sem:
+                  for n in range(5):
+                      try:
+                          await edge_tts.Communicate(v[0],'zh-TW-HsiaoChenNeural',rate=v[1]).save(f)
+                          if os.path.getsize(f)>800: return
+                      except Exception as e: print(k,e)
+                      await asyncio.sleep(2+n*2)
+                  fails.append(k)
+          async def main(): await asyncio.gather(*[one(k,v) for k,v in P.items()])
+          asyncio.run(main())
+          print('made', len([x for x in os.listdir(d) if x.endswith('.mp3')]), 'of', len(P), 'fails', fails)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add zhuyin-distinguish/audio/*.mp3
+          git diff --cached --quiet || (git commit -m "注音分辨大挑戰：加入曉臻語音 mp3" && git pull --rebase && git push)
