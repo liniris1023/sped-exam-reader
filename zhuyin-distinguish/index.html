@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>注音分辨大挑戰｜ㄣㄥ・ㄝㄟ・ㄢㄤ・ㄡㄛ</title>
+<style>
+:root{--A:#ffd84d;--B:#5fd6f0;--ink:#3b3355;--bg1:#fff7e8;--bg2:#e8f7ff;--pink:#ff8fb1;--green:#5cc98b;--red:#ff6b6b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"BiauKai","DFKai-SB","標楷體","KaiTi","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;color:var(--ink);
+ background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;min-height:100vh;-webkit-user-select:none;user-select:none}
+button{font-family:inherit;cursor:pointer;border:none;color:var(--ink)}
+header{display:flex;align-items:center;gap:14px;padding:10px 18px;background:#fff;border-bottom:5px solid #ffe0ec;flex-wrap:wrap}
+header img{width:64px;height:64px;border-radius:50%;border:3px solid #ffd1e0;object-fit:cover}
+header h1{margin:0;font-size:34px;letter-spacing:2px}
+header h1 small{font-size:18px;color:#8a7fa8;margin-left:8px}
+.ctrls{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{background:#f3efff;border-radius:999px;padding:8px 16px;font-size:20px;font-weight:bold}
+.pill.on{background:#7c6cf0;color:#fff}
+.lbl{font-size:18px;color:#8a7fa8}
+nav.groups{display:flex;gap:10px;padding:12px 18px 0;flex-wrap:wrap}
+nav.groups button{font-size:30px;padding:8px 22px;border-radius:18px;background:#fff;box-shadow:0 4px 0 #e2dcf5;font-weight:bold}
+nav.groups button.on{background:#7c6cf0;color:#fff;box-shadow:0 4px 0 #4b3fb0}
+nav.groups button .done{font-size:20px}
+nav.modes{display:flex;gap:10px;padding:12px 18px;flex-wrap:wrap}
+nav.modes button{font-size:26px;padding:10px 22px;border-radius:16px;background:#fff3c7;box-shadow:0 4px 0 #f0d77a;font-weight:bold}
+nav.modes button.on{background:#ff8fb1;color:#fff;box-shadow:0 4px 0 #d45d84}
+main{padding:6px 18px 30px;max-width:1300px;margin:0 auto}
+.sym{display:inline-flex;align-items:center;justify-content:center;font-weight:bold;border-radius:16px}
+.symA{background:var(--A)}.symB{background:var(--B)}
+.spk{background:#fff;border-radius:50%;width:56px;height:56px;font-size:28px;box-shadow:0 3px 0 #ddd;flex:none}
+.spk:active,.big:active{transform:translateY(3px)}
+.playing{animation:pulse .6s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 0 8px rgba(124,108,240,.35)}}
+/* learn */
+.learn{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:#fff;border-radius:24px;padding:16px;box-shadow:0 6px 0 rgba(0,0,0,.06)}
+.lcard .top{display:flex;align-items:center;gap:14px}
+.lcard .sym{width:120px;height:120px;font-size:96px}
+.lcard .rule{font-size:30px;font-weight:bold}
+.lcard .tips{font-size:26px;line-height:1.6;margin:10px 0}
+.lcard .ex{width:100%;max-height:240px;object-fit:contain;border-radius:12px;border:2px dashed #eee;cursor:zoom-in}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.big{font-size:24px;padding:12px 20px;border-radius:16px;font-weight:bold;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.bA{background:var(--A)}.bB{background:var(--B)}.bP{background:#c9bfff}.bG{background:#bdf0cf}
+.words{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.wchip{background:#fafafa;border-radius:16px;padding:6px 10px 6px 6px;display:flex;align-items:center;gap:6px;font-size:40px;border:3px solid transparent}
+.wchip img{width:64px;height:64px;object-fit:contain;border-radius:10px;background:#fff}
+.wchip.A{border-color:var(--A)}.wchip.B{border-color:var(--B)}
+.both{grid-column:1/3;display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap}
+/* zhuyin vertical */
+.cz{display:inline-flex;align-items:center;gap:2px;vertical-align:middle}
+.cz .ch{font-size:1em;line-height:1}
+.zy{display:inline-flex;align-items:center;font-size:.42em;line-height:1.02}
+.qword .zy{font-size:.5em}
+.zy .col{display:flex;flex-direction:column;align-items:center}
+.zy .tn{align-self:center;margin-left:1px;font-size:.9em}
+.zy .neu{font-size:.9em;line-height:.6}
+.rA{background:var(--A);border-radius:4px}.rB{background:var(--B);border-radius:4px}
+.hl{color:#e8344e}
+/* compare */
+.pairs{display:flex;flex-direction:column;gap:16px}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.pitem{background:#fff;border-radius:24px;padding:12px;display:flex;align-items:center;gap:12px;border:5px solid #eee;cursor:pointer;transition:.15s}
+.pitem.A{border-color:var(--A)}.pitem.B{border-color:var(--B)}
+.pitem img{width:120px;height:120px;object-fit:contain;border-radius:14px}
+.pitem .cz{font-size:72px}
+.pitem .w{font-size:26px;color:#777}
+.pitem.ok{background:#e4ffe9;transform:scale(1.04)}
+.pitem.no{animation:shake .4s}
+.pmid{display:flex;flex-direction:column;gap:8px;align-items:center}
+.vs{font-size:34px;font-weight:bold;color:#c0b8de}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+/* quiz */
+.qwrap{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
+.qside{background:#fff;border-radius:24px;padding:14px;text-align:center}
+.qside img{width:100%;max-width:240px}
+.prog{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.prog i{width:26px;height:26px;border-radius:50%;background:#eee;display:inline-block;font-style:normal;font-size:16px;line-height:26px}
+.prog i.cur{background:#ffd1e0}.prog i.ok{background:var(--green);color:#fff}
+.qmain{background:#fff;border-radius:24px;padding:18px;text-align:center;position:relative;min-height:470px}
+.qpic{width:230px;height:230px;object-fit:contain}
+.qword{font-size:84px;margin:4px 0;display:flex;justify-content:center;gap:6px;align-items:center}
+.qword .cz{font-size:84px}
+.box{display:inline-flex;width:1.05em;height:1.05em;border:4px dashed #e8344e;border-radius:6px;align-items:center;justify-content:center;background:#fff8f0;font-size:1em}
+.box.filled{border-style:solid;border-color:var(--green)}
+.choices{display:flex;gap:30px;justify-content:center;margin-top:14px}
+.choice{width:170px;height:150px;font-size:110px;border-radius:28px;font-weight:bold;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.choice.A{background:var(--A)}.choice.B{background:var(--B)}
+.choice.no{animation:shake .4s}
+.listen{font-size:30px;padding:14px 28px;border-radius:999px;background:#7c6cf0;color:#fff;font-weight:bold;box-shadow:0 5px 0 #4b3fb0}
+.hint{display:none;margin-top:14px;background:#fff6d9;border-radius:18px;padding:12px;font-size:24px}
+.hint.show{display:block}
+.hint .mini{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.hint .mini div{background:#fff;border-radius:14px;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.hint .mini .sym{width:54px;height:54px;font-size:40px}
+.fb{font-size:36px;font-weight:bold;min-height:46px;color:var(--green)}
+.next{font-size:28px;padding:12px 30px;border-radius:999px;background:var(--green);color:#fff;font-weight:bold;box-shadow:0 5px 0 #389a63;display:none;margin:10px auto 0}
+.next.show{display:inline-block}
+.inst{font-size:26px;display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:6px}
+/* spell grid */
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.scell{background:#fff;border-radius:20px;padding:10px;text-align:center;border:4px solid #eee;cursor:pointer;position:relative}
+.scell.cur{border-color:#ff8fb1;box-shadow:0 0 0 6px #ffe0ec}
+.scell img{width:120px;height:110px;object-fit:contain}
+.scell .qword{font-size:48px}.scell .qword .cz{font-size:48px}
+.scell .num{position:absolute;left:8px;top:6px;background:#5a8f3c;color:#fff;border-radius:6px;font-size:16px;padding:0 6px}
+.spanel{margin-top:16px;background:#fff;border-radius:24px;padding:14px;display:flex;align-items:center;gap:20px;justify-content:center;flex-wrap:wrap}
+/* finish */
+.finish{position:fixed;inset:0;background:rgba(60,50,90,.55);display:none;align-items:center;justify-content:center;z-index:50}
+.finish.show{display:flex}
+.finish .in{background:#fff;border-radius:30px;padding:24px 40px;text-align:center;max-width:620px}
+.finish img{width:200px}
+.finish h2{font-size:44px;margin:6px 0}
+.finish .stars{font-size:48px}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:60}
+.zoom.show{display:flex}
+.qrbox{position:fixed;inset:0;background:rgba(60,50,90,.6);display:none;align-items:center;justify-content:center;z-index:70}
+.qrbox.show{display:flex}.qrbox .in{background:#fff;border-radius:26px;padding:22px 30px;text-align:center}
+.qrbox svg{width:min(70vmin,420px);height:auto}.qrbox p{font-size:22px;margin:8px 0 0}.zoom img{max-width:94vw;max-height:90vh;background:#fff;border-radius:12px}
+.confetti{position:fixed;top:-20px;font-size:30px;z-index:70;pointer-events:none;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+.tag{display:inline-block;background:#eef8e8;color:#4a7a32;border-radius:8px;padding:2px 10px;font-size:18px}
+@media (max-width:900px){
+ .learn{grid-template-columns:1fr}.both{grid-column:1}
+ .qwrap{grid-template-columns:1fr}.qside{display:none}
+ .sgrid{grid-template-columns:repeat(2,1fr)}
+ .pair{grid-template-columns:1fr}.pmid{flex-direction:row;justify-content:center}
+ header h1{font-size:26px}
+ .pitem .cz{font-size:56px}.pitem img{width:90px;height:90px}
+}
+</style>
+</head>
+<body>
+<header>
+ <img src="img/g_detective.jpg" alt="">
+ <h1>注音分辨大挑戰<small>聽尾巴的聲音，當個注音小偵探！</small></h1>
+ <div class="ctrls">
+  <span class="lbl">念的速度</span>
+  <button class="pill on" id="spdS">🐢 慢慢念</button>
+  <button class="pill" id="spdN">🐇 正常</button>
+  <button class="pill on" id="sfx">🔔 音效 開</button>
+  <button class="pill" id="qrBtn">📱 QR</button>
+ </div>
+</header>
+<nav class="groups" id="groups"></nav>
+<nav class="modes" id="modes">
+ <button data-m="learn">📖 學一學</button>
+ <button data-m="compare">👂 比一比</button>
+ <button data-m="quiz">🕵️ 聽音小測驗</button>
+ <button data-m="spell">✏️ 學習單拼一拼</button>
+</nav>
+<main id="main"></main>
+<div class="finish" id="finish"><div class="in">
+ <img src="img/g_detective.jpg" alt="">
+ <h2 id="finTitle">挑戰完成！</h2>
+ <div class="stars" id="finStars"></div>
+ <p style="font-size:26px" id="finText"></p>
+ <div class="btnrow" style="justify-content:center">
+  <button class="big bG" id="finAgain">🔄 再玩一次</button>
+  <button class="big bP" id="finClose">好</button>
+ </div>
+</div></div>
+<div class="zoom" id="zoom"><img alt=""></div>
+<div class="qrbox" id="qrbox"><div class="in"><div id="qrsvg"></div><p>用平板掃一掃，就能自己練習！</p><p style="font-size:15px;color:#777">（點一下關閉）</p></div></div>
+<script src="lib/qrcode.js"></script>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ALL={}; GROUPS.forEach(g=>g.items.forEach(it=>{it.g=g;ALL[it.id]=it}));
+const MIX={id:'mix',title:'綜合大挑戰',mix:true};
+let state={g:GROUPS[0],mode:'learn',slow:true,sfx:true};
+const done=JSON.parse(localStorage.getItem('zyfb_done')||'{}');
+
+/* ---------- audio ---------- */
+let curAudio=null, playToken=0;
+function stopAll(){playToken++; if(curAudio){curAudio.pause();curAudio=null} try{speechSynthesis.cancel()}catch(e){}; $$('.playing').forEach(e=>e.classList.remove('playing'))}
+const PHR={}; fetch('audio/_phrases.json').then(r=>r.json()).then(j=>Object.assign(PHR,j)).catch(()=>{});
+function ttsFallback(key){return new Promise(res=>{
+  const p=PHR[key]; const text=p?p[0]:''; if(!text||!window.speechSynthesis){res();return}
+  const u=new SpeechSynthesisUtterance(text); u.lang='zh-TW';
+  const v=speechSynthesis.getVoices().filter(v=>/zh[-_]TW/i.test(v.lang)); u.voice=v.find(x=>/HsiaoChen|曉臻/.test(x.name))||v[0]||null;
+  const rate=p?parseInt(p[1]):0; u.rate=Math.max(.45,1+rate/100);
+  u.onend=u.onerror=()=>res(); speechSynthesis.speak(u);
+})}
+function playOne(key){return new Promise(res=>{
+  const a=new Audio('audio/'+key+'.mp3'); curAudio=a;
+  a.onended=()=>res(); a.onerror=()=>{ttsFallback(key).then(res)};
+  a.play().catch(()=>{ttsFallback(key).then(res)});
+})}
+async function play(keys,btn){
+  stopAll(); const tk=playToken; if(!Array.isArray(keys))keys=[keys];
+  if(btn)btn.classList.add('playing');
+  for(let i=0;i<keys.length;i++){
+    if(tk!==playToken)return;
+    const k=keys[i]; if(typeof k==='number'){await new Promise(r=>setTimeout(r,k));continue}
+    await playOne(k);
+  }
+  if(btn&&tk===playToken)btn.classList.remove('playing');
+}
+const sp=()=>state.slow?'s':'n';
+const wKey=it=>`w_${it.id}_${sp()}`, cKey=it=>`c_${it.id}_${sp()}`, rKey=s=>`r_${s}_${sp()}`;
+/* sound effects */
+let actx=null;
+function beep(type){ if(!state.sfx)return; try{
+  actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+  const seq=type==='ok'?[[660,0],[880,.12],[1175,.24]]:type==='no'?[[300,0],[220,.15]]:[[523,0],[659,.12],[784,.24],[1047,.36]];
+  seq.forEach(([f,t])=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type==='no'?'triangle':'sine';o.frequency.value=f;
+   g.gain.setValueAtTime(.0001,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.25,actx.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+t+.22);
+   o.connect(g).connect(actx.destination);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.25)});
+}catch(e){}}
+function confetti(n=24){const em=['⭐','🌟','🎉','💖','✨'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='confetti';d.textContent=em[i%em.length];d.style.left=Math.random()*100+'vw';d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}}
+
+/* ---------- zhuyin rendering ---------- */
+function zyHTML(it,{box=false,boxText='',boxFilled=false,mark=true}={}){
+  const syms=[...it.pre];
+  let col=syms.map(s=>`<span>${s}</span>`).join('');
+  const rc=it.ans==='A'?'rA':'rB';
+  if(box) col+=`<span class="box ${boxFilled?'filled':''}" style="font-size:1em">${boxText}</span>`;
+  else col+=`<span class="${mark?rc:''}">${it.r}</span>`;
+  let neu='', tn='';
+  if(it.t==='˙') neu='<span class="neu">˙</span>'; else if(it.t) tn=`<span class="tn">${it.t}</span>`;
+  return `<span class="zy"><span class="col">${neu}${col}</span>${tn}</span>`;
+}
+function czHTML(it,opt={}){return `<span class="cz"><span class="ch ${opt.red?'hl':''}">${it.c}</span>${zyHTML(it,opt)}</span>`}
+function wordHTML(it,opt={}){ // whole word, target char with zhuyin
+  return [...it.w].map((ch,i)=>{ if(ch===it.c && (it.w.indexOf(it.c)===i || it.w.split(it.c).length===2 || (it.w==='老爺爺'&&i===1))) return czHTML(it,{red:true,...opt}); return `<span>${ch}</span>`}).join('');
+}
+
+/* ---------- nav ---------- */
+function renderGroups(){
+  const box=$('#groups'); box.innerHTML='';
+  [...GROUPS,MIX].forEach(g=>{const b=document.createElement('button');
+    b.innerHTML=g.mix?'🌟 綜合':`${g.A} ${g.B}`+(done[g.id]?' <span class="done">✅</span>':'');
+    b.className=(state.g===g?'on':''); b.onclick=()=>{stopAll();state.g=g; if(g.mix&&state.mode!=='quiz')state.mode='quiz'; render()}; box.appendChild(b)});
+}
+$$('#modes button').forEach(b=>b.onclick=()=>{stopAll(); state.mode=b.dataset.m; if(state.g.mix&&state.mode!=='quiz')state.g=GROUPS[0]; render()});
+$('#spdS').onclick=()=>{state.slow=true;$('#spdS').classList.add('on');$('#spdN').classList.remove('on')};
+$('#spdN').onclick=()=>{state.slow=false;$('#spdN').classList.add('on');$('#spdS').classList.remove('on')};
+$('#sfx').onclick=()=>{state.sfx=!state.sfx;$('#sfx').classList.toggle('on',state.sfx);$('#sfx').textContent=state.sfx?'🔔 音效 開':'🔕 音效 關'};
+$('#zoom').onclick=()=>$('#zoom').classList.remove('show');
+const PUB='https://liniris1023.github.io/sped-exam-reader/zhuyin-distinguish/';
+$('#qrBtn').onclick=()=>{const u=location.protocol.startsWith('http')?location.href.split(/[?#]/)[0]:PUB;try{const q=qrcode(0,'M');q.addData(u);q.make();$('#qrsvg').innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch(e){$('#qrsvg').textContent=u}$('#qrbox').classList.add('show')};
+$('#qrbox').onclick=()=>$('#qrbox').classList.remove('show');
+function zoomImg(src){$('#zoom img').src=src;$('#zoom').classList.add('show')}
+function render(){
+  renderGroups(); $$('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===state.mode));
+  document.documentElement.style.setProperty('--A','#ffd84d');document.documentElement.style.setProperty('--B','#5fd6f0');
+  ({learn:renderLearn,compare:renderCompare,quiz:renderQuiz,spell:renderSpell})[state.mode]();
+}
+function btn(html,cls,fn){const b=document.createElement('button');b.className=cls;b.innerHTML=html;b.onclick=e=>fn(b,e);return b}
+
+/* ---------- 學一學 ---------- */
+function renderLearn(){
+  const g=state.g, m=$('#main'); m.innerHTML='<div class="learn"></div>'; const L=m.firstChild;
+  ['A','B'].forEach(side=>{
+    const s=g[side], tip=g['tip'+side], rule=g['rule'+side];
+    const c=document.createElement('div'); c.className='card lcard';
+    c.innerHTML=`<div class="top"><span class="sym sym${side}">${s}</span><div><div class="rule">${rule}</div><div class="tag">${side==='A'?'黃色':'藍色'}注音</div></div></div>
+     <div class="tips">${tip.map(t=>'・'+t).join('<br>')}</div>
+     <div class="btnrow"></div>
+     <img class="ex" src="img/${g['ex'+side]}" alt="學習單說明圖">
+     <div style="font-size:22px;margin-top:8px">有 <b>${s}</b> 的字：</div><div class="words"></div>`;
+    const br=c.querySelector('.btnrow');
+    br.appendChild(btn(`🔊 慢慢念 ${s}`,`big b${side}`,b=>play([`r_${s}_s`,700,`r_${s}_s`,700,`r_${s}_s`],b)));
+    br.appendChild(btn('💡 聽嘴巴提示','big bP',b=>play(`t_${s}`,b)));
+    c.querySelector('.ex').onclick=e=>zoomImg(e.target.src);
+    const W=c.querySelector('.words');
+    g.items.filter(it=>it.ans===side).forEach(it=>{const d=btn(`<img src="img/${it.img}" alt="">${czHTML(it)}`,`wchip ${side}`,b=>play(wKey(it),b));W.appendChild(d)});
+    L.appendChild(c);
+  });
+  const both=document.createElement('div'); both.className='card both';
+  both.innerHTML=`<span style="font-size:28px">兩個一起聽：</span>`;
+  both.appendChild(btn(`<span class="sym symA" style="width:60px;height:60px;font-size:44px">${g.A}</span> ➜ <span class="sym symB" style="width:60px;height:60px;font-size:44px">${g.B}</span>`,'big',b=>play([`r_${g.A}_s`,900,`r_${g.B}_s`,1200,`r_${g.A}_s`,900,`r_${g.B}_s`],b)));
+  both.appendChild(btn('👂 去比一比 →','big bG',()=>{state.mode='compare';render()}));
+  L.appendChild(both);
+}
+
+/* ---------- 比一比 ---------- */
+function renderCompare(){
+  const g=state.g, m=$('#main');
+  m.innerHTML=`<div class="inst">👂 兩個字只差在尾巴！先聽左邊、再聽右邊，聽出哪裡不一樣。按「考考你」我念一個，你點出是哪一張圖。<button class="spk" id="iw">🔊</button></div><div class="pairs"></div>`;
+  $('#iw').onclick=e=>play('i_which',e.currentTarget);
+  const P=m.querySelector('.pairs');
+  g.pairs.forEach(([a,b])=>{
+    const A=ALL[a],B=ALL[b]; const row=document.createElement('div'); row.className='pair';
+    const mk=it=>{const d=document.createElement('div');d.className='pitem '+it.ans;
+      d.innerHTML=`<img src="img/${it.img}" alt=""><div>${czHTML(it)}<div class="w">${it.w}</div></div>`;d.onclick=()=>pick(it,d);return d};
+    const da=mk(A),db=mk(B); let target=null;
+    function pick(it,d){ if(!target){play(wKey(it),d);return}
+      if(it===target){beep('ok');d.classList.add('ok');target=null;play(wKey(it));setTimeout(()=>d.classList.remove('ok'),1500)}
+      else{beep('no');d.classList.remove('no');void d.offsetWidth;d.classList.add('no');play([wKey(target)])}}
+    const mid=document.createElement('div');mid.className='pmid';
+    mid.appendChild(btn('🔁 連續聽','big bP',b=>play([cKey(A),900,cKey(B),1300,cKey(A),900,cKey(B)],b)));
+    mid.appendChild(Object.assign(document.createElement('div'),{className:'vs',textContent:'VS'}));
+    mid.appendChild(btn('🎯 考考你','big bG',b=>{target=Math.random()<.5?A:B;play(wKey(target),b)}));
+    row.append(da,mid,db); P.appendChild(row);
+  });
+}
+
+/* ---------- 聽音小測驗 ---------- */
+let Q=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function buildQuiz(){
+  let pool;
+  if(state.g.mix){pool=shuffle(GROUPS.flatMap(g=>shuffle(g.items.slice()).slice(0,3)))}
+  else{const g=state.g;const As=shuffle(g.items.filter(i=>i.ans==='A')),Bs=shuffle(g.items.filter(i=>i.ans==='B'));
+    const nA=Math.min(As.length,5),nB=Math.min(Bs.length,10-nA);pool=shuffle([...As.slice(0,nA),...Bs.slice(0,nB)])}
+  Q={list:pool,i:0,firstTry:0,wrong:false};
+}
+function renderQuiz(){ buildQuiz(); showQ() }
+function showQ(){
+  const m=$('#main'), it=Q.list[Q.i], g=it.g; Q.wrong=false;
+  m.innerHTML=`<div class="qwrap"><div class="qside"><img src="img/g_detective.jpg" alt=""><div style="font-size:24px;margin-top:6px">${state.g.mix?'綜合大挑戰':g.A+'、'+g.B+' 分一分'}</div><div class="prog">${Q.list.map((_,k)=>`<i class="${k<Q.i?'ok':k===Q.i?'cur':''}">${k<Q.i?'✓':k+1}</i>`).join('')}</div></div>
+   <div class="qmain">
+    <div class="inst">第 ${Q.i+1} 題：聽一聽，紅色的字，尾巴是哪一個注音？<button class="spk" id="qi">🔊</button></div>
+    <img class="qpic" src="img/${it.img}" alt="">
+    <div class="qword">${wordHTML(it,{box:true,boxText:'？'})}</div>
+    <button class="listen" id="ql">🔊 聽一聽</button>
+    <div class="choices"><button class="choice A" data-s="A">${g.A}</button><button class="choice B" data-s="B">${g.B}</button></div>
+    <div class="fb" id="fb"></div>
+    <div class="hint" id="hint"></div>
+    <button class="next" id="qn">下一題 →</button>
+   </div></div>`;
+  $('#qi').onclick=e=>play('i_quiz',e.currentTarget);
+  $('#ql').onclick=e=>play(wKey(it),e.currentTarget);
+  $$('.choice').forEach(b=>b.onclick=()=>answer(b.dataset.s,b));
+  $('#qn').onclick=()=>{stopAll(); Q.i++; if(Q.i>=Q.list.length)finishQuiz(); else showQ()};
+}
+function answer(s,b){
+  const it=Q.list[Q.i], g=it.g; if($('#qn').classList.contains('show'))return;
+  if(s===it.ans){
+    beep('ok'); if(!Q.wrong)Q.firstTry++;
+    $('.qword').innerHTML=wordHTML(it,{box:true,boxText:`<span class="r${it.ans}">${it.r}</span>`,boxFilled:true});
+    $('#fb').textContent='答對了！你是注音小偵探 ⭐'; $('#hint').classList.remove('show'); confetti(14);
+    play([wKey(it)]); $('#qn').classList.add('show'); $$('.choice').forEach(c=>c.disabled=true);
+  }else{
+    beep('no'); Q.wrong=true; b.classList.remove('no');void b.offsetWidth;b.classList.add('no');
+    $('#fb').textContent='';
+    const h=$('#hint'); h.classList.add('show');
+    h.innerHTML=`🕵️ 再聽一次，注意字的尾巴！嘴巴提示：<div class="mini">
+      <div><span class="sym symA">${g.A}</span>${g.ruleA}</div><div><span class="sym symB">${g.B}</span>${g.ruleB}</div></div>
+      <div class="btnrow" style="justify-content:center"></div>`;
+    const br=h.querySelector('.btnrow');
+    br.appendChild(btn('🔊 再聽這個字','big bP',bb=>play(wKey(it),bb)));
+    br.appendChild(btn(`🔊 ${g.A} 和 ${g.B}`,'big bG',bb=>play([`r_${g.A}_s`,800,`r_${g.B}_s`],bb)));
+    play(['f_retry',500,wKey(it)]);
+  }
+}
+function finishQuiz(){
+  const n=Q.list.length, k=Q.firstTry, st=k>=n-1?3:k>=n*.6?2:1;
+  $('#finTitle').textContent=st===3?'太厲害了！':'挑戰完成！';
+  $('#finStars').textContent='⭐'.repeat(st)+'☆'.repeat(3-st);
+  $('#finText').textContent=`一次就答對 ${k} 題（共 ${n} 題）`;
+  if(st>=2){done[state.g.id]=1;localStorage.setItem('zyfb_done',JSON.stringify(done))}
+  $('#finish').classList.add('show'); beep('win'); confetti(40);
+}
+$('#finAgain').onclick=()=>{$('#finish').classList.remove('show');renderQuiz();renderGroups()};
+$('#finClose').onclick=()=>{$('#finish').classList.remove('show');renderGroups()};
+
+/* ---------- 學習單拼一拼 ---------- */
+let S=null;
+function renderSpell(){
+  const g=state.g, items=g.items.filter(i=>i.ws); S={items,cur:0,filled:{}};
+  const m=$('#main');
+  m.innerHTML=`<div class="inst">✏️ 學習單小挑戰：點一張卡，聽一聽，把正確的注音放進框框！<button class="spk" id="si">🔊</button></div><div class="sgrid"></div>
+   <div class="spanel"><button class="listen" id="sl">🔊 聽一聽</button><button class="choice A" data-s="A">${g.A}</button><button class="choice B" data-s="B">${g.B}</button><span class="fb" id="sfb"></span></div>
+   <div class="hint" id="shint"></div>`;
+  $('#si').onclick=e=>play('i_spell',e.currentTarget);
+  const grid=m.querySelector('.sgrid');
+  items.forEach((it,k)=>{const c=document.createElement('div');c.className='scell';c.dataset.k=k;
+    c.innerHTML=`<span class="num">${k+1}</span><img src="img/${it.img}" alt=""><div class="qword">${wordHTML(it,{box:true,boxText:''})}</div>`;
+    c.onclick=()=>{S.cur=k;markCur();play(wKey(it))};grid.appendChild(c)});
+  $('#sl').onclick=e=>play(wKey(S.items[S.cur]),e.currentTarget);
+  m.querySelectorAll('.spanel .choice').forEach(b=>b.onclick=()=>spellAns(b.dataset.s,b));
+  markCur();
+}
+function markCur(){$$('.scell').forEach(c=>c.classList.toggle('cur',+c.dataset.k===S.cur));$('#sfb').textContent='';$('#shint').classList.remove('show')}
+function spellAns(s,b){
+  const it=S.items[S.cur], g=it.g; if(S.filled[S.cur])return;
+  const cell=$(`.scell[data-k="${S.cur}"]`);
+  if(s===it.ans){beep('ok');S.filled[S.cur]=1;
+    cell.querySelector('.qword').innerHTML=wordHTML(it,{box:true,boxText:`<span class="r${it.ans}">${it.r}</span>`,boxFilled:true});
+    $('#sfb').textContent='答對了！⭐';play(wKey(it));
+    const nx=S.items.findIndex((_,k)=>!S.filled[k]);
+    if(nx<0){setTimeout(()=>{$('#finTitle').textContent='學習單全部完成！';$('#finStars').textContent='⭐⭐⭐';$('#finText').textContent=`${g.A}、${g.B} 的 ${S.items.length} 題都放對了`;$('#finish').classList.add('show');beep('win');confetti(40)},1400)}
+    else setTimeout(()=>{S.cur=nx;markCur()},1600);
+  }else{beep('no');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');
+    const h=$('#shint');h.classList.add('show');h.innerHTML=`🕵️ 再聽一次！<b>${g.A}</b>：${g.ruleA}　　<b>${g.B}</b>：${g.ruleB}`;
+    play(['f_retry',500,wKey(it)]);}
+}
+render();
+</script>
+</body>
+</html>
