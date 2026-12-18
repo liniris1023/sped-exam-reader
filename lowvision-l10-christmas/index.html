@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>耶誕節 閱讀樂園</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -71,8 +72,9 @@ main>*{flex-shrink:0}
 .qrsvg svg rect{fill:#fff}
 .qrsvg{flex:0 0 auto}
 .home .row>button[data-p]{flex:1}
-.home .row .spk{padding:0;text-align:center}
-.home h1 .spk{font-size:.6em;width:1.4em;height:1.4em}
+.home .row .spk{padding:0;text-align:center;width:clamp(120px,14vw,180px);min-height:110px;font-size:56px;border-width:6px}
+.home .row{gap:20px}
+.home h1 .spk{font-size:56px;width:120px;height:120px;border-width:6px}
 </style>
 
 <body>
@@ -93,6 +95,7 @@ main>*{flex-shrink:0}
 <main id="main" aria-live="polite"></main>
 <div class="nav" id="nav">
   <button id="prev">◀ 上一頁</button>
+  <button id="home2" class="say" aria-label="回首頁">🏠 首頁</button>
   <button id="say" class="say" aria-label="再念一次">🔊 念</button>
   <button id="next">下一頁 ▶</button>
 </div>
@@ -222,7 +225,7 @@ $("main").addEventListener("click",e=>{
   const b=e.target.closest(".spk");if(!b)return;
   document.querySelectorAll(".spk.on").forEach(x=>x.classList.remove("on"));b.classList.add("on");setTimeout(()=>b.classList.remove("on"),1200);speak(b.dataset.say)});
 $("zoomClose").onclick=$("zoomImg").onclick=()=>{$("zoomBox").hidden=true};
-$("homeBtn").onclick=home;$("qrBtn").onclick=()=>{$("qrBox").hidden=false};$("qrClose").onclick=()=>{$("qrBox").hidden=true};$("next").onclick=next;$("prev").onclick=prev;$("say").onclick=again;
+$("homeBtn").onclick=home;$("home2").onclick=home;$("qrBtn").onclick=()=>{$("qrBox").hidden=false};$("qrClose").onclick=()=>{$("qrBox").hidden=true};$("next").onclick=next;$("prev").onclick=prev;$("say").onclick=again;
 document.addEventListener("keydown",e=>{
   if(e.target.closest&&e.target.closest(".bar"))return;
   if(e.key==="Escape"){$("zoomBox").hidden=true;$("qrBox").hidden=true}
