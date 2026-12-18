@@ -138,7 +138,7 @@ const vSay=v=>v[0]+"，"+v[1];
 /* build cards for one section */
 function cards(pi){
   const p=P[pi],c=[];
-  if(p.img){
+  if(p.img){}else if(0){
     c.push({tag:`${p.name}　看圖`,html:`<div class="lab"><span>${esc(p.name)}</span></div><div class="mid">${spk(p.name+"，"+p.title+"。")}${esc(p.title)}</div>
       <button class="pic" data-zoom="${p.img}" aria-label="放大圖片"><img src="${p.img}" alt="${esc(p.d)}"><span>🔍 點圖放大</span></button>
       <div class="small cap">${spk(p.d)}${esc(p.d)}</div>`,say:`${p.name}，${p.title}。${p.d}`});
