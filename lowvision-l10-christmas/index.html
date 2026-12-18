@@ -70,6 +70,9 @@ main>*{flex-shrink:0}
 .zoombox button{font-size:36px;padding:0 1em;color:#fff;border-color:#fff;background:#000}
 .qrsvg svg rect{fill:#fff}
 .qrsvg{flex:0 0 auto}
+.home .row>button[data-p]{flex:1}
+.home .row .spk{padding:0;text-align:center}
+.home h1 .spk{font-size:.6em;width:1.4em;height:1.4em}
 </style>
 
 <body>
@@ -156,8 +159,8 @@ const score=P.map(p=>p.q.map(()=>null));
 
 function home(){$("main").classList.remove("quiz");
   cur=-1;deck=[];$("nav").style.display="none";$("where").textContent="耶誕節　閱讀樂園";
-  $("main").innerHTML=`<div class="home"><h1>耶誕節</h1>${P.map((p,i)=>{const d=score[i].filter(x=>x!==null).length;
-    return `<button data-p="${i}">▶ ${esc(p.name)}${p.img?"　"+esc(p.title):""}${d===p.q.length?`　✓ ${score[i].filter(x=>x).length}／${p.q.length}`:""}</button>`}).join("")}</div>`;
+  $("main").innerHTML=`<div class="home"><h1>${spk("耶誕節閱讀樂園。請選一個段落。")}耶誕節</h1>${P.map((p,i)=>{const d=score[i].filter(x=>x!==null).length;
+    return `<div class="row">${spk(p.name+"，"+p.title+"。")}<button data-p="${i}">▶ ${esc(p.name)}${p.img?"　"+esc(p.title):""}${d===p.q.length?`　✓ ${score[i].filter(x=>x).length}／${p.q.length}`:""}</button></div>`}).join("")}</div>`;
   $("main").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>openP(+b.dataset.p));
   speak("耶誕節閱讀樂園。請選一個段落。");
 }
