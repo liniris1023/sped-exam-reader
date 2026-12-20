@@ -78,14 +78,14 @@
   function renderGradeBtns() {
     const gb = $('gradeBtns'); gb.innerHTML = '';
     Object.keys(HZ.WD.lessons).forEach(g => {
-      const b = document.createElement('button'); b.textContent = g.replace('上', '年級上學期').replace('四', '四').replace('五', '五');
+      const b = document.createElement('button'); b.textContent = /^[一二三四五六]上$/.test(g) ? g.replace('上', '年級上學期') : '⭐ ' + g;
       b.className = g === grade ? 'on' : '';
       b.onclick = () => { grade = g; lesson = 1; renderGradeBtns(); };
       gb.appendChild(b);
     });
     const lb = $('lessonBtns'); lb.innerHTML = '';
     Object.keys(HZ.WD.lessons[grade] || {}).map(Number).sort((a, b) => a - b).forEach(l => {
-      const b = document.createElement('button'); b.textContent = `第${l}課`;
+      const nm = ((HZ.WD.lessonNames || {})[grade] || {})[l]; const b = document.createElement('button'); b.textContent = nm || `第${l}課`;
       b.className = l === lesson ? 'on' : '';
       b.onclick = () => { lesson = l; renderGradeBtns(); };
       lb.appendChild(b);

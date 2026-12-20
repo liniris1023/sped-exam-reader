@@ -125,7 +125,8 @@
   const WD = window.WORD_DATA || { lessons: {}, chars: {} };
   function lessonChars(grade, lesson) {
     const s = (WD.lessons[grade] || {})[lesson] || '';
-    return Array.from(s).map(c => Object.assign({ c, src: grade + '第' + lesson + '課' }, WD.chars[c + '@' + grade + lesson]));
+    const nm = ((WD.lessonNames || {})[grade] || {})[lesson];
+    return Array.from(s).map(c => Object.assign({ c, src: nm ? grade + '・' + nm : grade + '第' + lesson + '課' }, WD.chars[c + '@' + grade + lesson]));
   }
   function findChar(c) {
     for (const k in WD.chars) if (k.split('@')[0] === c) return Object.assign({ c }, WD.chars[k]);
