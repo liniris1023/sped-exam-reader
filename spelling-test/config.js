@@ -1,3 +1,2 @@
-// 部署好 Google Apps Script 後，把「網頁應用程式網址」貼在引號裡，所有平板就會自動連到老師後台。
-// 也可以不改這裡，改用老師端「設定」頁產生的學生連結／QR code（網址會帶 ?api=...）。
-window.HZ_DEFAULT_API = '';
+// 老師後台（Google Apps Script 網頁應用程式）。所有平板打開學生端就會自動連到這裡。
+window.HZ_DEFAULT_API = 'https://script.google.com/macros/s/AKfycbzKsKvkIoxY6OOAHzCYgjdRmwqWGd0S1ZSt1tMw2amqx_lMGZ8F5cNO0JD8YX18z9NiKQ/exec';
