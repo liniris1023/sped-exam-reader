@@ -79,7 +79,7 @@
   function renderGradeBtns() {
     const gb = $('gradeBtns'); gb.innerHTML = '';
     Object.keys(HZ.WD.lessons).forEach(g => {
-      const b = document.createElement('button'); b.textContent = /^[一二三四五六]上$/.test(g) ? g.replace('上', '年級上學期') : '⭐ ' + g;
+      const b = document.createElement('button'); b.textContent = /^[一二三四五六]上$/.test(g) ? g.replace('上', '年級上學期') + ((HZ.WD.publisher || {})[g] ? '（' + HZ.WD.publisher[g] + '）' : '') : '⭐ ' + g;
       b.className = g === grade ? 'on' : '';
       b.onclick = () => { grade = g; lesson = 1; renderGradeBtns(); };
       gb.appendChild(b);
