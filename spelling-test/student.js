@@ -17,12 +17,20 @@
     catch (e) { $('nameEmpty').innerHTML = '連不到老師後台，請檢查網路後重新整理。'; $('nameEmpty').classList.remove('hidden'); return; }
     const grid = $('nameGrid'); grid.innerHTML = '';
     const emo = { high: '🦁', mid: '🐼', low: '🐣' };
-    CFG.students.forEach(s => {
-      const b = document.createElement('button');
-      b.className = 'name-btn';
-      b.innerHTML = `${emo[s.group] || '🙂'} ${esc(s.name)}`;
-      b.onclick = () => pickStudent(s);
-      grid.appendChild(b);
+    const groups = HZ.byGrade(CFG.students);
+    groups.forEach(([g, list]) => {
+      if (groups.length > 1 || g !== HZ.NO_GRADE) {
+        const h = document.createElement('div'); h.className = 'grade-title';
+        h.textContent = g === HZ.NO_GRADE ? '其他' : g;
+        grid.appendChild(h);
+      }
+      list.forEach(({ s }) => {
+        const b = document.createElement('button');
+        b.className = 'name-btn';
+        b.innerHTML = `${emo[s.group] || '🙂'} ${esc(s.name)}`;
+        b.onclick = () => pickStudent(s);
+        grid.appendChild(b);
+      });
     });
     $('nameEmpty').classList.toggle('hidden', CFG.students.length > 0);
     Store.isRemote() && Store.flush();
@@ -46,6 +54,7 @@
   function assigned(t, s) {
     const tg = t.target || { type: 'all' };
     if (tg.type === 'all') return true;
+    if (tg.type === 'grades') return (tg.grades || []).includes(s.grade);
     if (tg.type === 'groups') return (tg.groups || []).includes(s.group);
     if (tg.type === 'students') return (tg.students || []).includes(s.id);
     return true;

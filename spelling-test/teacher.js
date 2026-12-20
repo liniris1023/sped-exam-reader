@@ -43,22 +43,32 @@
   /* ---------- 學生 ---------- */
   function renderStudents() {
     const body = $('stuBody'); body.innerHTML = '';
-    CFG.students.forEach((s, i) => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td><input type="text" value="${esc(s.name)}" style="width:160px"></td>
-        <td><span class="grp">${['high', 'mid', 'low'].map(g => `<button class="${g} ${s.group === g ? 'on' : ''}" data-g="${g}">${HZ.GROUP_NAMES[g]}</button>`).join('')}</span></td>
-        <td><button class="btn small ghost">🗑️</button></td>`;
-      tr.querySelector('input').oninput = e => { s.name = e.target.value.trim(); };
-      tr.querySelectorAll('.grp button').forEach(b => b.onclick = () => { s.group = b.dataset.g; renderStudents(); });
-      tr.querySelector('.ghost').onclick = () => { if (confirm(`刪除 ${s.name}？（成績會保留）`)) { CFG.students.splice(i, 1); renderStudents(); } };
-      body.appendChild(tr);
+    HZ.byGrade(CFG.students).forEach(([g, list]) => {
+      const h = document.createElement('tr'); h.className = 'grade-head';
+      h.innerHTML = `<td colspan="4">📘 ${esc(g)} <span class="muted">（${list.length} 人）</span></td>`;
+      body.appendChild(h);
+      list.forEach(({ s }) => {
+        const tr = document.createElement('tr');
+        const opts = HZ.GRADES.map(x => `<option ${s.grade === x ? 'selected' : ''}>${x}</option>`).join('');
+        tr.innerHTML = `<td><input type="text" value="${esc(s.name)}" style="width:160px"></td>
+          <td><select>${s.grade ? '' : `<option value="" selected>${HZ.NO_GRADE}</option>`}${opts}</select></td>
+          <td><span class="grp">${['high', 'mid', 'low'].map(k => `<button class="${k} ${s.group === k ? 'on' : ''}" data-g="${k}">${HZ.GROUP_NAMES[k]}</button>`).join('')}</span></td>
+          <td><button class="btn small ghost">🗑️</button></td>`;
+        tr.querySelector('input').oninput = e => { s.name = e.target.value.trim(); };
+        tr.querySelector('select').onchange = e => { s.grade = e.target.value; renderStudents(); };
+        tr.querySelectorAll('.grp button').forEach(b => b.onclick = () => { s.group = b.dataset.g; renderStudents(); });
+        tr.querySelector('.ghost').onclick = () => {
+          if (confirm(`刪除 ${s.name}？（成績會保留）`)) { CFG.students.splice(CFG.students.indexOf(s), 1); renderStudents(); }
+        };
+        body.appendChild(tr);
+      });
     });
-    if (!CFG.students.length) body.innerHTML = '<tr><td colspan="3" class="muted">還沒有學生，請在上面輸入名字。</td></tr>';
+    if (!CFG.students.length) body.innerHTML = '<tr><td colspan="4" class="muted">還沒有學生，請在上面輸入名字。</td></tr>';
   }
   $('addStu').onclick = () => {
     const names = $('newNames').value.split(/[,，、\s]+/).map(x => x.trim()).filter(Boolean);
     if (!names.length) return toast('請輸入名字');
-    names.forEach(n => CFG.students.push({ id: HZ.uid(), name: n, group: $('newGroup').value }));
+    names.forEach(n => CFG.students.push({ id: HZ.uid(), name: n, grade: $('newGrade').value, group: $('newGroup').value }));
     $('newNames').value = ''; renderStudents(); toast('記得按「儲存學生」');
   };
   $('saveStu').onclick = async () => { if (await save('學生名單已儲存 ✔')) $('stuSaved').textContent = '已儲存 ' + new Date().toLocaleTimeString(); };
@@ -153,16 +163,29 @@
 
   document.querySelectorAll('input[name=tgt]').forEach(r => r.onchange = () => {
     const v = document.querySelector('input[name=tgt]:checked').value;
+    $('tgtGrades').classList.toggle('hidden', v !== 'grades');
     $('tgtGroups').classList.toggle('hidden', v !== 'groups');
     $('tgtStudents').classList.toggle('hidden', v !== 'students');
   });
   function renderTargets() {
     const box = $('tgtStudents'); box.innerHTML = '';
-    (CFG ? CFG.students : []).forEach(s => {
-      const l = document.createElement('label');
-      l.innerHTML = `<input type="checkbox" value="${esc(s.id)}"> ${esc(s.name)} <span class="pill ${s.group}">${HZ.GROUP_NAMES[s.group]}</span>　`;
-      box.appendChild(l);
+    const gb = $('tgtGrades'); gb.innerHTML = '';
+    HZ.byGrade(CFG ? CFG.students : []).forEach(([g, list]) => {
+      const line = document.createElement('div'); line.className = 'tgt-grade';
+      line.innerHTML = `<b>${esc(g)}</b>　`;
+      list.forEach(({ s }) => {
+        const l = document.createElement('label');
+        l.innerHTML = `<input type="checkbox" value="${esc(s.id)}"> ${esc(s.name)} <span class="pill ${s.group}">${HZ.GROUP_NAMES[s.group]}</span>　`;
+        line.appendChild(l);
+      });
+      box.appendChild(line);
+      if (g !== HZ.NO_GRADE) {
+        const l = document.createElement('label');
+        l.innerHTML = `<input type="checkbox" value="${esc(g)}"> ${esc(g)}（${list.length} 人）　`;
+        gb.appendChild(l);
+      }
     });
+    if (!gb.children.length) gb.innerHTML = '<span class="muted">學生還沒有設定年級，請先到「學生與分組」設定。</span>';
   }
   $('saveTest').onclick = async () => {
     if (!SEL.length) return toast('請先選字');
@@ -170,6 +193,7 @@
     if (missing.length && !confirm(`「${missing.map(x => x.c).join('')}」沒有語詞，念題時只會念單字。確定建立嗎？`)) return;
     const type = document.querySelector('input[name=tgt]:checked').value;
     const target = { type };
+    if (type === 'grades') { target.grades = [...$('tgtGrades').querySelectorAll('input:checked')].map(x => x.value); if (!target.grades.length) return toast('請勾選年級'); }
     if (type === 'groups') { target.groups = [...$('tgtGroups').querySelectorAll('input:checked')].map(x => x.value); if (!target.groups.length) return toast('請勾選組別'); }
     if (type === 'students') { target.students = [...$('tgtStudents').querySelectorAll('input:checked')].map(x => x.value); if (!target.students.length) return toast('請勾選學生'); }
     const t = { id: HZ.uid(), name: $('testName').value.trim() || '生字測驗', items: SEL.map(x => ({ c: x.c, w: x.w, s: x.s, z: x.z })), target, active: true, created: Date.now() };
@@ -183,6 +207,7 @@
   /* ---------- 測驗清單 ---------- */
   function targetText(t) {
     const tg = t.target || { type: 'all' };
+    if (tg.type === 'grades') return (tg.grades || []).join('、');
     if (tg.type === 'groups') return tg.groups.map(g => HZ.GROUP_NAMES[g]).join('、');
     if (tg.type === 'students') return tg.students.map(id => (CFG.students.find(s => s.id === id) || {}).name || '?').join('、');
     return '全部學生';
@@ -213,15 +238,21 @@
     RESULTS.sort((a, b) => (b.ts || '').localeCompare(a.ts || ''));
     const stus = [...new Set(RESULTS.map(r => r.student))];
     const tests = [...new Map(RESULTS.map(r => [r.testId, r.testName])).entries()];
-    const fs = $('fStu').value, ft = $('fTest').value;
+    const fs = $('fStu').value, ft = $('fTest').value, fg = $('fGrade').value;
+    const grades = [...new Set(RESULTS.map(gradeOf))].sort((a, b) => HZ.GRADES.concat([HZ.NO_GRADE]).indexOf(a) - HZ.GRADES.concat([HZ.NO_GRADE]).indexOf(b));
+    $('fGrade').innerHTML = '<option value="">全部年級</option>' + grades.map(g => `<option ${g === fg ? 'selected' : ''}>${esc(g)}</option>`).join('');
     $('fStu').innerHTML = '<option value="">全部學生</option>' + stus.map(s => `<option ${s === fs ? 'selected' : ''}>${esc(s)}</option>`).join('');
     $('fTest').innerHTML = '<option value="">全部測驗</option>' + tests.map(([id, n]) => `<option value="${esc(id)}" ${id === ft ? 'selected' : ''}>${esc(n)}</option>`).join('');
     renderResults();
   }
   const finalOf = r => r.override || r.correct;
+  function gradeOf(r) {
+    const st = (CFG.students || []).find(x => x.id === r.sid) || (CFG.students || []).find(x => x.name === r.student);
+    return (st && st.grade) || HZ.NO_GRADE;
+  }
   function filtered() {
-    const fs = $('fStu').value, ft = $('fTest').value, fr = $('fRes').value;
-    return RESULTS.filter(r => (!fs || r.student === fs) && (!ft || r.testId === ft) && (!fr || finalOf(r) === fr));
+    const fs = $('fStu').value, ft = $('fTest').value, fr = $('fRes').value, fg = $('fGrade').value;
+    return RESULTS.filter(r => (!fg || gradeOf(r) === fg) && (!fs || r.student === fs) && (!ft || r.testId === ft) && (!fr || finalOf(r) === fr));
   }
   function renderResults() {
     const rows = filtered();
@@ -231,7 +262,7 @@
     $('statCards').innerHTML = Object.entries(by).map(([n, rs]) => {
       const ok = rs.filter(r => finalOf(r) === 'Y').length, ft = rs.filter(r => r.firstTry === 'Y').length;
       const wrong = [...new Set(rs.filter(r => finalOf(r) === 'N').map(r => r.char))].join('');
-      return `<div class="stat"><div>${esc(n)} <span class="pill">${esc(rs[0].group)}</span></div>
+      return `<div class="stat"><div>${esc(n)} <span class="pill gr">${esc(gradeOf(rs[0]))}</span> <span class="pill">${esc(rs[0].group)}</span></div>
         <b>${Math.round(ok / rs.length * 100)}%</b> <span class="muted">答對 ${ok}/${rs.length}｜一次就對 ${ft}</span>
         <div class="bar"><div style="width:${ok / rs.length * 100}%"></div></div>
         ${wrong ? `<div class="muted" style="margin-top:4px">要再練：<span style="font-size:20px;color:#c0392b">${esc(wrong)}</span></div>` : ''}</div>`;
@@ -243,7 +274,7 @@
       const d = new Date(r.ts);
       const extra = [r.hints && '提示:' + r.hints, r.puzzle && '拼字' + r.puzzle, r.traceMiss !== '' && r.traceMiss != null && '描錯' + r.traceMiss + '筆'].filter(Boolean).join('<br>');
       tr.innerHTML = `<td class="muted">${d.getMonth() + 1}/${d.getDate()} ${d.toTimeString().slice(0, 5)}</td>
-        <td>${esc(r.student)}</td><td><span class="pill">${esc(r.group)}</span></td><td class="muted">${esc(r.testName)}</td>
+        <td>${esc(r.student)}<div class="muted">${esc(gradeOf(r))}</div></td><td><span class="pill">${esc(r.group)}</span></td><td class="muted">${esc(r.testName)}</td>
         <td style="font-size:30px">${esc(r.char)}<div class="muted">${esc(r.word)}</div></td>
         <td>${r.img ? `<img class="thumb" src="${r.img}">` : ''}</td>
         <td style="font-size:18px">${esc(r.cands)}</td>
@@ -261,11 +292,11 @@
     if (!rows.length) body.innerHTML = '<tr><td colspan="13" class="muted">沒有資料</td></tr>';
   }
   $('zoomImg').onclick = () => $('zoomImg').classList.add('hidden');
-  ['fStu', 'fTest', 'fRes'].forEach(id => $(id).onchange = renderResults);
+  ['fGrade', 'fStu', 'fTest', 'fRes'].forEach(id => $(id).onchange = renderResults);
   $('refreshRes').onclick = loadResults;
   $('csvRes').onclick = () => {
-    const cols = [['ts', '時間'], ['student', '學生'], ['group', '組別'], ['testName', '測驗'], ['char', '字'], ['word', '語詞'], ['correct', 'AI判定'], ['override', '老師改判'], ['firstTry', '第一次就對'], ['tries', '書寫次數'], ['cands', 'AI候選字'], ['hints', '提示'], ['puzzle', '拼字時間'], ['traceMiss', '描寫錯筆'], ['secs', '秒數']];
-    const lines = [cols.map(c => c[1]).join(',')].concat(filtered().map(r => cols.map(c => '"' + String(r[c[0]] == null ? '' : r[c[0]]).replace(/"/g, '""') + '"').join(',')));
+    const cols = [['ts', '時間'], ['student', '學生'], ['grade', '年級'], ['group', '組別'], ['testName', '測驗'], ['char', '字'], ['word', '語詞'], ['correct', 'AI判定'], ['override', '老師改判'], ['firstTry', '第一次就對'], ['tries', '書寫次數'], ['cands', 'AI候選字'], ['hints', '提示'], ['puzzle', '拼字時間'], ['traceMiss', '描寫錯筆'], ['secs', '秒數']];
+    const lines = [cols.map(c => c[1]).join(',')].concat(filtered().map(r => cols.map(c => '"' + String(c[0] === 'grade' ? gradeOf(r) : r[c[0]] == null ? '' : r[c[0]]).replace(/"/g, '""') + '"').join(',')));
     const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '生字測驗成績.csv'; a.click();
   };

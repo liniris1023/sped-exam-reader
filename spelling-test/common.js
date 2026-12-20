@@ -374,10 +374,23 @@
   }
 
   const GROUP_NAMES = { high: '高組', mid: '中組', low: '低組' };
+  const GRADES = ['一年級', '二年級', '三年級', '四年級', '五年級', '六年級'];
+  const NO_GRADE = '未設定年級';
+  // 依年級分組（照 GRADES 順序，未設定的放最後）；回傳 [[年級, [{s, i}]]]
+  function byGrade(students) {
+    const m = new Map();
+    GRADES.concat([NO_GRADE]).forEach(g => m.set(g, []));
+    (students || []).forEach((s, i) => {
+      const g = s.grade || NO_GRADE;
+      if (!m.has(g)) m.set(g, []);
+      m.get(g).push({ s, i });
+    });
+    return [...m.entries()].filter(([, a]) => a.length);
+  }
 
   window.HZ = {
     LS, Store, WD, lessonChars, findChar, loadStrokes, promptText, blankWord, blankSentence,
     speak, Pad, recognize, partGroups, partBBox, svgEl, gridSvg, partGroupEl, scatteredSvg, fullCharSvg, partColoredSvg,
-    uid, esc, toast, sfx, GROUP_NAMES, COLORS, DEFAULT_SETTINGS,
+    uid, esc, toast, sfx, GROUP_NAMES, GRADES, NO_GRADE, byGrade, COLORS, DEFAULT_SETTINGS,
   };
 })();

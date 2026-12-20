@@ -43,6 +43,11 @@
   #zoomImg img{width:360px;height:360px;background:#fff;border-radius:16px}
   .qr{display:inline-block;background:#fff;padding:10px;border-radius:12px;border:2px solid #ddd}
   .scroll{max-height:62vh;overflow:auto;border:2px solid #eee;border-radius:12px}
+  .grade-head td{background:#fff3d6;font-weight:700;font-size:20px;border-top:3px solid var(--ink)}
+  .grade-head .muted{font-weight:400}
+  .tgt-grade{display:block;width:100%;margin:4px 0}
+  .tgt-grade b{display:inline-block;min-width:76px}
+  .pill.gr{background:#fff3d6}
   .warn{background:var(--yellow2);border:2px dashed #c9a227;border-radius:12px;padding:8px 12px;font-size:16px}
 </style>
 </head>
@@ -73,10 +78,11 @@
       <div class="muted">高組：只聽語詞自己寫（可按提示）｜中組：聽語詞＋例句＋打散部件後自己寫｜低組：先拼部件、再描寫、最後自己寫</div>
       <div class="row">
         <input type="text" id="newNames" placeholder="輸入學生名字（可一次輸入多位，用逗號或空白分開）" style="flex:1;min-width:260px">
+        <select id="newGrade"><option value="一年級">一年級</option><option value="二年級">二年級</option><option value="三年級">三年級</option><option value="四年級" selected>四年級</option><option value="五年級">五年級</option><option value="六年級">六年級</option></select>
         <select id="newGroup"><option value="high">高組</option><option value="mid">中組</option><option value="low" selected>低組</option></select>
         <button class="btn green small" id="addStu">＋ 加入</button>
       </div>
-      <table><thead><tr><th>名字</th><th>組別</th><th></th></tr></thead><tbody id="stuBody"></tbody></table>
+      <table><thead><tr><th>名字</th><th>年級</th><th>組別</th><th></th></tr></thead><tbody id="stuBody"></tbody></table>
       <div class="row"><button class="btn pink" id="saveStu">💾 儲存學生</button><span class="muted" id="stuSaved"></span></div>
     </section>
 
@@ -104,9 +110,11 @@
       <div class="section-title" style="margin-top:18px">④ 給誰考？</div>
       <div class="row">
         <label><input type="radio" name="tgt" value="all" checked> 全部學生</label>
+        <label><input type="radio" name="tgt" value="grades"> 指定年級</label>
         <label><input type="radio" name="tgt" value="groups"> 指定組別</label>
         <label><input type="radio" name="tgt" value="students"> 指定學生</label>
       </div>
+      <div class="row hidden" id="tgtGrades"></div>
       <div class="row hidden" id="tgtGroups">
         <label><input type="checkbox" value="high"> 高組</label>
         <label><input type="checkbox" value="mid"> 中組</label>
@@ -130,6 +138,7 @@
     <section id="tabResults" class="card hidden">
       <div class="row">
         <div class="section-title" style="margin:0">成績</div>
+        <select id="fGrade"><option value="">全部年級</option></select>
         <select id="fStu"><option value="">全部學生</option></select>
         <select id="fTest"><option value="">全部測驗</option></select>
         <select id="fRes"><option value="">全部結果</option><option value="Y">答對</option><option value="N">答錯</option><option value="?">待確認</option></select>
