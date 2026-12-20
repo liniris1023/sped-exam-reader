@@ -33,6 +33,7 @@
       });
     });
     $('nameEmpty').classList.toggle('hidden', CFG.students.length > 0);
+    HZ.waitVoices().then(() => { $('voiceTip').textContent = '🔊 聲音：' + HZ.voiceName(); });
     Store.isRemote() && Store.flush();
   }
   function pickStudent(s) {

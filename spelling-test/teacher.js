@@ -462,6 +462,7 @@
     return u.toString();
   }
   function renderSettings() {
+    HZ.waitVoices().then(() => { $('voiceNow').textContent = HZ.voiceName(); });
     const s = CFG.settings;
     $('sLen').value = String(s.leniency); $('sTries').value = String(s.maxTries);
     $('sRate').value = s.rate; $('sRateV').textContent = s.rate;
@@ -478,7 +479,7 @@
     $('localPin').value = LS.get('hz_local_pin', '1234');
   }
   $('sRate').oninput = () => { $('sRateV').textContent = $('sRate').value; };
-  $('testVoice').onclick = () => HZ.speak('鄉下的鄉', +$('sRate').value);
+  $('testVoice').onclick = () => { $('voiceNow').textContent = HZ.voiceName(); HZ.speak('鄉下的鄉', +$('sRate').value); };
   $('saveSet').onclick = async () => {
     Object.assign(CFG.settings, { leniency: +$('sLen').value, maxTries: +$('sTries').value, rate: +$('sRate').value, lowSelfWrite: $('sLowWrite').checked, showZhuyin: $('sZy').checked });
     await save('設定已儲存 ✔');

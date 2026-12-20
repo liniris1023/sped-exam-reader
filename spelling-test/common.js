@@ -165,21 +165,37 @@
   let voices = [];
   function loadVoices() { try { voices = speechSynthesis.getVoices(); } catch (e) {} }
   if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+  // 語音優先順序：edge 曉臻（zh-TW-HsiaoChenNeural）→ Google 國語（臺灣）→ 其他台灣自然語音 → 任何 zh-TW → 任何中文
   function pickVoice() {
     const tw = voices.filter(v => /zh[-_]TW/i.test(v.lang) || /Taiwan|臺灣|台灣/.test(v.name));
-    const pref = ['HsiaoChen', '曉臻', 'HsiaoYu', 'Yating', 'Hanhan', 'Google 國語', 'Meijia', '美佳'];
-    for (const p of pref) { const v = tw.find(x => x.name.includes(p)); if (v) return v; }
-    return tw[0] || voices.find(v => /zh/i.test(v.lang)) || null;
+    const find = (re, list) => (list || voices).find(v => re.test(v.name));
+    return find(/HsiaoChen|曉臻/i)
+      || find(/Google/i, tw)
+      || find(/Natural|Online|Neural/i, tw)
+      || tw[0]
+      || voices.find(v => /zh[-_](Hant|HK)/i.test(v.lang))
+      || voices.find(v => /^zh|cmn/i.test(v.lang))
+      || null;
+  }
+  function voiceName() { const v = pickVoice(); return v ? v.name : '（這台裝置沒有中文語音）'; }
+  // 平板的語音清單常常晚一點才載入，最多等 1.5 秒
+  function waitVoices() {
+    return new Promise(res => {
+      if (voices.length || !('speechSynthesis' in window)) return res();
+      let done = false; const fin = () => { if (!done) { done = true; loadVoices(); res(); } };
+      speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', fin, { once: true });
+      setTimeout(fin, 1500);
+    });
   }
   function speak(text, rate) {
-    return new Promise(resolve => {
+    return new Promise(async resolve => {
       if (!('speechSynthesis' in window) || !text) return resolve();
       try {
+        await waitVoices();
         speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
         const v = pickVoice();
-        if (v) u.voice = v;
-        u.lang = 'zh-TW';
+        if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'zh-TW';
         u.rate = rate || 0.8;
         u.onend = resolve; u.onerror = resolve;
         speechSynthesis.speak(u);
@@ -390,7 +406,7 @@
 
   window.HZ = {
     LS, Store, WD, lessonChars, findChar, loadStrokes, promptText, blankWord, blankSentence,
-    speak, Pad, recognize, partGroups, partBBox, svgEl, gridSvg, partGroupEl, scatteredSvg, fullCharSvg, partColoredSvg,
+    speak, voiceName, waitVoices, Pad, recognize, partGroups, partBBox, svgEl, gridSvg, partGroupEl, scatteredSvg, fullCharSvg, partColoredSvg,
     uid, esc, toast, sfx, GROUP_NAMES, GRADES, NO_GRADE, byGrade, COLORS, DEFAULT_SETTINGS,
   };
 })();
