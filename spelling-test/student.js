@@ -112,6 +112,7 @@
       box.appendChild(img);
     } else box.appendChild(HZ.animalImg('think', 'pic-animal'));
   }
+  function fillBlank() { document.querySelectorAll('#pWord .blank,#pSent .blank').forEach(b => { b.textContent = Q.item.c; b.classList.add('ok'); }); }
   function buddySay(kind, text) {
     const b = $('buddy');
     b.querySelector('img').replaceWith(HZ.animalImg(kind));
@@ -273,13 +274,13 @@
       Q.correct = 'Y'; Q.firstTry = 'Y';
       const msg = CHEERS[Math.floor(Math.random() * CHEERS.length)];
       $('fb').textContent = msg; $('fb').className = 'feedback ok';
-      buddySay('cheer', msg); party(); HZ.sfx('win'); speak(msg, CFG.settings.rate);
+      fillBlank(); buddySay('cheer', msg); party(); HZ.sfx('win'); speak(msg, CFG.settings.rate);
       return finishQuestion();
     }
     if (ok) {                          // 看部件提示後第二次寫對（第一次已算錯）
       Q.correct = 'N'; Q.firstTry = 'N'; Q.hints.push('部件提示後寫對');
       $('fb').textContent = '寫對了！看提示就會了，下次一次寫對！'; $('fb').className = 'feedback ok';
-      buddySay('cheer', '寫對了！這個字要多看幾次喔'); party(true); HZ.sfx('ok'); speak('寫對了！這個字要多看幾次喔', CFG.settings.rate);
+      fillBlank(); buddySay('cheer', '寫對了！這個字要多看幾次喔'); party(true); HZ.sfx('ok'); speak('寫對了！這個字要多看幾次喔', CFG.settings.rate);
       return finishQuestion();
     }
     if (Q.tries === 1) {               // 第一次寫錯 → 算錯，給拆字部件提示

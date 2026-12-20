@@ -136,3 +136,4 @@ h1{font-size:38px;margin:8px 0 4px;text-align:center;letter-spacing:2px}
 .big-cheer.show{animation:cheerPop 2.4s ease forwards}
 @keyframes cheerPop{0%{transform:translate(-50%,-50%) scale(0) rotate(-20deg);opacity:0}15%{transform:translate(-50%,-50%) scale(1.15) rotate(6deg);opacity:1}25%{transform:translate(-50%,-50%) scale(1) rotate(0)}75%{transform:translate(-50%,-60%) scale(1);opacity:1}100%{transform:translate(-50%,-80%) scale(.6);opacity:0}}
 .pad-box,.trace-box{max-width:min(520px,calc(100vh - 300px))}
+.blank.ok{border-style:solid;border-color:#5bb974;background:#dff3e4;color:#2e7d43;animation:bounce .6s}
