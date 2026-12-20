@@ -91,6 +91,21 @@
   tr.need-row td{background:#fff4ea}
   .chip.need{border-color:#ff9f43;background:#ffe3cc}
   .ws-need{font-size:10pt;color:#fff;background:#e67e22;border-radius:6px;margin-bottom:1mm;padding:0 2mm}
+  .legend{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .lg{border-radius:999px;padding:2px 12px;font-size:15px;border:2px solid #ddd}
+  .lg.y,.st-y{background:#dff3e4;border-color:#9fd8ae}.lg.h,.st-h{background:#e3f0ff;border-color:#a9cdf5}.lg.n,.st-n{background:#ffe3cc;border-color:#ff9f43}.lg.q,.st-q{background:#fff6d6;border-color:#e8cf6a}
+  .a-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+  .a-card{border:3px solid var(--ink);border-radius:18px;padding:12px 14px;background:#fff}
+  .a-card .top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .a-card .name{font-size:24px;font-weight:700}
+  .a-card .big{font-size:34px;font-weight:700;color:#2e7d43}
+  .a-bar{display:flex;height:16px;border-radius:99px;overflow:hidden;border:2px solid #ddd;margin:6px 0}
+  .a-bar div{height:100%}
+  .a-row{margin-top:4px;font-size:16px}
+  .a-row .chs{font-size:22px;letter-spacing:3px}
+  .a-card .btns{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+  .rate{font-weight:700}
+  .a-bar .st-y{background:#5bb974}.a-bar .st-h{background:#5aa9e6}.a-bar .st-n{background:#ff9f43}.a-bar .st-q{background:#ffc93c}
   .warn{background:var(--yellow2);border:2px dashed #c9a227;border-radius:12px;padding:8px 12px;font-size:16px}
 </style>
 </head>
@@ -112,6 +127,7 @@
       <button data-tab="tabMake">📝 出題</button>
       <button data-tab="tabTests">📚 測驗清單</button>
       <button data-tab="tabResults">📊 成績</button>
+      <button data-tab="tabStats">📈 學習分析</button>
       <button data-tab="tabPractice">✏️ 錯題練習</button>
       <button data-tab="tabSettings">⚙️ 設定</button>
     </div>
@@ -190,8 +206,26 @@
         <button class="btn small" id="csvRes">⬇ 下載 CSV</button>
       </div>
       <div class="stat-cards" id="statCards"></div>
-      <div class="scroll"><table><thead><tr><th>時間</th><th>學生</th><th>組</th><th>測驗</th><th>字</th><th>手寫</th><th>AI 辨識</th><th>結果</th><th>第一次</th><th>次數</th><th>提示／拼字／描寫錯</th><th>秒</th><th>老師判定</th></tr></thead><tbody id="resBody"></tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>時間</th><th>學生</th><th>組</th><th>測驗</th><th>字</th><th>手寫</th><th>AI 辨識</th><th>結果</th><th>作答歷程</th><th>寫了幾次</th><th>提示／拼字／描寫錯</th><th>秒</th><th>老師判定</th></tr></thead><tbody id="resBody"></tbody></table></div>
       <div class="muted">「AI 辨識」顯示前 5 個候選字，第 1 個最像。覺得 AI 判錯時，可按 ✔ / ✘ 改判。</div>
+    </section>
+
+    <!-- 學習分析 -->
+    <section id="tabStats" class="card hidden">
+      <div class="row">
+        <div class="section-title" style="margin:0">📈 學習分析</div>
+        <select id="aGrade"><option value="">全部年級</option></select>
+        <select id="aStu"><option value="">全部學生</option></select>
+        <select id="aTest"><option value="">全部測驗</option></select>
+        <b>從</b><input type="date" id="aFrom"><b>到</b><input type="date" id="aTo">
+        <button class="btn small" id="aRefresh">🔄 重新整理</button>
+      </div>
+      <div class="muted" id="aSync"></div>
+      <div class="legend"><span class="lg y">✔ 一次就對</span><span class="lg h">🧩 看部件提示後第 2 次寫對</span><span class="lg n">⚠ 第 2 次（有提示）還是寫錯＝需加強</span><span class="lg q">？ 待確認</span></div>
+      <div class="section-title" style="margin-top:12px">👧 每位學生</div>
+      <div class="a-cards" id="aCards"></div>
+      <div class="section-title" style="margin-top:16px">🔎 哪些生字最不熟（依錯誤率排序）</div>
+      <div class="scroll"><table><thead><tr><th>字</th><th>語詞</th><th>考過</th><th>✔ 一次就對</th><th>🧩 提示後對</th><th>⚠ 需加強</th><th>錯誤率</th><th>哪些學生不熟</th></tr></thead><tbody id="aChars"></tbody></table></div>
     </section>
 
     <!-- 錯題練習 -->

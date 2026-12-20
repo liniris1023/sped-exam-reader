@@ -30,10 +30,11 @@
 
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
     document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
-    ['tabStudents', 'tabMake', 'tabTests', 'tabResults', 'tabPractice', 'tabSettings'].forEach(t => $(t).classList.toggle('hidden', t !== b.dataset.tab));
+    ['tabStudents', 'tabMake', 'tabTests', 'tabResults', 'tabStats', 'tabPractice', 'tabSettings'].forEach(t => $(t).classList.toggle('hidden', t !== b.dataset.tab));
     if (b.dataset.tab === 'tabResults') loadResults();
     if (b.dataset.tab === 'tabMake') renderTargets();
     if (b.dataset.tab === 'tabPractice') initPractice();
+    if (b.dataset.tab === 'tabStats') initStats();
   });
 
   async function save(msg) {
@@ -283,7 +284,7 @@
         <td>${r.img ? `<img class="thumb" src="${r.img}">` : ''}</td>
         <td style="font-size:18px">${esc(r.cands)}</td>
         <td class="${f === 'Y' ? 'ok' : f === 'N' ? 'no' : 'q'}">${f === 'Y' ? '✔ 對' : f === 'N' ? '✘ 錯' : '？待確認'}${isNeed(r) ? '<div class="need-tag">⚠ 需加強</div>' : ''}${r.override ? '<div class="muted">老師改判</div>' : ''}</td>
-        <td>${r.firstTry === 'Y' ? '✔' : ''}</td><td>${r.tries}</td><td class="muted">${extra}</td><td>${r.secs}</td>
+        <td><span class="pill st-${stageOf(r).toLowerCase()}">${STAGE_TXT[stageOf(r)]}</span></td><td>${r.tries}</td><td class="muted">${extra}</td><td>${r.secs}</td>
         <td><button class="btn small" data-v="Y">✔</button> <button class="btn small" data-v="N">✘</button></td>`;
       const img = tr.querySelector('.thumb');
       if (img) img.onclick = () => { $('zoomImgEl').src = r.img; $('zoomImg').classList.remove('hidden'); };
@@ -299,11 +300,99 @@
   ['fGrade', 'fStu', 'fTest', 'fRes'].forEach(id => $(id).onchange = renderResults);
   $('refreshRes').onclick = loadResults;
   $('csvRes').onclick = () => {
-    const cols = [['ts', '時間'], ['student', '學生'], ['grade', '年級'], ['group', '組別'], ['testName', '測驗'], ['char', '字'], ['word', '語詞'], ['correct', 'AI判定'], ['override', '老師改判'], ['firstTry', '第一次就對'], ['tries', '書寫次數'], ['cands', 'AI候選字'], ['hints', '提示'], ['puzzle', '拼字時間'], ['traceMiss', '描寫錯筆'], ['secs', '秒數']];
-    const lines = [cols.map(c => c[1]).join(',')].concat(filtered().map(r => cols.map(c => '"' + String(c[0] === 'grade' ? gradeOf(r) : r[c[0]] == null ? '' : r[c[0]]).replace(/"/g, '""') + '"').join(',')));
+    const cols = [['ts', '時間'], ['student', '學生'], ['grade', '年級'], ['group', '組別'], ['testName', '測驗'], ['char', '字'], ['word', '語詞'], ['correct', 'AI判定'], ['override', '老師改判'], ['stage', '作答歷程'], ['firstTry', '第一次就對'], ['tries', '書寫次數'], ['cands', 'AI候選字'], ['hints', '提示'], ['puzzle', '拼字時間'], ['traceMiss', '描寫錯筆'], ['secs', '秒數']];
+    const lines = [cols.map(c => c[1]).join(',')].concat(filtered().map(r => cols.map(c => '"' + String(c[0] === 'grade' ? gradeOf(r) : c[0] === 'stage' ? STAGE_TXT[stageOf(r)] : r[c[0]] == null ? '' : r[c[0]]).replace(/"/g, '""') + '"').join(',')));
     const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '生字測驗成績.csv'; a.click();
   };
+
+  /* ---------- 學習分析 ---------- */
+  // 每題作答結果分成：一次就對 Y／看提示後寫對 H／需加強 N／待確認 Q
+  function stageOf(r) {
+    const f = finalOf(r);
+    if (r.override === 'Y') return r.firstTry === 'Y' ? 'Y' : 'H';
+    if (f === 'Y') return r.firstTry === 'N' ? 'H' : 'Y';
+    if (f === '?') return 'Q';
+    if ((r.hints || '').includes('需加強')) return 'N';
+    if ((r.hints || '').includes('部件提示後寫對')) return 'H';
+    return +r.tries >= 2 ? 'N' : 'H';
+  }
+  const STAGE_TXT = { Y: '✔ 一次就對', H: '🧩 提示後寫對', N: '⚠ 需加強', Q: '？待確認' };
+  let aReady = false;
+  async function initStats() {
+    $('aSync').textContent = '讀取中…';
+    try { RESULTS = await Store.getResults(PIN); } catch (e) { toast('讀取成績失敗：' + e.message); RESULTS = RESULTS || []; }
+    $('aSync').textContent = (Store.isRemote() ? '☁️ 已同步 Google 試算表後台（所有平板的作答都會在這裡）' : '💻 本機模式：只看得到這台裝置上的作答。要看全部平板，請到「設定」連線後台。') + `｜共 ${RESULTS.length} 筆作答｜更新於 ${new Date().toLocaleTimeString()}`;
+    const keep = id => $(id).value;
+    const g = keep('aGrade'), st = keep('aStu'), t = keep('aTest');
+    const grades = [...new Set(RESULTS.map(gradeOf))];
+    $('aGrade').innerHTML = '<option value="">全部年級</option>' + grades.map(x => `<option>${esc(x)}</option>`).join(''); $('aGrade').value = g;
+    const stus = [...new Set(RESULTS.map(r => r.student))];
+    $('aStu').innerHTML = '<option value="">全部學生</option>' + stus.map(x => `<option>${esc(x)}</option>`).join(''); $('aStu').value = st;
+    const tests = [...new Map(RESULTS.map(r => [r.testId, r.testName])).entries()];
+    $('aTest').innerHTML = '<option value="">全部測驗</option>' + tests.map(([id, n]) => `<option value="${esc(id)}">${esc(n)}</option>`).join(''); $('aTest').value = t;
+    if (!aReady) {
+      aReady = true;
+      ['aGrade', 'aStu', 'aTest', 'aFrom', 'aTo'].forEach(id => $(id).onchange = renderStats);
+      $('aRefresh').onclick = initStats;
+    }
+    renderStats();
+  }
+  function statRows() {
+    const g = $('aGrade').value, st = $('aStu').value, t = $('aTest').value, from = $('aFrom').value, to = $('aTo').value;
+    return RESULTS.filter(r => (!g || gradeOf(r) === g) && (!st || r.student === st) && (!t || r.testId === t)
+      && (!from || (r.ts || '').slice(0, 10) >= from) && (!to || (r.ts || '').slice(0, 10) <= to));
+  }
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  function renderStats() {
+    const rows = statRows();
+    // 每位學生
+    const by = {};
+    rows.forEach(r => (by[r.student] = by[r.student] || []).push(r));
+    $('aCards').innerHTML = '';
+    Object.entries(by).sort((a, b) => a[0].localeCompare(b[0])).forEach(([name, rs]) => {
+      const c = { Y: [], H: [], N: [], Q: [] };
+      rs.forEach(r => c[stageOf(r)].push(r));
+      const uniq = list => [...new Set(list.map(r => r.char))];
+      const days = [...new Set(rs.map(r => (r.ts || '').slice(0, 10)))].sort();
+      const last = rs.map(r => r.ts || '').sort().pop();
+      const avgSec = Math.round(rs.reduce((a, r) => a + (+r.secs || 0), 0) / rs.length);
+      const n = rs.length;
+      const card = document.createElement('div'); card.className = 'a-card';
+      card.innerHTML = `<div class="top"><span class="name">${esc(name)}</span><span class="pill gr">${esc(gradeOf(rs[0]))}</span><span class="pill">${esc(rs[0].group || '')}</span></div>
+        <div><span class="big">${pct(c.Y.length, n)}%</span> <span class="muted">一次就寫對（${c.Y.length}/${n} 題）｜最後寫對 ${pct(c.Y.length + c.H.length, n)}%</span></div>
+        <div class="a-bar"><div class="st-y" style="width:${pct(c.Y.length, n)}%"></div><div class="st-h" style="width:${pct(c.H.length, n)}%"></div><div class="st-n" style="width:${pct(c.N.length, n)}%"></div><div class="st-q" style="width:${pct(c.Q.length, n)}%"></div></div>
+        <div class="a-row">🧩 看提示後寫對（第 1 次錯）：<span class="chs">${esc(uniq(c.H).join('')) || '—'}</span></div>
+        <div class="a-row" style="color:#c45c00">⚠ 第 2 次還是寫錯（需加強）：<span class="chs"><b>${esc(uniq(c.N).join('')) || '—'}</b></span></div>
+        ${c.Q.length ? `<div class="a-row">？待確認：<span class="chs">${esc(uniq(c.Q).join(''))}</span>（到「成績」改判）</div>` : ''}
+        <div class="a-row muted">練習 ${days.length} 天、共 ${n} 題｜平均每題 ${avgSec} 秒｜最近一次 ${last ? new Date(last).toLocaleString() : ''}</div>
+        <div class="btns"><button class="btn small" data-a="res">看作答明細</button><button class="btn small pink" data-a="ws">印這位的錯題練習單</button></div>`;
+      card.querySelector('[data-a=res]').onclick = () => { document.querySelector('[data-tab=tabResults]').click(); setTimeout(() => { $('fStu').value = name; renderResults(); }, 600); };
+      card.querySelector('[data-a=ws]').onclick = () => {
+        const s = CFG.students.find(x => x.name === name);
+        document.querySelector('[data-tab=tabPractice]').click();
+        setTimeout(() => { if (s) { $('pStu').value = s.id; document.querySelector('input[name=pMode][value=first]').checked = true; collectWrong(); } }, 700);
+      };
+      $('aCards').appendChild(card);
+    });
+    if (!rows.length) $('aCards').innerHTML = '<div class="muted">這個範圍還沒有作答紀錄</div>';
+    // 每個字
+    const ch = {};
+    rows.forEach(r => {
+      const k = r.char; if (!k) return;
+      const o = ch[k] = ch[k] || { c: k, w: r.word, n: 0, Y: 0, H: 0, N: 0, Q: 0, who: {} };
+      const sg = stageOf(r); o.n++; o[sg]++;
+      if (sg === 'N' || sg === 'H') o.who[r.student] = (o.who[r.student] === 'N' || sg === 'N') ? 'N' : 'H';
+    });
+    const list = Object.values(ch).map(o => Object.assign(o, { err: (o.H + o.N * 1.5) / Math.max(1, o.n - o.Q) }))
+      .sort((a, b) => b.err - a.err || b.N - a.N || b.n - a.n);
+    $('aChars').innerHTML = list.map(o => {
+      const rate = pct(o.H + o.N, o.n - o.Q || 1);
+      const who = Object.entries(o.who).map(([n, s]) => `<span class="pill ${s === 'N' ? 'st-n' : 'st-h'}">${esc(n)}</span>`).join(' ');
+      return `<tr${o.N ? ' class="need-row"' : ''}><td style="font-size:30px">${esc(o.c)}</td><td>${esc(o.w || '')}</td><td>${o.n}</td><td>${o.Y}</td><td>${o.H}</td><td>${o.N ? '<b style="color:#c45c00">' + o.N + '</b>' : 0}</td>
+        <td class="rate" style="color:${rate >= 50 ? '#c0392b' : rate >= 25 ? '#b7791f' : '#2e7d43'}">${rate}%</td><td>${who || '<span class="muted">—</span>'}</td></tr>`;
+    }).join('') || '<tr><td colspan="8" class="muted">沒有資料</td></tr>';
+  }
 
   /* ---------- 錯題練習單 ---------- */
   let P_CHARS = [], pReady = false, pSize = 2;
