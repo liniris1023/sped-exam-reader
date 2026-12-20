@@ -11,8 +11,8 @@
 
   <!-- 1. 選名字 -->
   <section id="scrName">
-    <div class="mascot">🦊✏️</div>
-    <h1>生字聽寫小勇士</h1>
+    <div class="home-animals" id="homeAnimals"></div>
+    <h1 class="title">生字聽寫小勇士</h1>
     <div class="sub">點自己的名字開始</div>
     <div id="nameGrid" class="name-grid"></div>
     <div class="sub" id="voiceTip" style="font-size:14px;margin-top:24px"></div>
@@ -38,24 +38,24 @@
     </div>
     <div class="game">
       <div class="card prompt">
+        <div class="pic" id="pPic"></div>
         <div class="word" id="pWord"></div>
         <div class="zy" id="pZy"></div>
         <div class="speak-row">
-          <button class="btn blue" id="sayWord">🔊 聽語詞</button>
+          <button class="btn blue big" id="sayWord">🔊 聽語詞</button>
           <button class="btn yellow" id="saySent">🔊 聽句子</button>
         </div>
         <div class="sentence hidden" id="pSent"></div>
-        <div class="speak-row" id="hintRow">
-          <button class="btn small" id="hint1">💡 提示1：看句子</button>
-          <button class="btn small" id="hint2">🧩 提示2：看部件</button>
-        </div>
         <div class="hint-box hidden" id="partsBox">
-          <div class="label">這個字是由這些部件組成的</div>
+          <div class="label">🧩 部件提示：這個字是由這些部件組成的</div>
           <div id="partsSvg"></div>
         </div>
       </div>
 
       <div class="card pad-card" id="rightCard">
+        <div class="buddy" id="buddy"><img alt=""><div class="bubble" id="buddyText"></div></div>
+        <div class="try-row"><span class="try-tag" id="tryTag">第 1 次</span></div>
+        <div class="need-badge hidden" id="needBadge">⚠️ 這個字要加強練習！老師會知道，我們一起多練幾次 💪</div>
         <div class="step-tabs hidden" id="steps"><span data-s="puzzle">① 拼一拼</span><span data-s="trace">② 描一描</span><span data-s="write">③ 寫一寫</span></div>
 
         <!-- 拼部件 -->
@@ -98,15 +98,20 @@
       <h1 id="doneTitle">挑戰完成！</h1>
       <div class="stars" id="doneStars"></div>
       <div style="font-size:26px" id="doneScore"></div>
+      <div class="need-box hidden" id="needBox">⚠️ 要加強練習的字：<b id="needChars"></b><div class="muted-s">這些字老師會幫你多練習，回家也可以多寫幾次喔！</div></div>
       <div class="sum-grid" id="doneGrid"></div>
       <div class="actions" style="margin-top:20px"><button class="btn blue" id="againBtn">再挑戰一次</button><button class="btn" id="homeBtn">回到關卡</button></div>
     </div>
   </section>
 </div>
 <div class="celebrate" id="celebrate">⭐</div>
+<div class="confetti" id="confetti"></div>
+<div class="big-cheer" id="bigCheer"></div>
 
 <script src="config.js"></script>
 <script src="data.js"></script>
+<script src="images/animals.js"></script>
+<script src="images/words.js"></script>
 <script src="groups.js"></script>
 <script src="hanzi-writer.min.js"></script>
 <script src="common.js"></script>

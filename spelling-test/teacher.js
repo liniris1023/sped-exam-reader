@@ -247,13 +247,14 @@
     renderResults();
   }
   const finalOf = r => r.override || r.correct;
+  const isNeed = r => (r.hints || '').includes('需加強') && finalOf(r) !== 'Y';
   function gradeOf(r) {
     const st = (CFG.students || []).find(x => x.id === r.sid) || (CFG.students || []).find(x => x.name === r.student);
     return (st && st.grade) || HZ.NO_GRADE;
   }
   function filtered() {
     const fs = $('fStu').value, ft = $('fTest').value, fr = $('fRes').value, fg = $('fGrade').value;
-    return RESULTS.filter(r => (!fg || gradeOf(r) === fg) && (!fs || r.student === fs) && (!ft || r.testId === ft) && (!fr || finalOf(r) === fr));
+    return RESULTS.filter(r => (!fg || gradeOf(r) === fg) && (!fs || r.student === fs) && (!ft || r.testId === ft) && (!fr || (fr === 'NEED' ? isNeed(r) : finalOf(r) === fr)));
   }
   function renderResults() {
     const rows = filtered();
@@ -262,16 +263,18 @@
     rows.forEach(r => { (by[r.student] = by[r.student] || []).push(r); });
     $('statCards').innerHTML = Object.entries(by).map(([n, rs]) => {
       const ok = rs.filter(r => finalOf(r) === 'Y').length, ft = rs.filter(r => r.firstTry === 'Y').length;
-      const wrong = [...new Set(rs.filter(r => finalOf(r) === 'N').map(r => r.char))].join('');
+      const need = [...new Set(rs.filter(isNeed).map(r => r.char))].join('');
+      const wrong = [...new Set(rs.filter(r => finalOf(r) === 'N' && !isNeed(r)).map(r => r.char))].join('');
       return `<div class="stat"><div>${esc(n)} <span class="pill gr">${esc(gradeOf(rs[0]))}</span> <span class="pill">${esc(rs[0].group)}</span></div>
         <b>${Math.round(ok / rs.length * 100)}%</b> <span class="muted">答對 ${ok}/${rs.length}｜一次就對 ${ft}</span>
         <div class="bar"><div style="width:${ok / rs.length * 100}%"></div></div>
-        ${wrong ? `<div class="muted" style="margin-top:4px">要再練：<span style="font-size:20px;color:#c0392b">${esc(wrong)}</span></div>` : ''}</div>`;
+        ${need ? `<div class="need-line">⚠ 需加強：<span>${esc(need)}</span></div>` : ''}
+        ${wrong ? `<div class="muted" style="margin-top:4px">第一次寫錯：<span style="font-size:20px;color:#c0392b">${esc(wrong)}</span></div>` : ''}</div>`;
     }).join('') || '<div class="muted">還沒有成績</div>';
     const body = $('resBody'); body.innerHTML = '';
     rows.forEach(r => {
       const f = finalOf(r);
-      const tr = document.createElement('tr');
+      const tr = document.createElement('tr'); if (isNeed(r)) tr.className = 'need-row';
       const d = new Date(r.ts);
       const extra = [r.hints && '提示:' + r.hints, r.puzzle && '拼字' + r.puzzle, r.traceMiss !== '' && r.traceMiss != null && '描錯' + r.traceMiss + '筆'].filter(Boolean).join('<br>');
       tr.innerHTML = `<td class="muted">${d.getMonth() + 1}/${d.getDate()} ${d.toTimeString().slice(0, 5)}</td>
@@ -279,7 +282,7 @@
         <td style="font-size:30px">${esc(r.char)}<div class="muted">${esc(r.word)}</div></td>
         <td>${r.img ? `<img class="thumb" src="${r.img}">` : ''}</td>
         <td style="font-size:18px">${esc(r.cands)}</td>
-        <td class="${f === 'Y' ? 'ok' : f === 'N' ? 'no' : 'q'}">${f === 'Y' ? '✔ 對' : f === 'N' ? '✘ 錯' : '？待確認'}${r.override ? '<div class="muted">老師改判</div>' : ''}</td>
+        <td class="${f === 'Y' ? 'ok' : f === 'N' ? 'no' : 'q'}">${f === 'Y' ? '✔ 對' : f === 'N' ? '✘ 錯' : '？待確認'}${isNeed(r) ? '<div class="need-tag">⚠ 需加強</div>' : ''}${r.override ? '<div class="muted">老師改判</div>' : ''}</td>
         <td>${r.firstTry === 'Y' ? '✔' : ''}</td><td>${r.tries}</td><td class="muted">${extra}</td><td>${r.secs}</td>
         <td><button class="btn small" data-v="Y">✔</button> <button class="btn small" data-v="N">✘</button></td>`;
       const img = tr.querySelector('.thumb');
@@ -352,10 +355,10 @@
         && (!from || (r.ts || '').slice(0, 10) >= from) && (!to || (r.ts || '').slice(0, 10) <= to))
         .forEach(r => {
           const f = finalOf(r);
-          const wrong = f === 'N' || (mode === 'first' && r.firstTry === 'N');
+          const wrong = mode === 'need' ? isNeed(r) : (f === 'N' || (mode === 'first' && r.firstTry === 'N'));
           if (!wrong || !r.char) return;
           const it = map.get(r.char) || { c: r.char, w: r.word || '', n: 0 };
-          it.n++; if (!it.w && r.word) it.w = r.word; map.set(r.char, it);
+          it.n++; if (isNeed(r)) it.need = true; if (!it.w && r.word) it.w = r.word; map.set(r.char, it);
         });
       const items = [...map.values()].map(it => { const db = HZ.findChar(it.c); return Object.assign(it, { w: it.w || (db ? db.w : ''), z: db ? db.z : '' }); });
       return { stu: st, items };
@@ -369,7 +372,7 @@
       if (P_CHARS.length > 1) { const h = document.createElement('div'); h.style.cssText = 'width:100%;font-weight:700;margin-top:6px'; h.textContent = grp.stu.name + '（' + (grp.stu.grade || '') + '）'; box.appendChild(h); }
       grp.items.forEach((it, i) => {
         total++;
-        const b = document.createElement('button'); b.className = 'chip on x'; b.textContent = it.c;
+        const b = document.createElement('button'); b.className = 'chip on x' + (it.need ? ' need' : ''); b.textContent = it.c;
         b.title = (it.w || '') + (it.n ? `（錯 ${it.n} 次）` : '') + '｜點一下拿掉';
         b.onclick = () => { grp.items.splice(i, 1); renderPChips(); renderWs(); };
         box.appendChild(b);
@@ -427,6 +430,7 @@
         else { modelSvg = document.createElement('div'); modelSvg.textContent = it.c; modelSvg.style.cssText = `font-size:${big * 0.72}cm;line-height:${big}cm;text-align:center;position:absolute;inset:0;z-index:1`; }
         model.appendChild(wsCell(big, modelSvg));
         if (showZy && it.z) model.insertAdjacentHTML('beforeend', `<div class="zy">${esc(it.z)}</div>`);
+        if (it.need) model.insertAdjacentHTML('afterbegin', '<div class="ws-need">⚠ 加強</div>');
         if (withWord && it.w) model.insertAdjacentHTML('beforeend', `<div class="w">${esc(it.w).split(esc(it.c)).join('<em>' + esc(it.c) + '</em>')}</div>`);
         row.appendChild(model);
         const cells = document.createElement('div'); cells.className = 'ws-cells';
@@ -464,9 +468,9 @@
   function renderSettings() {
     HZ.waitVoices().then(() => { $('voiceNow').textContent = HZ.voiceName(); });
     const s = CFG.settings;
-    $('sLen').value = String(s.leniency); $('sTries').value = String(s.maxTries);
+    $('sLen').value = String(s.leniency); 
     $('sRate').value = s.rate; $('sRateV').textContent = s.rate;
-    $('sLowWrite').checked = !!s.lowSelfWrite; $('sZy').checked = !!s.showZhuyin;
+    $('sZy').checked = !!s.showZhuyin;
     const url = studentUrl();
     $('stuLink').value = url; $('openStu').href = url;
     $('qr').innerHTML = '';
@@ -481,7 +485,7 @@
   $('sRate').oninput = () => { $('sRateV').textContent = $('sRate').value; };
   $('testVoice').onclick = () => { $('voiceNow').textContent = HZ.voiceName(); HZ.speak('鄉下的鄉', +$('sRate').value); };
   $('saveSet').onclick = async () => {
-    Object.assign(CFG.settings, { leniency: +$('sLen').value, maxTries: +$('sTries').value, rate: +$('sRate').value, lowSelfWrite: $('sLowWrite').checked, showZhuyin: $('sZy').checked });
+    Object.assign(CFG.settings, { leniency: +$('sLen').value, rate: +$('sRate').value, showZhuyin: $('sZy').checked });
     await save('設定已儲存 ✔');
   };
   $('copyLink').onclick = () => { navigator.clipboard && navigator.clipboard.writeText($('stuLink').value); toast('已複製'); };

@@ -86,6 +86,11 @@
     .ws-page{box-shadow:none;margin:0;padding:0;width:auto;min-height:0;page-break-after:always}
     .ws-page:last-child{page-break-after:auto}
   }
+  .need-line{margin-top:4px;color:#c45c00;font-weight:700}.need-line span{font-size:22px;letter-spacing:2px}
+  .need-tag{display:inline-block;margin-top:2px;background:#ff9f43;color:#fff;border-radius:999px;padding:0 8px;font-size:14px}
+  tr.need-row td{background:#fff4ea}
+  .chip.need{border-color:#ff9f43;background:#ffe3cc}
+  .ws-need{font-size:10pt;color:#fff;background:#e67e22;border-radius:6px;margin-bottom:1mm;padding:0 2mm}
   .warn{background:var(--yellow2);border:2px dashed #c9a227;border-radius:12px;padding:8px 12px;font-size:16px}
 </style>
 </head>
@@ -180,7 +185,7 @@
         <select id="fGrade"><option value="">全部年級</option></select>
         <select id="fStu"><option value="">全部學生</option></select>
         <select id="fTest"><option value="">全部測驗</option></select>
-        <select id="fRes"><option value="">全部結果</option><option value="Y">答對</option><option value="N">答錯</option><option value="?">待確認</option></select>
+        <select id="fRes"><option value="">全部結果</option><option value="Y">答對</option><option value="N">答錯</option><option value="?">待確認</option><option value="NEED">⚠ 需加強</option></select>
         <button class="btn small" id="refreshRes">🔄 重新整理</button>
         <button class="btn small" id="csvRes">⬇ 下載 CSV</button>
       </div>
@@ -203,6 +208,7 @@
         <div class="row"><b>算錯字的方式</b>
           <label><input type="radio" name="pMode" value="final" checked> 最後還是寫錯的字</label>
           <label><input type="radio" name="pMode" value="first"> 第一次沒寫對的字也算</label>
+          <label><input type="radio" name="pMode" value="need"> 只要「⚠ 需加強」的字</label>
         </div>
         <div class="row"><b>每個字練習</b>
           <select id="pCount"></select> 格
@@ -244,11 +250,10 @@
       <div class="row">AI 辨識寬鬆度：
         <select id="sLen"><option value="1">嚴格（AI 第 1 名要是正確字）</option><option value="3">一般（前 3 名有就算對）</option><option value="5">寬鬆（前 5 名有就算對）</option></select>
       </div>
-      <div class="row">每題可以寫幾次：<select id="sTries"><option>1</option><option>2</option><option>3</option></select></div>
+      <div class="row muted">作答流程：第 1 次自己寫（寫錯就算錯）→ 出現拆字部件提示寫第 2 次（低組先拼部件）→ 第 2 次還錯，標記「⚠ 需加強」並看筆順描一次。</div>
       <div class="row">念題速度：<input type="range" id="sRate" min="0.5" max="1.2" step="0.1"> <span id="sRateV"></span> <button class="btn small" id="testVoice">🔊 試聽</button></div>
       <div class="row muted">這台裝置使用的聲音：<b id="voiceNow"></b></div>
       <div class="muted">優先使用「曉臻」（Microsoft HsiaoChen，用 Edge 瀏覽器開就有）；沒有的話用「Google 國語（臺灣）」（Chrome、安卓平板）。學生平板建議用 Edge 開學生端，就會是曉臻的聲音。</div>
-      <div class="row"><label><input type="checkbox" id="sLowWrite"> 低組描寫後，再自己寫一次（AI 辨識）</label></div>
       <div class="row"><label><input type="checkbox" id="sZy"> 題目顯示注音</label></div>
       <div class="row"><button class="btn pink" id="saveSet">💾 儲存設定</button></div>
 

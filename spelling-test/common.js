@@ -374,20 +374,60 @@
     t.textContent = msg; t.classList.add('show');
     clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms || 2200);
   }
+  /* 可愛音效（Web Audio 合成，不用下載音檔） */
   function sfx(kind) {
     try {
       const ac = sfx.ac || (sfx.ac = new (window.AudioContext || window.webkitAudioContext)());
-      const notes = kind === 'ok' ? [660, 880, 1046] : kind === 'snap' ? [880] : [330, 247];
-      notes.forEach((f, i) => {
+      if (ac.state === 'suspended') ac.resume();
+      const T = ac.currentTime;
+      const tone = (f, t, d, type, vol, slideTo) => {
         const o = ac.createOscillator(), g = ac.createGain();
-        o.frequency.value = f; o.type = 'sine';
-        g.gain.setValueAtTime(0.18, ac.currentTime + i * 0.12);
-        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + i * 0.12 + 0.25);
-        o.connect(g); g.connect(ac.destination);
-        o.start(ac.currentTime + i * 0.12); o.stop(ac.currentTime + i * 0.12 + 0.3);
-      });
+        o.type = type || 'sine'; o.frequency.setValueAtTime(f, T + t);
+        if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, T + t + d);
+        g.gain.setValueAtTime(0.0001, T + t);
+        g.gain.exponentialRampToValueAtTime(vol || 0.2, T + t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, T + t + d);
+        o.connect(g); g.connect(ac.destination); o.start(T + t); o.stop(T + t + d + 0.05);
+      };
+      if (kind === 'win') {          // 叮叮噹～ 小鈴鐺上行＋閃亮尾音
+        [784, 988, 1175, 1568].forEach((f, i) => { tone(f, i * 0.11, 0.35, 'triangle', 0.22); tone(f * 2, i * 0.11, 0.2, 'sine', 0.06); });
+        [2093, 2637, 3136].forEach((f, i) => tone(f, 0.5 + i * 0.07, 0.25, 'sine', 0.08));
+      } else if (kind === 'ok') {
+        [660, 880, 1046].forEach((f, i) => tone(f, i * 0.12, 0.3, 'triangle', 0.2));
+      } else if (kind === 'snap' || kind === 'pop') {
+        tone(500, 0, 0.12, 'sine', 0.25, 1200);
+      } else if (kind === 'oops') {  // 啵～噗 柔和下滑，不刺耳
+        tone(520, 0, 0.22, 'sine', 0.18, 360); tone(392, 0.22, 0.32, 'sine', 0.16, 300);
+      } else {
+        tone(330, 0, 0.2, 'sine', 0.16); tone(262, 0.15, 0.25, 'sine', 0.14);
+      }
     } catch (e) {}
   }
+  /* 可愛動物圖（Gemini 繪製） */
+  const ANIMALS = window.HZ_ANIMALS || {};
+  const ANIMAL_EMOJI = { hello: ['🐰', '🐻', '🐱', '🐼'], think: ['🤔', '🐰', '🐼'], cheer: ['🥳', '🐶', '🐱', '🦊'], comfort: ['🐻', '🐰', '🐨'] };
+  function animalImg(kind, cls) {
+    const list = ANIMALS[kind] || ANIMALS[kind === 'hello' ? 'think' : 'cheer'] || [];
+    const pick = typeof kind === 'number' ? null : list[Math.floor(Math.random() * list.length)];
+    const fb = () => { const sp = document.createElement('span'); sp.className = 'animal-emoji ' + (cls || ''); const e = ANIMAL_EMOJI[kind] || ['🐰']; sp.textContent = e[Math.floor(Math.random() * e.length)]; return sp; };
+    const src = typeof kind === 'string' && kind.startsWith('images/') ? kind : pick;
+    if (!src) return fb();
+    const img = new Image(); img.src = src; img.alt = ''; img.className = 'animal ' + (cls || '');
+    img.onerror = () => img.replaceWith(fb());
+    return img;
+  }
+  function animalFor(id) {
+    const all = ANIMALS.face || ANIMALS.think || [];
+    if (!all.length) return 'hello';
+    let h = 0; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    return all[h % all.length];
+  }
+  /* 語詞圖片：images/words 裡依「字|語詞」對照 */
+  function wordImage(it) {
+    const m = window.HZ_WORD_IMG || {};
+    return m[it.c + '|' + (it.w || '')] || m[it.c] || '';
+  }
+
 
   const GROUP_NAMES = { high: '高組', mid: '中組', low: '低組' };
   const GRADES = ['一年級', '二年級', '三年級', '四年級', '五年級', '六年級'];
@@ -406,7 +446,7 @@
 
   window.HZ = {
     LS, Store, WD, lessonChars, findChar, loadStrokes, promptText, blankWord, blankSentence,
-    speak, voiceName, waitVoices, Pad, recognize, partGroups, partBBox, svgEl, gridSvg, partGroupEl, scatteredSvg, fullCharSvg, partColoredSvg,
+    animalImg, animalFor, wordImage, speak, voiceName, waitVoices, Pad, recognize, partGroups, partBBox, svgEl, gridSvg, partGroupEl, scatteredSvg, fullCharSvg, partColoredSvg,
     uid, esc, toast, sfx, GROUP_NAMES, GRADES, NO_GRADE, byGrade, COLORS, DEFAULT_SETTINGS,
   };
 })();

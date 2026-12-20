@@ -15,8 +15,11 @@
   async function init() {
     try { CFG = await Store.getConfig(); }
     catch (e) { $('nameEmpty').innerHTML = '連不到老師後台，請檢查網路後重新整理。'; $('nameEmpty').classList.remove('hidden'); return; }
+    const ha = $('homeAnimals'); ha.innerHTML = '';
+    const pool = [].concat(window.HZ_ANIMALS.cheer || [], window.HZ_ANIMALS.think || []);
+    if (pool.length) pool.slice(0, 7).forEach((src, i) => { const im = HZ.animalImg(src); im.style.animationDelay = (i * 0.15) + 's'; ha.appendChild(im); });
+    else ha.textContent = '🐰🐻🦊🐼🐱';
     const grid = $('nameGrid'); grid.innerHTML = '';
-    const emo = { high: '🦁', mid: '🐼', low: '🐣' };
     const groups = HZ.byGrade(CFG.students);
     groups.forEach(([g, list]) => {
       if (groups.length > 1 || g !== HZ.NO_GRADE) {
@@ -27,7 +30,8 @@
       list.forEach(({ s }) => {
         const b = document.createElement('button');
         b.className = 'name-btn';
-        b.innerHTML = `${emo[s.group] || '🙂'} ${esc(s.name)}`;
+        b.appendChild(HZ.animalImg(HZ.animalFor(s.id), 'name-animal'));
+        b.insertAdjacentHTML('beforeend', `<span>${esc(s.name)}</span>`);
         b.onclick = () => pickStudent(s);
         grid.appendChild(b);
       });
@@ -90,47 +94,60 @@
     if (step === 'write') setTimeout(() => pad.resize(), 30);
   }
 
+  /* 語詞挖空：火鍋的鍋 → 火（　） */
+  function wordHtml(it) {
+    const w = it.w || it.c;
+    if (!w.includes(it.c)) return `${esc(w)} <span class="blank">？</span>`;
+    return Array.from(w).map(ch => ch === it.c ? '<span class="blank">？</span>' : esc(ch)).join('');
+  }
+  function sentHtml(it) {
+    return esc(it.s || '').split(esc(it.c)).join('<span class="blank sm">？</span>');
+  }
+  function setPic(it) {
+    const box = $('pPic'), src = HZ.wordImage(it);
+    box.innerHTML = '';
+    if (src) {
+      const img = new Image(); img.alt = it.w || ''; img.src = src;
+      img.onerror = () => { box.innerHTML = ''; box.appendChild(HZ.animalImg('think', 'pic-animal')); };
+      box.appendChild(img);
+    } else box.appendChild(HZ.animalImg('think', 'pic-animal'));
+  }
+  function buddySay(kind, text) {
+    const b = $('buddy');
+    b.querySelector('img').replaceWith(HZ.animalImg(kind));
+    $('buddyText').textContent = text;
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  }
+
   async function loadQuestion() {
     const it = ITEMS[QI];
     const group = ME.group || 'high';
     Q = { item: it, group, tries: 0, cands: [], hints: [], t0: Date.now(), traceMiss: null, puzzle: '', done: false, sd: null };
     $('qno').textContent = `第 ${QI + 1} / ${ITEMS.length} 題`;
     $('prog').style.width = (QI / ITEMS.length * 100) + '%';
-    $('pWord').textContent = HZ.blankWord(it);
+    $('pWord').innerHTML = wordHtml(it);
     $('pZy').textContent = CFG.settings.showZhuyin && it.z ? it.z : '';
-    $('pSent').textContent = HZ.blankSentence(it);
-    $('saySent').classList.toggle('hidden', !it.s);
+    $('pSent').innerHTML = sentHtml(it);
+    setPic(it);
+    $('saySent').classList.toggle('hidden', !it.s || group === 'high');
+    $('pSent').classList.toggle('hidden', group !== 'low' || !it.s);
     $('fb').textContent = ''; $('fb').className = 'feedback'; $('cands').innerHTML = '';
     $('nextBtn').classList.add('hidden');
+    $('needBadge').classList.add('hidden');
+    $('tryTag').textContent = '第 1 次';
     $('submitBtn').disabled = false;
-    pad.clear(); pad.eraser = false; $('tPen').classList.add('on'); $('tEraser').classList.remove('on');
-
-    // 依組別決定提示
-    $('pSent').classList.toggle('hidden', group === 'high');
-    $('hintRow').classList.toggle('hidden', group !== 'high');
-    $('hint1').disabled = !it.s; $('hint2').disabled = false;
     $('partsBox').classList.add('hidden');
-    $('steps').classList.toggle('hidden', group !== 'low');
-    if (group === 'low' && !CFG.settings.lowSelfWrite) $('steps').querySelector('[data-s="write"]').classList.add('hidden');
-    else $('steps').querySelector('[data-s="write"]').classList.remove('hidden');
-
+    $('steps').classList.add('hidden');
+    pad.clear(); pad.eraser = false; $('tPen').classList.add('on'); $('tEraser').classList.remove('on');
+    buddySay('hello', ['聽聽看，括號裡是哪個字？', '看圖想一想，寫出括號裡的字！', '你一定可以的，寫寫看！'][QI % 3]);
     Q.sd = await HZ.loadStrokes(it.c);
-    if (group === 'mid') showParts();
-    if (group === 'low') {
-      if (Q.sd) { showParts(); setStep('puzzle'); buildPuzzle(); }
-      else { setStep('trace'); buildTrace(); }
-    } else setStep('write');
+    setStep('write');
     setTimeout(() => sayWord(), 300);
   }
 
-  function sayWord() {
-    const it = Q.item;
-    speak(it.w && it.w !== it.c ? `${it.w}的${it.c}` : `${it.c}`, CFG.settings.rate);
-  }
+  function sayWord() { const it = Q.item; speak(it.w || it.c, CFG.settings.rate); }
   $('sayWord').onclick = sayWord;
-  $('saySent').onclick = () => speak(Q.item.s, CFG.settings.rate);
-  $('hint1').onclick = () => { $('pSent').classList.remove('hidden'); if (!Q.hints.includes('句子')) Q.hints.push('句子'); speak(Q.item.s, CFG.settings.rate); };
-  $('hint2').onclick = () => { if (!Q.sd) return toast('這個字沒有部件資料'); showParts(); if (!Q.hints.includes('部件')) Q.hints.push('部件'); };
+  $('saySent').onclick = () => { $('pSent').classList.remove('hidden'); if (!Q.hints.includes('句子')) Q.hints.push('句子'); speak(Q.item.s, CFG.settings.rate); };
 
   function showParts() {
     const box = $('partsSvg'); box.innerHTML = '';
@@ -198,10 +215,10 @@
   }
   function puzzleDone() {
     Q.puzzle = Math.round((Date.now() - Q.puzzleT0) / 1000) + '秒' + (Q.puzzleMiss ? `(放錯${Q.puzzleMiss}次)` : '');
-    sfx('ok'); celebrate('🧩');
-    $('fb').textContent = '拼對了！這是「' + Q.item.c + '」'; $('fb').className = 'feedback ok';
-    speak(Q.item.c, CFG.settings.rate);
-    setTimeout(() => { $('fb').textContent = ''; setStep('trace'); buildTrace(); }, 1600);
+    sfx('snap'); buddySay('cheer', '拼好了！現在自己寫一次');
+    $('fb').textContent = '拼好了！現在自己寫一次 ✏️'; $('fb').className = 'feedback ok';
+    speak('拼好了！現在不看提示，自己寫一次', CFG.settings.rate);
+    setTimeout(() => { $('fb').textContent = ''; $('fb').className = 'feedback'; setStep('write'); pad.clear(); $('submitBtn').disabled = false; }, 1800);
   }
 
   /* ---------- 描寫（hanzi-writer） ---------- */
@@ -228,22 +245,14 @@
   }
   $('traceAnim').onclick = () => { if (!writer) return; writer.cancelQuiz(); writer.animateCharacter({ onComplete: () => buildTrace(Q.step === 'review') }); };
   $('traceRestart').onclick = () => buildTrace(Q.step === 'review');
-  function afterTrace(isReview) {
-    sfx('ok');
-    if (isReview) { return showNext(); }
-    if (Q.group === 'low' && CFG.settings.lowSelfWrite) {
-      $('fb').textContent = '描得很好！換你自己寫寫看'; $('fb').className = 'feedback ok';
-      speak('描得很好！換你自己寫寫看', CFG.settings.rate);
-      setTimeout(() => { $('fb').textContent = ''; setStep('write'); }, 1500);
-    } else if (Q.group === 'low') {
-      Q.correct = 'Y'; Q.firstTry = 'Y'; finishQuestion();
-    }
-  }
+  function afterTrace() { sfx('snap'); showNext(); }
 
   /* ---------- 寫好了：AI 辨識 ---------- */
+  const CHEERS = ['太棒了！寫對了！', '答對了，好厲害！', '完全正確！', '哇！你是生字小勇士！', '寫得好漂亮！'];
+  const ENCOURAGE = ['沒關係！看看部件提示，再寫一次', '差一點點！看提示想一想', '別擔心，看部件拼拼看，你可以的！'];
   $('submitBtn').onclick = async () => {
     if (pad.isEmpty()) { toast('先在格子裡寫字喔！'); return; }
-    $('submitBtn').disabled = true; $('fb').textContent = '🔍 AI 看看你寫的字…'; $('fb').className = 'feedback';
+    $('submitBtn').disabled = true; $('fb').textContent = '🔍 小動物在看你寫的字…'; $('fb').className = 'feedback';
     Q.tries++;
     const img = pad.thumb(200);
     Q.imgs = (Q.imgs || []).concat(img);
@@ -251,34 +260,52 @@
     try { cands = await HZ.recognize(pad); } catch (e) { cands = null; }
     if (!cands) {
       Q.cands.push('(無法辨識)');
-      Q.correct = '?'; Q.firstTry = Q.tries === 1 ? '?' : 'N';
+      if (Q.tries === 1) { Q.correct = '?'; Q.firstTry = '?'; }
       $('fb').textContent = '網路好像不穩，老師會幫你看這個字 👍'; $('fb').className = 'feedback';
       return finishQuestion();
     }
     Q.cands.push(cands.slice(0, 5).join(''));
     const k = Math.max(1, +CFG.settings.leniency || 3);
     const ok = cands.slice(0, k).includes(Q.item.c);
-    $('cands').innerHTML = 'AI 看到：' + cands.slice(0, 5).map((c, i) => `<span${c === Q.item.c ? ' style="background:#dff3e4;color:#2e7d43"' : ''}>${esc(c)}</span>`).join('');
-    if (ok) {
-      Q.correct = 'Y'; Q.firstTry = Q.tries === 1 ? 'Y' : 'N';
-      $('fb').textContent = ['太棒了！寫對了！', '答對了，好厲害！', '完全正確！'][QI % 3]; $('fb').className = 'feedback ok';
-      sfx('ok'); celebrate('⭐'); speak('答對了', CFG.settings.rate);
+    $('cands').innerHTML = '小動物看到：' + cands.slice(0, 5).map(c => `<span${c === Q.item.c ? ' class="hit"' : ''}>${esc(c)}</span>`).join('');
+
+    if (ok && Q.tries === 1) {          // 第一次就寫對
+      Q.correct = 'Y'; Q.firstTry = 'Y';
+      const msg = CHEERS[Math.floor(Math.random() * CHEERS.length)];
+      $('fb').textContent = msg; $('fb').className = 'feedback ok';
+      buddySay('cheer', msg); party(); HZ.sfx('win'); speak(msg, CFG.settings.rate);
       return finishQuestion();
     }
-    sfx('no');
-    const max = Math.max(1, +CFG.settings.maxTries || 2);
-    if (Q.tries < max) {
-      $('fb').textContent = '差一點點！再寫一次'; $('fb').className = 'feedback no';
-      speak('差一點點，再寫一次', CFG.settings.rate);
-      if (Q.group !== 'low' && Q.sd) { showParts(); if (Q.group === 'high' && !Q.hints.includes('部件')) Q.hints.push('部件(答錯後)'); }
-      setTimeout(() => { pad.clear(); $('submitBtn').disabled = false; }, 900);
+    if (ok) {                          // 看部件提示後第二次寫對（第一次已算錯）
+      Q.correct = 'N'; Q.firstTry = 'N'; Q.hints.push('部件提示後寫對');
+      $('fb').textContent = '寫對了！看提示就會了，下次一次寫對！'; $('fb').className = 'feedback ok';
+      buddySay('cheer', '寫對了！這個字要多看幾次喔'); party(true); HZ.sfx('ok'); speak('寫對了！這個字要多看幾次喔', CFG.settings.rate);
+      return finishQuestion();
+    }
+    if (Q.tries === 1) {               // 第一次寫錯 → 算錯，給拆字部件提示
+      Q.correct = 'N'; Q.firstTry = 'N';
+      const msg = ENCOURAGE[Math.floor(Math.random() * ENCOURAGE.length)];
+      HZ.sfx('oops'); buddySay('comfort', msg);
+      $('fb').textContent = msg; $('fb').className = 'feedback no';
+      $('tryTag').textContent = '第 2 次（有提示）';
+      speak(msg, CFG.settings.rate);
+      Q.hints.push('部件');
+      setTimeout(() => {
+        pad.clear(); $('cands').innerHTML = '';
+        if (Q.sd && Q.group === 'low') { showParts(); setStep('puzzle'); buildPuzzle(); }
+        else { if (Q.sd) showParts(); $('submitBtn').disabled = false; }
+      }, 1200);
       return;
     }
-    Q.correct = 'N'; Q.firstTry = 'N';
+    // 第二次還是寫錯 → 標記需加強
+    Q.correct = 'N'; Q.firstTry = 'N'; Q.hints.push('需加強');
     saveResult();
-    $('fb').textContent = '沒關係，我們一起看正確的寫法'; $('fb').className = 'feedback no';
-    speak('沒關係，我們一起看正確的寫法', CFG.settings.rate);
-    setTimeout(() => { $('fb').textContent = ''; $('cands').innerHTML = ''; setStep('review'); $('steps').classList.add('hidden'); buildTrace(true); }, 1500);
+    HZ.sfx('oops');
+    $('needBadge').classList.remove('hidden');
+    $('fb').textContent = '這個字我們要多練習！一起看正確寫法'; $('fb').className = 'feedback no';
+    buddySay('comfort', '沒關係，看筆順描一次，就會記住囉！');
+    speak('這個字要加強練習喔。沒關係，我們一起看正確的寫法', CFG.settings.rate);
+    setTimeout(() => { $('cands').innerHTML = ''; setStep('review'); buildTrace(true); setTimeout(() => $('traceAnim').click(), 400); }, 1800);
   };
 
   function finishQuestion() { saveResult(); showNext(); }
@@ -305,20 +332,47 @@
   function done() {
     $('prog').style.width = '100%';
     const ok = RESULTS.filter(r => r.correct === 'Y').length;
+    const need = RESULTS.filter(r => (r.hints || '').includes('需加強'));
     const ratio = ok / RESULTS.length;
     const stars = ratio >= 0.9 ? 3 : ratio >= 0.6 ? 2 : 1;
     $('doneStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
     $('doneScore').textContent = `寫對 ${ok} / ${RESULTS.length} 個字`;
     $('doneTitle').textContent = stars === 3 ? '超級厲害！' : stars === 2 ? '很棒喔！' : '有進步，繼續加油！';
-    $('doneGrid').innerHTML = RESULTS.map(r => `<div class="sum-item ${r.correct === 'Y' ? 'ok' : 'no'}">${esc(r.char)}<small>${r.correct === 'Y' ? '✔' : r.correct === '?' ? '待老師看' : '再練習'}</small></div>`).join('');
+    $('doneGrid').innerHTML = RESULTS.map(r => {
+      const nd = (r.hints || '').includes('需加強');
+      const cls = r.correct === 'Y' ? 'ok' : nd ? 'need' : r.correct === '?' ? '' : 'no';
+      const tag = r.correct === 'Y' ? '✔ 一次就對' : nd ? '⚠ 要加強' : r.correct === '?' ? '待老師看' : '看提示寫對';
+      return `<div class="sum-item ${cls}">${esc(r.char)}<small>${tag}</small></div>`;
+    }).join('');
+    $('needBox').classList.toggle('hidden', !need.length);
+    $('needChars').textContent = need.map(r => r.char).join('　');
+    $('doneMascot').innerHTML = ''; $('doneMascot').appendChild(HZ.animalImg(stars >= 2 ? 'cheer' : 'comfort', 'done-animal'));
+    if (stars >= 2) setTimeout(() => party(), 300);
     show('scrDone');
-    speak($('doneTitle').textContent + $('doneScore').textContent, CFG.settings.rate);
+    speak($('doneTitle').textContent + $('doneScore').textContent + (need.length ? '。要加強練習的字有：' + need.map(r => r.char).join('、') : ''), CFG.settings.rate);
   }
   $('againBtn').onclick = () => startTest(TEST);
   $('homeBtn').onclick = () => pickStudent(ME);
   $('backName').onclick = () => { show('scrName'); init(); };
   $('quitGame').onclick = () => { if (confirm('確定要離開嗎？已作答的題目會保留。')) pickStudent(ME); };
 
+  function party(small) {
+    const layer = $('confetti'); layer.innerHTML = '';
+    const items = ['⭐', '🌟', '💖', '🎉', '🍬', '🌸', '✨', '🎈'];
+    const n = small ? 14 : 34;
+    for (let i = 0; i < n; i++) {
+      const e = document.createElement('span');
+      e.textContent = items[i % items.length];
+      e.style.left = Math.random() * 100 + 'vw';
+      e.style.fontSize = (26 + Math.random() * 30) + 'px';
+      e.style.animationDelay = (Math.random() * 0.4) + 's';
+      e.style.animationDuration = (1.4 + Math.random() * 1.2) + 's';
+      layer.appendChild(e);
+    }
+    const big = $('bigCheer'); big.innerHTML = ''; big.appendChild(HZ.animalImg('cheer'));
+    big.classList.remove('show'); void big.offsetWidth; big.classList.add('show');
+    setTimeout(() => { layer.innerHTML = ''; big.classList.remove('show'); }, 2600);
+  }
   function celebrate(e) {
     const c = $('celebrate'); c.textContent = e; c.classList.add('show');
     setTimeout(() => c.classList.remove('show'), 700);
