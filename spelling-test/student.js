@@ -7,7 +7,7 @@
   let pad = null, Q = null; // Q = 目前題目狀態
 
   function show(id) {
-    ['scrName', 'scrTests', 'scrGame', 'scrDone'].forEach(s => $(s).classList.toggle('hidden', s !== id));
+    ['scrName', 'scrPet', 'scrTests', 'scrGame', 'scrDone'].forEach(s => $(s).classList.toggle('hidden', s !== id));
     window.scrollTo(0, 0);
   }
 
@@ -30,7 +30,7 @@
       list.forEach(({ s }) => {
         const b = document.createElement('button');
         b.className = 'name-btn';
-        b.appendChild(HZ.animalImg(HZ.animalFor(s.id), 'name-animal'));
+        b.appendChild(HZ.animalImg(petOf(s) ? `images/animals/think${petOf(s)}.webp` : HZ.animalFor(s.id), 'name-animal'));
         b.insertAdjacentHTML('beforeend', `<span>${esc(s.name)}</span>`);
         b.onclick = () => pickStudent(s);
         grid.appendChild(b);
@@ -40,8 +40,43 @@
     HZ.waitVoices().then(() => { $('voiceTip').textContent = '🔊 聲音：' + HZ.voiceName(); });
     Store.isRemote() && Store.flush();
   }
-  function pickStudent(s) {
+  /* ---------- 動物夥伴（存在這台平板上，每位學生各自一隻） ---------- */
+  const PETS = ['小兔子', '小熊', '小貓咪', '熊貓', '小狐狸', '柴犬', '小雞', '企鵝', '倉鼠'];
+  const petOf = s => +LS.get('hz_pet_' + s.id, 0) || 0;
+  const KIND_SET = { hello: 'think', think: 'think', cheer: 'cheer', comfort: 'comfort' };
+  // 有選夥伴就用夥伴的動作圖，沒選就隨機
+  function buddyImg(kind, cls) {
+    const p = ME && petOf(ME);
+    return p ? HZ.animalImg(`images/animals/${KIND_SET[kind] || 'think'}${p}.webp`, cls) : HZ.animalImg(kind, cls);
+  }
+  function showPetPicker(s) {
+    $('whoP').textContent = '👤 ' + s.name;
+    const g = $('petGrid'); g.innerHTML = '';
+    PETS.forEach((name, i) => {
+      const b = document.createElement('button'); b.className = 'pet-btn' + (petOf(s) === i + 1 ? ' on' : '');
+      b.appendChild(HZ.animalImg(`images/animals/cheer${i + 1}.webp`, 'pet-img'));
+      b.insertAdjacentHTML('beforeend', `<span>${name}</span>`);
+      b.onmouseenter = () => {};
+      b.onclick = () => {
+        LS.set('hz_pet_' + s.id, i + 1); HZ.sfx('win');
+        b.classList.add('picked');
+        speak(`你選了${name}！我們一起加油吧！`, CFG.settings.rate);
+        setTimeout(() => pickStudent(s, true), 1100);
+      };
+      g.appendChild(b);
+    });
+    show('scrPet');
+    speak('選一隻你喜歡的動物夥伴', CFG.settings.rate);
+  }
+  $('changePet').onclick = () => showPetPicker(ME);
+  $('backName2').onclick = () => { show('scrName'); init(); };
+
+  function pickStudent(s, fromPet) {
     ME = s; LS.set('hz_last_student', s.id);
+    if (!petOf(s) && !fromPet) return showPetPicker(s);
+    const p = petOf(s);
+    $('myPet').innerHTML = '';
+    if (p) { $('myPet').appendChild(HZ.animalImg(`images/animals/cheer${p}.webp`, 'my-pet-img')); $('myPet').insertAdjacentHTML('beforeend', `<span>我的夥伴：${PETS[p - 1]}</span>`); }
     $('whoT').textContent = '👤 ' + s.name;
     const tests = CFG.tests.filter(t => t.active !== false && assigned(t, s));
     const list = $('testList'); list.innerHTML = '';
@@ -115,7 +150,7 @@
   function fillBlank() { document.querySelectorAll('#pWord .blank,#pSent .blank').forEach(b => { b.textContent = Q.item.c; b.classList.add('ok'); }); }
   function buddySay(kind, text) {
     const b = $('buddy');
-    b.querySelector('img').replaceWith(HZ.animalImg(kind));
+    (b.querySelector('img,.animal-emoji')).replaceWith(buddyImg(kind));
     $('buddyText').textContent = text;
     b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
   }
@@ -347,7 +382,7 @@
     }).join('');
     $('needBox').classList.toggle('hidden', !need.length);
     $('needChars').textContent = need.map(r => r.char).join('　');
-    $('doneMascot').innerHTML = ''; $('doneMascot').appendChild(HZ.animalImg(stars >= 2 ? 'cheer' : 'comfort', 'done-animal'));
+    $('doneMascot').innerHTML = ''; $('doneMascot').appendChild(buddyImg(stars >= 2 ? 'cheer' : 'comfort', 'done-animal'));
     if (stars >= 2) setTimeout(() => party(), 300);
     show('scrDone');
     speak($('doneTitle').textContent + $('doneScore').textContent + (need.length ? '。要加強練習的字有：' + need.map(r => r.char).join('、') : ''), CFG.settings.rate);
@@ -370,7 +405,7 @@
       e.style.animationDuration = (1.4 + Math.random() * 1.2) + 's';
       layer.appendChild(e);
     }
-    const big = $('bigCheer'); big.innerHTML = ''; big.appendChild(HZ.animalImg('cheer'));
+    const big = $('bigCheer'); big.innerHTML = ''; big.appendChild(buddyImg('cheer'));
     big.classList.remove('show'); void big.offsetWidth; big.classList.add('show');
     setTimeout(() => { layer.innerHTML = ''; big.classList.remove('show'); }, 2600);
   }

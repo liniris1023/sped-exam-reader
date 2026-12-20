@@ -19,9 +19,18 @@
     <div id="nameEmpty" class="card hidden" style="text-align:center">老師還沒有加入學生喔！<br><small>請老師先到「老師端」新增學生。</small></div>
   </section>
 
+  <!-- 1.5 選動物夥伴 -->
+  <section id="scrPet" class="hidden">
+    <div class="topbar"><button class="btn small" id="backName2">⬅ 換人</button><span class="who" id="whoP"></span></div>
+    <h1 class="title">選一隻你喜歡的動物夥伴！</h1>
+    <div class="sub">牠會陪你一起寫字、幫你加油 💖</div>
+    <div class="pet-grid" id="petGrid"></div>
+  </section>
+
   <!-- 2. 選測驗 -->
   <section id="scrTests" class="hidden">
-    <div class="topbar"><button class="btn small" id="backName">⬅ 換人</button><span class="who" id="whoT"></span></div>
+    <div class="topbar"><button class="btn small" id="backName">⬅ 換人</button><span class="who" id="whoT"></span><button class="btn small" id="changePet">🐾 換動物夥伴</button></div>
+    <div class="my-pet" id="myPet"></div>
     <h1>今天要挑戰哪一關？</h1>
     <div id="testList" class="test-list"></div>
     <div id="testEmpty" class="card hidden" style="text-align:center;margin-top:12px">目前沒有測驗喔，等老師出題吧！</div>
