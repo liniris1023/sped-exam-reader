@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>第十一課 兔子先生等等我</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<style>
+/* 第十一課 兔子先生等等我：森林綠標題帶＋波浪邊、兔子洞路線、劇本台詞（角色顏色同學習單）、閱讀填寫、閱讀小測驗、總複習 */
+:root{
+  --bg:#f3f8f1; --card:#ffffff; --ink:#243127; --muted:#5d6b60; --line:#d8e6d6;
+  --sky1:#2f7d5b; --sky2:#5fae7c; --onsky:#ffffff;
+  --sea:#1f7a63; --sea-d:#155a48; --sea-soft:#dcf0e8;
+  --rice:#2e9a63; --rice-d:#21764a; --rice-soft:#dff3e7;
+  --sun:#efaa22; --sun-d:#b97f07; --sun-soft:#fff1cf;
+  --coral:#dd5548; --coral-d:#ad3a2f; --coral-soft:#fde2de;
+  --plum:#7b52c4; --plum-soft:#efe6fb;
+  --pink:#d2487f; --pink-soft:#fde3ee; --teal:#1792a0; --teal-soft:#dcf3f5;
+  --road:#8a85ad; --read:#ffe68a; --shadow:rgba(30,30,90,.14);
+  --f-text:"LXGW WenKai TC","BiauKai","DFKai-SB","標楷體","Kaiti TC",serif;
+  --f-ui:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box} [hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:18px;line-height:1.6;
+  background-image:radial-gradient(circle at 1px 1px,rgba(47,125,91,.10) 1.3px,transparent 0);background-size:26px 26px}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%}
+button:focus-visible,.clause:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.in{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header band */
+.band{background:linear-gradient(120deg,var(--sky1),var(--sky2));color:var(--onsky);position:relative;padding-block:18px 46px;overflow:hidden}
+.band .stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,236,170,.9) 1.2px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.4px);background-size:90px 70px,53px 47px;background-position:12px 8px,30px 25px;opacity:.7}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:var(--bg);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q15 6 30 20 T60 20 T90 20 T120 20 V34 H0Z'/%3E%3C/svg%3E") 0 0/240px 34px repeat-x;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q15 6 30 20 T60 20 T90 20 T120 20 V34 H0Z'/%3E%3C/svg%3E") 0 0/240px 34px repeat-x}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;position:relative}
+.lesson{display:flex;align-items:center;gap:12px}
+.lesson .no{background:var(--sun);color:#3b2a00;font-weight:900;padding:3px 14px;border-radius:999px;font-size:17px;letter-spacing:.1em}
+.lesson h1{margin:0;font-family:var(--f-text);font-size:clamp(32px,5.4vw,48px);letter-spacing:.08em;line-height:1.1;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.lesson .lamp{font-size:34px;filter:drop-shadow(0 0 8px rgba(255,200,80,.8))}
+.modes{display:flex;background:rgba(255,255,255,.18);border-radius:999px;padding:5px;gap:4px}
+.modes button{border:0;background:none;color:var(--onsky);font-weight:900;font-size:18px;padding:8px 20px;border-radius:999px}
+.modes button[aria-pressed="true"]{background:var(--card);color:var(--sea);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;font-weight:700}
+.pill{border:2px solid rgba(255,255,255,.6);background:none;color:var(--onsky);border-radius:999px;padding:3px 12px;font-size:15px;font-weight:700}
+.pill[aria-pressed="true"]{background:var(--card);color:var(--sea);border-color:var(--card)}
+
+.wrap{display:flex;flex-direction:column;gap:20px;padding-block:6px 60px}
+
+/* route */
+.route{overflow-x:auto;padding:4px 0 6px}
+.route ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(90px,1fr));position:relative;min-width:660px}
+.route ol::before{content:"";position:absolute;left:6%;right:6%;top:23px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--road) 0 18px,transparent 18px 28px)}
+.stop button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:0 2px}
+.dot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:19px;background:var(--card);border:4px solid var(--road);position:relative;transition:transform .15s;letter-spacing:-.02em}
+.stop .nm{font-size:15px;font-weight:700;color:var(--muted);white-space:nowrap}
+.stop button:hover .dot{transform:scale(1.08)}
+.stop[aria-current="true"] .dot{background:var(--sun);border-color:var(--sun-d);color:#3b2a00;transform:scale(1.15)}
+.stop[aria-current="true"] .nm{color:var(--ink)}
+.ok{position:absolute;right:-9px;top:-9px;width:26px;height:26px;border-radius:50%;background:#fff7dc;display:none;place-items:center;font-size:15px;border:2px solid var(--sun)}
+.stop.done .ok{display:grid}
+
+/* candy buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:9px 18px;font-weight:900;font-size:18px;background:var(--sea);color:#fff;box-shadow:0 4px 0 var(--sea-d);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sea-d)}
+.btn.soft{background:var(--sea-soft);color:var(--sea);box-shadow:0 4px 0 var(--line)}
+.btn.green{background:var(--rice);box-shadow:0 4px 0 var(--rice-d)}
+.btn.sun{background:var(--sun);color:#3b2a00;box-shadow:0 4px 0 var(--sun-d)}
+.btn.coral{background:var(--coral);box-shadow:0 4px 0 var(--coral-d)}
+.btn[disabled]{opacity:.35;cursor:default;transform:none}
+.btn svg{width:22px;height:22px;flex:none}
+
+.ptitle{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ptitle .tag{background:var(--sea);color:#fff;font-weight:900;border-radius:999px;padding:3px 16px}
+.ptitle h2{margin:0;font-family:var(--f-text);font-size:clamp(26px,4.6vw,36px)}
+
+/* learn page */
+.paper{background:var(--card);border-radius:24px;box-shadow:0 8px 24px var(--shadow);padding:20px 22px 24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:840px){.paper{grid-template-columns:1fr}}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}
+.ptext{font-family:var(--f-text);font-size:clamp(26px,3.4vw,34px);line-height:2.1;letter-spacing:.07em}
+.ptext p{margin:0 0 .3em;text-indent:2em}
+.clause{border-radius:6px;cursor:pointer;transition:background .15s}
+.clause:hover{background:var(--sea-soft)}
+.clause.reading{background:var(--read)}
+.showr .seg[data-r]{cursor:help;text-decoration-line:underline;text-decoration-style:wavy;text-decoration-thickness:2px;text-underline-offset:9px;text-decoration-color:var(--u,var(--coral))}
+.ptext .seg.lit{background:var(--coral-soft);cursor:pointer;text-decoration-line:underline;text-decoration-style:wavy;text-decoration-thickness:2px;text-underline-offset:9px;text-decoration-color:var(--u,var(--coral))}
+.vw{border:0;background:var(--sun-soft);border-radius:8px;padding:0 3px;font:inherit;letter-spacing:inherit;color:var(--sea);font-weight:700;cursor:pointer;box-shadow:inset 0 -3px 0 var(--sun)}
+.vw:hover{background:var(--sun)}
+.legend{margin-top:18px;padding-top:14px;border-top:2px dashed var(--line);display:flex;flex-direction:column;gap:10px}
+.lrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lrow .lb{font-weight:900;font-size:16px;color:var(--muted);margin-right:4px}
+.chipb{border:0;border-radius:999px;padding:3px 14px;font-weight:900;font-size:16px;font-family:var(--f-ui)}
+.vchip{background:var(--sun-soft);color:var(--sea);font-size:18px}
+.t-sea{background:var(--sea-soft);color:var(--sea);--u:var(--sea)} .t-rice{background:var(--rice-soft);color:var(--rice);--u:var(--rice)}
+.t-sun{background:var(--sun-soft);color:var(--sun-d);--u:var(--sun)} .t-coral{background:var(--coral-soft);color:var(--coral);--u:var(--coral)}
+.t-plum{background:var(--plum-soft);color:var(--plum);--u:var(--plum)} .t-pink{background:var(--pink-soft);color:var(--pink);--u:var(--pink)}
+.t-teal{background:var(--teal-soft);color:var(--teal);--u:var(--teal)}
+.seg.t-sea,.seg.t-rice,.seg.t-sun,.seg.t-coral,.seg.t-plum,.seg.t-pink,.seg.t-teal{background:none;color:inherit}
+.ptext .seg.lit.t-sea,.ptext .seg.lit.t-rice,.ptext .seg.lit.t-sun,.ptext .seg.lit.t-coral,.ptext .seg.lit.t-plum,.ptext .seg.lit.t-pink,.ptext .seg.lit.t-teal{background:var(--sun-soft)}
+.scene{margin:0;border-radius:18px;overflow:hidden;border:3px solid var(--line);position:sticky;top:12px}
+.scene img{display:block;width:100%;height:auto;cursor:zoom-in}
+.scene figcaption{font-size:16px;color:var(--muted);padding:6px 12px;background:var(--card);display:flex;align-items:center;gap:8px;justify-content:space-between}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mini{border:0;background:var(--rice-soft);color:var(--rice);border-radius:10px;width:38px;height:34px;display:grid;place-items:center;flex:none}
+.mini svg{width:20px;height:20px}
+
+/* modal */
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(15,15,50,.5);display:grid;place-items:center;padding:20px;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.modal{background:var(--card);border-radius:24px;width:min(600px,100%);max-height:calc(100% - 20px);overflow:auto;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pop .22s cubic-bezier(.2,1.4,.5,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.modal .x{position:absolute;right:10px;top:8px;border:0;background:var(--card);border-radius:50%;width:44px;height:44px;font-size:28px;line-height:1;color:var(--muted);z-index:1}
+.modal.wide{width:min(920px,100%)}
+.modal.img{width:min(1000px,100%)} .modal.img img{display:block;width:100%}
+.mv{display:grid;grid-template-columns:230px 1fr;gap:0}
+@media (max-width:520px){.mv{grid-template-columns:1fr}}
+.mv img{width:100%;height:100%;min-height:230px;object-fit:cover;display:block}
+.mv .bd{padding:22px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.mv .kind{font-weight:900;color:var(--sun-d);font-size:15px;letter-spacing:.1em}
+.mv .word{font-family:var(--f-text);font-size:48px;font-weight:700;color:var(--sea);line-height:1.15}
+.mv .mean{font-size:24px;line-height:1.55;margin:0}
+.mr{padding:24px 24px 22px;display:flex;flex-direction:column;gap:16px}
+.mr h3{margin:0;font-size:26px;font-weight:900;color:var(--coral)}
+.ritem{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:start;border:3px solid var(--line);border-radius:20px;padding:14px}
+@media (max-width:600px){.ritem{grid-template-columns:1fr}}
+.ritem>img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block}
+.ritem.noimg{grid-template-columns:1fr}
+.ritem .rb{display:flex;flex-direction:column;gap:8px;min-width:0}
+.rdef{margin:0;font-size:17px;color:var(--muted);font-weight:700;background:var(--bg);border-radius:10px;padding:6px 10px}
+.rname{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rname .chipb{font-size:20px;padding:4px 16px}
+.clue{font-size:15px;color:var(--muted);font-weight:700}
+.rex{font-family:var(--f-text);font-size:25px;line-height:1.6;margin:0}
+.rex q{quotes:"「" "」"}
+.rwhy{margin:0;font-size:19px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts .btn{font-size:16px;padding:7px 14px}
+.stt{margin:0;font-family:var(--f-text);font-size:26px;line-height:1.3}
+.litbar{display:inline-flex;align-items:center;gap:6px}
+.struct{display:flex;gap:8px;flex-wrap:wrap}
+.struct span{flex:1 1 120px;border-radius:14px;padding:6px 10px;text-align:center;font-weight:900;font-size:17px}
+.struct small{display:block;font-weight:700;font-size:14px;opacity:.85}
+.vlist{display:flex;flex-direction:column;gap:14px}
+.vcard{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:center;border:3px solid var(--line);border-radius:20px;padding:12px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.vcard:hover{border-color:var(--rice);transform:translateY(-2px)}
+@media (max-width:600px){.vcard{grid-template-columns:1fr}}
+.vthumb{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#222}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.1) brightness(.85)}
+.vthumb .play{position:absolute;inset:0;display:grid;place-items:center}
+.vthumb .play span{width:64px;height:46px;border-radius:14px;background:#e62117;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.vthumb .play svg{width:26px;height:26px;color:#fff}
+.vbd{display:flex;flex-direction:column;gap:6px;min-width:0}
+.vt{font-size:22px;font-weight:900;line-height:1.35}
+.vn{font-size:18px;color:var(--muted)}
+.vgo{font-weight:900;color:var(--rice);font-size:16px}
+.vtip{margin:0;font-size:15px;color:var(--muted)}
+
+/* quiz page */
+.qcard{background:var(--card);border-radius:26px;box-shadow:0 8px 24px var(--shadow);padding:22px clamp(16px,4vw,40px) 28px;display:flex;flex-direction:column;gap:18px;max-width:860px;width:100%;margin:0 auto}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pdots{display:flex;gap:8px}
+.pd{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;border:3px solid var(--line);color:var(--muted)}
+.pd.now{border-color:var(--sun);background:var(--sun-soft);color:var(--ink)}
+.pd.good{background:var(--rice);border-color:var(--rice);color:#fff}
+.pd.meh{background:var(--sun);border-color:var(--sun);color:#3b2a00}
+.qq{display:flex;gap:12px;align-items:flex-start}
+.qq .qt{flex:1;font-size:clamp(24px,3.6vw,31px);font-weight:900;line-height:1.45}
+.qspk{flex:none;border:0;background:var(--rice-soft);color:var(--rice);border-radius:14px;width:54px;height:50px;display:grid;place-items:center;box-shadow:0 4px 0 var(--line)}
+.qspk svg{width:28px;height:28px}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;border:3px solid var(--line);background:var(--card);border-radius:18px;padding:12px 16px;font-size:clamp(20px,2.8vw,25px);font-weight:700;box-shadow:0 4px 0 var(--line);transition:transform .08s}
+.opt:hover{border-color:var(--sea)}
+.opt:active{transform:translateY(2px)}
+.opt .l{flex:none;width:40px;height:40px;border-radius:12px;background:var(--sea-soft);color:var(--sea);display:grid;place-items:center;font-weight:900}
+.opt.right{border-color:var(--rice);background:var(--rice-soft);box-shadow:0 4px 0 var(--rice-d);animation:bounce .5s}
+.opt.right .l{background:var(--rice);color:#fff}
+.opt.wrong{border-color:var(--coral);background:var(--coral-soft);animation:shake .4s;opacity:.7}
+.opt.wrong .l{background:var(--coral);color:#fff}
+.opt[disabled]{cursor:default}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes bounce{40%{transform:scale(1.05)}70%{transform:scale(.98)}}
+.fb{min-height:1.6em;font-weight:900;font-size:22px;text-align:center}
+.fb.good{color:var(--rice)} .fb.bad{color:var(--coral)}
+.exp{display:flex;gap:10px;align-items:center;background:var(--rice-soft);border-radius:14px;padding:10px 14px;font-size:20px;font-weight:700}
+.qnav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.finish{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0}
+.finish h3{margin:0;font-size:clamp(30px,5vw,40px);font-family:var(--f-text)}
+.finish p{margin:0;font-size:20px}
+.stars{display:flex;gap:8px}
+.star{width:52px;height:52px;color:var(--line)}
+.star.on{color:var(--sun);animation:pop .4s backwards}
+.star.on:nth-child(2){animation-delay:.12s}.star.on:nth-child(3){animation-delay:.24s}.star.on:nth-child(4){animation-delay:.36s}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- 第十一課 劇本專用 ---- */
+.genre{background:#fff;color:var(--sky1);font-weight:900;border-radius:999px;padding:2px 14px;font-size:18px;border:3px solid #ffd76b}
+.roles{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.roles .lb{font-weight:900;color:var(--muted);font-size:16px}
+.rchip{display:inline-flex;align-items:center;gap:8px;border:3px solid var(--rc);background:var(--rs);color:var(--rc);border-radius:999px;padding:3px 14px 3px 4px;font-weight:900;font-size:19px}
+.rchip img,.rchip .ico{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#fff;display:grid;place-items:center;font-size:22px;border:2px solid var(--rc)}
+.rchip[aria-pressed="true"]{background:var(--rc);color:#fff}
+.script{display:flex;flex-direction:column;gap:14px;font-family:var(--f-text);font-size:clamp(25px,3.2vw,32px);line-height:1.85;letter-spacing:.05em}
+.line{display:grid;grid-template-columns:auto 1fr;gap:4px 6px;align-items:start;border-radius:16px;padding:4px 8px;transition:background .2s,box-shadow .2s}
+.line.nar{background:#fff6f6;border-left:6px solid var(--rc);padding-left:12px}
+.who{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--rc);white-space:nowrap;cursor:pointer;letter-spacing:.02em}
+.who:hover{text-decoration:underline}
+.dir{color:#6b6f7a;font-size:.86em}
+.dir .clause{font-style:normal}
+.line.myturn{background:var(--rs);box-shadow:0 0 0 4px var(--rc)}
+.line.mine .say{opacity:.95}
+.line.mine .who::after{content:" 🎤";font-size:.8em}
+.turnbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:15;background:#fff;border:4px solid var(--rc,#2f7d5b);border-radius:22px;padding:12px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:22px;font-weight:900}
+.playrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px;padding:8px 10px;background:var(--bg);border-radius:14px}
+.playrow .lb{font-weight:900;color:var(--muted);font-size:16px}
+.playrow .rchip{font-size:16px;padding:2px 12px 2px 3px}
+.playrow .rchip img,.playrow .rchip .ico{width:30px;height:30px;font-size:17px}
+/* fill page */
+.fsent{font-family:var(--f-text);font-size:clamp(27px,3.8vw,36px);line-height:1.8;font-weight:700}
+.blank{display:inline-block;min-width:4.2em;border-bottom:4px solid var(--sea);text-align:center;color:var(--rice);padding:0 6px;margin:0 4px;border-radius:6px}
+.blank.ok{background:var(--rice-soft)}
+.bank{display:flex;flex-wrap:wrap;gap:12px}
+.wbtn{border:3px solid var(--line);background:var(--sun-soft);color:var(--ink);border-radius:16px;padding:10px 22px;font-size:clamp(22px,3vw,28px);font-weight:900;font-family:var(--f-text);box-shadow:0 4px 0 var(--line)}
+.wbtn:hover{border-color:var(--sun)}
+.wbtn.wrong{border-color:var(--coral);background:var(--coral-soft);animation:shake .4s;opacity:.6}
+.wbtn.right{border-color:var(--rice);background:var(--rice-soft)}
+.hint{display:flex;gap:10px;align-items:center;background:var(--sun-soft);border:3px dashed var(--sun);border-radius:14px;padding:10px 14px;font-size:21px;font-weight:700}
+.hint .ht{flex:1;font-family:var(--f-text)}
+.banklb{font-weight:900;color:var(--muted);font-size:16px}
+/* review */
+.rev{display:flex;flex-direction:column;gap:20px}
+.sortgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.sortgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scard{border:4px solid var(--line);border-radius:18px;background:#fff;padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left;position:relative;box-shadow:0 4px 0 var(--line)}
+.scard img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.scard span.tx{padding:8px 10px;font-size:20px;font-weight:700;font-family:var(--f-text);line-height:1.4}
+.scard .num{position:absolute;left:8px;top:8px;width:46px;height:46px;border-radius:50%;background:var(--sun);color:#3b2a00;font-weight:900;font-size:26px;display:grid;place-items:center;border:3px solid #fff}
+.scard.on{border-color:var(--sun)}
+.scard.good{border-color:var(--rice)} .scard.good .num{background:var(--rice);color:#fff}
+.ideas{display:flex;flex-wrap:wrap;gap:10px}
+.ideas .wbtn{font-size:22px}
+.lifebox{width:100%;min-height:90px;border:3px solid var(--line);border-radius:14px;padding:10px 14px;font-size:24px;font-family:var(--f-text)}
+h3.sec{margin:0;font-size:26px;font-weight:900;color:var(--sea-d);display:flex;align-items:center;gap:10px}
+
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="stars"></div>
+  <div class="in bar">
+    <div class="lesson"><span class="no">第十一課</span><h1>兔子先生等等我</h1><span class="genre">劇本</span><span class="lamp">🐰</span></div>
+    <div class="modes" role="group" aria-label="切換頁面">
+      <button id="m-learn" type="button" aria-pressed="true">課文學習</button>
+      <button id="m-fill" type="button" aria-pressed="false">閱讀填寫</button>
+      <button id="m-quiz" type="button" aria-pressed="false">閱讀小測驗</button>
+    </div>
+    <div class="tools">
+      <span>朗讀速度</span>
+      <button class="pill" data-rate="0.8" type="button">慢</button>
+      <button class="pill" data-rate="1" type="button" aria-pressed="true">中</button>
+      <button class="pill" data-rate="1.2" type="button">快</button>
+      <button class="pill" id="sfx" type="button" aria-pressed="true">音效 開</button>
+      <button class="pill" id="qrBtn" type="button">QR</button>
+    </div>
+  </div>
+</header>
+<div class="in wrap">
+  <nav class="route" aria-label="課文段落"><ol id="route"></ol></nav>
+  <main id="main" style="display:flex;flex-direction:column;gap:20px"></main>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+const ROLES={"旁白":{c:"#D62828",soft:"#fde4e4",img:"",ico:"📖"},"愛麗絲":{c:"#1971C2",soft:"#e1eefb",img:"role_alice"},"小門":{c:"#B5560E",soft:"#fbe9da",img:"role_door"},"三腳桌":{c:"#2B8A3E",soft:"#e0f3e5",img:"role_table"},"兔子先生":{c:"#7B3FB5",soft:"#efe5fa",img:"role_rabbit"}};
+const P=[
+{t:"掉進兔子洞",s:"掉進兔子洞",n:"1",img:"p1_s",cap:"愛麗絲為了追上兔子先生，掉進兔子洞。",
+ L:[["旁白","","夏日的午後，愛麗絲和姐姐在樹下閱讀。她看見一隻穿著黃色背心、拿著{懷錶}的兔子。為了追上兔子先生，她掉進了{深不見底}的兔子洞。"],
+    ["愛麗絲","{東張西望}","這是哪裡？怎麼都是門？"],
+    ["小門","大聲驚呼","好痛啊！別再轉我的鼻子了，這裡的門都上鎖了。"],
+    ["愛麗絲","驚訝","太神奇了！小門居然會說話。"],
+    ["三腳桌","不慌不忙","如果你想開門，就要使用我頭上的金{鑰匙}。"]],
+ v:[["懷錶","可以放在口袋裡的鐘錶。","p1_v0"],["深不見底","非常深，看不到底部。","p1_v1"],["東張西望","往左邊、右邊到處看。","p1_v2"],["鑰匙","用來打開鎖的工具。","p1_v3"]],
+ r:[["旁白","說出時間和地點",["夏日的午後，愛麗絲和姐姐在樹下閱讀"],"劇本開頭的旁白，告訴我們故事發生的時間是夏日的午後，地點在樹下，主角是愛麗絲。"],
+    ["舞台指示","括號裡的動作",["東張西望"],"括號裡的字不是角色說的話，是告訴演員要做的動作。演愛麗絲的人，這時要往左右到處看。"],
+    ["擬人","小門會喊痛",["好痛啊！別再轉我的鼻子了"],"門本來不會說話，也沒有鼻子。作者把小門寫得像人一樣會痛、會說話，這就是擬人。"]],
+ f:{bank:["鑰匙","上鎖","兔子先生","三腳桌"],q:[["愛麗絲為了追上（　），掉進兔子洞。","兔子先生","為了追上兔子先生，她掉進了深不見底的兔子洞。"],["她發現這裡的門都（　）了。","上鎖","這裡的門都上鎖了。"],["（　）告訴愛麗絲鑰匙在哪裡。","三腳桌","三腳桌：如果你想開門，就要使用我頭上的金鑰匙。"],["愛麗絲需要用（　）打開門。","鑰匙","就要使用我頭上的金鑰匙。"]],
+   ch:["「東張西望」的意思是什麼？",["到處看","閉上眼睛"],0]},
+ q:[["愛麗絲為什麼掉進兔子洞？",["想找到姐姐","想追上兔子先生","想拿一杯果汁"],1,"旁白說：為了追上兔子先生，她掉進了深不見底的兔子洞。","為了追上兔子先生，她掉進了深不見底的兔子洞。"],
+    ["小門為什麼大聲喊痛？",["愛麗絲轉動了它的鼻子","小門自己跌倒了","兔子先生撞到它"],0,"小門說：別再轉我的鼻子了。愛麗絲轉動門把，就像轉小門的鼻子。","好痛啊！別再轉我的鼻子了"],
+    ["三腳桌告訴愛麗絲，怎樣才能開門？",["大聲呼喊","喝下果汁","使用金鑰匙"],2,"三腳桌說：如果你想開門，就要使用我頭上的金鑰匙。","如果你想開門，就要使用我頭上的金鑰匙。"]]},
+{t:"喝果汁變小",s:"喝果汁變小",n:"2",img:"p2_s",cap:"三腳桌提醒愛麗絲喝下果汁，小門卻趕快鎖門。",
+ L:[["小門","","快收起鑰匙！萬一被主人發現，小女孩就危險了！"],
+    ["愛麗絲","拿鑰匙開門","門打開了！可是門太小，我的身體進不去。"],
+    ["三腳桌","","桌上的{果汁}可以幫你解決問題。"],
+    ["愛麗絲","{半信半疑}","真的嗎？瓶子上沒有毒物{標示}，我試試看吧！"],
+    ["小門","{驚訝}","你居然喝下果汁了！我得趕快鎖門。"]],
+ v:[["果汁","用水果做成的飲料。","p2_v0"],["半信半疑","有一點相信，也有一點懷疑。","p2_v1"],["標示","用文字或圖案提醒。","p2_v2"],["驚訝","遇到意想不到的事，感到吃驚。","p2_v3"]],
+ r:[["句型","萬一……就……",["萬一被主人發現，小女孩就危險了"],"「萬一……就……」表示如果發生不好的事，就會有壞的結果。小門擔心愛麗絲被主人發現。"],
+    ["擬人","三腳桌出主意",["桌上的果汁可以幫你解決問題"],"桌子本來不會說話，這裡的三腳桌會幫愛麗絲想辦法，像人一樣，這是擬人。"],
+    ["舞台指示","括號裡的心情",["半信半疑"],"括號裡的「半信半疑」告訴演員：愛麗絲這時有一點相信，又有一點懷疑。"]],
+ f:{bank:["鎖門","果汁","太小","半信半疑"],q:[["門（　），愛麗絲的身體進不去。","太小","可是門太小，我的身體進不去。"],["三腳桌請她試喝桌上的（　）。","果汁","桌上的果汁可以幫你解決問題。"],["愛麗絲（　），還是喝下果汁。","半信半疑","愛麗絲（半信半疑）：真的嗎？"],["小門看見她喝果汁，趕快（　）。","鎖門","你居然喝下果汁了！我得趕快鎖門。"]],
+   ch:["「半信半疑」是指什麼心情？",["完全相信","有一點相信，也有點懷疑"],1]},
+ q:[["愛麗絲拿鑰匙打開門後，遇到什麼問題？",["門太小，身體進不去","鑰匙突然消失了","找不到三腳桌"],0,"愛麗絲說：門打開了！可是門太小，我的身體進不去。","可是門太小，我的身體進不去。"],
+    ["三腳桌為什麼請愛麗絲喝果汁？",["想請她解渴","想幫她解決進不了門的問題","想讓她睡著"],1,"三腳桌說：桌上的果汁可以幫你解決問題。喝了果汁就能變小，穿過小門。","桌上的果汁可以幫你解決問題。"],
+    ["小門看見愛麗絲喝下果汁後，做了什麼？",["幫她找到兔子先生","把所有門都打開","趕快鎖門，不讓她出去"],2,"小門說：我得趕快鎖門。","我得趕快鎖門。"]]},
+{t:"拿不到鑰匙",s:"拿不到鑰匙",n:"3",img:"p3_s",cap:"愛麗絲變小了，卻拿不到桌上的鑰匙。",
+ L:[["旁白","","愛麗絲變成二十五公分高。她{迫不及待}的想跨出門，卻發現門已經鎖上了。"],
+    ["愛麗絲","摸摸{口袋}","啊！鑰匙還在桌上。我變小了，拿不到鑰匙，你可以幫我嗎？"],
+    ["三腳桌","溫柔","孩子，你得靠自己想辦法，我幫不上忙。"],
+    ["旁白","","愛麗絲難過得{不由自主}的哭了起來。小門{得意}的守著入口，三腳桌靜靜的陪著她。"]],
+ v:[["迫不及待","等不及，想立刻做。","p3_v0"],["口袋","衣服上可以放小東西的袋子。","p3_v1"],["不由自主","自己沒有辦法控制。","p3_v2"],["得意","對自己的表現感到滿意。","p3_v3"]],
+ r:[["句型","……卻……",["她迫不及待的想跨出門，卻發現門已經鎖上了"],"「卻」表示結果和想的不一樣。愛麗絲很想出門，結果門已經鎖上了。"],
+    ["擬人","小門很得意",["小門得意的守著入口"],"門不會得意，作者把小門寫成有心情的人，這是擬人。"],
+    ["旁白","說出角色的心情",["愛麗絲難過得不由自主的哭了起來"],"劇本裡沒有人說話的地方，就靠旁白來說明。旁白告訴我們：愛麗絲很難過。"]],
+ f:{bank:["自己","哭","變小","鑰匙"],q:[["愛麗絲（　）了，只有二十五公分高。","變小","我變小了，拿不到鑰匙。"],["（　）還在桌上，愛麗絲拿不到。","鑰匙","啊！鑰匙還在桌上。"],["三腳桌提醒她，要靠（　）想辦法。","自己","孩子，你得靠自己想辦法。"],["愛麗絲難過得（　）了起來。","哭","愛麗絲難過得不由自主的哭了起來。"]],
+   ch:["「迫不及待」的意思是什麼？",["不想去做","等不及，想立刻做"],1]},
+ q:[["愛麗絲變成多高？",["二百七十幾公分","一百公分","二十五公分"],2,"旁白說：愛麗絲變成二十五公分高。","愛麗絲變成二十五公分高。"],
+    ["愛麗絲變小後，為什麼還是不能出門？",["門鎖上了，她拿不到鑰匙","她想留在兔子洞","她看不到小門"],0,"門已經鎖上了，鑰匙還在桌上，變小的愛麗絲拿不到。","鑰匙還在桌上。我變小了，拿不到鑰匙"],
+    ["三腳桌告訴愛麗絲，遇到問題要怎麼做？",["一直等別人幫忙","自己想辦法解決","難過就一直哭"],1,"三腳桌說：孩子，你得靠自己想辦法。","孩子，你得靠自己想辦法，我幫不上忙。"]]},
+{t:"吃蛋糕變大",s:"吃蛋糕變大",n:"4",img:"p4_s",cap:"愛麗絲吃下蛋糕後，身體一直長高。",
+ L:[["愛麗絲","","小{盒子}裡有一塊蛋糕，還有一張寫著「吃我」的字條。"],
+    ["三腳桌","{驚慌}","等等！你想過吃下蛋糕的{後果}嗎？"],
+    ["愛麗絲","{堅定}的眼神","如果我變大，就可以拿到鑰匙。如果我變小，就可以從門縫鑽過去。"],
+    ["小門","驚訝萬分","你長高了！你有兩百七十幾公分高吧！"],
+    ["愛麗絲","大聲叫喊","我不想再長高了，快停下來呀！"],
+    ["三腳桌","著急","停不了，怎麼辦？"]],
+ v:[["盒子","可以裝東西的容器。","p4_v0"],["後果","做了一件事之後的結果。","p4_v1"],["堅定","下定決心，不輕易改變。","p4_v2"],["驚慌","因為害怕而不知所措。","p4_v3"]],
+ r:[["句型","如果……就……",["如果我變大，就可以拿到鑰匙","如果我變小，就可以從門縫鑽過去"],"「如果……就……」用來說出一種想法和結果。愛麗絲想了兩個辦法：變大拿鑰匙，變小鑽門縫。"],
+    ["舞台指示","括號裡的表情",["堅定的眼神"],"括號告訴演員：說這句話時，眼神要很堅定，表示愛麗絲已經下定決心。"],
+    ["感嘆","驚訝的語氣",["你長高了！你有兩百七十幾公分高吧！"],"驚嘆號表示很驚訝。唸這句話時，聲音要大一點、驚訝一點。"]],
+ f:{bank:["後果","鑰匙","長高","蛋糕"],q:[["愛麗絲發現盒子裡有一塊（　）。","蛋糕","小盒子裡有一塊蛋糕。"],["三腳桌提醒她要想清楚（　）。","後果","你想過吃下蛋糕的後果嗎？"],["如果她變大，就可以拿到（　）。","鑰匙","如果我變大，就可以拿到鑰匙。"],["吃下蛋糕後，她一直（　）。","長高","你長高了！我不想再長高了。"]],
+   ch:["「如果我變大，就可以拿到鑰匙。」這句話在說什麼？",["想到一種解決方法","已經找到兔子先生"],0]},
+ q:[["三腳桌在愛麗絲吃蛋糕前提醒她什麼？",["蛋糕的味道","兔子先生的衣服","吃下蛋糕的後果"],2,"三腳桌說：等等！你想過吃下蛋糕的後果嗎？","你想過吃下蛋糕的後果嗎？"],
+    ["愛麗絲為什麼想讓自己變大？",["想拿到桌上的鑰匙","想嚇走兔子先生","想看清楚小門的顏色"],0,"愛麗絲說：如果我變大，就可以拿到鑰匙。","如果我變大，就可以拿到鑰匙。"],
+    ["愛麗絲吃下蛋糕後，發生什麼事？",["變回原來的樣子","身體一直長高","身體變得更小"],1,"小門說：你長高了！愛麗絲一直長高，停不下來。","你長高了！你有兩百七十幾公分高吧！"]]},
+{t:"變回原形",s:"變回原形",n:"5",img:"p5_s",cap:"愛麗絲搖動扇子，變回原形，繼續奇幻之旅。",
+ L:[["愛麗絲","","兔子先生！拿著{扇子}的兔子先生，等等我！"],
+    ["兔子先生","急忙走著","{遲到}了！我得走快點，以免夫人等太久。"],
+    ["愛麗絲","大喊","兔子先生！"],
+    ["兔子先生","嚇了一跳","來不及了！可別找我！"],
+    ["愛麗絲","{拾起}兔子先生掉落的扇子，搖了幾下","我變小了！我可以去找兔子先生了！"],
+    ["旁白","","變回{原形}的愛麗絲，又踏上了她的奇幻之旅。"]],
+ v:[["扇子","搖動時會產生風的用具。","p5_v0"],["遲到","比約定的時間晚到。","p5_v1"],["拾起","從地上撿起來。","p5_v2"],["原形","原本的樣子。","p5_v3"]],
+ r:[["類疊","一直喊兔子先生",["兔子先生！拿著扇子的兔子先生"],"愛麗絲重複喊「兔子先生」，表示她很著急、很想追上。重複用同一個詞，叫作類疊。"],
+    ["句型","以免……",["以免夫人等太久"],"「以免」就是「為了不要」。兔子先生走快點，是為了不要讓夫人等太久。"],
+    ["旁白","故事的結尾",["變回原形的愛麗絲，又踏上了她的奇幻之旅"],"最後由旁白說出結局：愛麗絲變回原本的大小，繼續去冒險。"]],
+ f:{bank:["原形","奇幻之旅","扇子","遲到"],q:[["兔子先生說自己（　）了。","遲到","遲到了！我得走快點。"],["愛麗絲拾起兔子先生掉落的（　）。","扇子","拾起兔子先生掉落的扇子，搖了幾下。"],["她搖了幾下，變回（　）。","原形","變回原形的愛麗絲。"],["愛麗絲又踏上了（　）。","奇幻之旅","又踏上了她的奇幻之旅。"]],
+   ch:["「以免夫人等太久」的意思是什麼？",["避免讓夫人等太久","希望夫人繼續等待"],0]},
+ q:[["兔子先生為什麼走得很快？",["想去買蛋糕","不想讓夫人等太久","想和愛麗絲玩遊戲"],1,"兔子先生說：我得走快點，以免夫人等太久。","我得走快點，以免夫人等太久。"],
+    ["愛麗絲用什麼東西變回原形？",["扇子","果汁","蛋糕"],0,"愛麗絲拾起兔子先生掉落的扇子，搖了幾下，就變小了。","拾起兔子先生掉落的扇子，搖了幾下"],
+    ["這個故事主要告訴我們什麼？",["遇到困難就放棄","遇到困難只能等待","遇到困難要想辦法解決"],2,"愛麗絲喝果汁、吃蛋糕、搖扇子，一直想辦法，最後成功了。","我變小了！我可以去找兔子先生了！"]]}
+];
+const RT={"旁白":["t-coral","說明時間、地點和發生的事"],"舞台指示":["t-plum","括號裡的動作和表情"],"擬人":["t-teal","把東西寫得像人一樣"],"句型":["t-sun","常用的句子形式"],"感嘆":["t-pink","表示強烈的心情"],"類疊":["t-sea","重複用同一個詞"]};
+const RDEF={"旁白":"旁白不是角色，是說故事的人，用來說明時間、地點和發生的事。","舞台指示":"舞台指示寫在括號裡，告訴演員要做的動作和表情，不用唸出來。","擬人":"擬人是把東西寫得像人一樣，會說話、有心情。","句型":"句型是常用的句子形式，學會了可以拿來造句。","感嘆":"感嘆句用驚嘆號，表示驚訝、高興或著急等強烈的心情。","類疊":"類疊是重複用同一個詞或句子，讓感覺更強烈。"};
+const VID=[
+ [{id:"WJLg6lzUMB0",t:"115康軒四上11 兔子先生等等我",n:"先聽一聽整課課文。",pl:"課文影片"},{id:"X_fonTfKJD8",t:"小四國語：淺談劇本",n:"劇本有哪些部分？什麼是旁白和舞台指示？",pl:"臺北酷課雲"},{id:"AhvUexcbN1I",t:"兔子先生等等我 詞語影片1",n:"背心、懷錶等語詞的意思。",pl:"詞語影片"}],
+ [{id:"AcQLaeRZXvA",t:"兔子先生等等我 詞語影片2",n:"果汁、半信半疑等語詞的意思。",pl:"詞語影片"},{id:"lgf3xe12Nzo",t:"世界童話：愛麗絲夢遊仙境",n:"看看愛麗絲喝了飲料以後發生什麼事。",pl:"小行星樂樂TV"}],
+ [{id:"qcDUdmpG58E",t:"兔子先生等等我 詞語影片3",n:"不由自主、得意等語詞的意思。",pl:"詞語影片"},{id:"rF0uScZla9w",t:"佳佳老師說故事：愛麗絲夢遊仙境",n:"聽故事，看看變小的愛麗絲怎麼辦。",pl:"佳佳老師說故事"}],
+ [{id:"U02vNn3HV1k",t:"康軒國語四上第11課 兔子先生等等我 動畫教學",n:"用動畫看懂這一課。",pl:"橘貓小橘"},{id:"u8l5nTD8A7o",t:"繪本故事：愛麗絲夢遊仙境",n:"愛麗絲吃了蛋糕，變得好大好大！",pl:"AYA繪本故事時光"}],
+ [{id:"NJlUkpn71yQ",t:"兔子先生等等我（學生演出）",n:"看看別的小朋友怎麼演這齣劇本。",pl:"劇本演出"},{id:"bNzkZY5GhY8",t:"兔子先生等等我（學生演出第二組）",n:"同一個劇本，不同的小朋友來演。",pl:"劇本演出"}]
+];
+const SUP=[
+ [{k:"小知識",t:"什麼是劇本？",b:"劇本是給演員演戲用的故事。劇本裡有角色說的話，叫作台詞；括號裡的字是舞台指示，告訴演員要做什麼動作；還有旁白，用來說明時間、地點和發生的事。",img:"stage"},{k:"想一想",t:"看顏色，找角色",b:"這一課的角色有旁白、愛麗絲、小門、三腳桌和兔子先生。每個角色名字的顏色都不一樣，看顏色就知道是誰在說話。",roles:1}],
+ [{k:"小知識",t:"不認識的東西不能亂吃",b:"愛麗絲先看瓶子上有沒有毒物標示，才敢喝。在真實生活中，不認識的飲料和藥品都不能亂吃亂喝，要先問爸爸媽媽或老師喔！",img:"p2_v2"},{k:"想一想",t:"小門為什麼要趕快鎖門？",b:"小門怕被主人發現。愛麗絲喝了果汁變小以後，小門就趕快把門鎖上，愛麗絲又遇到新的困難了。"}],
+ [{k:"小知識",t:"二十五公分有多高？",b:"二十五公分，大約是一把直尺再長一點點，比你的鉛筆盒還短！愛麗絲變得好小好小，當然拿不到桌上的鑰匙。",img:"ruler"},{k:"想一想",t:"遇到困難怎麼辦？",b:"三腳桌說：你得靠自己想辦法。難過的時候可以先哭一哭、深呼吸，再想一想還有什麼方法。"}],
+ [{k:"小知識",t:"兩百七十幾公分有多高？",b:"教室的門大約兩百公分高，兩百七十幾公分比門還要高很多！愛麗絲一下子變成大巨人了。",img:"giant"},{k:"想一想",t:"做事以前，先想想後果",b:"三腳桌提醒愛麗絲想一想後果。做一件事以前，先想想可能會發生什麼事，再決定要不要做。"}],
+ [{k:"小知識",t:"《愛麗絲夢遊仙境》",b:"這一課改寫自英國的童話《愛麗絲夢遊仙境》，作者是路易斯．卡洛爾。故事裡還有好多奇妙的角色，像會笑的貓和愛喝茶的帽子先生。",img:"book"},{k:"想一想",t:"愛麗絲是怎樣的女孩？",b:"愛麗絲遇到困難時，雖然會難過，但還是一直想辦法：喝果汁、吃蛋糕、搖扇子，試到成功為止。"}]
+];
+const REV={sort:[["愛麗絲追兔子，掉進兔子洞。","p1_s"],["愛麗絲喝下果汁，身體變小。","p2_s"],["愛麗絲吃下蛋糕，身體變大。","p4_s"],["愛麗絲搖動扇子，變回原形。","p5_s"]],
+ theme:["遇到困難時，愛麗絲怎麼做？",["一直等待別人幫忙。","聽取提醒，自己想方法解決。"],1,"愛麗絲聽了三腳桌的提醒，自己想辦法：喝果汁、吃蛋糕、搖扇子。"],
+ life:["如果我遇到困難，我會先……",["深呼吸，讓自己冷靜下來","想一想有什麼辦法","試試看一個方法","請老師或同學幫忙"]]};
+const PRAISE=['答對了！','好棒！','太厲害了！','完全正確！'];
+const WRONG='再想一想，看看提示！';
+
+/* ---- 文字工具（網頁和產生語音共用） ---- */
+const key=s=>s.replace(/[「」{}]/g,'');
+const strip=s=>s.replace(/[{}]/g,'');
+function clauseEnds(t){ const e=[]; for(let i=0;i<t.length;i++){ if('，。；！？：'.includes(t[i])){ let j=i+1; while(j<t.length&&'」！？'.includes(t[j])) j++; e.push(j); i=j-1; } }
+  if(!e.length||e[e.length-1]!==t.length) e.push(t.length); return e; }
+function clauses(t){ const p=strip(t), e=clauseEnds(p); let s=0; return e.map(x=>{const c=p.slice(s,x); s=x; return c;}); }
+const LB=p=>'第'+p.n+'段';
+const fillRead=(q,bank)=>q.replace('（　）','空格')+'。選一選：'+bank.join('、');
+const fillDone=q=>q[0].replace('（　）',q[1]);
+const readQ=q=>q[0]+'。'+q[1].map((o,k)=>'ABCD'[k]+'，'+o).join('。');
+const finMsg=(good,N)=>good===N?'全部第一次就答對，太厲害了！':good>=N/2?'做得很好，再接再厲！':'完成了！再讀一次課文會更厲害喔！';
+function allTexts(){
+  const T=new Set(); const add=s=>{ if(s) T.add(key(s)); };
+  PRAISE.forEach(add); add(WRONG); add('換你說了！說完請按「我說完了」。'); add('全部排對了，太棒了！'); add('順序不對喔，再想一想故事的經過！');
+  Object.keys(ROLES).forEach(add);
+  P.forEach((p,i)=>{
+    p.L.forEach(l=>{ if(l[1]) add(strip(l[1])); clauses(l[2]).forEach(add); });
+    p.v.forEach(v=>add(v[0]+'。'+v[1]));
+    p.r.forEach(r=>{ add(r[2].join('。')); add(r[0]+'，'+r[1]+'。'+RDEF[r[0]]+r[3]); });
+    SUP[i].forEach(s=>add(s.t+'。'+s.b)); add(p.cap);
+    p.f.q.forEach(q=>{ add(fillRead(q[0],p.f.bank)); add(fillDone(q)); add('提示：'+q[2].replace(q[1],'什麼')); });
+    add(readQ(p.f.ch)); add(p.f.ch[1][p.f.ch[2]]);
+    p.q.forEach(q=>{ add(readQ(q)); add(q[3]); add('提示：讀讀這一句。'+q[4]); });
+    for(let g=0;g<=4;g++){ add(`閱讀填寫完成！第一次就答對${g}題。`+finMsg(g,5)); }
+    for(let g=0;g<=3;g++){ add(`挑戰完成！第一次就答對${g}題。`+finMsg(g,3)); }
+  });
+  REV.sort.forEach(s=>add(s[0])); add('請按照故事發生的順序，點一點圖片。');
+  add(readQ(REV.theme)); add(REV.theme[3]); add(REV.life[0]); REV.life[1].forEach(add);
+  return [...T];
+}
+
+
+const AUD={"答對了！": "774ed3c93b", "好棒！": "ecd353b7e4", "太厲害了！": "3022a8de7b", "完全正確！": "51e971b7af", "再想一想，看看提示！": "e812f24781", "換你說了！說完請按我說完了。": "d35d68cd33", "全部排對了，太棒了！": "21b62b0ad0", "順序不對喔，再想一想故事的經過！": "0afbb9e510", "旁白": "77d3895a5a", "愛麗絲": "4e328e628f", "小門": "65d6786ba8", "三腳桌": "782f0fe431", "兔子先生": "b9378a3639", "夏日的午後，": "e7295a5cf5", "愛麗絲和姐姐在樹下閱讀。": "e7c7f0cc8a", "她看見一隻穿著黃色背心、拿著懷錶的兔子。": "13ebdd7897", "為了追上兔子先生，": "c094e1ef68", "她掉進了深不見底的兔子洞。": "1158250a94", "東張西望": "a5d6ba8fd0", "這是哪裡？": "60ff173196", "怎麼都是門？": "1dbff93cf0", "大聲驚呼": "38e751fe59", "好痛啊！": "8c4048b8b2", "別再轉我的鼻子了，": "6ca9acd49f", "這裡的門都上鎖了。": "7b067ee778", "驚訝": "c3ee621ba3", "太神奇了！": "f40a39ba28", "小門居然會說話。": "b0f03d26d5", "不慌不忙": "3fa3ef23a2", "如果你想開門，": "0240734f0a", "就要使用我頭上的金鑰匙。": "d48e1135ba", "懷錶。可以放在口袋裡的鐘錶。": "4c587be5c4", "深不見底。非常深，看不到底部。": "674d47d43b", "東張西望。往左邊、右邊到處看。": "b44639590f", "鑰匙。用來打開鎖的工具。": "ef8b8c5f04", "夏日的午後，愛麗絲和姐姐在樹下閱讀": "51f5df3cfc", "旁白，說出時間和地點。旁白不是角色，是說故事的人，用來說明時間、地點和發生的事。劇本開頭的旁白，告訴我們故事發生的時間是夏日的午後，地點在樹下，主角是愛麗絲。": "d43826603f", "舞台指示，括號裡的動作。舞台指示寫在括號裡，告訴演員要做的動作和表情，不用唸出來。括號裡的字不是角色說的話，是告訴演員要做的動作。演愛麗絲的人，這時要往左右到處看。": "66f6070528", "好痛啊！別再轉我的鼻子了": "968be4e99b", "擬人，小門會喊痛。擬人是把東西寫得像人一樣，會說話、有心情。門本來不會說話，也沒有鼻子。作者把小門寫得像人一樣會痛、會說話，這就是擬人。": "870b94df59", "什麼是劇本？。劇本是給演員演戲用的故事。劇本裡有角色說的話，叫作台詞；括號裡的字是舞台指示，告訴演員要做什麼動作；還有旁白，用來說明時間、地點和發生的事。": "ceda6ed9d7", "看顏色，找角色。這一課的角色有旁白、愛麗絲、小門、三腳桌和兔子先生。每個角色名字的顏色都不一樣，看顏色就知道是誰在說話。": "f10b35e177", "愛麗絲為了追上兔子先生，掉進兔子洞。": "49a3c64981", "愛麗絲為了追上空格，掉進兔子洞。。選一選：鑰匙、上鎖、兔子先生、三腳桌": "d65c13357d", "提示：為了追上什麼，她掉進了深不見底的兔子洞。": "fea5a17082", "她發現這裡的門都空格了。。選一選：鑰匙、上鎖、兔子先生、三腳桌": "3e0e21930c", "她發現這裡的門都上鎖了。": "c9d9a1d144", "提示：這裡的門都什麼了。": "7c0fb6d0d4", "空格告訴愛麗絲鑰匙在哪裡。。選一選：鑰匙、上鎖、兔子先生、三腳桌": "62f7457fc3", "三腳桌告訴愛麗絲鑰匙在哪裡。": "ba4489f9b7", "提示：什麼：如果你想開門，就要使用我頭上的金鑰匙。": "6d72470c1e", "愛麗絲需要用空格打開門。。選一選：鑰匙、上鎖、兔子先生、三腳桌": "04d1218f59", "愛麗絲需要用鑰匙打開門。": "59fd907b38", "提示：就要使用我頭上的金什麼。": "b2401f501c", "東張西望的意思是什麼？。A，到處看。B，閉上眼睛": "1ea2576351", "到處看": "022b0d6b88", "愛麗絲為什麼掉進兔子洞？。A，想找到姐姐。B，想追上兔子先生。C，想拿一杯果汁": "fcb544065b", "旁白說：為了追上兔子先生，她掉進了深不見底的兔子洞。": "431823bd46", "提示：讀讀這一句。為了追上兔子先生，她掉進了深不見底的兔子洞。": "488685d8c9", "小門為什麼大聲喊痛？。A，愛麗絲轉動了它的鼻子。B，小門自己跌倒了。C，兔子先生撞到它": "5084493a92", "小門說：別再轉我的鼻子了。愛麗絲轉動門把，就像轉小門的鼻子。": "379b7ec255", "提示：讀讀這一句。好痛啊！別再轉我的鼻子了": "9ab4cd1b56", "三腳桌告訴愛麗絲，怎樣才能開門？。A，大聲呼喊。B，喝下果汁。C，使用金鑰匙": "856bec035c", "三腳桌說：如果你想開門，就要使用我頭上的金鑰匙。": "73026fecac", "提示：讀讀這一句。如果你想開門，就要使用我頭上的金鑰匙。": "ad1e0553ae", "閱讀填寫完成！第一次就答對0題。完成了！再讀一次課文會更厲害喔！": "b4fbb8580c", "閱讀填寫完成！第一次就答對1題。完成了！再讀一次課文會更厲害喔！": "dfb92b000f", "閱讀填寫完成！第一次就答對2題。完成了！再讀一次課文會更厲害喔！": "92709eb9cf", "閱讀填寫完成！第一次就答對3題。做得很好，再接再厲！": "1698941d24", "閱讀填寫完成！第一次就答對4題。做得很好，再接再厲！": "4a070553ba", "挑戰完成！第一次就答對0題。完成了！再讀一次課文會更厲害喔！": "0b3d401e8d", "挑戰完成！第一次就答對1題。完成了！再讀一次課文會更厲害喔！": "d58a8226cd", "挑戰完成！第一次就答對2題。做得很好，再接再厲！": "5fa4c5a992", "挑戰完成！第一次就答對3題。全部第一次就答對，太厲害了！": "78a5870fb4", "快收起鑰匙！": "831dd643f3", "萬一被主人發現，": "7e09323c09", "小女孩就危險了！": "d82f759f89", "拿鑰匙開門": "8f9fd4faba", "門打開了！": "e28342a3f3", "可是門太小，": "8fb70f016f", "我的身體進不去。": "9fd12db606", "桌上的果汁可以幫你解決問題。": "99d58b3a08", "半信半疑": "1fbdf1a8ec", "真的嗎？": "21b054c40a", "瓶子上沒有毒物標示，": "5398fca41d", "我試試看吧！": "f3a82b374e", "你居然喝下果汁了！": "bd19e6a105", "我得趕快鎖門。": "53fe8d9af2", "果汁。用水果做成的飲料。": "e614c942b7", "半信半疑。有一點相信，也有一點懷疑。": "90a8b9ec09", "標示。用文字或圖案提醒。": "b5f0525c67", "驚訝。遇到意想不到的事，感到吃驚。": "77da5bdfd2", "萬一被主人發現，小女孩就危險了": "0641c571ba", "句型，萬一……就……。句型是常用的句子形式，學會了可以拿來造句。萬一……就……表示如果發生不好的事，就會有壞的結果。小門擔心愛麗絲被主人發現。": "784763159a", "桌上的果汁可以幫你解決問題": "3302f1583d", "擬人，三腳桌出主意。擬人是把東西寫得像人一樣，會說話、有心情。桌子本來不會說話，這裡的三腳桌會幫愛麗絲想辦法，像人一樣，這是擬人。": "d4b46720fd", "舞台指示，括號裡的心情。舞台指示寫在括號裡，告訴演員要做的動作和表情，不用唸出來。括號裡的半信半疑告訴演員：愛麗絲這時有一點相信，又有一點懷疑。": "af43af2680", "不認識的東西不能亂吃。愛麗絲先看瓶子上有沒有毒物標示，才敢喝。在真實生活中，不認識的飲料和藥品都不能亂吃亂喝，要先問爸爸媽媽或老師喔！": "ee2448b920", "小門為什麼要趕快鎖門？。小門怕被主人發現。愛麗絲喝了果汁變小以後，小門就趕快把門鎖上，愛麗絲又遇到新的困難了。": "6b38e372be", "三腳桌提醒愛麗絲喝下果汁，小門卻趕快鎖門。": "786257a805", "門空格，愛麗絲的身體進不去。。選一選：鎖門、果汁、太小、半信半疑": "29dd8c33ff", "門太小，愛麗絲的身體進不去。": "cf1e5d9bde", "提示：可是門什麼，我的身體進不去。": "b3b52677eb", "三腳桌請她試喝桌上的空格。。選一選：鎖門、果汁、太小、半信半疑": "ddc664bd6e", "三腳桌請她試喝桌上的果汁。": "9284adce82", "提示：桌上的什麼可以幫你解決問題。": "dee7937903", "愛麗絲空格，還是喝下果汁。。選一選：鎖門、果汁、太小、半信半疑": "a64ee1ef68", "愛麗絲半信半疑，還是喝下果汁。": "93920f269f", "提示：愛麗絲（什麼）：真的嗎？": "f842bcc3e4", "小門看見她喝果汁，趕快空格。。選一選：鎖門、果汁、太小、半信半疑": "d068492338", "小門看見她喝果汁，趕快鎖門。": "d86d401e81", "提示：你居然喝下果汁了！我得趕快什麼。": "70021bba71", "半信半疑是指什麼心情？。A，完全相信。B，有一點相信，也有點懷疑": "fd9bf84c7a", "有一點相信，也有點懷疑": "2eb7badd3d", "愛麗絲拿鑰匙打開門後，遇到什麼問題？。A，門太小，身體進不去。B，鑰匙突然消失了。C，找不到三腳桌": "0b7a1d40dd", "愛麗絲說：門打開了！可是門太小，我的身體進不去。": "ea5a80d1ab", "提示：讀讀這一句。可是門太小，我的身體進不去。": "1c30848e72", "三腳桌為什麼請愛麗絲喝果汁？。A，想請她解渴。B，想幫她解決進不了門的問題。C，想讓她睡著": "c8a2c24df5", "三腳桌說：桌上的果汁可以幫你解決問題。喝了果汁就能變小，穿過小門。": "270fca7bf0", "提示：讀讀這一句。桌上的果汁可以幫你解決問題。": "06de6f2fcc", "小門看見愛麗絲喝下果汁後，做了什麼？。A，幫她找到兔子先生。B，把所有門都打開。C，趕快鎖門，不讓她出去": "eea9db170c", "小門說：我得趕快鎖門。": "48f3f7c595", "提示：讀讀這一句。我得趕快鎖門。": "ab22a0b2fe", "愛麗絲變成二十五公分高。": "f7beffe733", "她迫不及待的想跨出門，": "8c45eed252", "卻發現門已經鎖上了。": "ce3e989151", "摸摸口袋": "dad5955dc2", "啊！": "f1293e94b2", "鑰匙還在桌上。": "ac8c672ffa", "我變小了，": "14fb0f7a29", "拿不到鑰匙，": "1f5026fe8b", "你可以幫我嗎？": "bc1b1451ec", "溫柔": "0285617518", "孩子，": "75d9f4c2d3", "你得靠自己想辦法，": "57880c3cc5", "我幫不上忙。": "a77a13b654", "愛麗絲難過得不由自主的哭了起來。": "1a0efa9439", "小門得意的守著入口，": "da2d820847", "三腳桌靜靜的陪著她。": "da333215d9", "迫不及待。等不及，想立刻做。": "775ebcb5cf", "口袋。衣服上可以放小東西的袋子。": "795e0c9fcb", "不由自主。自己沒有辦法控制。": "f2e4fb5869", "得意。對自己的表現感到滿意。": "da103aedf6", "她迫不及待的想跨出門，卻發現門已經鎖上了": "b0334a0074", "句型，……卻……。句型是常用的句子形式，學會了可以拿來造句。卻表示結果和想的不一樣。愛麗絲很想出門，結果門已經鎖上了。": "1a2a32b490", "小門得意的守著入口": "3bacf4e5bd", "擬人，小門很得意。擬人是把東西寫得像人一樣，會說話、有心情。門不會得意，作者把小門寫成有心情的人，這是擬人。": "dcdd117a6d", "愛麗絲難過得不由自主的哭了起來": "1df908bb24", "旁白，說出角色的心情。旁白不是角色，是說故事的人，用來說明時間、地點和發生的事。劇本裡沒有人說話的地方，就靠旁白來說明。旁白告訴我們：愛麗絲很難過。": "c849befbc8", "二十五公分有多高？。二十五公分，大約是一把直尺再長一點點，比你的鉛筆盒還短！愛麗絲變得好小好小，當然拿不到桌上的鑰匙。": "419fb41811", "遇到困難怎麼辦？。三腳桌說：你得靠自己想辦法。難過的時候可以先哭一哭、深呼吸，再想一想還有什麼方法。": "ba9695cd9d", "愛麗絲變小了，卻拿不到桌上的鑰匙。": "26cfcbcf51", "愛麗絲空格了，只有二十五公分高。。選一選：自己、哭、變小、鑰匙": "565a4aff7e", "愛麗絲變小了，只有二十五公分高。": "295c7e7d04", "提示：我什麼了，拿不到鑰匙。": "e7990422f0", "空格還在桌上，愛麗絲拿不到。。選一選：自己、哭、變小、鑰匙": "1a13c215d1", "鑰匙還在桌上，愛麗絲拿不到。": "066dae709d", "提示：啊！什麼還在桌上。": "e840f511cb", "三腳桌提醒她，要靠空格想辦法。。選一選：自己、哭、變小、鑰匙": "562e4b217c", "三腳桌提醒她，要靠自己想辦法。": "e5a5abcfba", "提示：孩子，你得靠什麼想辦法。": "4e9dd0ecac", "愛麗絲難過得空格了起來。。選一選：自己、哭、變小、鑰匙": "2ad4071ff8", "愛麗絲難過得哭了起來。": "9463efd7b7", "提示：愛麗絲難過得不由自主的什麼了起來。": "74aa81d2e2", "迫不及待的意思是什麼？。A，不想去做。B，等不及，想立刻做": "2152871c46", "等不及，想立刻做": "e93bb43256", "愛麗絲變成多高？。A，二百七十幾公分。B，一百公分。C，二十五公分": "938d4c9d69", "旁白說：愛麗絲變成二十五公分高。": "b6acc14f54", "提示：讀讀這一句。愛麗絲變成二十五公分高。": "22baf835bf", "愛麗絲變小後，為什麼還是不能出門？。A，門鎖上了，她拿不到鑰匙。B，她想留在兔子洞。C，她看不到小門": "278c333562", "門已經鎖上了，鑰匙還在桌上，變小的愛麗絲拿不到。": "0102842e04", "提示：讀讀這一句。鑰匙還在桌上。我變小了，拿不到鑰匙": "d1a1a5fcae", "三腳桌告訴愛麗絲，遇到問題要怎麼做？。A，一直等別人幫忙。B，自己想辦法解決。C，難過就一直哭": "4f004d90fe", "三腳桌說：孩子，你得靠自己想辦法。": "6121d04280", "提示：讀讀這一句。孩子，你得靠自己想辦法，我幫不上忙。": "d38eee2de7", "小盒子裡有一塊蛋糕，": "cedff1399a", "還有一張寫著吃我的字條。": "472f3df267", "驚慌": "00643d893a", "等等！": "a5e35be67e", "你想過吃下蛋糕的後果嗎？": "8a31cca699", "堅定的眼神": "344c5f733b", "如果我變大，": "bcb4c1dba8", "就可以拿到鑰匙。": "aec2207864", "如果我變小，": "0bcae96c1d", "就可以從門縫鑽過去。": "4904f576bd", "驚訝萬分": "dbfc141818", "你長高了！": "72f3a361f9", "你有兩百七十幾公分高吧！": "7af317a611", "大聲叫喊": "4f0d2e9073", "我不想再長高了，": "bfa1523368", "快停下來呀！": "8f2a9e775f", "著急": "58488e70ba", "停不了，": "0b07c87245", "怎麼辦？": "68865194a3", "盒子。可以裝東西的容器。": "6ad680e10e", "後果。做了一件事之後的結果。": "2c7281e2ca", "堅定。下定決心，不輕易改變。": "55b300ac40", "驚慌。因為害怕而不知所措。": "6394db7bdb", "如果我變大，就可以拿到鑰匙。如果我變小，就可以從門縫鑽過去": "95ed975e1c", "句型，如果……就……。句型是常用的句子形式，學會了可以拿來造句。如果……就……用來說出一種想法和結果。愛麗絲想了兩個辦法：變大拿鑰匙，變小鑽門縫。": "b0e3126926", "舞台指示，括號裡的表情。舞台指示寫在括號裡，告訴演員要做的動作和表情，不用唸出來。括號告訴演員：說這句話時，眼神要很堅定，表示愛麗絲已經下定決心。": "8df59e9016", "你長高了！你有兩百七十幾公分高吧！": "c50db2d91e", "感嘆，驚訝的語氣。感嘆句用驚嘆號，表示驚訝、高興或著急等強烈的心情。驚嘆號表示很驚訝。唸這句話時，聲音要大一點、驚訝一點。": "5592522ef3", "兩百七十幾公分有多高？。教室的門大約兩百公分高，兩百七十幾公分比門還要高很多！愛麗絲一下子變成大巨人了。": "e9678ec4b1", "做事以前，先想想後果。三腳桌提醒愛麗絲想一想後果。做一件事以前，先想想可能會發生什麼事，再決定要不要做。": "198f1905b4", "愛麗絲吃下蛋糕後，身體一直長高。": "9be3d13c13", "愛麗絲發現盒子裡有一塊空格。。選一選：後果、鑰匙、長高、蛋糕": "4e67ec46f2", "愛麗絲發現盒子裡有一塊蛋糕。": "6c5e74ca07", "提示：小盒子裡有一塊什麼。": "35a2842ad2", "三腳桌提醒她要想清楚空格。。選一選：後果、鑰匙、長高、蛋糕": "346f2a70e3", "三腳桌提醒她要想清楚後果。": "ef3a8f9601", "提示：你想過吃下蛋糕的什麼嗎？": "073be84181", "如果她變大，就可以拿到空格。。選一選：後果、鑰匙、長高、蛋糕": "fb356a169b", "如果她變大，就可以拿到鑰匙。": "8178136b5f", "提示：如果我變大，就可以拿到什麼。": "acadba362a", "吃下蛋糕後，她一直空格。。選一選：後果、鑰匙、長高、蛋糕": "08748846e5", "吃下蛋糕後，她一直長高。": "03b1c1751b", "提示：你什麼了！我不想再長高了。": "7fe1109608", "如果我變大，就可以拿到鑰匙。這句話在說什麼？。A，想到一種解決方法。B，已經找到兔子先生": "f85e2e1df9", "想到一種解決方法": "11c62423ac", "三腳桌在愛麗絲吃蛋糕前提醒她什麼？。A，蛋糕的味道。B，兔子先生的衣服。C，吃下蛋糕的後果": "31468d612a", "三腳桌說：等等！你想過吃下蛋糕的後果嗎？": "843974616e", "提示：讀讀這一句。你想過吃下蛋糕的後果嗎？": "50a18a6f17", "愛麗絲為什麼想讓自己變大？。A，想拿到桌上的鑰匙。B，想嚇走兔子先生。C，想看清楚小門的顏色": "0adf9ab241", "愛麗絲說：如果我變大，就可以拿到鑰匙。": "b160fe07c6", "提示：讀讀這一句。如果我變大，就可以拿到鑰匙。": "0f3a5c690c", "愛麗絲吃下蛋糕後，發生什麼事？。A，變回原來的樣子。B，身體一直長高。C，身體變得更小": "3e2d0bb340", "小門說：你長高了！愛麗絲一直長高，停不下來。": "0f08a699f2", "提示：讀讀這一句。你長高了！你有兩百七十幾公分高吧！": "4c9db900da", "兔子先生！": "c260c5a80d", "拿著扇子的兔子先生，": "1ccd55f3d3", "等等我！": "3475f3fdb9", "急忙走著": "85d0d0549b", "遲到了！": "6773fb2ea4", "我得走快點，": "17f7b731a2", "以免夫人等太久。": "df885f476b", "大喊": "99645a7d2e", "嚇了一跳": "16b5a03009", "來不及了！": "ecfa1342d8", "可別找我！": "11a5518f37", "拾起兔子先生掉落的扇子，搖了幾下": "80433466d3", "我變小了！": "7b01b2e041", "我可以去找兔子先生了！": "eeaf672d0d", "變回原形的愛麗絲，": "c8c18a40a9", "又踏上了她的奇幻之旅。": "048364c694", "扇子。搖動時會產生風的用具。": "148f92ac5b", "遲到。比約定的時間晚到。": "c9b5fb3882", "拾起。從地上撿起來。": "e781708b61", "原形。原本的樣子。": "8991c9dced", "兔子先生！拿著扇子的兔子先生": "a4ef09d1a8", "類疊，一直喊兔子先生。類疊是重複用同一個詞或句子，讓感覺更強烈。愛麗絲重複喊兔子先生，表示她很著急、很想追上。重複用同一個詞，叫作類疊。": "4415e47223", "以免夫人等太久": "1878ef7915", "句型，以免……。句型是常用的句子形式，學會了可以拿來造句。以免就是為了不要。兔子先生走快點，是為了不要讓夫人等太久。": "6d31ad52c5", "變回原形的愛麗絲，又踏上了她的奇幻之旅": "f519d9b332", "旁白，故事的結尾。旁白不是角色，是說故事的人，用來說明時間、地點和發生的事。最後由旁白說出結局：愛麗絲變回原本的大小，繼續去冒險。": "631d2ea1d3", "《愛麗絲夢遊仙境》。這一課改寫自英國的童話《愛麗絲夢遊仙境》，作者是路易斯．卡洛爾。故事裡還有好多奇妙的角色，像會笑的貓和愛喝茶的帽子先生。": "a17324640a", "愛麗絲是怎樣的女孩？。愛麗絲遇到困難時，雖然會難過，但還是一直想辦法：喝果汁、吃蛋糕、搖扇子，試到成功為止。": "a1dbc359b3", "愛麗絲搖動扇子，變回原形，繼續奇幻之旅。": "90abccf1da", "兔子先生說自己空格了。。選一選：原形、奇幻之旅、扇子、遲到": "dc15d0e4c3", "兔子先生說自己遲到了。": "9562e13b56", "提示：什麼了！我得走快點。": "43698cc25a", "愛麗絲拾起兔子先生掉落的空格。。選一選：原形、奇幻之旅、扇子、遲到": "9d78a59163", "愛麗絲拾起兔子先生掉落的扇子。": "fb2a0caeb1", "提示：拾起兔子先生掉落的什麼，搖了幾下。": "a3993382d3", "她搖了幾下，變回空格。。選一選：原形、奇幻之旅、扇子、遲到": "661adb09a6", "她搖了幾下，變回原形。": "64122e76b9", "提示：變回什麼的愛麗絲。": "9d941065f7", "愛麗絲又踏上了空格。。選一選：原形、奇幻之旅、扇子、遲到": "ebf8ef0fc5", "愛麗絲又踏上了奇幻之旅。": "d4b4df779b", "提示：又踏上了她的什麼。": "683036aa8e", "以免夫人等太久的意思是什麼？。A，避免讓夫人等太久。B，希望夫人繼續等待": "d933d8b9b9", "避免讓夫人等太久": "e101f36432", "兔子先生為什麼走得很快？。A，想去買蛋糕。B，不想讓夫人等太久。C，想和愛麗絲玩遊戲": "75ee74990a", "兔子先生說：我得走快點，以免夫人等太久。": "9336b8e2c2", "提示：讀讀這一句。我得走快點，以免夫人等太久。": "6269c14482", "愛麗絲用什麼東西變回原形？。A，扇子。B，果汁。C，蛋糕": "8b11031dfd", "愛麗絲拾起兔子先生掉落的扇子，搖了幾下，就變小了。": "32efe59303", "提示：讀讀這一句。拾起兔子先生掉落的扇子，搖了幾下": "5a0a276933", "這個故事主要告訴我們什麼？。A，遇到困難就放棄。B，遇到困難只能等待。C，遇到困難要想辦法解決": "a449b60b47", "愛麗絲喝果汁、吃蛋糕、搖扇子，一直想辦法，最後成功了。": "64032ec5d2", "提示：讀讀這一句。我變小了！我可以去找兔子先生了！": "d4e3631810", "愛麗絲追兔子，掉進兔子洞。": "acd6ba5070", "愛麗絲喝下果汁，身體變小。": "13ddf478be", "愛麗絲吃下蛋糕，身體變大。": "c407ed3895", "愛麗絲搖動扇子，變回原形。": "30860d66db", "請按照故事發生的順序，點一點圖片。": "6bd57424e8", "遇到困難時，愛麗絲怎麼做？。A，一直等待別人幫忙。。B，聽取提醒，自己想方法解決。": "add617ee3f", "愛麗絲聽了三腳桌的提醒，自己想辦法：喝果汁、吃蛋糕、搖扇子。": "55100d0aac", "如果我遇到困難，我會先……": "e646291ebe", "深呼吸，讓自己冷靜下來": "db588daef9", "想一想有什麼辦法": "c87f7a8139", "試試看一個方法": "7e99d152c8", "請老師或同學幫忙": "857e3f06dd"};
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IMG=k=>'img/'+k+'.jpg';
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+const roleStyle=r=>`--rc:${ROLES[r].c};--rs:${ROLES[r].soft}`;
+const avatar=r=>ROLES[r].img?`<img src="${IMG(ROLES[r].img)}" alt="">`:`<span class="ico">${ROLES[r].ico}</span>`;
+
+/* ---------- 朗讀：edge-tts 曉臻 mp3 優先，沒有才用瀏覽器語音 ---------- */
+let curAudio=null; const synth=window.speechSynthesis;
+let rate=1, voice=null, speakToken=0, stopHooks=[];
+function pickVoice(){ if(!synth) return; const vs=synth.getVoices();
+  voice=vs.find(v=>/HsiaoChen/i.test(v.name))||vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null; }
+if(synth){pickVoice(); synth.onvoiceschanged=pickVoice;}
+function stopAll(){ speakToken++; if(synth) synth.cancel(); if(curAudio){curAudio.pause();curAudio=null;} stopHooks.forEach(f=>f()); stopHooks=[]; hideTurn(); }
+function playOne(text,tk){ return new Promise(res=>{
+  if(tk!==speakToken) return res(false);
+  const k=key(text), h=AUD[k];
+  const fallback=()=>{ if(tk!==speakToken||!synth) return res(tk===speakToken);
+    const u=new SpeechSynthesisUtterance(k); u.lang='zh-TW'; if(voice) u.voice=voice; u.rate=rate*.9;
+    u.onend=()=>res(tk===speakToken); u.onerror=()=>res(false); synth.speak(u); };
+  if(!h) return fallback();
+  const a=new Audio('a/'+h+'.mp3'); curAudio=a; try{a.preservesPitch=true;}catch(e){} a.playbackRate=rate;
+  a.onended=()=>{ curAudio=null; setTimeout(()=>res(tk===speakToken),200); };
+  a.onerror=()=>{ curAudio=null; fallback(); };
+  a.play().catch(()=>{ curAudio=null; fallback(); }); }); }
+function sayList(items,onEach,onDone,delay){
+  stopAll(); const tk=++speakToken;
+  setTimeout(async()=>{ for(let i=0;i<items.length;i++){ onEach&&onEach(i); const ok=await playOne(items[i],tk); if(!ok) return; }
+    if(tk===speakToken){ onEach&&onEach(-1); onDone&&onDone(); } },delay||60); }
+const say=(t,done,delay)=>sayList([t],null,done,delay);
+document.querySelectorAll('.pill[data-rate]').forEach(b=>b.addEventListener('click',()=>{
+  rate=+b.dataset.rate; document.querySelectorAll('.pill[data-rate]').forEach(x=>x.setAttribute('aria-pressed',x===b)); if(curAudio) curAudio.playbackRate=rate;
+  try{localStorage.setItem('l11rate',rate)}catch(e){} }));
+try{const r=localStorage.getItem('l11rate'); if(r){const b=document.querySelector(`.pill[data-rate="${r}"]`); if(b) b.click();}}catch(e){}
+
+/* ---------- 音效 ---------- */
+let AC=null, sfxOn=true;
+const sfxBtn=document.getElementById('sfx');
+sfxBtn.onclick=()=>{ sfxOn=!sfxOn; sfxBtn.setAttribute('aria-pressed',sfxOn); sfxBtn.textContent='音效 '+(sfxOn?'開':'關'); try{localStorage.setItem('l11sfx',sfxOn?'1':'0')}catch(e){} };
+try{ if(localStorage.getItem('l11sfx')==='0') sfxBtn.click(); }catch(e){}
+function tone(freq,start,dur,type,vol){ const o=AC.createOscillator(), g=AC.createGain(); o.type=type||'triangle'; o.frequency.value=freq;
+  const t=AC.currentTime+start; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol||.25,t+.015); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t+dur+.05); }
+function sfx(kind){ if(!sfxOn) return;
+  try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){ return; }
+  if(kind==='right'){ [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,i*.09,.35,'triangle',.22)); tone(1568,.36,.4,'sine',.12); }
+  else if(kind==='wrong'){ tone(330,0,.18,'square',.08); tone(247,.16,.3,'square',.08); }
+  else if(kind==='win'){ [523.25,659.25,783.99,659.25,783.99,1046.5].forEach((f,i)=>tone(f,i*.13,.3,'triangle',.22)); [1046.5,1318.5,1568].forEach(f=>tone(f,.8,.9,'sine',.1)); }
+  else if(kind==='pop'){ tone(880,0,.12,'sine',.12); } }
+
+/* ---------- 彩帶 ---------- */
+const fx=document.getElementById('fx'), cx=fx.getContext('2d'); let parts=[], raf=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLORS=['#efaa22','#D62828','#1971C2','#2B8A3E','#7B3FB5','#ffd76b'];
+function resizeFx(){ const d=devicePixelRatio||1; fx.width=innerWidth*d; fx.height=innerHeight*d; cx.setTransform(d,0,0,d,0,0); }
+addEventListener('resize',resizeFx); resizeFx();
+function confetti(x,y,n,spread){ if(reduce) return;
+  for(let i=0;i<n;i++){ const a=-Math.PI/2+(Math.random()-.5)*(spread||2.2), v=6+Math.random()*9;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:5+Math.random()*6,c:COLORS[i%COLORS.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:0,shape:Math.random()<.3?1:0}); }
+  if(!raf) raf=requestAnimationFrame(tick); }
+function rain(){ for(let k=0;k<5;k++) setTimeout(()=>confetti(innerWidth*(.15+Math.random()*.7),innerHeight*.35,45,3.2),k*180); }
+function tick(){ cx.clearRect(0,0,innerWidth,innerHeight); parts=parts.filter(p=>p.life<160&&p.y<innerHeight+30);
+  parts.forEach(p=>{ p.life++; p.vy+=.28; p.vx*=.985; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.fillStyle=p.c; cx.globalAlpha=Math.min(1,(160-p.life)/40);
+    if(p.shape){cx.beginPath();cx.arc(0,0,p.r*.55,0,7);cx.fill();} else cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); cx.restore(); });
+  raf=parts.length?requestAnimationFrame(tick):0; if(!raf) cx.clearRect(0,0,innerWidth,innerHeight); }
+
+/* ---------- 進度 ---------- */
+let done={}; try{done=JSON.parse(localStorage.getItem('l11done')||'{}')}catch(e){done={}}
+const saveDone=()=>{try{localStorage.setItem('l11done',JSON.stringify(done))}catch(e){}};
+const markDone=(i,what)=>{ done[i]=done[i]||{}; done[i][what]=1; saveDone(); const s=document.getElementById('stop'+i); if(s&&done[i].f&&done[i].q) s.classList.add('done'); };
+let mode='learn', cur=0; const REVI=P.length;
+
+/* ---------- 路線 ---------- */
+const route=document.getElementById('route');
+[...P,{n:'★',s:'全課總複習',t:'全課總複習'}].forEach((p,i)=>{ const li=document.createElement('li'); li.className='stop'+(done[i]&&done[i].f&&done[i].q?' done':''); li.id='stop'+i;
+  li.innerHTML=`<button type="button" aria-label="${i<REVI?LB(p):''} ${esc(p.t)}"><span class="dot">${p.n}<span class="ok">🥕</span></span><span class="nm">${esc(p.s)}</span></button>`;
+  li.querySelector('button').onclick=()=>go(i,mode,true); route.appendChild(li); });
+['learn','fill','quiz'].forEach(m=>document.getElementById('m-'+m).onclick=()=>go(cur===REVI?0:cur,m,true));
+
+/* ---------- 台詞切句 ---------- */
+function parseV(src){ let plain='',vocab=[]; const re=/\{([^}]+)\}/g; let last=0,m;
+  while((m=re.exec(src))){ plain+=src.slice(last,m.index); const s=plain.length; plain+=m[1]; vocab.push({s,e:plain.length,key:m[1]}); last=re.lastIndex; }
+  return {plain:plain+src.slice(last),vocab}; }
+function segHTML(src,p,list,meta){
+  const {plain,vocab}=parseV(src), ends=clauseEnds(plain), rr=[];
+  p.r.forEach((r,ri)=>r[2].forEach(f=>{let k=plain.indexOf(f); while(k>=0){rr.push({s:k,e:k+f.length,id:ri}); k=plain.indexOf(f,k+1);} }));
+  const b=new Set([0,plain.length]); ends.forEach(e=>b.add(e)); vocab.forEach(v=>{b.add(v.s);b.add(v.e)}); rr.forEach(r=>{b.add(r.s);b.add(r.e)});
+  const pts=[...b].sort((a,c)=>a-c); let out='', cs=0;
+  ends.forEach(ce=>{ const cid=list.length; list.push(Object.assign({text:plain.slice(cs,ce)},meta));
+    out+=`<span class="clause" data-c="${cid}" tabindex="0">`; let openV=null;
+    for(let k=0;k<pts.length-1;k++){ const a=pts[k],z=pts[k+1]; if(a<cs||z>ce) continue;
+      const v=vocab.find(v=>v.s<=a&&z<=v.e);
+      if(v!==openV){ if(openV) out+='</button>'; if(v) out+=`<button class="vw" data-k="${esc(v.key)}" type="button">`; openV=v; }
+      const ids=[...new Set(rr.filter(r=>r.s<=a&&z<=r.e).map(r=>r.id))];
+      const cls=ids.length?' '+RT[p.r[ids[0]][0]][0]:'';
+      out+=`<span class="seg${cls}"${ids.length?` data-r="${ids.join(' ')}"`:''}>${esc(plain.slice(a,z))}</span>`; }
+    if(openV) out+='</button>'; out+='</span>'; cs=ce; });
+  return out;
+}
+function buildScript(p){
+  const list=[]; let html='';
+  p.L.forEach((l,li)=>{ const [r,d,x]=l;
+    html+=`<div class="line${r==='旁白'?' nar':''}" data-li="${li}" data-role="${r}" style="${roleStyle(r)}"><button class="who" type="button" data-li="${li}">${r}：</button><div class="say">`;
+    if(d) html+=`<span class="dir">（${segHTML(d,p,list,{li,role:r,dir:1})}）</span>`;
+    html+=segHTML(x,p,list,{li,role:r,dir:0})+'</div></div>'; });
+  return {html,list};
+}
+
+/* ---------- 跳出框 ---------- */
+let scrim=null, lastFocus=null;
+function openModal(inner,cls){ closeModal(); lastFocus=document.activeElement;
+  scrim=document.createElement('div'); scrim.className='scrim';
+  scrim.innerHTML=`<div class="modal ${cls||''}" role="dialog" aria-modal="true"><button class="x" type="button" aria-label="關閉">×</button>${inner}</div>`;
+  document.body.appendChild(scrim);
+  scrim.addEventListener('click',e=>{ if(e.target===scrim||e.target.closest('.x')) closeModal(); });
+  scrim.querySelector('.x').focus(); return scrim.querySelector('.modal'); }
+function closeModal(){ if(!scrim) return; stopAll(); scrim.remove(); scrim=null; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+function vocabModal(pi,vi){
+  const v=P[pi].v[vi];
+  const m=openModal(`<div class="mv"><img src="${IMG(v[2])}" alt="${esc(v[0])}的插圖"><div class="bd"><span class="kind">重要語詞</span><span class="word">${esc(v[0])}</span><p class="mean">${esc(v[1])}</p><div class="acts"><button class="btn" type="button" id="mSay">${SPK}再聽一次</button></div></div></div>`);
+  const s=()=>say(`${v[0]}。${v[1]}`); m.querySelector('#mSay').onclick=s; sfx('pop'); s();
+}
+function rhetModal(pi,ids,onFind){
+  const p=P[pi];
+  const items=ids.map(ri=>{ const r=p.r[ri], rt=RT[r[0]]; return `<div class="ritem noimg">
+    <div class="rb"><div class="rname"><span class="chipb ${rt[0]}">${r[0]}（${r[1]}）</span><span class="clue">${rt[1]}</span></div>
+    <p class="rdef">${RDEF[r[0]]}</p>
+    <p class="rex">${r[2].map(s=>`<q>${esc(s)}</q>`).join('、')}</p><p class="rwhy">${esc(r[3])}</p>
+    <div class="acts"><button class="btn" type="button" data-ex="${ri}">${SPK}唸句子</button><button class="btn soft" type="button" data-why="${ri}">${SPK}聽說明</button>${onFind?`<button class="btn sun" type="button" data-find="${ri}">在課文中找</button>`:''}</div></div></div>`; }).join('');
+  const m=openModal(`<div class="mr"><h3>${LB(p)}・劇本・修辭・句型</h3>
+    <div class="struct"><span class="t-coral">旁白<small>說故事的人</small></span><span class="t-sea">角色台詞<small>角色說的話</small></span><span class="t-plum">舞台指示<small>括號裡的動作</small></span></div>${items}</div>`,'wide');
+  m.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>say(p.r[+b.dataset.ex][2].join('。')));
+  m.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>{ const r=p.r[+b.dataset.why]; say(r[0]+'，'+r[1]+'。'+RDEF[r[0]]+r[3]); });
+  m.querySelectorAll('[data-find]').forEach(b=>b.onclick=()=>{ const ri=+b.dataset.find; closeModal(); onFind(ri); });
+  sfx('pop');
+}
+function videoModal(pi){
+  const cards=VID[pi].map(v=>`<a class="vcard" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">
+     <span class="vthumb"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" onerror="this.src='${IMG(P[pi].img)}'"><span class="play"><span>${PLAY}</span></span></span>
+     <span class="vbd"><span class="chipb t-rice" style="align-self:flex-start">${esc(v.pl)}</span><span class="vt">${esc(v.t)}</span><span class="vn">${esc(v.n)}</span><span class="vgo">到 YouTube 觀看 ↗</span></span></a>`).join('');
+  openModal(`<div class="mr"><h3 style="color:var(--rice)">${LB(P[pi])}・相關影片</h3><div class="vlist">${cards}</div><p class="vtip">影片會在新分頁的 YouTube 播放，看完關掉分頁就能回到課文。</p></div>`,'wide');
+  sfx('pop');
+}
+function supModal(pi){
+  const items=SUP[pi].map((s,k)=>`<div class="ritem${s.img?'':' noimg'}">${s.img?`<img src="${IMG(s.img)}" alt="">`:''}
+    <div class="rb"><div class="rname"><span class="chipb t-sun">${esc(s.k)}</span></div><h4 class="stt">${esc(s.t)}</h4>
+    <p class="rwhy">${esc(s.b)}</p>${s.roles?`<div class="roles">${Object.keys(ROLES).map(r=>`<span class="rchip" style="${roleStyle(r)}">${avatar(r)}${r}</span>`).join('')}</div>`:''}
+    <div class="acts"><button class="btn soft" type="button" data-s="${k}">${SPK}聽說明</button></div></div></div>`).join('');
+  const m=openModal(`<div class="mr"><h3 style="color:var(--sun-d)">${LB(P[pi])}・補充小知識</h3>${items}</div>`,'wide');
+  m.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ const s=SUP[pi][+b.dataset.s]; say(`${s.t}。${s.b}`); });
+  sfx('pop');
+}
+
+/* ---------- 輪到你說 ---------- */
+let turnEl=null;
+function hideTurn(){ if(turnEl){ turnEl.remove(); turnEl=null; } document.querySelectorAll('.line.myturn').forEach(l=>l.classList.remove('myturn')); }
+function waitTurn(lineEl,tk){ return new Promise(res=>{
+  lineEl.classList.add('myturn'); lineEl.scrollIntoView({block:'center',behavior:'smooth'});
+  turnEl=document.createElement('div'); turnEl.className='turnbar'; turnEl.style.cssText=lineEl.getAttribute('style');
+  turnEl.innerHTML=`<span>🎤 換你說了！</span><button class="btn green" type="button">我說完了 ▶</button>`;
+  document.body.appendChild(turnEl);
+  playOne('換你說了！說完請按「我說完了」。',tk);
+  turnEl.querySelector('button').onclick=()=>{ lineEl.classList.remove('myturn'); turnEl.remove(); turnEl=null; if(curAudio){curAudio.pause();curAudio=null;} res(tk===speakToken); };
+  stopHooks.push(()=>res(false)); }); }
+
+/* ---------- 切換 ---------- */
+const main=document.getElementById('main');
+function go(i,m,scroll){
+  stopAll(); closeModal(); cur=i; mode=m;
+  ['learn','fill','quiz'].forEach(x=>document.getElementById('m-'+x).setAttribute('aria-pressed',i!==REVI&&x===m));
+  document.querySelectorAll('.stop').forEach((s,k)=>s.setAttribute('aria-current',k===i));
+  try{history.replaceState(null,'','#'+(i===REVI?'r':{learn:'p',fill:'f',quiz:'q'}[m])+(i+1))}catch(e){}
+  if(i===REVI) renderReview(); else ({learn:renderLearn,fill:renderFill,quiz:renderQuiz})[m](i);
+  if(scroll) main.scrollIntoView({block:'start',behavior:'smooth'});
+}
+
+let myRole=null;
+function renderLearn(i){
+  const p=P[i], S=buildScript(p);
+  const inSeg=Object.keys(ROLES).filter(r=>p.L.some(l=>l[0]===r));
+  if(myRole&&!inSeg.includes(myRole)) myRole=null;
+  const vUsed=p.v.map((v,vi)=>`<button class="chipb vchip" type="button" data-vi="${vi}">${esc(v[0])}</button>`).join('');
+  main.innerHTML=`<div class="ptitle"><span class="tag">${LB(p)}</span><h2>${esc(p.t)}</h2></div>
+  <section class="paper">
+    <div>
+      <div class="controls">
+        <button class="btn" id="playAll" type="button">${SPK}朗讀課文</button>
+        <button class="btn soft" id="stopBtn" type="button">${STOP}停止</button>
+        <button class="btn coral" id="rBtn" type="button">🎭 劇本・修辭・句型（${p.r.length}）</button>
+        <button class="btn green" id="vBtn" type="button">${PLAY}相關影片</button>
+        <button class="btn sun" id="sBtn" type="button">💡 補充小知識（${SUP[i].length}）</button>
+        <span class="litbar" id="litbar" hidden><button class="chipb t-coral" id="unlit" type="button">取消標示 ×</button></span>
+      </div>
+      <div class="roles"><span class="lb">這一段的角色</span>${inSeg.map(r=>`<button class="rchip" type="button" data-say="${r}" style="${roleStyle(r)}">${avatar(r)}${r}</button>`).join('')}</div>
+      <div class="playrow"><span class="lb">🎤 我來演：</span>${inSeg.filter(r=>r!=='旁白').map(r=>`<button class="rchip" type="button" data-me="${r}" aria-pressed="${myRole===r}" style="${roleStyle(r)}">${avatar(r)}${r}</button>`).join('')}
+        <span class="lb" id="meTip">${myRole?`選好了！按「朗讀課文」，輪到${myRole}時換你說。`:'選一個角色，朗讀時輪到他就換你說。'}</span></div>
+      <div class="script" id="ptext">${S.html}</div>
+      <div class="legend"><div class="lrow"><span class="lb">重要語詞</span>${vUsed}</div></div>
+    </div>
+    <figure class="scene"><img src="${IMG(p.img)}" alt="${LB(p)}情境插圖：${esc(p.cap)}" id="sceneImg"><figcaption><span>${esc(p.cap)}</span><button class="mini" id="capSay" type="button" aria-label="唸說明">${SPK}</button></figcaption></figure>
+  </section>
+  <div class="nav"><button class="btn soft" id="prev" type="button" ${i===0?'disabled':''}>← 上一段</button>
+    <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sun" id="toFill" type="button">去做閱讀填寫 →</button><button class="btn sun" id="toQuiz" type="button">去做閱讀小測驗 →</button></span>
+    <button class="btn" id="next" type="button">${i===P.length-1?'全課總複習 →':'下一段 →'}</button></div>`;
+  const ptext=document.getElementById('ptext'), clEls=[...ptext.querySelectorAll('.clause')], lineEls=[...ptext.querySelectorAll('.line')];
+  lineEls.forEach(l=>l.classList.toggle('mine',l.dataset.role===myRole));
+  const mark=k=>clEls.forEach((el,j)=>el.classList.toggle('reading',j===k));
+  document.getElementById('playAll').onclick=()=>{
+    stopAll(); const tk=++speakToken; stopHooks.push(()=>mark(-1));
+    (async()=>{ let k=0; while(k<S.list.length){ const c=S.list[k];
+        if(myRole&&c.role===myRole){ mark(-1); const ok=await waitTurn(lineEls[c.li],tk); if(!ok) return; while(k<S.list.length&&S.list[k].li===c.li) k++; continue; }
+        mark(k); clEls[k].scrollIntoView({block:'nearest',behavior:'smooth'});
+        const ok=await playOne(c.text,tk); if(!ok) return; k++; }
+      mark(-1); })(); };
+  document.getElementById('stopBtn').onclick=stopAll;
+  main.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>{ myRole=myRole===b.dataset.me?null:b.dataset.me; renderLearn(i); sfx('pop'); });
+  main.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
+  const litbar=document.getElementById('litbar');
+  const setLit=ri=>{ ptext.querySelectorAll('.seg[data-r]').forEach(s=>s.classList.toggle('lit',ri>=0&&s.dataset.r.split(' ').includes(String(ri))));
+    litbar.hidden=ri<0; if(ri>=0){ const f=ptext.querySelector('.seg.lit'); if(f) f.scrollIntoView({block:'center',behavior:'smooth'}); } };
+  document.getElementById('unlit').onclick=()=>setLit(-1);
+  document.getElementById('vBtn').onclick=()=>videoModal(i);
+  document.getElementById('sBtn').onclick=()=>supModal(i);
+  document.getElementById('rBtn').onclick=()=>rhetModal(i,p.r.map((_,k)=>k),setLit);
+  document.getElementById('sceneImg').onclick=()=>{ openModal(`<img src="${IMG(p.img)}" alt="">`,'img'); say(p.cap); };
+  document.getElementById('capSay').onclick=()=>say(p.cap);
+  const readLine=li=>{ const ks=S.list.map((c,k)=>c.li===li?k:-1).filter(k=>k>=0); sayList(ks.map(k=>S.list[k].text),j=>mark(j<0?-1:ks[j])); stopHooks.push(()=>mark(-1)); };
+  ptext.addEventListener('click',e=>{
+    const w=e.target.closest('.vw');
+    if(w){ vocabModal(i,p.v.findIndex(x=>x[0]===w.dataset.k)); return; }
+    const who=e.target.closest('.who'); if(who){ readLine(+who.dataset.li); return; }
+    const s=e.target.closest('.seg[data-r]');
+    if(s&&s.classList.contains('lit')){ rhetModal(i,s.dataset.r.split(' ').map(Number)); return; }
+    const c=e.target.closest('.clause'); if(!c) return; const k=+c.dataset.c;
+    sayList([S.list[k].text],j=>mark(j===0?k:-1)); stopHooks.push(()=>mark(-1));
+  });
+  ptext.addEventListener('keydown',e=>{ const c=e.target.closest('.clause'); if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); const k=+c.dataset.c; sayList([S.list[k].text],j=>mark(j===0?k:-1)); stopHooks.push(()=>mark(-1)); } });
+  main.querySelectorAll('.vchip').forEach(b=>b.onclick=()=>vocabModal(i,+b.dataset.vi));
+  document.getElementById('prev').onclick=()=>go(i-1,'learn',true);
+  document.getElementById('next').onclick=()=>go(i+1,'learn',true);
+  document.getElementById('toFill').onclick=()=>go(i,'fill',true);
+  document.getElementById('toQuiz').onclick=()=>go(i,'quiz',true);
+}
+
+function dotsHTML(n,st){ return `<div class="pdots">${Array.from({length:n},(_,k)=>`<span class="pd ${k<st.qi?(st.first[k]?'good':'meh'):k===st.qi?'now':''}">${k+1}</span>`).join('')}</div>`; }
+function praiseNow(b,expl,extra){ const praise=PRAISE[Math.floor(Math.random()*4)]; sfx('right'); const r=b.getBoundingClientRect(); confetti(r.left+r.width/2,r.top+r.height/2,70);
+  sayList([praise].concat(extra||[]),null,null,450); return praise; }
+
+/* ---------- 閱讀填寫（選詞填空＋語詞小挑戰），一次一題 ---------- */
+function renderFill(i){
+  const p=P[i], F=p.f, N=F.q.length+1, st={qi:0,first:[]};
+  main.innerHTML=`<div class="ptitle"><span class="tag">${LB(p)}</span><h2>${esc(p.t)}・閱讀填寫</h2></div><section class="qcard" id="qcard"></section>
+  <div class="nav"><button class="btn soft" id="back" type="button">← 回到課文</button><button class="btn sun" id="toQ" type="button">去做閱讀小測驗 →</button></div>`;
+  document.getElementById('back').onclick=()=>go(i,'learn',true);
+  document.getElementById('toQ').onclick=()=>go(i,'quiz',true);
+  const card=document.getElementById('qcard');
+  function show(){
+    const qi=st.qi;
+    if(qi<F.q.length){
+      const q=F.q[qi], [a,b]=q[0].split('（　）');
+      card.innerHTML=`<div class="qtop">${dotsHTML(N,st)}<span class="clue">段落重點整理・第 ${qi+1} 題 / 共 ${N} 題</span></div>
+        <div class="qq"><span class="fsent">${esc(a)}<span class="blank" id="blank">　</span>${esc(b)}</span><button class="qspk" type="button" id="qs" aria-label="唸題目">${SPK}</button></div>
+        <span class="banklb">從語詞選項中選一個填進去：</span>
+        <div class="bank">${F.bank.map(w=>`<button class="wbtn" type="button" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>
+        <div class="fb" id="fb" aria-live="polite"></div><div id="ex"></div>
+        <div class="qnav"><button class="btn green" id="nextQ" type="button" hidden>${qi<N-1?'下一題 →':'看成績 →'}</button></div>`;
+      const rd=()=>say(fillRead(q[0],F.bank)); card.querySelector('#qs').onclick=rd;
+      card.querySelectorAll('.wbtn').forEach(btn=>btn.onclick=()=>{
+        const fb=card.querySelector('#fb');
+        if(btn.dataset.w===q[1]){
+          if(st.first[qi]===undefined) st.first[qi]=true;
+          const bl=card.querySelector('#blank'); bl.textContent=q[1]; bl.classList.add('ok'); btn.classList.add('right');
+          card.querySelectorAll('.wbtn').forEach(x=>x.disabled=true);
+          fb.className='fb good'; fb.textContent=praiseNow(btn,null,[fillDone(q)]); card.querySelector('#ex').innerHTML='';
+          nextBtn();
+        } else {
+          st.first[qi]=false; btn.classList.remove('wrong'); void btn.offsetWidth; btn.classList.add('wrong'); btn.disabled=true;
+          fb.className='fb bad'; fb.textContent=WRONG; sfx('wrong');
+          const hintTxt='提示：'+q[2].replace(q[1],'什麼');
+          card.querySelector('#ex').innerHTML=`<div class="hint"><span>💡</span><span class="ht">課文裡這樣寫：「${esc(q[2]).replace(esc(q[1]),'◯'.repeat(q[1].length))}」</span><button class="mini" type="button" id="hs" aria-label="唸提示">${SPK}</button></div>`;
+          card.querySelector('#hs').onclick=()=>say(hintTxt);
+          sayList([WRONG,hintTxt],null,null,300);
+        } });
+      rd();
+    } else {
+      const q=F.ch;
+      card.innerHTML=`<div class="qtop">${dotsHTML(N,st)}<span class="clue">語詞小挑戰・第 ${qi+1} 題 / 共 ${N} 題</span></div>
+        <div class="qq"><span class="qt">${esc(q[0])}</span><button class="qspk" type="button" id="qs" aria-label="唸題目">${SPK}</button></div>
+        <div class="opts">${q[1].map((o,oi)=>`<button class="opt" type="button" data-oi="${oi}"><span class="l">${'AB'[oi]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+        <div class="fb" id="fb" aria-live="polite"></div><div id="ex"></div>
+        <div class="qnav"><button class="btn green" id="nextQ" type="button" hidden>看成績 →</button></div>`;
+      const rd=()=>say(readQ(q)); card.querySelector('#qs').onclick=rd;
+      card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+        const fb=card.querySelector('#fb'), oi=+b.dataset.oi;
+        if(oi===q[2]){ if(st.first[qi]===undefined) st.first[qi]=true; b.classList.add('right'); card.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+          fb.className='fb good'; fb.textContent=praiseNow(b,null,[q[1][q[2]]]); card.querySelector('#ex').innerHTML=''; nextBtn(); }
+        else { st.first[qi]=false; b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); b.disabled=true; fb.className='fb bad'; fb.textContent='再想一想，回到課文找這個語詞！'; sfx('wrong'); say(WRONG,null,300); } });
+      rd();
+    }
+  }
+  function nextBtn(){ const n=card.querySelector('#nextQ'); n.hidden=false; n.focus(); n.onclick=()=>{ st.qi++; st.qi<N?show():end(); }; }
+  function end(){
+    const good=st.first.filter(Boolean).length; markDone(i,'f');
+    const msg=finMsg(good,N);
+    card.innerHTML=`<div class="qtop">${dotsHTML(N,st)}</div><div class="finish"><h3>${LB(p)} 閱讀填寫完成！🥕</h3>
+      <div class="stars">${Array.from({length:N},(_,k)=>`<span class="star ${k<good?'on':''}">${STAR}</span>`).join('')}</div>
+      <p>第一次就答對 <b>${good}</b> 題。${msg}</p>
+      <div class="qnav"><button class="btn soft" id="again" type="button">再做一次</button><button class="btn sun" id="goQ" type="button">去做閱讀小測驗 →</button></div></div>`;
+    sfx('win'); rain(); say(`閱讀填寫完成！第一次就答對${good}題。`+msg,null,900);
+    card.querySelector('#again').onclick=()=>renderFill(i); card.querySelector('#goQ').onclick=()=>go(i,'quiz',true);
+  }
+  show();
+}
+
+/* ---------- 閱讀小測驗，一次一題 ---------- */
+function renderQuiz(i){
+  const p=P[i], N=p.q.length; const st={qi:0,first:[]};
+  main.innerHTML=`<div class="ptitle"><span class="tag">${LB(p)}</span><h2>${esc(p.t)}・閱讀小測驗</h2></div><section class="qcard" id="qcard"></section>
+  <div class="nav"><button class="btn soft" id="back" type="button">← 回到課文</button><span></span></div>`;
+  document.getElementById('back').onclick=()=>go(i,'learn',true);
+  const card=document.getElementById('qcard');
+  function showQ(){
+    const q=p.q[st.qi], qi=st.qi;
+    card.innerHTML=`<div class="qtop">${dotsHTML(N,st)}<span class="clue">第 ${qi+1} 題 / 共 ${N} 題</span></div>
+      <div class="qq"><span class="qt">${esc(q[0])}</span><button class="qspk" type="button" id="qs" aria-label="唸題目">${SPK}</button></div>
+      <div class="opts">${q[1].map((o,oi)=>`<button class="opt" type="button" data-oi="${oi}"><span class="l">${'ABC'[oi]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+      <div class="fb" id="fb" aria-live="polite"></div><div id="ex"></div>
+      <div class="qnav"><button class="btn green" id="nextQ" type="button" hidden>${qi<N-1?'下一題 →':'看成績 →'}</button></div>`;
+    card.querySelector('#qs').onclick=()=>say(readQ(q));
+    const fb=card.querySelector('#fb');
+    card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const oi=+b.dataset.oi;
+      if(oi===q[2]){
+        if(st.first[qi]===undefined) st.first[qi]=true;
+        b.classList.add('right'); card.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+        fb.className='fb good'; fb.textContent=praiseNow(b,null,[q[3]]);
+        card.querySelector('#ex').innerHTML=`<div class="exp"><span>💡 ${esc(q[3])}</span><button class="mini" id="exSay" type="button" aria-label="唸說明">${SPK}</button></div>`;
+        card.querySelector('#exSay').onclick=()=>say(q[3]);
+        const n=card.querySelector('#nextQ'); n.hidden=false; n.focus();
+        n.onclick=()=>{ st.qi++; st.qi<N?showQ():showEnd(); };
+      } else {
+        st.first[qi]=false; b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); b.disabled=true;
+        fb.className='fb bad'; fb.textContent=WRONG; sfx('wrong');
+        const ht='提示：讀讀這一句。'+q[4];
+        card.querySelector('#ex').innerHTML=`<div class="hint"><span>💡</span><span class="ht">讀讀課文這一句：「${esc(q[4])}」</span><button class="mini" type="button" id="hs" aria-label="唸提示">${SPK}</button><button class="btn soft" type="button" id="peek" style="font-size:16px;padding:6px 12px">看課文</button></div>`;
+        card.querySelector('#hs').onclick=()=>say(ht);
+        card.querySelector('#peek').onclick=()=>peekText(i,q[4]);
+        sayList([WRONG,ht],null,null,300);
+      }
+    });
+    say(readQ(q),null,400);
+  }
+  function showEnd(){
+    const good=st.first.filter(Boolean).length; markDone(i,'q');
+    const msg=finMsg(good,N);
+    card.innerHTML=`<div class="qtop">${dotsHTML(N,st)}</div><div class="finish"><h3>${LB(p)} 挑戰完成！得到一根紅蘿蔔 🥕</h3>
+      <div class="stars">${p.q.map((_,k)=>`<span class="star ${k<good?'on':''}">${STAR}</span>`).join('')}</div>
+      <p>第一次就答對 <b>${good}</b> 題。${msg}</p>
+      <div class="qnav"><button class="btn soft" id="again" type="button">再做一次</button>${i<P.length-1?`<button class="btn sun" id="nextP" type="button">下一段 →</button>`:`<button class="btn sun" id="nextP" type="button">全課總複習 →</button>`}</div></div>`;
+    sfx('win'); rain(); say(`挑戰完成！第一次就答對${good}題。`+msg,null,900);
+    card.querySelector('#again').onclick=()=>renderQuiz(i);
+    card.querySelector('#nextP').onclick=()=>go(i+1,'learn',true);
+  }
+  showQ();
+}
+/* 答錯時打開該段課文，標出相關句子 */
+function peekText(i,clue){
+  const p=P[i], S=buildScript(p);
+  const m=openModal(`<div class="mr"><h3 style="color:var(--sea)">${LB(p)}・${esc(p.t)}</h3><div class="script" style="font-size:24px">${S.html}</div></div>`,'wide');
+  const lines=[...m.querySelectorAll('.line')];
+  const plainOf=l=>l.querySelector('.say').textContent.replace(/[（）]/g,'');
+  const target=lines.find(l=>plainOf(l).includes(clue.replace(/[（）]/g,'')))||lines.find(l=>clue.split(/[，。！？]/).filter(Boolean).some(c=>plainOf(l).includes(c)));
+  if(target){ target.classList.add('myturn'); setTimeout(()=>target.scrollIntoView({block:'center'}),50); }
+}
+
+/* ---------- 全課總複習 ---------- */
+function renderReview(){
+  const order=[0,1,2,3].sort(()=>Math.random()-.5); let picks=[];
+  main.innerHTML=`<div class="ptitle"><span class="tag">★</span><h2>全課總複習</h2></div>
+  <section class="qcard rev" style="max-width:1100px">
+    <h3 class="sec">① 看圖排序 <button class="qspk" type="button" id="sortSay" aria-label="唸題目">${SPK}</button></h3>
+    <p style="margin:0;font-size:20px">請按照故事發生的順序，點一點圖片（1 → 4）。</p>
+    <div class="sortgrid" id="sg">${order.map(k=>`<button class="scard" type="button" data-k="${k}"><img src="${IMG(REV.sort[k][1])}" alt=""><span class="tx">${esc(REV.sort[k][0])}</span></button>`).join('')}</div>
+    <div class="fb" id="sfb"></div>
+    <div class="qnav"><button class="btn soft" id="sortReset" type="button">重新排</button></div>
+    <h3 class="sec">② 故事主旨 <button class="qspk" type="button" id="thSay" aria-label="唸題目">${SPK}</button></h3>
+    <p class="qt" style="margin:0;font-size:26px;font-weight:900">${esc(REV.theme[0])}</p>
+    <div class="opts" id="th">${REV.theme[1].map((o,oi)=>`<button class="opt" type="button" data-oi="${oi}"><span class="l">${'AB'[oi]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+    <div class="fb" id="tfb"></div><div id="tex"></div>
+    <h3 class="sec">③ 生活經驗 <button class="qspk" type="button" id="lfSay" aria-label="唸題目">${SPK}</button></h3>
+    <p style="margin:0;font-size:24px;font-weight:900;font-family:var(--f-text)">${esc(REV.life[0])}</p>
+    <div class="ideas">${REV.life[1].map((o,k)=>`<button class="wbtn" type="button" data-i="${k}">${esc(o)}</button>`).join('')}</div>
+    <textarea class="lifebox" placeholder="也可以寫下你自己的方法……" aria-label="寫下你的方法"></textarea>
+  </section>`;
+  const cards=[...main.querySelectorAll('.scard')], sfb=main.querySelector('#sfb');
+  const refresh=()=>cards.forEach(c=>{ const n=picks.indexOf(+c.dataset.k); c.classList.toggle('on',n>=0); c.querySelector('.num')?.remove(); if(n>=0) c.insertAdjacentHTML('beforeend',`<span class="num">${n+1}</span>`); });
+  cards.forEach(c=>c.onclick=()=>{ const k=+c.dataset.k; if(picks.length===4) return; if(picks.includes(k)){ picks=picks.filter(x=>x!==k); refresh(); return; }
+    picks.push(k); refresh(); say(REV.sort[k][0]);
+    if(picks.length===4){ const ok=picks.every((k,j)=>k===j);
+      if(ok){ cards.forEach(c=>c.classList.add('good')); sfb.className='fb good'; sfb.textContent='全部排對了，太棒了！'; sfx('win'); rain(); say('全部排對了，太棒了！',null,500); }
+      else { sfb.className='fb bad'; sfb.textContent='順序不對喔，再想一想故事的經過！按「重新排」再試一次。'; sfx('wrong'); say('順序不對喔，再想一想故事的經過！',null,500); } } });
+  main.querySelector('#sortReset').onclick=()=>{ picks=[]; cards.forEach(c=>c.classList.remove('good')); sfb.textContent=''; refresh(); };
+  main.querySelector('#sortSay').onclick=()=>say('請按照故事發生的順序，點一點圖片。');
+  main.querySelector('#thSay').onclick=()=>say(readQ(REV.theme));
+  main.querySelector('#lfSay').onclick=()=>say(REV.life[0]);
+  main.querySelectorAll('#th .opt').forEach(b=>b.onclick=()=>{ const tfb=main.querySelector('#tfb');
+    if(+b.dataset.oi===REV.theme[2]){ b.classList.add('right'); main.querySelectorAll('#th .opt').forEach(x=>x.disabled=true); tfb.className='fb good'; tfb.textContent=praiseNow(b,null,[REV.theme[3]]);
+      main.querySelector('#tex').innerHTML=`<div class="exp"><span>💡 ${esc(REV.theme[3])}</span></div>`; }
+    else { b.classList.add('wrong'); b.disabled=true; tfb.className='fb bad'; tfb.textContent='再想一想，三腳桌對愛麗絲說了什麼？'; sfx('wrong'); say(WRONG,null,300); } });
+  main.querySelectorAll('.ideas .wbtn').forEach(b=>b.onclick=()=>{ b.classList.toggle('right'); say(REV.life[1][+b.dataset.i]); });
+  say('請按照故事發生的順序，點一點圖片。',null,400);
+}
+
+document.getElementById('qrBtn').onclick=()=>openModal(`<div class="mr" style="text-align:center"><h3>用平板掃一掃</h3><img src="img/qr.png" alt="網站的 QR code" style="width:min(340px,70vw);height:auto;border-radius:12px"><p style="font-size:18px;word-break:break-all">https://liniris1023.github.io/sped-exam-reader/guoyu4-l11-rabbit/</p></div>`);
+const hm=location.hash.match(/^#([pfqr])([1-6])$/);
+if(hm&&hm[1]==='r') go(REVI,'learn',false); else go(hm?Math.min(+hm[2]-1,P.length-1):0, hm?{p:'learn',f:'fill',q:'quiz'}[hm[1]]:'learn', false);
+
+</script>
+</body>
+</html>
