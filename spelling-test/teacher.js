@@ -30,9 +30,10 @@
 
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
     document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
-    ['tabStudents', 'tabMake', 'tabTests', 'tabResults', 'tabSettings'].forEach(t => $(t).classList.toggle('hidden', t !== b.dataset.tab));
+    ['tabStudents', 'tabMake', 'tabTests', 'tabResults', 'tabPractice', 'tabSettings'].forEach(t => $(t).classList.toggle('hidden', t !== b.dataset.tab));
     if (b.dataset.tab === 'tabResults') loadResults();
     if (b.dataset.tab === 'tabMake') renderTargets();
+    if (b.dataset.tab === 'tabPractice') initPractice();
   });
 
   async function save(msg) {
@@ -300,6 +301,159 @@
     const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '生字測驗成績.csv'; a.click();
   };
+
+  /* ---------- 錯題練習單 ---------- */
+  let P_CHARS = [], pReady = false, pSize = 2;
+  async function initPractice() {
+    try { RESULTS = await Store.getResults(PIN); } catch (e) { toast('讀取成績失敗：' + e.message); RESULTS = RESULTS || []; }
+    const cur = $('pStu').value;
+    let html = '<option value="">（請選學生）</option><option value="__all">全部學生（每人一份）</option>';
+    HZ.byGrade(CFG.students).forEach(([g, list]) => {
+      html += `<optgroup label="${esc(g)}">` + list.map(({ s }) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('') + '</optgroup>';
+      if (g !== HZ.NO_GRADE) html += `<option value="__g:${esc(g)}">${esc(g)}全部（每人一份）</option>`;
+    });
+    $('pStu').innerHTML = html; $('pStu').value = cur;
+    const ct = $('pTest').value;
+    const tests = [...new Map(RESULTS.map(r => [r.testId, r.testName])).entries()];
+    $('pTest').innerHTML = '<option value="">全部測驗</option>' + tests.map(([id, n]) => `<option value="${esc(id)}">${esc(n)}</option>`).join('');
+    $('pTest').value = ct;
+    if (!pReady) {
+      pReady = true;
+      $('pCount').innerHTML = [3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 20].map(n => `<option ${n === 7 ? 'selected' : ''}>${n}</option>`).join('');
+      ['pStu', 'pTest', 'pFrom', 'pTo'].forEach(id => $(id).onchange = () => { collectWrong(); });
+      document.querySelectorAll('input[name=pMode]').forEach(r => r.onchange = collectWrong);
+      ['pCount', 'pTrace', 'pWord', 'pWordCount', 'pZy', 'pStroke'].forEach(id => $(id).onchange = renderWs);
+      $('pSize').querySelectorAll('button').forEach(b => b.onclick = () => {
+        pSize = +b.dataset.v; $('pSize').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderWs();
+      });
+      $('pReset').onclick = collectWrong;
+      $('pAddBtn').onclick = addPracticeChars;
+      $('pAdd').addEventListener('keydown', e => { if (e.key === 'Enter') addPracticeChars(); });
+      $('pPrint').onclick = () => { if (!P_CHARS.length) return toast('還沒有要練習的字'); window.print(); };
+    }
+    collectWrong();
+  }
+  function practiceStudents() {
+    const v = $('pStu').value;
+    if (!v) return [];
+    if (v === '__all') return CFG.students.slice();
+    if (v.startsWith('__g:')) return CFG.students.filter(s => s.grade === v.slice(4));
+    return CFG.students.filter(s => s.id === v);
+  }
+  // 依學生收集錯字：[{stu, items:[{c,w,z,n}]}]
+  function collectWrong() {
+    const stus = practiceStudents();
+    const tid = $('pTest').value, from = $('pFrom').value, to = $('pTo').value;
+    const mode = document.querySelector('input[name=pMode]:checked').value;
+    P_CHARS = stus.map(st => {
+      const map = new Map();
+      RESULTS.filter(r => (r.sid === st.id || (!r.sid && r.student === st.name))
+        && (!tid || r.testId === tid)
+        && (!from || (r.ts || '').slice(0, 10) >= from) && (!to || (r.ts || '').slice(0, 10) <= to))
+        .forEach(r => {
+          const f = finalOf(r);
+          const wrong = f === 'N' || (mode === 'first' && r.firstTry === 'N');
+          if (!wrong || !r.char) return;
+          const it = map.get(r.char) || { c: r.char, w: r.word || '', n: 0 };
+          it.n++; if (!it.w && r.word) it.w = r.word; map.set(r.char, it);
+        });
+      const items = [...map.values()].map(it => { const db = HZ.findChar(it.c); return Object.assign(it, { w: it.w || (db ? db.w : ''), z: db ? db.z : '' }); });
+      return { stu: st, items };
+    }).filter(x => x.items.length || stus.length === 1);
+    renderPChips(); renderWs();
+  }
+  function renderPChips() {
+    const box = $('pChips'); box.innerHTML = '';
+    let total = 0;
+    P_CHARS.forEach(grp => {
+      if (P_CHARS.length > 1) { const h = document.createElement('div'); h.style.cssText = 'width:100%;font-weight:700;margin-top:6px'; h.textContent = grp.stu.name + '（' + (grp.stu.grade || '') + '）'; box.appendChild(h); }
+      grp.items.forEach((it, i) => {
+        total++;
+        const b = document.createElement('button'); b.className = 'chip on x'; b.textContent = it.c;
+        b.title = (it.w || '') + (it.n ? `（錯 ${it.n} 次）` : '') + '｜點一下拿掉';
+        b.onclick = () => { grp.items.splice(i, 1); renderPChips(); renderWs(); };
+        box.appendChild(b);
+      });
+    });
+    $('pCountChars').textContent = total;
+    if (!$('pStu').value) box.innerHTML = '<span class="muted">請先選學生</span>';
+    else if (!total) box.innerHTML += '<span class="muted">這段時間沒有寫錯的字 🎉　也可以在下面自己加字</span>';
+  }
+  function addPracticeChars() {
+    if (!P_CHARS.length) {
+      const st = practiceStudents();
+      if (!st.length) { P_CHARS = [{ stu: { name: '', grade: '' }, items: [] }]; }
+    }
+    const txt = $('pAdd').value, re = /([㐀-鿿豈-﫿])(?:\s*[(（]([^)）]*)[)）])?/g;
+    let m, n = 0;
+    while ((m = re.exec(txt))) {
+      const db = HZ.findChar(m[1]);
+      P_CHARS.forEach(grp => {
+        if (grp.items.some(x => x.c === m[1])) return;
+        grp.items.push({ c: m[1], w: (m[2] || '').trim() || (db ? db.w : ''), z: db ? db.z : '', n: 0 }); n++;
+      });
+    }
+    $('pAdd').value = ''; renderPChips(); renderWs();
+    toast(n ? '已加入' : '沒有新的字');
+  }
+  function wsCell(cm, child) {
+    const d = document.createElement('div'); d.className = 'ws-cell';
+    d.style.width = d.style.height = cm + 'cm';
+    if (child) d.appendChild(child);
+    return d;
+  }
+  let wsToken = 0;
+  async function renderWs() {
+    const token = ++wsToken;
+    $('pWordOpt').style.visibility = $('pWord').checked ? 'visible' : 'hidden';
+    const paper = $('wsPaper'); paper.innerHTML = '';
+    const count = +$('pCount').value, trace = Math.min(+$('pTrace').value, count), withWord = $('pWord').checked;
+    const wordTimes = withWord ? +$('pWordCount').value : 0, showZy = $('pZy').checked, colored = $('pStroke').checked;
+    const d = new Date(), today = `${d.getMonth() + 1}/${d.getDate()}`;
+    for (const grp of P_CHARS) {
+      if (!grp.items.length) continue;
+      const page = document.createElement('div'); page.className = 'ws-page';
+      page.innerHTML = `<div class="ws-head"><h2>✏️ 生字錯題練習</h2><div class="meta">${grp.stu.grade ? esc(grp.stu.grade) + '　' : ''}姓名：<u>　${esc(grp.stu.name) || '　　　　'}　</u>　日期：${today}</div></div>
+        <div class="ws-tip">先看示範字${trace ? '，描紅 ' + trace + ' 次' : ''}，再一筆一筆自己寫。${wordTimes ? '最後把語詞抄寫一遍。' : ''}</div>`;
+      paper.appendChild(page);
+      for (const it of grp.items) {
+        const sd = await HZ.loadStrokes(it.c);
+        if (token !== wsToken) return;
+        const row = document.createElement('div'); row.className = 'ws-item';
+        const model = document.createElement('div'); model.className = 'ws-model';
+        const big = Math.max(pSize, 2.2);
+        let modelSvg;
+        if (sd) modelSvg = colored ? HZ.partColoredSvg(sd, false) : HZ.fullCharSvg(sd, '#222', false);
+        else { modelSvg = document.createElement('div'); modelSvg.textContent = it.c; modelSvg.style.cssText = `font-size:${big * 0.72}cm;line-height:${big}cm;text-align:center;position:absolute;inset:0;z-index:1`; }
+        model.appendChild(wsCell(big, modelSvg));
+        if (showZy && it.z) model.insertAdjacentHTML('beforeend', `<div class="zy">${esc(it.z)}</div>`);
+        if (withWord && it.w) model.insertAdjacentHTML('beforeend', `<div class="w">${esc(it.w).split(esc(it.c)).join('<em>' + esc(it.c) + '</em>')}</div>`);
+        row.appendChild(model);
+        const cells = document.createElement('div'); cells.className = 'ws-cells';
+        for (let k = 0; k < count; k++) {
+          let ch = null;
+          if (k < trace) {
+            if (sd) ch = HZ.fullCharSvg(sd, '#c9c9c9', false);
+            else { ch = document.createElement('div'); ch.textContent = it.c; ch.style.cssText = `color:#ccc;font-size:${pSize * 0.72}cm;line-height:${pSize}cm;text-align:center;position:absolute;inset:0;z-index:1`; }
+          }
+          cells.appendChild(wsCell(pSize, ch));
+        }
+        if (wordTimes && it.w) {
+          const wr = document.createElement('div'); wr.className = 'ws-wordrow';
+          wr.innerHTML = `<span class="lbl">抄語詞「${esc(it.w)}」</span>`;
+          for (let t = 0; t < wordTimes; t++) {
+            const g = document.createElement('span'); g.className = 'grp';
+            Array.from(it.w).forEach(() => g.appendChild(wsCell(pSize)));
+            wr.appendChild(g);
+          }
+          cells.appendChild(wr);
+        }
+        row.appendChild(cells);
+        page.appendChild(row);
+      }
+    }
+    if (!paper.children.length) paper.innerHTML = '<div class="muted" style="padding:20px;text-align:center">選好學生後，這裡會出現練習單預覽</div>';
+  }
 
   /* ---------- 設定 ---------- */
   function studentUrl() {

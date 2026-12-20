@@ -48,6 +48,44 @@
   .tgt-grade{display:block;width:100%;margin:4px 0}
   .tgt-grade b{display:inline-block;min-width:76px}
   .pill.gr{background:#fff3d6}
+  .ws-opts .row b{min-width:96px}
+  .ws-opts .row b:not(:first-child){min-width:auto;margin-left:10px}
+  .seg{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+  .seg button{padding:6px 14px;background:#fff;border-right:2px solid var(--ink);font-size:17px}
+  .seg button:last-child{border-right:none}
+  .seg button.on{background:var(--yellow)}
+  .chip.x::after{content:'✕';background:#ef6f6c}
+  #wsWrap{background:#e9e4e7;padding:16px;border-radius:12px;overflow:auto;max-height:80vh}
+  .ws-page{width:210mm;min-height:297mm;box-sizing:border-box;padding:12mm 12mm;margin:0 auto 16px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15);color:#222}
+  .ws-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #333;padding-bottom:3mm;margin-bottom:4mm}
+  .ws-head h2{margin:0;font-size:22pt}
+  .ws-head .meta{font-size:13pt}
+  .ws-tip{font-size:12pt;color:#555;margin-bottom:3mm}
+  .ws-item{display:flex;gap:3mm;align-items:flex-start;padding:2.5mm 0;border-bottom:1px dashed #bbb;break-inside:avoid;page-break-inside:avoid}
+  .ws-model{flex:none;text-align:center}
+  .ws-model .zy{font-size:11pt;color:#444}
+  .ws-model .w{font-size:13pt;margin-top:1mm;max-width:30mm}
+  .ws-model .w em{font-style:normal;color:#c0392b;font-weight:700}
+  .ws-cells{display:flex;flex-wrap:wrap;gap:1.2mm;flex:1}
+  .ws-cell{position:relative;box-sizing:border-box;border:1.2pt solid #d9534f;background:#fff}
+  .ws-cell::before,.ws-cell::after{content:'';position:absolute;border-color:#f3b0ae;border-style:dashed;border-width:0}
+  .ws-cell::before{left:50%;top:0;bottom:0;border-left-width:0.8pt}
+  .ws-cell::after{top:50%;left:0;right:0;border-top-width:0.8pt}
+  .ws-cell svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+  .ws-wordrow{display:flex;align-items:center;gap:2mm;width:100%;margin-top:1.5mm}
+  .ws-wordrow .lbl{font-size:11pt;color:#555;flex:none}
+  .ws-wordrow .grp{display:flex;gap:0;border:none;border-radius:0;margin-right:3mm}
+  .ws-wordrow .grp .ws-cell+.ws-cell{border-left:none}
+  @media print{
+    @page{size:A4;margin:12mm}
+    body{background:#fff}
+    body>*:not(.wrap),.wrap>*:not(#main),#main>*:not(#tabPractice),#tabPractice>*:not(#wsWrap){display:none!important}
+    .wrap{padding:0;margin:0;max-width:none}
+    #main,#tabPractice{display:block!important;border:none;box-shadow:none;padding:0;margin:0;background:none}
+    #wsWrap{background:none;padding:0;max-height:none;overflow:visible}
+    .ws-page{box-shadow:none;margin:0;padding:0;width:auto;min-height:0;page-break-after:always}
+    .ws-page:last-child{page-break-after:auto}
+  }
   .warn{background:var(--yellow2);border:2px dashed #c9a227;border-radius:12px;padding:8px 12px;font-size:16px}
 </style>
 </head>
@@ -69,6 +107,7 @@
       <button data-tab="tabMake">📝 出題</button>
       <button data-tab="tabTests">📚 測驗清單</button>
       <button data-tab="tabResults">📊 成績</button>
+      <button data-tab="tabPractice">✏️ 錯題練習</button>
       <button data-tab="tabSettings">⚙️ 設定</button>
     </div>
 
@@ -148,6 +187,51 @@
       <div class="stat-cards" id="statCards"></div>
       <div class="scroll"><table><thead><tr><th>時間</th><th>學生</th><th>組</th><th>測驗</th><th>字</th><th>手寫</th><th>AI 辨識</th><th>結果</th><th>第一次</th><th>次數</th><th>提示／拼字／描寫錯</th><th>秒</th><th>老師判定</th></tr></thead><tbody id="resBody"></tbody></table></div>
       <div class="muted">「AI 辨識」顯示前 5 個候選字，第 1 個最像。覺得 AI 判錯時，可按 ✔ / ✘ 改判。</div>
+    </section>
+
+    <!-- 錯題練習 -->
+    <section id="tabPractice" class="card hidden">
+      <div class="section-title">✏️ 錯題練習單</div>
+      <div class="muted">自動找出學生寫錯的字，做成可以列印的田字格練習單（A4）。</div>
+      <div class="ws-opts">
+        <div class="row"><b>學生</b>
+          <select id="pStu"></select>
+          <b>測驗</b>
+          <select id="pTest"><option value="">全部測驗</option></select>
+          <b>從</b><input type="date" id="pFrom"><b>到</b><input type="date" id="pTo">
+        </div>
+        <div class="row"><b>算錯字的方式</b>
+          <label><input type="radio" name="pMode" value="final" checked> 最後還是寫錯的字</label>
+          <label><input type="radio" name="pMode" value="first"> 第一次沒寫對的字也算</label>
+        </div>
+        <div class="row"><b>每個字練習</b>
+          <select id="pCount"></select> 格
+          <span class="muted">（其中描紅</span><select id="pTrace"><option>0</option><option>1</option><option selected>2</option><option>3</option></select><span class="muted">格）</span>
+        </div>
+        <div class="row"><b>格子大小</b>
+          <span class="seg" id="pSize">
+            <button data-v="1.6">小 1.6 公分</button><button data-v="2" class="on">中 2 公分</button><button data-v="2.5">大 2.5 公分</button><button data-v="3">特大 3 公分</button>
+          </span>
+        </div>
+        <div class="row"><b>語詞</b>
+          <label><input type="checkbox" id="pWord" checked> 加上語詞</label>
+          <span id="pWordOpt">　抄寫語詞 <select id="pWordCount"><option>0</option><option selected>1</option><option>2</option><option>3</option></select> 次</span>
+        </div>
+        <div class="row"><b>其他</b>
+          <label><input type="checkbox" id="pZy"> 示範字旁加注音</label>
+          <label><input type="checkbox" id="pStroke" checked> 示範字部件上色</label>
+        </div>
+      </div>
+      <div class="section-title" style="margin-top:14px">要練習的字（<span id="pCountChars">0</span> 個）</div>
+      <div class="chips" id="pChips"></div>
+      <div class="row">
+        <input type="text" id="pAdd" placeholder="想多加的字，例如：鄉撲　或　鄉(鄉下)" style="flex:1;min-width:220px">
+        <button class="btn small blue" id="pAddBtn">＋ 加字</button>
+        <button class="btn small" id="pReset">↺ 重新抓錯字</button>
+      </div>
+      <div class="row"><button class="btn pink" id="pPrint">🖨️ 列印練習單</button><span class="muted">點上面的字可以拿掉；列印時請選 A4、邊界「預設」、縮放 100%。</span></div>
+      <div class="section-title" style="margin-top:14px">預覽</div>
+      <div id="wsWrap"><div id="wsPaper"></div></div>
     </section>
 
     <!-- 設定 -->
