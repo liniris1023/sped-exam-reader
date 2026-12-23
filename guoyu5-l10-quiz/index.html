@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>男生說，女生說・閱讀測驗｜小五第十課</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=LXGW+WenKai+TC:wght@400;700&display=swap">
+<style>
+:root{--sky:#e3eef6;--paper:#fff;--ink:#1c2b45;--mut:#55647d;--line:#b9c9da;--blue:#2362ab;--red:#cf3b33;--sel:#ffe36b;--ok:#1d7a4b;--okb:#dff3e7;--badb:#fde6e3;--fs:27px;
+--ui:"Huninn","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;--rd:"LXGW WenKai TC","BiauKai","DFKai-SB","標楷體","Noto Sans CJK TC",serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:20px/1.5 var(--ui);min-height:100vh}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #f0a500;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:14px 16px 130px}
+/* 航空信封的紅藍斜邊 */
+.air{height:12px;background:repeating-linear-gradient(120deg,var(--red) 0 22px,#fff 22px 34px,var(--blue) 34px 56px,#fff 56px 68px)}
+.card{background:var(--paper);border-radius:14px;overflow:hidden;border:2px solid var(--line)}
+.pad{padding:18px 22px 22px}
+.btn{min-height:58px;padding:8px 24px;border-radius:12px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:22px;white-space:nowrap}
+.btn.go{background:var(--blue);color:#fff}.btn.red{border-color:var(--red);background:var(--red);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+/* 首頁 */
+.hero{display:block;width:100%;aspect-ratio:16/5;object-fit:cover;object-position:50% 40%}
+h1{font-size:40px;line-height:1.25;margin:0 0 4px;font-weight:400}
+.sub{margin:0 0 18px;color:var(--mut)}
+.plan{list-style:none;margin:0 0 20px;padding:0;border-top:2px solid var(--line)}
+.plan li{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-bottom:2px solid var(--line);font-size:22px}
+.plan b{font-weight:400;flex:1}.plan span{color:var(--mut)}.plan em{font-style:normal;color:var(--red)}
+.name{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.name input{flex:1 1 200px;min-width:0;min-height:62px;border:3px solid var(--blue);border-radius:12px;padding:6px 16px;font-size:26px;background:#fff}
+.msg{min-height:1.5em;margin:10px 0 0;color:var(--red)}
+/* 上方列 */
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:10px}
+.top .where{margin-right:auto;font-size:21px}
+.seg{display:flex;align-items:center;gap:4px;color:var(--mut);font-size:17px}
+.seg button{min-width:46px;min-height:46px;border:2px solid var(--line);background:#fff;border-radius:10px;color:var(--ink);font-size:18px}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.dots{display:flex;flex-wrap:wrap;gap:6px 5px;margin-bottom:12px;align-items:center}
+.dots i{font-style:normal;color:var(--mut);font-size:16px;margin:0 2px 0 8px}.dots i:first-child{margin-left:0}
+.dots button{width:35px;height:35px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:17px;padding:0}
+.dots .did{background:var(--blue);border-color:var(--blue);color:#fff}.dots .cur{outline:4px solid #f0a500;outline-offset:1px}
+.dots button:disabled{opacity:.45;cursor:default}
+.dots .ok{background:var(--ok);border-color:var(--ok);color:#fff}.dots .no{background:var(--red);border-color:var(--red);color:#fff}
+/* 步驟 */
+.steps{display:flex;gap:10px;margin:0 0 14px;padding:0;list-style:none;flex-wrap:wrap}
+.steps li{padding:5px 16px;border-radius:99px;border:2px solid var(--line);color:var(--mut);font-size:19px}
+.steps li.now{border-color:var(--red);background:var(--red);color:#fff}.steps li.ok{border-color:var(--ok);color:var(--ok)}
+/* 題目 */
+.stemrow{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.spk{width:60px;height:60px;border-radius:50%;border:2px solid var(--blue);background:#fff;color:var(--blue);display:grid;place-items:center;padding:0;flex:none}
+.spk svg{width:32px;height:32px}.spk.on{background:var(--blue);color:#fff}
+.stem{font:700 var(--fs)/2.05 var(--rd);margin:0;border-radius:10px}
+.stem.pen{touch-action:none;-webkit-user-select:none;user-select:none}
+.stem .t{display:inline-block;line-height:1.35;padding:3px 2px;border:3px solid transparent;border-width:3px 0}
+.pen .t{cursor:pointer;border-radius:8px}
+.t.c{border-color:var(--red)}.t.c.l{border-left-width:3px;border-radius:20px 0 0 20px;padding-left:7px}.t.c.r{border-right-width:3px;border-radius:0 20px 20px 0;padding-right:7px}.t.c.l.r{border-radius:20px}
+.t.h:not(.c){border-bottom:4px dashed var(--red);border-radius:0}
+.bk{text-decoration:underline wavy;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--blue)}
+.pn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.reading{background:#fff3b0;border-radius:10px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0 0}
+.say{margin:12px 0 0;padding:10px 16px;border-radius:10px;background:var(--badb);font-size:21px;display:flex;gap:12px;align-items:center}
+.say.good{background:var(--okb)}
+/* 選項 */
+.opts{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.opts li{display:grid;grid-template-columns:60px 1fr;gap:16px;align-items:center;border-radius:14px}
+.op{min-height:72px;text-align:left;display:flex;gap:14px;align-items:center;border:3px solid var(--line);border-radius:14px;background:#fff;padding:10px 18px;font:400 var(--fs)/1.5 var(--rd)}
+.op b{flex:none;width:42px;height:42px;border:3px solid currentColor;border-radius:50%;display:grid;place-items:center;font:400 24px/1 var(--ui)}
+.op[aria-checked=true]{background:var(--sel);border-color:var(--ink)}
+.op[aria-checked=true] b{background:var(--ink);color:var(--sel);border-color:var(--ink)}
+.lock .op{background:#eef2f6;color:#6b788c;border-style:dashed}
+.op.x{opacity:.5;text-decoration:line-through}.op.right{background:var(--okb);border-color:var(--ok)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--line);z-index:5}
+.nav div{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.nav p{margin:0;color:var(--mut);font-size:18px;text-align:center}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}.shake{animation:sh .16s 3}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+/* 結果 */
+.score{font-size:58px;line-height:1.1;margin:0}.parts{display:flex;flex-wrap:wrap;gap:6px 28px;margin:10px 0 18px;padding:0;list-style:none;font-size:21px}
+.fixl{list-style:none;margin:0;padding:0}.fixl li{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px 0;border-top:2px solid var(--line);font-size:21px}
+.fixl .d{color:var(--ok)}
+dialog{border:0;border-radius:16px;padding:26px;max-width:460px;width:calc(100% - 32px);color:var(--ink);font-size:23px}dialog::backdrop{background:rgba(28,43,69,.55)}
+dialog p{margin:0 0 20px}dialog div{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.net{font-size:16px;color:var(--mut)}
+@media (max-width:600px){:root{--fs:23px}h1{font-size:31px}.pad{padding:14px 14px 18px}.stemrow{grid-template-columns:1fr;gap:6px}.opts li{grid-template-columns:50px 1fr;gap:10px}.spk{width:50px;height:50px}.op{padding:8px 12px;gap:10px}.btn{padding:8px 16px;font-size:20px}.nav p{display:none}}
+</style></head>
+<body><main class="wrap" id="app"></main><div id="nav"></div>
+<dialog id="dlg"><p id="dlgp"></p><div><button class="btn" id="dlgn" type="button"></button><button class="btn go" id="dlgy" type="button"></button></div></dialog>
+<script src="../cloud.js"></script><script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),nav=$('#nav'),Z=QZ.q,N=Z.length,UI=QZ.ui;
+const TEST=new URLSearchParams(location.search).has('test'),KEY='g5l10quiz'+(TEST?'-test':'');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const runs=r=>r.map(([t,m])=>m==='b'?`<span class="bk">${esc(t)}</span>`:m==='p'?`<span class="pn">${esc(t)}</span>`:esc(t)).join('');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let st=get(KEY,null),pref=Object.assign({rate:1,fs:innerWidth<600?23:27},get('g5l10pref',{})),fix=-1,note=null,tick=Date.now(),net='';
+const save=()=>put(KEY,st);
+const ans=i=>st.a[i]||(st.a[i]={c:[],k:0,s:0});
+const right=i=>st.a[i]&&st.a[i].p===Z[i].a;
+const fixed=i=>st.fix[i]&&st.fix[i].ok;
+const locked=i=>QZ.secs[Z[i].sec].gate&&!ans(i).g;
+/* ---------- 語音 ---------- */
+let au=new Audio(),run=0;
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+function one(t,id){return new Promise(res=>{
+  const k=t.replace(/[「」]/g,''),h=QZ.aud[k];
+  const back=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(k);u.lang='zh-TW';u.rate=.85*pref.rate;u.onend=u.onerror=()=>res();speechSynthesis.speak(u)}catch(e){res()}};
+  if(!h)return back();
+  au.onended=()=>res();au.onerror=back;au.src='a/'+h+'.mp3';au.playbackRate=au.defaultPlaybackRate=pref.rate;
+  au.play().catch(e=>{e.name==='AbortError'||e.name==='NotAllowedError'?res():back()});
+})}
+function stop(){run++;au.onended=au.onerror=null;au.pause();try{speechSynthesis.cancel()}catch(e){}mark(null)}
+function mark(id){document.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));document.querySelectorAll('.spk.on').forEach(e=>e.classList.remove('on'));
+  if(id){const e=document.getElementById(id);if(e)e.classList.add('reading');const b=document.querySelector(`[data-say="${id}"]`);if(b)b.classList.add('on')}}
+async function speak(list){const same=list.length===1&&document.querySelector(`.spk.on[data-say="${list[0][1]}"]`);stop();if(same)return;const r=run;for(const [t,id] of list){if(r!==run)return;mark(id);await one(t,id)}if(r===run)mark(null)}
+/* ---------- 傳給老師 ---------- */
+let busy=false,dirty=false,tm;
+function payload(){const n=Z.filter((_,i)=>st.a[i]&&st.a[i].p!=null).length,sc=Z.filter((_,i)=>right(i)).length;
+  return{exam:'小五第十課閱讀測驗',r:'10',test:TEST,name:st.name,t1:st.t1,score:sc,max:N,mins:Math.round(((st.t2||Date.now())-st.t1)/6000)/10,answered:n,submitted:st.t2?new Date(st.t2).toLocaleString('zh-TW',{hour12:false}):'',link:'',secs:{v:1,t1:st.t1,u:Date.now(),cur:st.cur,t2:st.t2||0,a:st.a,fix:st.fix}}}
+function sync(ms=500){dirty=true;clearTimeout(tm);tm=setTimeout(flush,ms)}
+async function flush(){if(busy||!dirty||!st)return;busy=true;dirty=false;const t1=st.t1;let ok=true;
+  try{await cloudResult(payload())}catch(e){ok=false}
+  busy=false;
+  if(st&&st.t1===t1){net=ok?(dirty?net:'ok'):'bad';if(ok&&!dirty&&st.up!==0){st.up=0;save()}if(!ok){st.up=1;save()}}
+  const e=$('#net');if(e)e.textContent=netText();
+  if(!ok){dirty=true;clearTimeout(tm);tm=setTimeout(flush,8000)}else if(dirty)sync(200)}
+const netText=()=>net==='ok'?'已傳給老師':net==='bad'?'網路不穩，會自動再傳一次':'';
+addEventListener('online',()=>sync(0));
+/* ---------- 對話框 ---------- */
+function ask(t,y,n,fn){$('#dlgp').textContent=t;$('#dlgy').textContent=y;$('#dlgn').textContent=n;$('#dlgn').onclick=()=>$('#dlg').close();$('#dlgy').onclick=()=>{$('#dlg').close();fn()};$('#dlg').showModal()}
+/* ---------- 首頁 ---------- */
+function home(){stop();nav.innerHTML='';const c=QZ.secs.map((s,i)=>Z.filter(q=>q.sec===i).length);const going=st&&!st.t2;
+  app.innerHTML=`<div class="card"><div class="air"></div><img class="hero" src="img/s0.jpg" alt="外公在書桌前寫信給彤彤"><div class="pad">
+  <h1>男生說，女生說<br>閱讀測驗</h1><p class="sub">五年級國語　第十課${TEST?'　【測試版】':''}</p>
+  <ul class="plan">${QZ.secs.map((s,i)=>`<li>${s.n}、<b>${s.t}${s.gate?'<br><em>先圈關鍵語詞，再作答</em>':''}</b><span>${c[i]} 題</span></li>`).join('')}</ul>
+  ${going?`<div class="name"><button class="btn go" id="cont" type="button">${esc(st.name)}，繼續作答</button><button class="btn" id="anew" type="button">重新開始</button></div>`
+  :`<form class="name" id="f"><button class="spk" type="button" data-say="x" id="introS" aria-label="聽說明">${SPK}</button><input id="nm" aria-label="姓名" placeholder="寫上你的名字" maxlength="10" autocomplete="off" value="${esc(st?st.name:get(KEY+'-n',''))}"><button class="btn go">開始作答</button></form><p class="msg" id="m" role="alert"></p>`}
+  </div></div>`;
+  if(going){$('#cont').onclick=()=>show(st.cur);$('#anew').onclick=()=>ask('重新開始，剛剛寫的答案會清掉。確定嗎？','重新開始','不要',()=>{put(KEY+'-n','');st=null;save();home()})}
+  else{$('#introS').onclick=()=>speak([[UI.intro,'x']]);$('#f').onsubmit=e=>{e.preventDefault();const n=$('#nm').value.replace(/[|=+@<>]/g,'').trim();if(!n){$('#m').textContent='請先寫上名字。';$('#nm').focus();return}
+    put(KEY+'-n',n);st={name:n,t1:Date.now(),cur:0,max:0,a:{},fix:{}};save();net='';sync(0);show(0)}}}
+/* ---------- 作答 ---------- */
+function clock(){const n=Date.now();if(st&&!st.t2&&fix<0&&app.dataset.v==='q')ans(st.cur).s+=Math.min(300,Math.round((n-tick)/1000));tick=n}
+function show(i){clock();stop();note=null;st.cur=i;st.max=Math.max(st.max,i);save();sync(1200);q();scrollTo(0,0)}
+function seg(){return`<span class="seg">速度${[[.75,'慢'],[1,'中'],[1.25,'快']].map(([v,t])=>`<button type="button" data-rate="${v}" aria-pressed="${pref.rate===v}">${t}</button>`).join('')}</span><span class="seg">字${[[23,'小'],[27,'中'],[34,'大']].map(([v,t])=>`<button type="button" data-fs="${v}" aria-pressed="${pref.fs===v}">${t}</button>`).join('')}</span>`}
+function stemHTML(z,c,hint){let k=-1;const w=z.tk;return w.map((t,j)=>{if(t.x)return runs(t.x);const on=c.includes(j),L=on&&!c.includes(j-1),R=on&&!c.includes(j+1);
+  return`<span class="t${on?' c':''}${L?' l':''}${R?' r':''}${hint&&t.k!=null&&hint.includes(t.k)?' h':''}" data-j="${j}">${runs(t.w)}</span>`}).join('')}
+function q(){app.dataset.v='q';document.documentElement.style.setProperty('--fs',pref.fs+'px');
+  const F=fix>=0,i=F?fix:st.cur,z=Z[i],a=ans(i),s=QZ.secs[z.sec],lk=!F&&locked(i),pen=!F&&(lk||!s.gate);
+  let last=-1;const dots=Z.map((d,j)=>{let h='';if(d.sec!==last){last=d.sec;h=`<i>${QZ.secs[d.sec].s}</i>`}
+    return h+`<button type="button" data-go="${j}" aria-label="${QZ.secs[d.sec].s}第${d.no}題" class="${st.a[j]&&st.a[j].p!=null?'did':''}${j===i?' cur':''}" ${j>st.max?'disabled':''}>${d.no}</button>`}).join('');
+  const fx=st.fix[i]||{w:[]};
+  app.innerHTML=`<div class="top"><span class="where">${s.n}、${s.t}　第 ${z.no} 題${F?'（訂正）':''}</span>${seg()}</div>
+  ${F?'':`<div class="dots">${dots}</div>`}
+  <div class="card"><div class="air"></div><div class="pad">
+  ${s.gate&&!F?`<ol class="steps"><li class="${lk?'now':'ok'}">${lk?'1　圈關鍵語詞':'✓　圈好了'}</li><li class="${lk?'':'now'}">2　選答案</li></ol>`:''}
+  <div class="stemrow"><button class="spk" type="button" data-say="stem" aria-label="聽題目">${SPK}</button><p class="stem${pen?' pen':''}" id="stem">${stemHTML(z,a.c,a.hint)}</p></div>
+  ${pen?`<div class="tools">${lk?'<button class="btn red" type="button" id="chk">圈好了</button>':''}<button class="btn" type="button" id="clr" ${a.c.length?'':'disabled'}>擦掉重圈</button>${s.gate?'':'<span class="net">可以點一點，圈出重要的語詞</span>'}</div>`:''}
+  <div id="note">${noteHTML()}</div>
+  ${F?`<div class="say" id="tip" ><button class="spk" type="button" data-say="tip" aria-label="聽提示">${SPK}</button><span>提示：${esc(z.tip)}</span></div>`:''}
+  <ul class="opts${lk?' lock':''}" role="radiogroup" aria-label="選項">${z.op.map((o,k)=>{const sel=F?fx.ok&&k===z.a:a.p===k,x=F&&(a.p===k||fx.w.includes(k));
+    return`<li id="o${k}"><button class="spk" type="button" data-say="o${k}" aria-label="聽選項${k+1}">${SPK}</button><button class="op${x?' x':''}${F&&sel?' right':''}" type="button" role="radio" aria-checked="${sel&&!F}" data-p="${k}" ${x||(F&&fx.ok)?'disabled':''} ${lk?'aria-disabled="true"':''}><b>${k+1}</b><span>${runs(o)}</span></button></li>`}).join('')}</ul>
+  </div></div>`;
+  if(F)nav.innerHTML=`<div class="nav"><div><button class="btn" type="button" id="back">回到成績</button><span></span></div></div>`;
+  else nav.innerHTML=`<div class="nav"><div><button class="btn" type="button" id="prev" ${i?'':'disabled'}>上一題</button><p><span>第 ${i+1} 題，共 ${N} 題</span><br><span class="net" id="net">${netText()}</span></p>${i<N-1?`<button class="btn go" type="button" id="next">下一題</button>`:`<button class="btn red" type="button" id="send">交卷</button>`}</div></div>`;
+  if(F){$('#back').onclick=()=>{fix=-1;result()}}else{$('#prev').onclick=()=>show(i-1);const nx=$('#next')||$('#send');nx.onclick=()=>{if(a.p==null){nx.classList.remove('shake');void nx.offsetWidth;nx.classList.add('shake');return tell(lk?UI.locked:UI.need)}
+    if(i<N-1)return show(i+1);const m=Z.findIndex((_,j)=>!st.a[j]||st.a[j].p==null);if(m>=0){show(m);return tell(UI.miss)}ask('要交卷了嗎？交卷以後就不能改答案。','交卷','再檢查',submit)}}
+  if(pen)draw(i);
+  const ck=$('#chk');if(ck)ck.onclick=()=>check(i);const cl=$('#clr');if(cl)cl.onclick=()=>{a.c=[];note=null;save();q()}}
+const noteHTML=()=>note?`<p class="say${note[1]?' good':''}" role="status">${esc(note[0])}</p>`:'';
+function tell(t,good){note=[t,good];const n=$('#note');if(n)n.innerHTML=noteHTML();speak([[t,'note']])}
+/* 圈：點一下圈／再點擦掉，也可以拖曳一次圈一串 */
+function draw(i){const el=$('#stem'),a=ans(i),z=Z[i];let mode=null,lastj=-1;
+  const at=e=>{const t=document.elementFromPoint(e.clientX,e.clientY),s=t&&t.closest&&t.closest('#stem .t');return s?+s.dataset.j:-1};
+  const paint=()=>{el.innerHTML=stemHTML(z,a.c,a.hint);const c=$('#clr');if(c)c.disabled=!a.c.length};
+  const put1=j=>{const h=a.c.includes(j);if(mode==='on'&&!h)a.c.push(j);if(mode==='off'&&h)a.c=a.c.filter(x=>x!==j)};
+  el.onpointerdown=e=>{const j=at(e);if(j<0)return;e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(x){}mode=a.c.includes(j)?'off':'on';lastj=j;put1(j);paint()};
+  el.onpointermove=e=>{if(!mode)return;const j=at(e);if(j<0||j===lastj)return;const d=Math.sign(j-lastj);
+    if(Math.abs(j-lastj)<=3)for(let k=lastj+d;k!==j+d;k+=d){if(z.tk[k].w)put1(k)}else put1(j);lastj=j;paint()};
+  el.onpointerup=el.onpointercancel=()=>{if(mode){mode=null;a.c.sort((x,y)=>x-y);save();sync(1500)}}}
+function check(i){const a=ans(i),z=Z[i];if(!a.c.length)return tell(UI.none);
+  const hit=new Set(a.c.map(j=>z.tk[j].k).filter(k=>k!=null)),miss=z.ks.map((_,k)=>k).filter(k=>!hit.has(k)),extra=a.c.filter(j=>z.tk[j].k==null).length;
+  a.k++;if(a.k===1){a.m=miss;a.c1=[...a.c];a.x=extra>3?1:0}
+  let t,good=false;
+  if(extra>3)t=UI.many;else if(miss.length){if(a.k>=3){a.hint=miss;t=UI.show}else t=QZ.kt[z.ks[miss[0]].t]}else{a.g=1;delete a.hint;t=UI.good;good=true}
+  save();sync();note=[t,good];q();speak([[t,'note']])}
+function pick(k){if(fix>=0)return pickFix(k);const i=st.cur,a=ans(i);if(locked(i))return tell(UI.locked);if(a.p!=null&&a.p!==k)a.n=(a.n||0)+1;a.p=k;clock();note=null;save();sync();stop();const y=scrollY;q();scrollTo(0,y)}
+function submit(){clock();st.t2=Date.now();save();sync(0);result();speak([[Z.every((_,i)=>right(i))?UI.full:UI.done,'note']])}
+/* ---------- 成績與訂正 ---------- */
+function result(){stop();app.dataset.v='r';const n=Z.filter((_,i)=>right(i)).length,bad=Z.map((_,i)=>i).filter(i=>!right(i)),left=bad.filter(i=>!fixed(i)).length;nav.innerHTML='';
+  app.innerHTML=`<div class="card"><div class="air"></div><img class="hero" src="img/s6.jpg" alt="同學們在校園裡開心相處"><div class="pad"><p class="sub" style="margin:0">${esc(st.name)}　交卷完成</p><p class="score">答對 ${n} 題<span style="font-size:.5em;color:var(--mut)">　共 ${N} 題</span></p>
+  <ul class="parts">${QZ.secs.map((s,k)=>{const m=Z.map((z,i)=>[z,i]).filter(([z])=>z.sec===k);return`<li>${s.s}　${m.filter(([,i])=>right(i)).length} / ${m.length}</li>`}).join('')}</ul>
+  ${bad.length?`<h2 style="font-weight:400;margin:0 0 8px;font-size:26px">${left?`訂正（還有 ${left} 題）`:'全部訂正完成！'}</h2><ul class="fixl">${bad.map(i=>`<li><span>${QZ.secs[Z[i].sec].t}　第 ${Z[i].no} 題</span>${fixed(i)?'<span class="d">✓ 訂正完成</span>':`<button class="btn go" type="button" data-fix="${i}">訂正</button>`}</li>`).join('')}</ul>`:'<p style="font-size:26px;margin:0">全部答對，太厲害了！</p>'}
+  <p class="net" id="net" style="margin:18px 0 10px">${netText()}</p><button class="btn" type="button" id="out">回首頁</button></div></div>`;
+  $('#out').onclick=home}
+function pickFix(k){const i=fix,f=st.fix[i]||(st.fix[i]={w:[]});if(k===Z[i].a)f.ok=1;else f.w.push(k);note=[f.ok?UI.right:UI.again,!!f.ok];save();sync();q();speak([[note[0],'note']])}
+/* ---------- 共用點擊 ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.rate){pref.rate=+d.rate;au.playbackRate=pref.rate;put('g5l10pref',pref);document.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  else if(d.fs){pref.fs=+d.fs;put('g5l10pref',pref);document.documentElement.style.setProperty('--fs',pref.fs+'px');document.querySelectorAll('[data-fs]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  else if(d.go!=null)show(+d.go);else if(d.fix!=null){fix=+d.fix;note=null;q();scrollTo(0,0)}
+  else if(d.p!=null)pick(+d.p);
+  else if(d.say&&d.say!=='x'){const z=Z[fix>=0?fix:st.cur];speak([[d.say==='stem'?z.say:d.say==='tip'?z.tip:z.os[+d.say.slice(1)],d.say]])}});
+addEventListener('visibilitychange',()=>{if(document.hidden)stop();else tick=Date.now()});
+if(st&&st.up)sync(0);
+if(st&&st.t2){fix=-1;result()}else home();
+}
+</script></body></html>
