@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>
 /* 全字庫正楷體（只含本測驗用字），字形依教育部標準 */
-@font-face{font-family:TWKaiQ;src:url(lib/twkai.woff2?v=4) format("woff2");font-display:swap}
+@font-face{font-family:TWKaiQ;src:url(lib/twkai.woff2?v=5) format("woff2");font-display:swap}
 :root{--sky:#e3eef6;--ink:#1c2b45;--mut:#55647d;--line:#b9c9da;--blue:#2362ab;--red:#cf3b33;--ok:#1d7a4b;--okb:#dff3e7;--badb:#fde6e3;--ui:"Huninn","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;--rd:"TWKaiQ","BiauKai","DFKai-SB","標楷體","Noto Sans CJK TC",serif}
 *{box-sizing:border-box}body{margin:0;background:var(--sky);color:var(--ink);font:18px/1.55 var(--ui)}[hidden]{display:none!important}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
@@ -33,6 +33,7 @@ input[type=password]{min-height:46px;border:2px solid var(--blue);border-radius:
 table{border-collapse:collapse;width:100%;background:#fff}.scroll{overflow-x:auto;border:2px solid var(--line);border-radius:14px}
 th,td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-weight:400;background:#eef4fa;white-space:nowrap}tr:last-child td{border-bottom:0}
 td.q{font-family:var(--rd);min-width:230px}td.q button{border:0;background:none;padding:4px 0;text-align:left;color:var(--blue);text-decoration:underline;text-underline-offset:4px;font:inherit}
+.xb{min-height:36px;padding:2px 12px;border:2px solid var(--red);border-radius:8px;background:#fff;color:var(--red);font:17px var(--ui);white-space:nowrap}.xb:hover{background:var(--badb)}
 tr.sec td{background:var(--ink);color:#fff}tr.bothx{background:#fff1ef}
 .o,.x{white-space:nowrap}.a-o{color:var(--ok)}.a-x{color:var(--red)}.kw{font-size:16px;color:var(--mut)}
 dialog{border:0;border-radius:16px;padding:22px 24px;width:min(860px,calc(100% - 24px));max-height:92vh;color:var(--ink)}dialog::backdrop{background:rgba(28,43,69,.55)}
@@ -46,7 +47,7 @@ dialog{border:0;border-radius:16px;padding:22px 24px;width:min(860px,calc(100% -
 <form class="box" id="login" hidden><div class="row"><label for="key">老師密碼</label><input id="key" type="password" autocomplete="current-password"><button class="btn go">進入看板</button></div><p id="lm" class="mut" style="margin:10px 0 0">和「六年級社會作業簿老師端」同一組密碼。這台裝置登入過一次，以後會自動進入。</p></form>
 <main id="main" hidden></main></div>
 <dialog id="dlg"></dialog>
-<script src="../cloud.js"></script><script src="data.js?v=4"></script><script src="lib/qrcode.js"></script>
+<script src="../cloud.js"></script><script src="data.js?v=5"></script><script src="lib/qrcode.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),Z=QZ.q,N=Z.length,C='①②③④',EX='小五第十課閱讀測驗';
@@ -72,7 +73,8 @@ function chosen(){const by=new Map;rows.forEach(r=>{const k=nm(r);by.has(k)?by.g
   const s=(sel||names.slice(0,2)).filter(n=>by.has(n));return{names,by,s,cur:s.map(n=>by.get(n).find(r=>r.t1===pickT[n])||by.get(n)[0])}}
 const st=(r,i)=>{const a=r.a[i];return !a||a.p==null?'':a.p===Z[i].a?'o':'x'};
 const time=t=>new Date(t).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
-function render(){const{names,by,s,cur}=chosen();const now=JSON.stringify([s,names,cur,showTest]);if(now===sig)return;if(document.activeElement&&document.activeElement.tagName==='SELECT')return;sig=now;const M=$('#main');
+function render(){const{names,by,s,cur}=chosen();const now=JSON.stringify([s,names,cur,showTest]);if(now===sig)return;if(document.activeElement&&document.activeElement.tagName==='SELECT')return;sig=now;try{localStorage.setItem('g5l10-explain',JSON.stringify(cur.map((r,x)=>({n:s[x],a:r.a}))))}catch(e){}
+  const M=$('#main');
   const all=cur.length===2?'兩人':`${cur.length} 人`;
   if(!names.length){M.innerHTML=`<div class="box"><p style="margin:0 0 6px;font-size:22px">還沒有學生作答</p><p class="mut" style="margin:0 0 12px">學生掃 QR Code、寫上名字開始作答後，這裡會自動出現，不用重新整理。</p>${tog()}</div>`;return bind()}
   const both=cur.length>1?Z.map((_,i)=>i).filter(i=>cur.every(r=>st(r,i)==='x')):[];
@@ -84,24 +86,30 @@ function render(){const{names,by,s,cur}=chosen();const now=JSON.stringify([s,nam
     <div class="bar" aria-hidden="true">${Z.map((_,i)=>`<i class="${st(r,i)}${!r.t2&&r.cur===i?' now':''}"></i>`).join('')}</div>
     <p>${QZ.secs.map((q,k)=>`${q.s} ${Z.filter((z,i)=>z.sec===k&&st(r,i)==='o').length}/${Z.filter(z=>z.sec===k).length}`).join('　')}</p>
     <p class="${bad.length?'a-x':'mut'}">答錯：${bad.length?bad.map(i=>label(Z[i])).join('、'):'目前沒有'}</p>
+    ${bad.length?`<p><button class="btn go" type="button" data-x="${bad[0]}" data-who="${esc(s[x])}">放大講解錯題（${bad.length} 題）</button></p>`:''}
     ${r.t2&&bad.length?`<p>訂正完成 ${bad.filter(i=>r.fix[i]&&r.fix[i].ok).length}/${bad.length} 題</p>`:''}
     ${list.length>1?`<p><label>作答紀錄 <select data-t="${esc(s[x])}">${list.map(l=>`<option value="${l.t1}" ${l===r?'selected':''}>${time(l.t1)}${l.t2?'':'（未交卷）'}</option>`).join('')}</select></label></p>`:''}</section>`}).join('')}</div>
   ${cur.length>1?`<h2>${all}都答錯的題目 <small>${both.length} 題</small></h2>${both.length?`<div class="both">${both.map(i=>{const z=Z[i],same=cur.every(r=>r.a[i].p===cur[0].a[i].p);
-    return`<article class="box cm"><div><h3>${label(z)}</h3><p class="q">${plain(z)}</p></div><ul>${cur.map((r,x)=>`<li>${esc(s[x])}選 <span class="a-x">${opt(z,r.a[i].p)}</span>${circ(z,r.a[i])}</li>`).join('')}<li>正確答案 <span class="a-o">${opt(z,z.a)}</span></li>${same?'<li><span class="tagr">選了同一個錯誤答案</span></li>':''}</ul><p class="teach">教學重點：${esc(z.teach)}</p></article>`}).join('')}</div>`:'<div class="box mut">目前沒有。兩邊都作答後，共同錯的題目會自動出現在這裡。</div>'}`:''}
-  <h2>每一題作答情形 <small>箭頭是圈選的先後順序，點題目可看圈在哪裡</small></h2><div class="scroll"><table><thead><tr><th>題號</th><th>題目</th><th>答案</th>${s.map(n=>`<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>${Z.map((z,i)=>`${!i||Z[i-1].sec!==z.sec?`<tr class="sec"><td colspan="${3+cur.length}">${QZ.secs[z.sec].n}、${QZ.secs[z.sec].t}</td></tr>`:''}<tr class="${both.includes(i)?'bothx':''}"><td>${z.no}</td><td class="q"><button type="button" data-q="${i}">${esc(short(z))}</button></td><td>${C[z.a]}</td>${cur.map(r=>cell(r,z,i)).join('')}</tr>`).join('')}</tbody></table></div>`;bind()}
+    return`<article class="box cm"><div><h3>${label(z)}</h3><p class="q">${plain(z)}</p></div><ul>${cur.map((r,x)=>`<li>${esc(s[x])}選 <span class="a-x">${opt(z,r.a[i].p)}</span>${circ(z,r.a[i])} ${xb(i,s[x],'放大講解')}</li>`).join('')}<li>正確答案 <span class="a-o">${opt(z,z.a)}</span></li>${same?'<li><span class="tagr">選了同一個錯誤答案</span></li>':''}</ul><p class="teach">教學重點：${esc(z.teach)}</p></article>`}).join('')}</div>`:'<div class="box mut">目前沒有。兩邊都作答後，共同錯的題目會自動出現在這裡。</div>'}`:''}
+  <h2>每一題作答情形 <small>箭頭是圈選的先後順序，點題目可看圈在哪裡</small></h2><div class="scroll"><table><thead><tr><th>題號</th><th>題目</th><th>答案</th>${s.map(n=>`<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>${Z.map((z,i)=>`${!i||Z[i-1].sec!==z.sec?`<tr class="sec"><td colspan="${3+cur.length}">${QZ.secs[z.sec].n}、${QZ.secs[z.sec].t}</td></tr>`:''}<tr class="${both.includes(i)?'bothx':''}"><td>${z.no}</td><td class="q"><button type="button" data-q="${i}">${esc(short(z))}</button></td><td>${C[z.a]}</td>${cur.map((r,x)=>cell(r,z,i,s[x])).join('')}</tr>`).join('')}</tbody></table></div>`;bind()}
 const tog=()=>`<label class="mut" style="margin-left:auto"><input type="checkbox" id="tt" ${showTest?'checked':''}> 顯示測試紀錄</label>`;
 const short=z=>{const t=z.tk.map(x=>txt(x.x||x.w)).join('').replace(/^(在|根據|依據)男生說，女生說(一文中|課文內容|課文的描述)，/,'');return t.length>34?t.slice(0,33)+'…':t};
 const circ=(z,a)=>{const w=words(z,a.c);return w.length?`<br><span class="kw">圈：${esc(w.join(' → '))}</span>`:''};
-function cell(r,z,i){const a=r.a[i]||{},s=st(r,i),w=words(z,a.c);
-  return`<td>${s?`<span class="a-${s}">${s==='o'?'✓':'✗'} ${C[a.p]}</span>`:`<span class="mut">${!r.t2&&r.cur===i?'作答中':'未作答'}</span>`}${a.n?` <span class="kw">改過 ${a.n} 次</span>`:''}${r.fix[i]&&r.fix[i].ok?' <span class="kw">已訂正</span>':''}${w.length?`<br><span class="kw">圈：${esc(w.join(' → '))}</span>`:''}</td>`}
+const xb=(i,n,l)=>`<button class="xb" type="button" data-x="${i}" data-who="${esc(n)}">${l}</button>`;
+function cell(r,z,i,n){const a=r.a[i]||{},s=st(r,i),w=words(z,a.c);
+  return`<td>${s?`<span class="a-${s}">${s==='o'?'✓':'✗'} ${C[a.p]}</span>${s==='x'?' '+xb(i,n,'講解'):''}`:`<span class="mut">${!r.t2&&r.cur===i?'作答中':'未作答'}</span>`}${a.n?` <span class="kw">改過 ${a.n} 次</span>`:''}${r.fix[i]&&r.fix[i].ok?' <span class="kw">已訂正</span>':''}${w.length?`<br><span class="kw">圈：${esc(w.join(' → '))}</span>`:''}</td>`}
 function bind(){const t=$('#tt');if(t)t.onchange=()=>{showTest=t.checked;sel=null;sig='';rows=parse(raw);render()};
   document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const c=chosen().s,n=b.dataset.n;sel=c.includes(n)?c.filter(x=>x!==n):[...c,n];render()});
   document.querySelectorAll('[data-t]').forEach(b=>b.onchange=()=>{pickT[b.dataset.t]=+b.value;b.blur();sig='';render()});
+  document.querySelectorAll('#main [data-x]').forEach(b=>b.onclick=()=>explain(b));
   document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>detail(+b.dataset.q))}
-function open(h){const d=$('#dlg');d.innerHTML=h+'<div style="text-align:right;margin-top:14px"><button class="btn go" type="button">關閉</button></div>';d.querySelector('div:last-child button').onclick=()=>d.close();d.showModal();d.scrollTop=0}
-function detail(i){const z=Z[i],{s,cur}=chosen();open(`<h2 style="margin-top:0">${label(z)}</h2><p class="stem">${stem(z,null,true)}</p><ul class="dop">${z.op.map((o,k)=>`<li class="${k===z.a?'r':''}">${C[k]} ${runs(o)}${cur.map((r,x)=>r.a[i]&&r.a[i].p===k?`<em>${esc(s[x])}</em>`:'').join('')}</li>`).join('')}</ul><p class="mut">黃底是參考重點語詞（學生看不到），綠底是正確答案。</p>
-  ${cur.map((r,x)=>{const a=r.a[i];if(!a)return`<p>${esc(s[x])}：還沒寫到這題</p>`;const w=words(z,a.c);return`<h3 style="font-weight:400;margin:14px 0 0">${esc(s[x])}　<span class="kw">用了 ${a.s||0} 秒</span></h3>${w.length?`<p style="margin:0">圈選順序：${esc(w.join(' → '))}</p>`:''}<p class="stem">${a.c.length?stem(z,a.c):'<span class="mut">沒有圈</span>'}</p>`}).join('')}<p style="background:#eef4fa;border-radius:8px;padding:8px 14px">教學重點：${esc(z.teach)}</p>`)}
-$('#qrb').onclick=()=>{const u=new URL('./',location.href.split(/[?#]/)[0]).href,q=qrcode(0,'M');q.addData(u);q.make();open(`<div class="qrb"><div id="qr">${q.createSvgTag({cellSize:6,margin:12,scalable:true})}</div><div><p style="font-size:24px;margin:0 0 6px">學生用平板掃這裡</p><p style="word-break:break-all;margin:0"><a href="${u}" target="_blank" rel="noopener">${u}</a></p></div></div>`)};
+function popDlg(h){const d=$('#dlg');d.innerHTML=h+'<div style="text-align:right;margin-top:14px"><button class="btn go" type="button">關閉</button></div>';d.querySelector('div:last-child button').onclick=()=>d.close();d.open||d.showModal();d.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>explain(b));d.scrollTop=0}
+/* 另開講解視窗；已經開著就換到這一題 */
+function explain(b){const u='explain.html#'+new URLSearchParams({s:b.dataset.who,q:b.dataset.x}),w=Math.min(1500,screen.availWidth-60),h=Math.min(950,screen.availHeight-80);
+  const p=window.open(u,'g5l10explain',`popup,width=${w},height=${h},left=${Math.round((screen.availWidth-w)/2)},top=20`);if(p)p.focus();else popDlg('<p style="margin:0;font-size:21px">瀏覽器擋住了新視窗。請在網址列旁邊按「允許彈出式視窗」，再按一次講解。</p>')}
+function detail(i){const z=Z[i],{s,cur}=chosen();popDlg(`<h2 style="margin-top:0">${label(z)}</h2><p class="stem">${stem(z,null,true)}</p><ul class="dop">${z.op.map((o,k)=>`<li class="${k===z.a?'r':''}">${C[k]} ${runs(o)}${cur.map((r,x)=>r.a[i]&&r.a[i].p===k?`<em>${esc(s[x])}</em>`:'').join('')}</li>`).join('')}</ul><p class="mut">黃底是參考重點語詞（學生看不到），綠底是正確答案。</p>
+  ${cur.map((r,x)=>{const a=r.a[i];if(!a)return`<p>${esc(s[x])}：還沒寫到這題</p>`;const w=words(z,a.c);return`<h3 style="font-weight:400;margin:14px 0 0">${esc(s[x])}　<span class="kw">用了 ${a.s||0} 秒</span>　${a.p!=null?xb(i,s[x],'放大講解'):''}</h3>${w.length?`<p style="margin:0">圈選順序：${esc(w.join(' → '))}</p>`:''}<p class="stem">${a.c.length?stem(z,a.c):'<span class="mut">沒有圈</span>'}</p>`}).join('')}<p style="background:#eef4fa;border-radius:8px;padding:8px 14px">教學重點：${esc(z.teach)}</p>`)}
+$('#qrb').onclick=()=>{const u=new URL('./',location.href.split(/[?#]/)[0]).href,q=qrcode(0,'M');q.addData(u);q.make();popDlg(`<div class="qrb"><div id="qr">${q.createSvgTag({cellSize:6,margin:12,scalable:true})}</div><div><p style="font-size:24px;margin:0 0 6px">學生用平板掃這裡</p><p style="word-break:break-all;margin:0"><a href="${u}" target="_blank" rel="noopener">${u}</a></p></div></div>`)};
 if(KEY)load();else $('#login').hidden=false;
 }
 </script></body></html>

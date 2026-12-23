@@ -43,7 +43,7 @@ for f in os.listdir(OUT+'/a'):
     if f[:-4] not in AUD.values(): os.remove(OUT+'/a/'+f)
 js='window.QZ='+json.dumps(dict(secs=SECS,q=D,ui=UI,aud=AUD),ensure_ascii=False,separators=(',',':'))+';'
 open(OUT+'/data.js','w').write(js)
-for f in ('index.html','teacher.html'): shutil.copy(HERE+'/'+f,OUT+'/'+f) if os.path.exists(HERE+'/'+f) else None
+for f in ('index.html','teacher.html','explain.html'): shutil.copy(HERE+'/'+f,OUT+'/'+f) if os.path.exists(HERE+'/'+f) else None
 if '--tts' in sys.argv:
     import edge_tts,edge_tts.communicate as c
     ca='/root/.ccr/ca-bundle.crt'
