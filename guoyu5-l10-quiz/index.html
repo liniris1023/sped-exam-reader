@@ -4,10 +4,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>男生說，女生說・閱讀測驗｜小五第十課</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=LXGW+WenKai+TC:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>
+/* 全字庫正楷體（只含本測驗用字），字形依教育部標準 */
+@font-face{font-family:TWKaiQ;src:url(lib/twkai.woff2) format("woff2");font-display:swap}
 :root{--sky:#e3eef6;--paper:#fff;--ink:#1c2b45;--mut:#55647d;--line:#b9c9da;--blue:#2362ab;--red:#cf3b33;--sel:#ffe36b;--ok:#1d7a4b;--okb:#dff3e7;--badb:#fde6e3;--fs:27px;
---ui:"Huninn","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;--rd:"LXGW WenKai TC","BiauKai","DFKai-SB","標楷體","Noto Sans CJK TC",serif}
+--ui:"Huninn","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;--rd:"TWKaiQ","BiauKai","DFKai-SB","標楷體","Noto Sans CJK TC",serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--sky);color:var(--ink);font:20px/1.5 var(--ui);min-height:100vh}
 button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
@@ -51,7 +53,7 @@ h1{font-size:40px;line-height:1.25;margin:0 0 4px;font-weight:400}
 .stemrow{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
 .spk{width:60px;height:60px;border-radius:50%;border:2px solid var(--blue);background:#fff;color:var(--blue);display:grid;place-items:center;padding:0;flex:none}
 .spk svg{width:32px;height:32px}.spk.on{background:var(--blue);color:#fff}
-.stem{font:700 var(--fs)/2.05 var(--rd);margin:0;border-radius:10px}
+.stem{font:400 calc(var(--fs)*1.08)/2.05 var(--rd);margin:0;border-radius:10px}
 .stem.pen{touch-action:none;-webkit-user-select:none;user-select:none}
 .stem .t{display:inline-block;line-height:1.35;padding:3px 2px;border:3px solid transparent;border-width:3px 0}
 .pen .t{cursor:pointer;border-radius:8px}

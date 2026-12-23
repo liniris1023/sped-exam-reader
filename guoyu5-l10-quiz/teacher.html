@@ -3,9 +3,11 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>老師端｜第十課 閱讀測驗 同步看板</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=LXGW+WenKai+TC:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>
-:root{--sky:#e3eef6;--ink:#1c2b45;--mut:#55647d;--line:#b9c9da;--blue:#2362ab;--red:#cf3b33;--ok:#1d7a4b;--okb:#dff3e7;--badb:#fde6e3;--ui:"Huninn","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;--rd:"LXGW WenKai TC","BiauKai","DFKai-SB","標楷體","Noto Sans CJK TC",serif}
+/* 全字庫正楷體（只含本測驗用字），字形依教育部標準 */
+@font-face{font-family:TWKaiQ;src:url(lib/twkai.woff2) format("woff2");font-display:swap}
+:root{--sky:#e3eef6;--ink:#1c2b45;--mut:#55647d;--line:#b9c9da;--blue:#2362ab;--red:#cf3b33;--ok:#1d7a4b;--okb:#dff3e7;--badb:#fde6e3;--ui:"Huninn","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;--rd:"TWKaiQ","BiauKai","DFKai-SB","標楷體","Noto Sans CJK TC",serif}
 *{box-sizing:border-box}body{margin:0;background:var(--sky);color:var(--ink);font:18px/1.55 var(--ui)}[hidden]{display:none!important}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
 .air{height:10px;background:repeating-linear-gradient(120deg,var(--red) 0 22px,#fff 22px 34px,var(--blue) 34px 56px,#fff 56px 68px)}
