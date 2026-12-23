@@ -55,7 +55,7 @@ $("key").value=KEY;
 const clsOf=(sc,mx)=>{ const p=mx?sc/mx:0; return p>=1?"s100":p>=.8?"s80":p>=.6?"s60":"slow"; };
 function wrongOf(r){ const m=String(r.link||"").match(/[#&]w=([0-9,]+)/); return m?m[1].split(",").join("、"):(String(r.link||"").includes("receive.html")?"全對":"—"); }
 function render(){
-  const rows=ROWS.filter(r=>$("showTest").checked||!r.test).sort((a,b)=>String(b.submitted).localeCompare(String(a.submitted)));
+  const rows=ROWS.filter(r=>String(r.exam).includes("社會")&&($("showTest").checked||!r.test)).sort((a,b)=>String(b.submitted).localeCompare(String(a.submitted)));
   $("count").textContent="共 "+rows.length+" 次作答";
   $("detail").innerHTML='<tr><th>回</th><th>分數</th><th>答錯題號</th><th>交卷時間</th><th></th></tr>'+(rows.length?rows.map(r=>`<tr><td><b>第${esc(r.r)}回</b>${r.test?' <span class="tag t">測試</span>':""}</td><td class="${clsOf(r.score,r.max)}" style="font-size:1.3rem"><b>${esc(r.score)}</b> / ${esc(r.max)}</td><td>${esc(wrongOf(r))}</td><td>${esc(r.submitted)}</td><td>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">看</a>`:""}</td></tr>`).join(""):'<tr><td colspan="5" class="none">還沒有作答。</td></tr>');
 }

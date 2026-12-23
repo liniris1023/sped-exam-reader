@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>老師後台｜國語第十課練習卷</title>
+<style>
+:root{color-scheme:light;--bg:#f3f5f9;--paper:#fff;--ink:#111827;--muted:#4d5663;--line:#c8cfdb;--accent:#0b4ea2;--ok:#176b3a;--okbg:#e1f4e7;--bad:#b3261e;--badbg:#fdeceb}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:.2rem 0 .8rem;line-height:1.35}h2{font-size:1.25rem;margin:0 0 .6rem}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+button,input{font:inherit}button{cursor:pointer}
+.btn{border:2px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;padding:.45rem 1rem;font-weight:800;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:#fff;color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}
+input[type=password]{border:2px solid var(--muted);border-radius:10px;padding:.45rem .7rem;min-width:10rem;min-height:44px}
+input[type=checkbox]{width:1.2rem;height:1.2rem;vertical-align:-.2rem}
+:focus-visible{outline:3px solid #f59f00;outline-offset:2px}
+.msg{font-weight:700;margin:.5rem 0 0}.msg.bad{color:var(--bad)}.muted{color:var(--muted)}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:.55rem .6rem;text-align:left;white-space:nowrap}th{font-size:.95rem;color:var(--muted)}
+td.w{white-space:normal;min-width:10rem}tr.on td{background:#e6eefb}
+.score{font-size:1.35rem;font-weight:900;font-variant-numeric:tabular-nums}
+.tag{background:#ffe8c7;border-radius:8px;padding:0 .5rem;font-size:.85rem;font-weight:700}.tag.new{background:var(--ok);color:#fff}
+.sum{display:flex;flex-wrap:wrap;gap:.4rem 2rem;align-items:baseline;margin-bottom:.4rem}.sum b.n{font-size:2.6rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.sec{font-size:1.15rem;font-weight:900;margin:1.2rem 0 .5rem}
+.q{border:2px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin-bottom:.7rem}
+.q.x{border-color:var(--bad)}
+.qt{display:flex;gap:.7rem;align-items:flex-start;font-weight:800}
+.mk{flex:none;min-width:4.2rem;text-align:center;border-radius:8px;font-weight:900;padding:0 .4rem}.mk.ok{background:var(--okbg);color:var(--ok)}.mk.no{background:var(--badbg);color:var(--bad)}
+.o{list-style:none;margin:.5rem 0 0;padding:0}.o li{padding:.2rem .6rem;border-radius:8px;margin:.15rem 0}
+.o li.r{background:var(--okbg)}.o li.b{background:var(--badbg)}.o em{font-style:normal;font-weight:900;font-size:.9rem;margin-left:.5rem}.r em{color:var(--ok)}.b em{color:var(--bad)}
+.why,.times{margin:.4rem 0 0;font-size:.95rem;color:var(--muted)}
+#qr{background:#fff;padding:8px;display:inline-block}
+u{text-decoration-thickness:2px;text-underline-offset:4px}
+@media (max-width:620px){
+  #list thead{display:none}#list,#list tbody{display:block}
+  #list tr{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:center;border:2px solid var(--line);border-radius:12px;padding:.6rem .8rem;margin-bottom:.6rem}
+  #list td{border:0;padding:0;white-space:normal}#list tr.on{background:#e6eefb}#list td.w{flex-basis:100%}#list td.w.no::before{content:"答錯："}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>老師後台：國語練習卷（第十課）耶誕節</h1>
+  <div class="card" id="login">
+    <div class="row"><label for="key"><b>老師密碼</b></label><input id="key" type="password" autocomplete="current-password"><button class="btn" id="go" type="button">看學生作答</button></div>
+    <p class="muted" style="margin:.5rem 0 0">和社會練習單老師端同一組密碼。輸入一次，這台裝置就會記住。</p>
+    <p class="msg" id="lmsg" role="status"></p>
+  </div>
+  <div id="main" hidden>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">作答紀錄</h2>
+        <div class="row"><button type="button" class="btn ghost" id="reload">重新整理</button><button type="button" class="btn ghost" id="csv">下載成績 CSV</button><label><input type="checkbox" id="showTest"> 也顯示測試版</label></div></div>
+      <p class="msg muted" id="count" role="status"></p>
+      <div class="scroll"><table id="list"></table></div>
+    </div>
+    <div class="card" id="detail" hidden></div>
+    <div class="card"><h2>用手機打開老師後台</h2><p style="margin:.2rem 0 .6rem">掃描後輸入老師密碼就能看。</p><div id="qr"></div>
+      <p style="margin:.6rem 0 0"><button type="button" class="btn ghost" id="logout">登出這台裝置</button></p></div>
+  </div>
+</div>
+<script src="lib/qrcode.min.js"></script>
+<script src="../cloud.js"></script>
+<script>
+const SECS=/*DATA*/;
+const EXAM="六上國語第十課練習卷", KEYNAME="u34-teacher-key", BASE="https://liniris1023.github.io/sped-exam-reader/guoyu6-l10-quiz/", CIR="①②③④";
+const Q=[]; SECS.forEach(s=>s.items.forEach(it=>Q.push(Object.assign(it,{sec:s,name:s.no+"-"+it.lab}))));
+const $=id=>document.getElementById(id), RD=x=>Math.round(x*10)/10, pad=n=>String(n).padStart(2,"0");
+const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const M=t=>esc(t).replace(/~([^~]+)~/g,"<u>$1</u>");
+const fmt=t=>{const d=new Date(t);return d.getFullYear()+"/"+pad(d.getMonth()+1)+"/"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes());};
+let KEY="", ROWS=[], cur=null, seen=null, timer=null;
+/* 雲端每一列都存了作答碼，這裡把它還原成每一題的答案並重新批改 */
+function parse(r){
+  const m=/#r-([0-9x.]+)-([0-9a-z]+)-([0-9a-z]+)/.exec(String(r.link||"")); if(!m) return null;
+  const p=m[1].split("."); if(p.length!==Q.length) return null;
+  const ans=p.map(c=>c==="x"?null:c), t=parseInt(m[2],36)*60000;
+  const pts=Q.map((q,i)=>{ if(ans[i]==null) return 0; if(q.t==="order") return RD([...q.a].filter((d,k)=>ans[i][k]===d).length*q.sec.per); return ans[i]===String(q.a)?q.sec.per:0; });
+  const full=Q.map((q,i)=>pts[i]===(q.t==="order"?RD(4*q.sec.per):q.sec.per));
+  return {id:(r.test?"T":"F")+m[0], test:!!r.test, ans, pts, full, t, mins:parseInt(m[3],36), score:RD(pts.reduce((a,b)=>a+b,0)), link:String(r.link)};
+}
+const vis=()=>ROWS.filter(r=>$("showTest").checked||!r.test);
+const wrong=r=>Q.filter((q,i)=>!r.full[i]).map(q=>q.name).join("、")||"全對";
+const MAX=RD(SECS.reduce((a,s)=>a+s.pct,0));
+function render(){
+  const L=vis(); $("count").textContent=L.length?`共 ${L.length} 次作答，每 30 秒自動更新（${new Date().toTimeString().slice(0,5)} 更新）`:"還沒有學生交卷。學生按下「交卷」後，作答會自動出現在這裡。";
+  $("list").innerHTML=L.length?`<thead><tr><th>交卷時間</th><th>分數（滿分 ${MAX}）</th><th>作答時間</th><th>答錯題號</th><th></th></tr></thead><tbody>`+L.map(r=>`<tr class="${r.id===cur?"on":""}"><td>${fmt(r.t)}${r.test?' <span class="tag">測試</span>':""}${r.isNew?' <span class="tag new">新</span>':""}</td><td class="score">${r.score}</td><td>${r.mins?r.mins+" 分鐘":"—"}</td><td class="w${r.full.every(Boolean)?"":" no"}">${wrong(r)}</td><td><button class="btn" type="button" data-id="${esc(r.id)}">看作答</button></td></tr>`).join("")+"</tbody>":"";
+  document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{ cur=b.dataset.id; render(); $("detail").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); });
+  detail();
+}
+let onlyWrong=false;
+function detail(){
+  const L=vis(), r=L.find(x=>x.id===cur), D=$("detail"); D.hidden=!r; if(!r){ return; }
+  let h=`<div class="sum"><h2 style="margin:0">${fmt(r.t)} 的作答</h2><span><b class="n">${r.score}</b> / ${MAX} 分</span>${SECS.map(s=>`<span>${s.no}、${esc(s.zh)}　<b>${RD(Q.reduce((a,q,i)=>a+(q.sec===s?r.pts[i]:0),0))}</b> / ${s.pct}</span>`).join("")}</div>
+  <div class="row"><label><input type="checkbox" id="ow"${onlyWrong?" checked":""}> 只看答錯的題目</label><a class="btn ghost" href="${/^https:\/\/liniris1023\.github\.io\//.test(r.link)?esc(r.link):"#"}" target="_blank" rel="noopener">開啟並下載 PDF</a></div>`;
+  SECS.forEach(s=>{ const items=Q.map((q,i)=>[q,i]).filter(([q,i])=>q.sec===s&&(!onlyWrong||!r.full[i])); if(!items.length) return;
+    h+=`<div class="sec">${s.no}、${esc(s.zh)}</div>`;
+    items.forEach(([q,i])=>{ const a=r.ans[i], bad=L.filter(x=>!x.full[i]).length; let li;
+      if(q.t==="order") li=q.o.map((o,k)=>{ const v=a&&a[k]!=="0"?a[k]:null, ok=v===q.a[k]; return `<li class="${ok?"r":"b"}">（${v||"　"}）${esc(o)}<em>${ok?"○":"✕ 應為 "+q.a[k]}</em></li>`; }).join("");
+      else li=q.o.map((o,k)=>{ const me=a===String(k), key=q.a===k; return `<li class="${key?"r":me?"b":""}">${CIR[k]} ${esc(o)}${me||key?`<em>${me&&key?"○ 學生選的，答對":me?"✕ 學生選的":"正確答案"}</em>`:""}</li>`; }).join("");
+      h+=`<div class="q ${r.full[i]?"":"x"}"><div class="qt"><span class="mk ${r.full[i]?"ok":"no"}">${r.full[i]?"○ ":"✕ "}${esc(q.lab)}</span><span>${M(q.stem)}${a==null?"（未作答）":""}</span></div><ul class="o">${li}</ul>${q.why?`<p class="why">詳解：${esc(q.why)}</p>`:""}${L.length>1&&bad?`<p class="times">${L.length} 次作答中，這題錯了 ${bad} 次</p>`:""}</div>`; }); });
+  if(onlyWrong&&r.full.every(Boolean)) h+="<p>這次全部答對。</p>";
+  D.innerHTML=h; $("ow").onchange=e=>{ onlyWrong=e.target.checked; detail(); $("ow").focus(); };
+}
+async function load(key,quiet){
+  if(!quiet){ $("lmsg").className="msg"; $("lmsg").textContent="讀取中…"; }
+  try{
+    const raw=await window.cloudList(key); KEY=key; try{ localStorage.setItem(KEYNAME,key); }catch(e){}
+    ROWS=raw.filter(r=>r.exam===EXAM).map(parse).filter(Boolean).sort((a,b)=>b.t-a.t);
+    ROWS.forEach(r=>{ r.isNew=!!seen&&!seen.has(r.id); }); if(!seen) seen=new Set(ROWS.map(r=>r.id));
+    const L=vis(); if(!cur&&L.length) cur=L[0].id;
+    $("login").hidden=true; $("main").hidden=false; render();
+    if(!timer) timer=setInterval(()=>{ if(KEY&&!document.hidden) load(KEY,true); },30000);
+  }catch(e){ const m=String(e.message||e), pw=/密碼/.test(m);
+    if($("main").hidden||pw){ $("lmsg").className="msg bad"; $("lmsg").textContent=pw?"密碼不對，請再輸入一次。":"讀不到雲端資料，請檢查網路後再按一次。"; $("login").hidden=false; $("main").hidden=true; if(pw){ KEY=""; try{localStorage.removeItem(KEYNAME);}catch(x){} } }
+    else $("count").textContent="這次更新沒有成功，畫面是上一次的資料。可以按「重新整理」再試。"; }
+}
+$("go").onclick=()=>load($("key").value.trim()); $("key").addEventListener("keydown",e=>{ if(e.key==="Enter") $("go").click(); });
+$("reload").onclick=()=>{ $("count").textContent="讀取中…"; load(KEY,true); };
+$("showTest").checked=/[?&]test=1/.test(location.search);
+$("showTest").onchange=()=>{ const L=vis(); if(!L.some(r=>r.id===cur)) cur=L.length?L[0].id:null; render(); };
+$("logout").onclick=()=>{ try{localStorage.removeItem(KEYNAME);}catch(e){} location.reload(); };
+$("csv").onclick=()=>{ const show=(q,a)=>a==null?"未答":q.t==="order"?[...a].join(" "):CIR[+a];
+  const rows=[["交卷時間","版本","分數","滿分","作答分鐘",...Q.map(q=>q.name)],["正確答案","","","","",...Q.map(q=>show(q,String(q.a)))],...vis().map(r=>[fmt(r.t),r.test?"測試版":"正式版",r.score,MAX,r.mins||"",...Q.map((q,i)=>show(q,r.ans[i])+(r.full[i]?"":"✕"))])];
+  const b=new Blob(["\ufeff"+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\r\n")],{type:"text/csv"}), a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="國語第十課練習卷_作答紀錄.csv"; a.click(); };
+try{ new QRCode($("qr"),{text:BASE+"teacher.html",width:180,height:180,correctLevel:QRCode.CorrectLevel.M}); }catch(e){}
+try{ KEY=localStorage.getItem(KEYNAME)||""; }catch(e){}
+if(KEY) load(KEY);
+</script>
+</body>
+</html>
