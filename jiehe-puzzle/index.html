@@ -126,15 +126,9 @@ main{max-width:1240px;margin:0 auto;padding:12px 16px 40px}
 .cnt{position:absolute;right:10px;top:8px;background:var(--main);color:#fff;border-radius:14px;font-size:17px;padding:2px 10px;z-index:1}
 #wcv{border:4px solid #3d4a55;border-radius:12px;background:#fff;touch-action:none;cursor:crosshair}
 .gh{grid-column:1/-1;font-size:26px;margin:10px 0 0}.sets{display:inline-flex;gap:8px;margin-left:8px}
-.tip{background:#FFC93C;color:#4a3300;margin-top:12px;display:block;font-size:28px;padding:14px 34px}.tip.pulse{animation:bob .8s infinite}.qp .big{margin-left:auto;margin-right:auto}
+.tip{background:#FFC93C;color:#4a3300;margin-top:12px;display:block;font-size:28px;padding:14px 34px}.tip.lis{background:#FFE9A8;animation:lis 1s infinite}@keyframes lis{50%{box-shadow:0 0 0 10px #ffc93c55}}.tip.pulse{animation:bob .8s infinite}.qp .big{margin-left:auto;margin-right:auto}
 .ezt{background:#3FA35B;color:#fff;border-radius:14px;font-size:18px;padding:3px 12px;margin-left:10px;vertical-align:middle}
-.play{position:relative}#rm{display:none}
-#rm.on{display:flex;position:absolute;inset:0;background:#FFFBEAF7;border-radius:24px;z-index:20;flex-direction:column;align-items:center;justify-content:center;gap:16px}
-.rr{display:flex;align-items:center;gap:20px;perspective:900px}.op{font-size:46px;font-weight:700;color:var(--deep)}
-.bb{width:150px;height:230px;border-radius:26px;background:#fff;border:5px solid #d9c98c;display:flex;align-items:center;justify-content:center;opacity:.35}
-.bb .vz{visibility:hidden}.bb.show{opacity:1;border-color:#FFB703;background:#fff;animation:flipin .6s}.bb.show .vz{visibility:visible}.b1.show{background:var(--yel)}.b2.show{border-color:var(--ok)}
-@keyframes flipin{0%{transform:rotateY(-180deg) scale(.6)}70%{transform:rotateY(12deg) scale(1.14)}100%{transform:none}}
-.vz{display:inline-flex;align-items:center;font-family:var(--zy);font-size:72px;line-height:1}.vz span span,.vz>span{display:flex;flex-direction:column}.vz i,.vz em{font-style:normal}.b2 .vz{font-size:62px}.vz em{font-size:.7em;margin-top:.6em}
+.play{position:relative}
 .star{position:fixed;pointer-events:none;font-weight:700;line-height:1}
 .qp img{mix-blend-mode:multiply}.joy{animation:joy .55s 4}@keyframes joy{0%,100%{transform:none}30%{transform:translateY(-34px) rotate(-7deg) scale(1.08)}65%{transform:translateY(0) rotate(6deg) scale(1.05,.94)}}
 .joyz .c{animation:joyc .5s 3}.joyz .c1{animation-delay:.1s}.joyz .c2{animation-delay:.2s}@keyframes joyc{40%{transform:translateY(-12px) scale(1.06);background:#D9F5DF}}
@@ -149,7 +143,6 @@ main{max-width:1240px;margin:0 auto;padding:12px 16px 40px}
 .sway{transform-style:preserve-3d;animation:sway 6s infinite ease-in-out}@keyframes sway{0%,100%{transform:rotateY(-9deg)}50%{transform:rotateY(26deg) rotateX(-3deg)}}
 .stage:active .sway{animation-play-state:paused}
 .dep{position:absolute;font-size:46px;pointer-events:none;animation:dep 3.6s infinite ease-in-out}@keyframes dep{0%,100%{transform:translateZ(var(--z)) translateY(0)}50%{transform:translateZ(calc(var(--z) + 30px)) translateY(-14px) rotate(10deg)}}
-@media(max-width:700px){.bb{width:96px;height:160px}.vz{font-size:50px}.b2 .vz{font-size:42px}.rr{gap:8px}.op{font-size:28px}}
 @media(max-width:980px){.tabs{margin-left:0}.play{grid-template-columns:1fr 1fr;gap:18px;justify-items:center}.play>.ans{grid-column:1/-1;width:100%}.bkg{grid-template-columns:repeat(2,1fr)}h1{white-space:normal}.opt{font-size:54px}}
 @media(prefers-reduced-motion:reduce){.aura,.big.pz{animation:none}}
 </style></head><body>
@@ -249,14 +242,10 @@ function drawQ(){const z=Q[page],q=z.list[z.i],s=z.st[z.i]=z.st[z.i]||{step:0,m:
  $('#p-quiz').innerHTML=`<div class="guide"><button class="spk" onclick="say('${z.g}')">🔊</button>${z.t}${page==='mix'?'':`<span class="sets">${[1,2].map(n=>`<button class="chip ${S.set===n?'on':''}" onclick="setSet(${n})">練習單 ${n}</button>`).join('')}</span>`}</div><div class="dots">${z.list.map((_,i)=>`<button class="dot ${z.st[i]&&z.st[i].step>tstep?'done':''} ${i===z.i?'now':''}" onclick="Q[page].i=${i};stopAll();drawQ()">${i+1}</button>`).join('')}</div>
  <div class="play"><div class="qp"><img src="pic/${q[3]}.webp" onclick="say('w_${q[0]}')"><div class="word">${wordH(q)}</div><button class="big alt" style="margin-top:10px" onclick="say('w_${q[0]}')">🔊 聽一聽</button></div>
  ${zb(q[4],s.m,s.f,fin?q[6]:'',112,'qz')}
- <div class="ans">${fin?`<div class="okk">✓ 拼對了！</div><div class="acts"><button class="big pz" onclick="go('puzzle')">🧩 去拼圖（${me().bank} 塊）</button>${all?`<button class="big alt" onclick="again()">↻ 再玩一次</button>`:`<button class="big" onclick="nextQ()">下一題 →</button>`}</div><div class="acts"><button class="big alt" onclick="reading(Q[page].list[Q[page].i],$('#qz'))">🔊 再拼一次</button><button class="big alt" onclick="writeM(Q[page].list[Q[page].i])">✏️ 寫一寫</button></div>`:`<div class="ask">${ask}${EZ?'<span class="ezt">二選一</span>':''}</div><div class="opts">${o}</div><div class="hint" id="hint"></div><button class="big tip ${s.bad.length?'pulse':''}" id="tip" onclick="remind()">💡 提醒我</button>`}</div><div id="rm"></div></div>`}
-/* 提醒：聲母 → 結合韻 → 合起來 */
-async function remind(){const q=Q[page].list[Q[page].i],R=$('#rm');if(!R)return;fx.hint();const w=[...q[1]].map((c,i)=>i===q[2]?`<b>${c}</b>`:c).join('');
- const v=(a,t)=>`<span class="vz"><span>${[...a].map(c=>`<i>${c}</i>`).join('')}</span>${t?`<em>${t}</em>`:''}</span>`;
- R.className='on';R.innerHTML=`<button class="x" onclick="hideR()">✕</button><div class="word">${w}</div><div class="rr"><div class="bb b0">${v(q[4])}</div><div class="op">＋</div><div class="bb b1">${v(q[5])}</div><div class="op">＝</div><div class="bb b2">${v(q[4]+q[5],q[6])}</div></div><button class="big alt" onclick="remind()">🔁 再提醒一次</button>`;
- const ok=await seq(['w_'+q[0],sk(q[4]),sk(q[5]),'c_'+q[0]],i=>{if(i)R.querySelector('.b'+(i-1)).classList.add('show')},480);
- if(ok){const id=sid;setTimeout(()=>{if(id===sid&&$('#rm')===R)hideR()},2600)}}
-function hideR(){const R=$('#rm');if(R){R.className='';R.innerHTML=''}}
+ <div class="ans">${fin?`<div class="okk">✓ 拼對了！</div><div class="acts"><button class="big pz" onclick="go('puzzle')">🧩 去拼圖（${me().bank} 塊）</button>${all?`<button class="big alt" onclick="again()">↻ 再玩一次</button>`:`<button class="big" onclick="nextQ()">下一題 →</button>`}</div><div class="acts"><button class="big alt" onclick="reading(Q[page].list[Q[page].i],$('#qz'))">🔊 再拼一次</button><button class="big alt" onclick="writeM(Q[page].list[Q[page].i])">✏️ 寫一寫</button></div>`:`<div class="ask">${ask}${EZ?'<span class="ezt">二選一</span>':''}</div><div class="opts">${o}</div><div class="hint" id="hint"></div><button class="big tip ${s.bad.length?'pulse':''}" id="tip" onclick="remind()">💡 提醒我</button>`}</div></div>`}
+/* 提醒：只有語音（語詞 → 聲母 → 結合韻 → 合起來），畫面不出現答案 */
+async function remind(){const q=Q[page].list[Q[page].i],b=$('#tip');if(!b||busy)return;b.classList.remove('pulse');b.classList.add('lis');b.textContent='👂 仔細聽…';const n=b._n=(b._n||0)+1;
+ await seq(['w_'+q[0],sk(q[4]),sk(q[5]),'c_'+q[0]],null,520);if(b.isConnected&&b._n===n){b.classList.remove('lis');b.textContent='💡 提醒我'}}
 /* 選對的卡片飛進格子 */
 function fly(b,sel,cb){const t=document.querySelectorAll(sel);if(!t.length){cb();return}const f=b.getBoundingClientRect(),a=t[0].getBoundingClientRect(),z=t[t.length-1].getBoundingClientRect(),c=b.cloneNode(true);
  c.style.cssText=`position:fixed;left:${f.left}px;top:${f.top}px;width:${f.width}px;height:${f.height}px;margin:0;z-index:60;pointer-events:none`;document.body.append(c);b.style.visibility='hidden';fx.fly();
@@ -268,7 +257,7 @@ function cheer(){fx.yay();const z=$('#qz').getBoundingClientRect();burst(z.left+
  const col=Object.keys(me().col),id=pick(col.length?col:CH.map(c=>c.id)),e=document.createElement('div');e.className='cheer';e.innerHTML=[1,2].map(f=>`<img src="ch/${id}_${f}.webp" alt="">`).join('');document.body.append(e);let k=0;const iv=setInterval(()=>e.classList.toggle('two',++k%2),260);setTimeout(()=>{clearInterval(iv);e.remove()},2700)}
 function nextQ(){const z=Q[page],n=z.list.length;stopAll();const t=page==='spell'?2:1;for(let k=1;k<=n;k++){const j=(z.i+k)%n;if(!z.st[j]||z.st[j].step<=t){z.i=j;break}}drawQ()}
 function again(){const z=Q[page];if(page==='mix')z.list=shuf(ALL).slice(0,10);z.st=z.list.map(()=>null);z.i=0;stopAll();drawQ()}
-function ans(b,v){if(busy)return;hideR();const z=Q[page],q=z.list[z.i],s=z.st[z.i],sp=page==='spell',ts=sp?2:1;let ok,key=v;
+function ans(b,v){if(busy)return;const z=Q[page],q=z.list[z.i],s=z.st[z.i],sp=page==='spell',ts=sp?2:1;let ok,key=v;
  if(s.step===ts){ok=v===q[6];key='t'+v}else if(!sp)ok=v===q[5];else ok=v===q[5][s.step];
  if(!ok){fx.no();$('#tip')&&$('#tip').classList.add('pulse');s.bad.push(key);b.classList.add('shake');setTimeout(()=>b.classList.add('no'),450);
   const t=s.step===ts;$('#hint').textContent=t?'聲調不對，再聽一次這個字。':(sp&&s.step===0?'聽聽看，嘴巴是扁扁的、圓圓的，還是嘟起來？':'聽一聽這個結合韻，再選選看。');
