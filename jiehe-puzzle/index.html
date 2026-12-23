@@ -175,7 +175,7 @@ function save(){try{localStorage.setItem('jhyPuzzle',JSON.stringify(S))}catch(e)
 function me(){return S.P[S.pl]=S.P[S.pl]||{col:{},total:0,bank:0,cur:null}}
 /* ---------- 聲音 ---------- */
 let cur=null,sid=0,ac=null;
-function stopAll(){sid++;if(cur){cur.pause();cur=null}}
+function stopAll(){sid++;if(cur){const c=cur;cur=null;c.pause();c.onended&&c.onended()}}
 function play1(k){return new Promise(r=>{const a=new Audio('audio/'+k+'.mp3?v=2');a.playbackRate=S.rate;cur=a;a.onended=r;a.onerror=r;a.play().catch(r)})}
 async function seq(ks,cb,gap=220){stopAll();const id=sid;for(let i=0;i<ks.length;i++){if(id!==sid)return false;cb&&cb(i);await play1(ks[i]);if(id===sid)await new Promise(r=>setTimeout(r,gap))}return id===sid}
 const say=k=>seq([k]);
