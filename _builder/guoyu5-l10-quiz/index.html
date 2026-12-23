@@ -55,10 +55,9 @@ h1{font-size:40px;line-height:1.25;margin:0 0 4px;font-weight:400}
 .spk svg{width:32px;height:32px}.spk.on{background:var(--blue);color:#fff}
 .stem{font:400 calc(var(--fs)*1.08)/2.05 var(--rd);margin:0;border-radius:10px}
 .stem.pen{touch-action:none;-webkit-user-select:none;user-select:none}
-.stem .t{display:inline-block;line-height:1.35;padding:3px 2px;border:3px solid transparent;border-width:3px 0}
+.stem .t{display:inline-block;line-height:1.35;padding:3px;border:3px solid transparent;margin:0 -2px}
 .pen .t{cursor:pointer;border-radius:8px}
-.t.c{border-color:var(--red)}.t.c.l{border-left-width:3px;border-radius:20px 0 0 20px;padding-left:7px}.t.c.r{border-right-width:3px;border-radius:0 20px 20px 0;padding-right:7px}.t.c.l.r{border-radius:20px}
-.t.h:not(.c){border-bottom:4px dashed var(--red);border-radius:0}
+.t.c{border-top-color:var(--red);border-bottom-color:var(--red);border-radius:0}.pen .t.c.l,.t.c.l{border-left-color:var(--red);border-radius:20px 0 0 20px}.pen .t.c.r,.t.c.r{border-right-color:var(--red);border-radius:0 20px 20px 0}.pen .t.c.l.r,.t.c.l.r{border-radius:20px}.pen .t.c:not(.l):not(.r){border-radius:0}
 .bk{text-decoration:underline wavy;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--blue)}
 .pn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .reading{background:#fff3b0;border-radius:10px}
@@ -103,7 +102,7 @@ const save=()=>put(KEY,st);
 const ans=i=>st.a[i]||(st.a[i]={c:[],k:0,s:0});
 const right=i=>st.a[i]&&st.a[i].p===Z[i].a;
 const fixed=i=>st.fix[i]&&st.fix[i].ok;
-const locked=i=>QZ.secs[Z[i].sec].gate&&!ans(i).g;
+const locked=i=>QZ.secs[Z[i].sec].gate&&!ans(i).c.length;
 /* ---------- 語音 ---------- */
 let au=new Audio(),run=0;
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
@@ -137,7 +136,7 @@ function ask(t,y,n,fn){$('#dlgp').textContent=t;$('#dlgy').textContent=y;$('#dlg
 function home(){stop();nav.innerHTML='';const c=QZ.secs.map((s,i)=>Z.filter(q=>q.sec===i).length);const going=st&&!st.t2;
   app.innerHTML=`<div class="card"><div class="air"></div><img class="hero" src="img/s0.jpg" alt="外公在書桌前寫信給彤彤"><div class="pad">
   <h1>男生說，女生說<br>閱讀測驗</h1><p class="sub">五年級國語　第十課${TEST?'　【測試版】':''}</p>
-  <ul class="plan">${QZ.secs.map((s,i)=>`<li>${s.n}、<b>${s.t}${s.gate?'<br><em>先圈關鍵語詞，再作答</em>':''}</b><span>${c[i]} 題</span></li>`).join('')}</ul>
+  <ul class="plan">${QZ.secs.map((s,i)=>`<li>${s.n}、<b>${s.t}${s.gate?'<br><em>先圈你覺得重要的語詞，再作答</em>':''}</b><span>${c[i]} 題</span></li>`).join('')}</ul>
   ${going?`<div class="name"><button class="btn go" id="cont" type="button">${esc(st.name)}，繼續作答</button><button class="btn" id="anew" type="button">重新開始</button></div>`
   :`<form class="name" id="f"><button class="spk" type="button" data-say="x" id="introS" aria-label="聽說明">${SPK}</button><input id="nm" aria-label="姓名" placeholder="寫上你的名字" maxlength="10" autocomplete="off" value="${esc(st?st.name:get(KEY+'-n',''))}"><button class="btn go">開始作答</button></form><p class="msg" id="m" role="alert"></p>`}
   </div></div>`;
@@ -148,19 +147,19 @@ function home(){stop();nav.innerHTML='';const c=QZ.secs.map((s,i)=>Z.filter(q=>q
 function clock(){const n=Date.now();if(st&&!st.t2&&fix<0&&app.dataset.v==='q')ans(st.cur).s+=Math.min(300,Math.round((n-tick)/1000));tick=n}
 function show(i){clock();stop();note=null;st.cur=i;st.max=Math.max(st.max,i);save();sync(1200);q();scrollTo(0,0)}
 function seg(){return`<span class="seg">速度${[[.75,'慢'],[1,'中'],[1.25,'快']].map(([v,t])=>`<button type="button" data-rate="${v}" aria-pressed="${pref.rate===v}">${t}</button>`).join('')}</span><span class="seg">字${[[23,'小'],[27,'中'],[34,'大']].map(([v,t])=>`<button type="button" data-fs="${v}" aria-pressed="${pref.fs===v}">${t}</button>`).join('')}</span>`}
-function stemHTML(z,c,hint){let k=-1;const w=z.tk;return w.map((t,j)=>{if(t.x)return runs(t.x);const on=c.includes(j),L=on&&!c.includes(j-1),R=on&&!c.includes(j+1);
-  return`<span class="t${on?' c':''}${L?' l':''}${R?' r':''}${hint&&t.k!=null&&hint.includes(t.k)?' h':''}" data-j="${j}">${runs(t.w)}</span>`}).join('')}
+function stemHTML(z,c){let k=-1;const w=z.tk;return w.map((t,j)=>{if(t.x)return runs(t.x);const on=c.includes(j),L=on&&!c.includes(j-1),R=on&&!c.includes(j+1);
+  return`<span class="t${on?' c':''}${L?' l':''}${R?' r':''}" data-j="${j}">${runs(t.w)}</span>`}).join('')}
 function q(){app.dataset.v='q';document.documentElement.style.setProperty('--fs',pref.fs+'px');
-  const F=fix>=0,i=F?fix:st.cur,z=Z[i],a=ans(i),s=QZ.secs[z.sec],lk=!F&&locked(i),pen=!F&&(lk||!s.gate);
+  const F=fix>=0,i=F?fix:st.cur,z=Z[i],a=ans(i),s=QZ.secs[z.sec],lk=!F&&locked(i),pen=!F;
   let last=-1;const dots=Z.map((d,j)=>{let h='';if(d.sec!==last){last=d.sec;h=`<i>${QZ.secs[d.sec].s}</i>`}
     return h+`<button type="button" data-go="${j}" aria-label="${QZ.secs[d.sec].s}第${d.no}題" class="${st.a[j]&&st.a[j].p!=null?'did':''}${j===i?' cur':''}" ${j>st.max?'disabled':''}>${d.no}</button>`}).join('');
   const fx=st.fix[i]||{w:[]};
   app.innerHTML=`<div class="top"><span class="where">${s.n}、${s.t}　第 ${z.no} 題${F?'（訂正）':''}</span>${seg()}</div>
   ${F?'':`<div class="dots">${dots}</div>`}
   <div class="card"><div class="air"></div><div class="pad">
-  ${s.gate&&!F?`<ol class="steps"><li class="${lk?'now':'ok'}">${lk?'1　圈關鍵語詞':'✓　圈好了'}</li><li class="${lk?'':'now'}">2　選答案</li></ol>`:''}
-  <div class="stemrow"><button class="spk" type="button" data-say="stem" aria-label="聽題目">${SPK}</button><p class="stem${pen?' pen':''}" id="stem">${stemHTML(z,a.c,a.hint)}</p></div>
-  ${pen?`<div class="tools">${lk?'<button class="btn red" type="button" id="chk">圈好了</button>':''}<button class="btn" type="button" id="clr" ${a.c.length?'':'disabled'}>擦掉重圈</button>${s.gate?'':'<span class="net">可以點一點，圈出重要的語詞</span>'}</div>`:''}
+  ${s.gate&&!F?`<ol class="steps"><li class="${lk?'now':'ok'}">${lk?'1　圈重要語詞':'✓　圈了語詞'}</li><li class="${lk?'':'now'}">2　選答案</li></ol>`:''}
+  <div class="stemrow"><button class="spk" type="button" data-say="stem" aria-label="聽題目">${SPK}</button><p class="stem${pen?' pen':''}" id="stem">${stemHTML(z,a.c)}</p></div>
+  ${pen?`<div class="tools"><button class="btn" type="button" id="clr" ${a.c.length?'':'disabled'}>擦掉重圈</button><span class="net">${s.gate?'點一點或畫過去，圈出你覺得重要的語詞':'可以點一點，圈出重要的語詞'}</span></div>`:''}
   <div id="note">${noteHTML()}</div>
   ${F?`<div class="say" id="tip" ><button class="spk" type="button" data-say="tip" aria-label="聽提示">${SPK}</button><span>提示：${esc(z.tip)}</span></div>`:''}
   <ul class="opts${lk?' lock':''}" role="radiogroup" aria-label="選項">${z.op.map((o,k)=>{const sel=F?fx.ok&&k===z.a:a.p===k,x=F&&(a.p===k||fx.w.includes(k));
@@ -168,27 +167,21 @@ function q(){app.dataset.v='q';document.documentElement.style.setProperty('--fs'
   </div></div>`;
   if(F)nav.innerHTML=`<div class="nav"><div><button class="btn" type="button" id="back">回到成績</button><span></span></div></div>`;
   else nav.innerHTML=`<div class="nav"><div><button class="btn" type="button" id="prev" ${i?'':'disabled'}>上一題</button><p><span>第 ${i+1} 題，共 ${N} 題</span><br><span class="net" id="net">${netText()}</span></p>${i<N-1?`<button class="btn go" type="button" id="next">下一題</button>`:`<button class="btn red" type="button" id="send">交卷</button>`}</div></div>`;
-  if(F){$('#back').onclick=()=>{fix=-1;result()}}else{$('#prev').onclick=()=>show(i-1);const nx=$('#next')||$('#send');nx.onclick=()=>{if(a.p==null){nx.classList.remove('shake');void nx.offsetWidth;nx.classList.add('shake');return tell(lk?UI.locked:UI.need)}
-    if(i<N-1)return show(i+1);const m=Z.findIndex((_,j)=>!st.a[j]||st.a[j].p==null);if(m>=0){show(m);return tell(UI.miss)}ask('要交卷了嗎？交卷以後就不能改答案。','交卷','再檢查',submit)}}
+  if(F){$('#back').onclick=()=>{fix=-1;result()}}else{$('#prev').onclick=()=>show(i-1);const nx=$('#next')||$('#send');nx.onclick=()=>{if(a.p==null||lk){nx.classList.remove('shake');void nx.offsetWidth;nx.classList.add('shake');return tell(lk?UI.locked:UI.need)}
+    if(i<N-1)return show(i+1);const m=Z.findIndex((_,j)=>!st.a[j]||st.a[j].p==null||locked(j));if(m>=0){show(m);return tell(UI.miss)}ask('要交卷了嗎？交卷以後就不能改答案。','交卷','再檢查',submit)}}
   if(pen)draw(i);
-  const ck=$('#chk');if(ck)ck.onclick=()=>check(i);const cl=$('#clr');if(cl)cl.onclick=()=>{a.c=[];note=null;save();q()}}
+  const cl=$('#clr');if(cl)cl.onclick=()=>{a.c=[];note=null;save();q()}}
 const noteHTML=()=>note?`<p class="say${note[1]?' good':''}" role="status">${esc(note[0])}</p>`:'';
 function tell(t,good){note=[t,good];const n=$('#note');if(n)n.innerHTML=noteHTML();speak([[t,'note']])}
 /* 圈：點一下圈／再點擦掉，也可以拖曳一次圈一串 */
-function draw(i){const el=$('#stem'),a=ans(i),z=Z[i];let mode=null,lastj=-1;
+function draw(i){const el=$('#stem'),a=ans(i),z=Z[i];let mode=null,lastj=-1;const was=locked(i);
   const at=e=>{const t=document.elementFromPoint(e.clientX,e.clientY),s=t&&t.closest&&t.closest('#stem .t');return s?+s.dataset.j:-1};
-  const paint=()=>{el.innerHTML=stemHTML(z,a.c,a.hint);const c=$('#clr');if(c)c.disabled=!a.c.length};
+  const paint=()=>{el.innerHTML=stemHTML(z,a.c);const c=$('#clr');if(c)c.disabled=!a.c.length};
   const put1=j=>{const h=a.c.includes(j);if(mode==='on'&&!h)a.c.push(j);if(mode==='off'&&h)a.c=a.c.filter(x=>x!==j)};
   el.onpointerdown=e=>{const j=at(e);if(j<0)return;e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(x){}mode=a.c.includes(j)?'off':'on';lastj=j;put1(j);paint()};
   el.onpointermove=e=>{if(!mode)return;const j=at(e);if(j<0||j===lastj)return;const d=Math.sign(j-lastj);
     if(Math.abs(j-lastj)<=3)for(let k=lastj+d;k!==j+d;k+=d){if(z.tk[k].w)put1(k)}else put1(j);lastj=j;paint()};
-  el.onpointerup=el.onpointercancel=()=>{if(mode){mode=null;a.c.sort((x,y)=>x-y);save();sync(1500)}}}
-function check(i){const a=ans(i),z=Z[i];if(!a.c.length)return tell(UI.none);
-  const hit=new Set(a.c.map(j=>z.tk[j].k).filter(k=>k!=null)),miss=z.ks.map((_,k)=>k).filter(k=>!hit.has(k)),extra=a.c.filter(j=>z.tk[j].k==null).length;
-  a.k++;if(a.k===1){a.m=miss;a.c1=[...a.c];a.x=extra>3?1:0}
-  let t,good=false;
-  if(extra>3)t=UI.many;else if(miss.length){if(a.k>=3){a.hint=miss;t=UI.show}else t=QZ.kt[z.ks[miss[0]].t]}else{a.g=1;delete a.hint;t=UI.good;good=true}
-  save();sync();note=[t,good];q();speak([[t,'note']])}
+  el.onpointerup=el.onpointercancel=()=>{if(mode){mode=null;save();sync(1200);if(QZ.secs[z.sec].gate&&locked(i)!==was){note=null;const y=scrollY;q();scrollTo(0,y)}}}}
 function pick(k){if(fix>=0)return pickFix(k);const i=st.cur,a=ans(i);if(locked(i))return tell(UI.locked);if(a.p!=null&&a.p!==k)a.n=(a.n||0)+1;a.p=k;clock();note=null;save();sync();stop();const y=scrollY;q();scrollTo(0,y)}
 function submit(){clock();st.t2=Date.now();save();sync(0);result();speak([[Z.every((_,i)=>right(i))?UI.full:UI.done,'note']])}
 /* ---------- 成績與訂正 ---------- */

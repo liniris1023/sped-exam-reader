@@ -30,7 +30,7 @@ def tokens(src):
             else: add(x,None)
     return out,keys
 say=lambda s:re.sub(r'□+','空格',plain(re.sub(r'\{([^|]+)\|[^}]+\}',r'\1',s).replace('/',''))).replace('「','').replace('」','')
-D=[];S=set(UI.values())|set(KT.values())
+D=[];S=set(UI.values())
 no=[0,0,0]
 for sec,stem,op,a,tip,teach in Q:
     no[sec]+=1; tk,ks=tokens(stem)
@@ -39,7 +39,9 @@ for sec,stem,op,a,tip,teach in Q:
 assert no==[5,12,2]
 clean=lambda s:s.replace('「','').replace('」','')
 AUD={clean(s):hashlib.md5(clean(s).encode()).hexdigest()[:10] for s in S}
-js='window.QZ='+json.dumps(dict(secs=SECS,q=D,kt=KT,ui=UI,aud=AUD),ensure_ascii=False,separators=(',',':'))+';'
+for f in os.listdir(OUT+'/a'):
+    if f[:-4] not in AUD.values(): os.remove(OUT+'/a/'+f)
+js='window.QZ='+json.dumps(dict(secs=SECS,q=D,ui=UI,aud=AUD),ensure_ascii=False,separators=(',',':'))+';'
 open(OUT+'/data.js','w').write(js)
 for f in ('index.html','teacher.html'): shutil.copy(HERE+'/'+f,OUT+'/'+f) if os.path.exists(HERE+'/'+f) else None
 if '--tts' in sys.argv:
