@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>
 /* 全字庫正楷體（只含本測驗用字），字形依教育部標準 */
-@font-face{font-family:TWKaiQ;src:url(lib/twkai.woff2) format("woff2");font-display:swap}
+@font-face{font-family:TWKaiQ;src:url(lib/twkai.woff2?v=4) format("woff2");font-display:swap}
 :root{--sky:#e3eef6;--ink:#1c2b45;--mut:#55647d;--line:#b9c9da;--blue:#2362ab;--red:#cf3b33;--ok:#1d7a4b;--okb:#dff3e7;--badb:#fde6e3;--ui:"Huninn","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;--rd:"TWKaiQ","BiauKai","DFKai-SB","標楷體","Noto Sans CJK TC",serif}
 *{box-sizing:border-box}body{margin:0;background:var(--sky);color:var(--ink);font:18px/1.55 var(--ui)}[hidden]{display:none!important}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
@@ -46,7 +46,7 @@ dialog{border:0;border-radius:16px;padding:22px 24px;width:min(860px,calc(100% -
 <form class="box" id="login" hidden><div class="row"><label for="key">老師密碼</label><input id="key" type="password" autocomplete="current-password"><button class="btn go">進入看板</button></div><p id="lm" class="mut" style="margin:10px 0 0">和「六年級社會作業簿老師端」同一組密碼。這台裝置登入過一次，以後會自動進入。</p></form>
 <main id="main" hidden></main></div>
 <dialog id="dlg"></dialog>
-<script src="../cloud.js"></script><script src="data.js"></script><script src="lib/qrcode.js"></script>
+<script src="../cloud.js"></script><script src="data.js?v=4"></script><script src="lib/qrcode.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),Z=QZ.q,N=Z.length,C='①②③④',EX='小五第十課閱讀測驗';

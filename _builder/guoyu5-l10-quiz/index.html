@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>
 /* 全字庫正楷體（只含本測驗用字），字形依教育部標準 */
-@font-face{font-family:TWKaiQ;src:url(lib/twkai.woff2) format("woff2");font-display:swap}
+@font-face{font-family:TWKaiQ;src:url(lib/twkai.woff2?v=4) format("woff2");font-display:swap}
 :root{--sky:#e3eef6;--paper:#fff;--ink:#1c2b45;--mut:#55647d;--line:#b9c9da;--blue:#2362ab;--red:#cf3b33;--sel:#ffe36b;--ok:#1d7a4b;--okb:#dff3e7;--badb:#fde6e3;--fs:27px;
 --ui:"Huninn","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;--rd:"TWKaiQ","BiauKai","DFKai-SB","標楷體","Noto Sans CJK TC",serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -27,9 +27,9 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 .hero{display:block;width:100%;aspect-ratio:16/5;object-fit:cover;object-position:50% 40%}
 h1{font-size:40px;line-height:1.25;margin:0 0 4px;font-weight:400}
 .sub{margin:0 0 18px;color:var(--mut)}
-.plan{list-style:none;margin:0 0 20px;padding:0;border-top:2px solid var(--line)}
+.plan{list-style:none;margin:0 0 14px;padding:0;border-top:2px solid var(--line)}
 .plan li{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-bottom:2px solid var(--line);font-size:22px}
-.plan b{font-weight:400;flex:1}.plan span{color:var(--mut)}.plan em{font-style:normal;color:var(--red)}
+.plan b{font-weight:400;flex:1}.plan span{color:var(--mut)}.rule{margin:0 0 16px;color:var(--red);font-size:21px}
 .name{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .name input{flex:1 1 200px;min-width:0;min-height:62px;border:3px solid var(--blue);border-radius:12px;padding:6px 16px;font-size:26px;background:#fff}
 .msg{min-height:1.5em;margin:10px 0 0;color:var(--red)}
@@ -89,7 +89,7 @@ dialog p{margin:0 0 20px}dialog div{display:flex;gap:12px;justify-content:flex-e
 </style></head>
 <body><main class="wrap" id="app"></main><div id="nav"></div>
 <dialog id="dlg"><p id="dlgp"></p><div><button class="btn" id="dlgn" type="button"></button><button class="btn go" id="dlgy" type="button"></button></div></dialog>
-<script src="../cloud.js"></script><script src="data.js"></script>
+<script src="../cloud.js"></script><script src="data.js?v=4"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),nav=$('#nav'),Z=QZ.q,N=Z.length,UI=QZ.ui;
@@ -136,7 +136,8 @@ function ask(t,y,n,fn){$('#dlgp').textContent=t;$('#dlgy').textContent=y;$('#dlg
 function home(){stop();nav.innerHTML='';const c=QZ.secs.map((s,i)=>Z.filter(q=>q.sec===i).length);const going=st&&!st.t2;
   app.innerHTML=`<div class="card"><div class="air"></div><img class="hero" src="img/s0.jpg" alt="外公在書桌前寫信給彤彤"><div class="pad">
   <h1>男生說，女生說<br>閱讀測驗</h1><p class="sub">五年級國語　第十課${TEST?'　【測試版】':''}</p>
-  <ul class="plan">${QZ.secs.map((s,i)=>`<li>${s.n}、<b>${s.t}${s.gate?'<br><em>先圈你覺得重要的語詞，再作答</em>':''}</b><span>${c[i]} 題</span></li>`).join('')}</ul>
+  <ul class="plan">${QZ.secs.map((s,i)=>`<li>${s.n}、<b>${s.t}</b><span>${c[i]} 題</span></li>`).join('')}</ul>
+  <p class="rule">每一題都要先圈出你覺得重要的語詞，才能選答案、到下一題。</p>
   ${going?`<div class="name"><button class="btn go" id="cont" type="button">${esc(st.name)}，繼續作答</button><button class="btn" id="anew" type="button">重新開始</button></div>`
   :`<form class="name" id="f"><button class="spk" type="button" data-say="x" id="introS" aria-label="聽說明">${SPK}</button><input id="nm" aria-label="姓名" placeholder="寫上你的名字" maxlength="10" autocomplete="off" value="${esc(st?st.name:get(KEY+'-n',''))}"><button class="btn go">開始作答</button></form><p class="msg" id="m" role="alert"></p>`}
   </div></div>`;
