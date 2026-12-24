@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>第十一課 下午茶風波</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<style>
+/* 版面：夜空色標題帶＋波浪邊、點燈路線、一個主要區塊（課文學習 或 一次一題的閱讀小測驗） */
+:root{
+  --bg:#fdf6ea; --card:#ffffff; --ink:#33231c; --muted:#6b5a50; --line:#eadccb;
+  --sky1:#5a2a1c; --sky2:#b4512a; --onsky:#ffffff;
+  --sea:#94442c; --sea-d:#6a2d1b; --sea-soft:#f8e7df;
+  --rice:#2e9a63; --rice-d:#21764a; --rice-soft:#dff3e7;
+  --sun:#e9b021; --sun-d:#a87a05; --sun-soft:#fff2cc;
+  --coral:#dd5548; --coral-d:#ad3a2f; --coral-soft:#fde2de;
+  --plum:#7b52c4; --plum-soft:#efe6fb;
+  --pink:#d2487f; --pink-soft:#fde3ee; --teal:#1792a0; --teal-soft:#dcf3f5;
+  --road:#c9a65a; --read:#ffe68a; --shadow:rgba(30,30,90,.14);
+  --f-text:"LXGW WenKai TC","BiauKai","DFKai-SB","標楷體","Kaiti TC",serif;
+  --f-ui:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box} [hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:18px;line-height:1.6;
+  background-image:radial-gradient(circle at 1px 1px,rgba(201,150,40,.13) 1.3px,transparent 0);background-size:26px 26px}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%}
+button:focus-visible,.clause:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.in{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header band */
+.band{background:linear-gradient(120deg,var(--sky1),var(--sky2));color:var(--onsky);position:relative;padding-block:18px 46px;overflow:hidden}
+.band .stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.95) 1.8px,transparent 2.4px),radial-gradient(circle,rgba(255,255,255,.6) 1.2px,transparent 1.8px);background-size:90px 70px,53px 47px;background-position:12px 8px,30px 25px;opacity:.7}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:var(--bg);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q15 6 30 20 T60 20 T90 20 T120 20 V34 H0Z'/%3E%3C/svg%3E") 0 0/240px 34px repeat-x;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q15 6 30 20 T60 20 T90 20 T120 20 V34 H0Z'/%3E%3C/svg%3E") 0 0/240px 34px repeat-x}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;position:relative}
+.lesson{display:flex;align-items:center;gap:12px}
+.lesson .no{background:var(--sun);color:#3b2a00;font-weight:900;padding:3px 14px;border-radius:999px;font-size:17px;letter-spacing:.1em}
+.lesson h1{margin:0;font-family:var(--f-text);font-size:clamp(32px,5.4vw,48px);letter-spacing:.08em;line-height:1.1;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.lesson .lamp{font-size:34px;filter:drop-shadow(0 0 8px rgba(255,200,80,.8))}
+.modes{display:flex;background:rgba(255,255,255,.18);border-radius:999px;padding:5px;gap:4px}
+.modes button{border:0;background:none;color:var(--onsky);font-weight:900;font-size:18px;padding:8px 20px;border-radius:999px}
+.modes button[aria-pressed="true"]{background:var(--card);color:var(--sea);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;font-weight:700}
+.pill{border:2px solid rgba(255,255,255,.6);background:none;color:var(--onsky);border-radius:999px;padding:6px 14px;font-size:16px;font-weight:700;min-height:42px}
+.pill[aria-pressed="true"]{background:var(--card);color:var(--sea);border-color:var(--card)}
+
+.wrap{display:flex;flex-direction:column;gap:20px;padding-block:6px 60px}
+
+/* route */
+.route{overflow-x:auto;padding:4px 0 6px}
+.route ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(84px,1fr));position:relative;min-width:700px}
+.route ol::before{content:"";position:absolute;left:6%;right:6%;top:23px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--road) 0 18px,transparent 18px 28px)}
+.stop button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:0 2px}
+.dot{min-width:56px;height:52px;padding:0 9px;border-radius:26px;display:grid;place-items:center;font-weight:900;font-size:17px;background:var(--card);border:4px solid var(--road);position:relative;transition:transform .15s;letter-spacing:-.02em}
+.stop .nm{font-size:15px;font-weight:700;color:var(--muted);white-space:nowrap}
+.stop button:hover .dot{transform:scale(1.08)}
+.stop[aria-current="true"] .dot{background:var(--sun);border-color:var(--sun-d);color:#3b2a00;transform:scale(1.15)}
+.stop[aria-current="true"] .nm{color:var(--ink)}
+.ok{position:absolute;right:-9px;top:-9px;width:26px;height:26px;border-radius:50%;background:#fff7dc;display:none;place-items:center;font-size:15px;border:2px solid var(--sun)}
+.stop.done .ok{display:grid}
+.okf{position:absolute;left:-9px;top:-9px;width:26px;height:26px;border-radius:50%;background:#e3e8fb;display:none;place-items:center;font-size:14px;border:2px solid var(--sea)}
+.stop.fdone .okf{display:grid}
+
+.per{font-size:13px;font-weight:900;border-radius:999px;padding:0 10px}.per.a{background:#ffe9b8;color:#7a5600}.per.b{background:var(--rice-soft);color:var(--rice-d)}
+.ftop{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.ftop img{width:min(210px,40%);border-radius:16px;border:3px solid var(--line)}
+.fctx{flex:1;min-width:260px;display:flex;flex-direction:column;gap:8px;font-size:22px;font-weight:700}.fctx b{background:var(--sun-soft);color:var(--sun-d);border-radius:10px;padding:2px 12px;margin-right:10px}
+.ftag{align-self:flex-start;background:var(--coral);color:#fff;font-weight:900;border-radius:999px;padding:3px 16px;font-size:19px}
+.obox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:600px){.obox{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.obtn{position:relative;border:3px solid var(--sea);background:var(--card);border-radius:18px;padding:10px;font-size:clamp(20px,2.6vw,25px);font-weight:900;min-height:84px;box-shadow:0 4px 0 var(--line)}
+.obtn img{width:100%;border-radius:12px;display:block;margin-bottom:6px}.obtn .num{position:absolute;left:-8px;top:-10px;width:46px;height:46px;border-radius:50%;background:var(--rice);color:#fff;display:grid;place-items:center;font-size:25px}
+.obtn.right{border-color:var(--rice);background:var(--rice-soft)}.obtn.wrong{border-color:var(--coral);background:var(--coral-soft);animation:shake .4s}
+.nb{white-space:nowrap}
+.ritem.mapimg>img{aspect-ratio:auto}
+/* candy buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:9px 18px;font-weight:900;font-size:18px;background:var(--sea);color:#fff;box-shadow:0 4px 0 var(--sea-d);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sea-d)}
+.btn.soft{background:var(--sea-soft);color:var(--sea);box-shadow:0 4px 0 var(--line)}
+.btn.green{background:var(--rice);box-shadow:0 4px 0 var(--rice-d)}
+.btn.sun{background:var(--sun);color:#3b2a00;box-shadow:0 4px 0 var(--sun-d)}
+.btn.coral{background:var(--coral);box-shadow:0 4px 0 var(--coral-d)}
+.btn[disabled]{opacity:.35;cursor:default;transform:none}
+.btn svg{width:22px;height:22px;flex:none}
+
+.ptitle{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ptitle .tag{background:var(--sea);color:#fff;font-weight:900;border-radius:999px;padding:3px 16px}
+.ptitle h2{margin:0;font-family:var(--f-text);font-size:clamp(26px,4.6vw,36px)}
+
+/* learn page */
+.paper{background:var(--card);border-radius:24px;box-shadow:0 8px 24px var(--shadow);padding:20px 22px 24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:840px){.paper{grid-template-columns:1fr}}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}
+.ptext{font-family:var(--f-text);font-size:clamp(25px,2.7vw,32px);line-height:1.95;letter-spacing:.07em}
+.ptext p{margin:0 0 .3em;text-indent:2em} .ptext p.sal{text-indent:0} .ptext p.sub{text-indent:0;font-family:var(--f-ui);font-weight:900;color:var(--sea-d);margin-top:.6em!important} .ptext p.sig{text-indent:0;text-align:right;padding-right:1em} .ptext p.wish{text-indent:2em}
+.ptext.poem{padding-left:1.2em;border-left:6px solid var(--sun-soft)}
+.ptext.poem p{text-indent:0;margin:0}
+.bookv{width:100%;max-height:68vh;border-radius:16px;background:#000;display:block}
+.bookver{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.bookver .btn[aria-pressed="true"]{background:var(--sun);color:#3b2a00;box-shadow:0 4px 0 var(--sun-d)}
+.poemtag{background:var(--sun-soft);color:var(--sun-d);font-weight:900;border-radius:999px;padding:2px 12px;font-size:16px}
+.clause{border-radius:6px;cursor:pointer;transition:background .15s}
+.clause:hover{background:var(--sea-soft)}
+.clause.reading{background:var(--read)}
+.showr .seg[data-r]{cursor:help;text-decoration-line:underline;text-decoration-style:wavy;text-decoration-thickness:2px;text-underline-offset:9px;text-decoration-color:var(--u,var(--coral))}
+.ptext .seg.lit{background:var(--coral-soft);cursor:pointer;text-decoration-line:underline;text-decoration-style:wavy;text-decoration-thickness:2px;text-underline-offset:9px;text-decoration-color:var(--u,var(--coral))}
+.vw{border:0;background:var(--sun-soft);border-radius:8px;padding:0 3px;font:inherit;letter-spacing:inherit;color:var(--sea);font-weight:700;cursor:pointer;box-shadow:inset 0 -3px 0 var(--sun)}
+.vw:hover{background:var(--sun)}
+.legend{margin-top:18px;padding-top:14px;border-top:2px dashed var(--line);display:flex;flex-direction:column;gap:10px}
+.lrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lrow .lb{font-weight:900;font-size:16px;color:var(--muted);margin-right:4px}
+.chipb{border:0;border-radius:999px;padding:3px 14px;font-weight:900;font-size:16px;font-family:var(--f-ui)}
+.vchip{background:var(--sun-soft);color:var(--sea);font-size:18px}
+.t-sea{background:var(--sea-soft);color:var(--sea);--u:var(--sea)} .t-rice{background:var(--rice-soft);color:var(--rice);--u:var(--rice)}
+.t-sun{background:var(--sun-soft);color:var(--sun-d);--u:var(--sun)} .t-coral{background:var(--coral-soft);color:var(--coral);--u:var(--coral)}
+.t-plum{background:var(--plum-soft);color:var(--plum);--u:var(--plum)} .t-pink{background:var(--pink-soft);color:var(--pink);--u:var(--pink)}
+.t-teal{background:var(--teal-soft);color:var(--teal);--u:var(--teal)}
+.seg.t-sea,.seg.t-rice,.seg.t-sun,.seg.t-coral,.seg.t-plum,.seg.t-pink,.seg.t-teal{background:none;color:inherit}
+.ptext .seg.lit.t-sea,.ptext .seg.lit.t-rice,.ptext .seg.lit.t-sun,.ptext .seg.lit.t-coral,.ptext .seg.lit.t-plum,.ptext .seg.lit.t-pink,.ptext .seg.lit.t-teal{background:var(--sun-soft)}
+.scene{margin:0;border-radius:18px;overflow:hidden;border:3px solid var(--line);position:sticky;top:12px}
+.scene img{display:block;width:100%;height:auto;cursor:zoom-in}
+.scene figcaption{font-size:16px;color:var(--muted);padding:6px 12px;background:var(--card);display:flex;align-items:center;gap:8px;justify-content:space-between}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mini{border:0;background:var(--rice-soft);color:var(--rice);border-radius:10px;width:38px;height:34px;display:grid;place-items:center;flex:none}
+.mini svg{width:20px;height:20px}
+
+/* modal */
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(15,15,50,.5);display:grid;place-items:center;padding:20px;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.modal{background:var(--card);border-radius:24px;width:min(600px,100%);max-height:calc(100% - 20px);overflow:auto;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pop .22s cubic-bezier(.2,1.4,.5,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.modal .x{position:absolute;right:10px;top:8px;border:0;background:var(--card);border-radius:50%;width:44px;height:44px;font-size:28px;line-height:1;color:var(--muted);z-index:1}
+.modal.wide{width:min(920px,100%)}
+.modal.img{width:min(1000px,100%)} .modal.img img{display:block;width:100%}
+.mv{display:grid;grid-template-columns:230px 1fr;gap:0}
+@media (max-width:520px){.mv{grid-template-columns:1fr}}
+.mv img{width:100%;height:100%;min-height:230px;object-fit:cover;display:block}
+.mv .bd{padding:22px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.mv .kind{font-weight:900;color:var(--sun-d);font-size:15px;letter-spacing:.1em}
+.mv .word{font-family:var(--f-text);font-size:48px;font-weight:700;color:var(--sea);line-height:1.15}
+.mv .mean{font-size:24px;line-height:1.55;margin:0}
+.mr{padding:24px 24px 22px;display:flex;flex-direction:column;gap:16px}
+.mr h3{margin:0;font-size:26px;font-weight:900;color:var(--coral)}
+.ritem{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:start;border:3px solid var(--line);border-radius:20px;padding:14px}
+@media (max-width:600px){.ritem{grid-template-columns:1fr}}
+.ritem>img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block}
+.ritem.noimg{grid-template-columns:1fr}
+.ritem .rb{display:flex;flex-direction:column;gap:8px;min-width:0}
+.rdef{margin:0;font-size:17px;color:var(--muted);font-weight:700;background:var(--bg);border-radius:10px;padding:6px 10px}
+.rname{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rname .chipb{font-size:20px;padding:4px 16px}
+.clue{font-size:15px;color:var(--muted);font-weight:700}
+.rex{font-family:var(--f-text);font-size:25px;line-height:1.6;margin:0}
+.rex q{quotes:"「" "」"}
+.rwhy{margin:0;font-size:19px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts .btn{font-size:16px;padding:7px 14px}
+.stt{margin:0;font-family:var(--f-text);font-size:26px;line-height:1.3}
+.litbar{display:inline-flex;align-items:center;gap:6px}
+.struct{display:flex;gap:8px;flex-wrap:wrap}
+.struct span{flex:1 1 120px;border-radius:14px;padding:6px 10px;text-align:center;font-weight:900;font-size:17px}
+.struct small{display:block;font-weight:700;font-size:14px;opacity:.85}
+.vlist{display:flex;flex-direction:column;gap:14px}
+.vcard{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:center;border:3px solid var(--line);border-radius:20px;padding:12px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.vcard:hover{border-color:var(--rice);transform:translateY(-2px)}
+@media (max-width:600px){.vcard{grid-template-columns:1fr}}
+.vthumb{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#222}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.1) brightness(.85)}
+.vthumb .play{position:absolute;inset:0;display:grid;place-items:center}
+.vthumb .play span{width:64px;height:46px;border-radius:14px;background:#e62117;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.vthumb .play svg{width:26px;height:26px;color:#fff}
+.vbd{display:flex;flex-direction:column;gap:6px;min-width:0}
+.vt{font-size:22px;font-weight:900;line-height:1.35}
+.vn{font-size:18px;color:var(--muted)}
+.vgo{font-weight:900;color:var(--rice);font-size:16px}
+.vtip{margin:0;font-size:15px;color:var(--muted)}
+
+/* quiz page */
+.qcard{background:var(--card);border-radius:26px;box-shadow:0 8px 24px var(--shadow);padding:22px clamp(16px,4vw,40px) 28px;display:flex;flex-direction:column;gap:18px;max-width:860px;width:100%;margin:0 auto}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pdots{display:flex;gap:8px}
+.pd{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;border:3px solid var(--line);color:var(--muted)}
+.pd.now{border-color:var(--sun);background:var(--sun-soft);color:var(--ink)}
+.pd.good{background:var(--rice);border-color:var(--rice);color:#fff}
+.pd.meh{background:var(--sun);border-color:var(--sun);color:#3b2a00}
+.qq{display:flex;gap:12px;align-items:flex-start}
+.qq .qt{flex:1;font-size:clamp(24px,3.6vw,31px);font-weight:900;line-height:1.45}
+.qspk{flex:none;border:0;background:var(--rice-soft);color:var(--rice);border-radius:14px;width:54px;height:50px;display:grid;place-items:center;box-shadow:0 4px 0 var(--line)}
+.qspk svg{width:28px;height:28px}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;border:3px solid var(--line);background:var(--card);border-radius:18px;padding:12px 16px;font-size:clamp(20px,2.8vw,25px);font-weight:700;box-shadow:0 4px 0 var(--line);transition:transform .08s}
+.opt:hover{border-color:var(--sea)}
+.opt:active{transform:translateY(2px)}
+.opt .l{flex:none;width:40px;height:40px;border-radius:12px;background:var(--sea-soft);color:var(--sea);display:grid;place-items:center;font-weight:900}
+.opt.right{border-color:var(--rice);background:var(--rice-soft);box-shadow:0 4px 0 var(--rice-d);animation:bounce .5s}
+.opt.right .l{background:var(--rice);color:#fff}
+.opt.wrong{border-color:var(--coral);background:var(--coral-soft);animation:shake .4s;opacity:.7}
+.opt.wrong .l{background:var(--coral);color:#fff}
+.opt[disabled]{cursor:default}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes bounce{40%{transform:scale(1.05)}70%{transform:scale(.98)}}
+.fb{min-height:1.6em;font-weight:900;font-size:22px;text-align:center}
+.fb.good{color:var(--rice)} .fb.bad{color:var(--coral)}
+.fb .btn{font-size:17px;padding:6px 14px;margin-left:6px;vertical-align:middle}
+/* fill page */
+.fsent{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fsent .fs{flex:1;font-family:var(--f-text);font-size:clamp(28px,4vw,40px);line-height:1.7;letter-spacing:.06em}
+.blank{display:inline-block;min-width:3.6em;border-bottom:4px solid var(--sea);margin:0 6px;text-align:center;color:var(--rice);font-weight:700}
+.blank.filled{background:var(--rice-soft);border-radius:8px 8px 0 0;animation:pop .3s}
+.wbox{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;border:3px dashed var(--line);border-radius:20px;padding:16px}
+.wopt{display:flex;align-items:center;gap:6px}
+.wbtn{border:3px solid var(--sea);background:var(--card);color:var(--sea);border-radius:18px;min-width:160px;min-height:72px;padding:6px 20px;font-family:var(--f-text);font-size:clamp(28px,3.6vw,36px);font-weight:700;box-shadow:0 4px 0 var(--line);transition:transform .08s}
+.wbtn:active{transform:translateY(2px)}
+.wbtn.right{border-color:var(--rice);background:var(--rice-soft);color:var(--rice);animation:bounce .5s}
+.wbtn.wrong{border-color:var(--coral);background:var(--coral-soft);color:var(--coral);animation:shake .4s;opacity:.6}
+.ptext mark{background:var(--read);border-radius:6px;padding:0 2px;color:inherit}
+.qrbox{padding:26px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.qrbox svg{width:min(340px,70vw);height:auto}
+.qrbox .url{font-size:15px;color:var(--muted);word-break:break-all}
+.notice{background:var(--sun-soft);border-radius:12px;padding:8px 14px;font-size:16px;margin:0}
+.exp{display:flex;gap:10px;align-items:center;background:var(--rice-soft);border-radius:14px;padding:10px 14px;font-size:20px;font-weight:700}
+.qnav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.finish{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0}
+.finish h3{margin:0;font-size:clamp(30px,5vw,40px);font-family:var(--f-text)}
+.finish p{margin:0;font-size:20px}
+.stars{display:flex;gap:8px}
+.star{width:52px;height:52px;color:var(--line)}
+.star.on{color:var(--sun);animation:pop .4s backwards}
+.star.on:nth-child(2){animation-delay:.12s}.star.on:nth-child(3){animation-delay:.24s}.star.on:nth-child(4){animation-delay:.36s}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.kcard{border-radius:18px;padding:10px 18px 6px;margin:14px 0;border:2px solid var(--line)}
+.kcard .kh{font-family:var(--f-ui);font-weight:900;font-size:clamp(20px,2.6vw,24px);letter-spacing:.04em}
+.kcard p{text-indent:0!important;margin:0!important}
+.kc-blue{background:#e8f2fb;border-color:#a9c9e6}.kc-blue .kh{color:#1f4e7a}
+.kc-green{background:#e6f5ea;border-color:#a8d7b5}.kc-green .kh{color:#21764a}
+.kc-pink{background:#fdeaee;border-color:#f0b6c2}.kc-pink .kh{color:#b03a55}
+.lrow2{display:grid;grid-template-columns:5.2em 1fr;gap:10px;align-items:center;background:#fffbea;border-left:4px dashed #e8a0a0;border-right:2px solid #f0c7c7;border-bottom:2px solid #eadfc4;padding:6px 14px}
+.lrow2 .lk{font-family:var(--f-ui);font-weight:900;color:#b03a55;font-size:clamp(20px,2.4vw,24px)}
+.lrow2 p{text-indent:0!important;margin:0!important}
+.psub{font-weight:900;color:var(--muted);font-size:22px}
+.prac{margin-top:14px;background:var(--sun-soft);border-radius:18px;padding:12px 18px;border:2px dashed var(--sun)}
+.prac .ph{font-weight:900;font-size:22px;color:var(--sun-d)}
+.prac .pq{display:flex;gap:10px;align-items:center;font-size:clamp(22px,2.8vw,27px);font-weight:900;margin:6px 0}
+.popts{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0}
+.pbtn{min-width:140px;min-height:64px;border:3px solid var(--line);background:#fff;border-radius:16px;font-family:var(--f-text);font-size:clamp(26px,3.2vw,32px);font-weight:700;box-shadow:0 4px 0 var(--line)}
+.pbtn.ok{border-color:var(--rice);background:var(--rice-soft)} .pbtn.no{border-color:var(--coral);background:var(--coral-soft);animation:shake .3s}
+.pfb{font-size:22px;font-weight:900;min-height:1.5em;color:var(--sea-d)}
+.paper.wide{grid-template-columns:1fr} .floatimg{float:right;width:min(260px,34%);margin:0 0 10px 16px;border-radius:16px;border:2px solid var(--line)} .lrow2 p .seg{white-space:normal} .kcard,.lrow2{overflow:hidden}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="stars"></div>
+  <div class="in bar">
+    <div class="lesson"><span class="no">六上・第十一課・小說</span><h1>下午茶風波</h1><span class="lamp">🍰</span></div>
+    <div class="modes" role="group" aria-label="切換頁面">
+      <button id="m-learn" type="button" aria-pressed="true">課文學習</button>
+      <button id="m-fill" type="button" aria-pressed="false">閱讀填寫</button>
+      <button id="m-quiz" type="button" aria-pressed="false">閱讀小測驗</button>
+    </div>
+    <div class="tools">
+      <span>朗讀速度</span>
+      <button class="pill" data-rate="0.8" type="button">慢</button>
+      <button class="pill" data-rate="1" type="button" aria-pressed="true">中</button>
+      <button class="pill" data-rate="1.2" type="button">快</button>
+      <button class="pill" id="sfx" type="button" aria-pressed="true">音效 開</button>
+      <button class="pill" id="qrBtn" type="button">▦ QR</button>
+    </div>
+  </div>
+</header>
+<div class="in wrap">
+  <nav class="route" aria-label="課文段落"><ol id="route"></ol></nav>
+  <main id="main" style="display:flex;flex-direction:column;gap:20px"></main>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="lib/qrcode.js"></script>
+
+<script>
+const D={"RT": {"摹寫": ["t-teal", "把看到、聽到的寫出來"], "設問": ["t-coral", "故意提出問題"], "類疊": ["t-plum", "同一個字詞重複出現"], "譬喻": ["t-pink", "用相像的東西來比"], "結構": ["t-rice", "文章安排的方法"], "句型": ["t-sun", "可以學起來的說法"]}, "RDEF": {"摹寫": "摹寫是把眼睛看到、耳朵聽到的樣子和聲音寫出來，讓讀者好像親眼看見、親耳聽見。", "設問": "設問是故意提出問題，引起讀者的注意和思考，讓話說得更有力量。", "類疊": "類疊是把同一個字或詞重複使用，讀起來更有節奏，也讓感覺更強烈。", "譬喻": "譬喻是用一個相像的東西來比另一個東西，常常會用到「像」這個字。", "結構": "結構是作者安排文章內容的方法。", "句型": "句型是一種可以學起來、用在自己說話和寫作的說法。"}, "P": [{"n": "書", "lb": "故事背景", "t": "這一課取自哪本小說？", "s": "故事背景", "per": "第 1 節", "text": ["這一課改寫自小說《綠屋的安妮》，又叫《清秀佳人》。作者是加拿大作家露西．莫德．蒙哥馬利。", "故事發生在加拿大的愛德華王子島。馬修和瑪麗亞是一對年老的兄妹，原本想{領養}一個男孩來幫忙{農事}，沒想到來的是紅頭髮的女孩安妮。", "安妮活潑、愛說話，又很會想像，為他們的生活帶來許多樂趣。後來，她在鎮上認識了{摯友}戴安娜。"], "v": [["領養", "把別人的孩子當作自己的孩子來照顧。", "b3"], ["農事", "田裡的工作，例如種菜、收割。", "b4"], ["摯友", "最要好、最親密的朋友。", "v81"]], "r": [["結構", "認識一本小說，先問三件事", ["改寫自小說《綠屋的安妮》", "作者是加拿大作家露西．莫德．蒙哥馬利", "故事發生在加拿大的愛德華王子島"], "讀小說前，先弄清楚：書名是什麼？作者是誰？故事發生在哪裡？知道了，讀起來就容易多了。"]], "cap": "綠屋、寫小說的作家，還有安妮和馬修第一次見面", "img": "p00", "sup": [{"k": "小知識", "t": "作者：露西．莫德．蒙哥馬利", "b": "她是加拿大的女作家，在愛德華王子島長大。西元一九〇八年，她三十多歲時出版了《綠屋的安妮》，這是她的第一本長篇小說，讓她成為世界有名的作家。", "img": "b2"}, {"k": "小知識", "t": "故事發生在哪裡？", "b": "愛德華王子島在加拿大的東邊，離臺灣大約一萬兩千公里。島上有紅色的泥土、綠色的草原和藍色的大海。現在還有一間「綠屋」可以參觀，每年有很多書迷去看。", "img": "map"}, {"k": "小知識", "t": "這一課在小說的哪裡？", "b": "小說一共有三十八章，這一課的故事在第十六章到第十八章。小說裡，戴安娜原本要喝的是覆盆子汁，喝錯的是醋栗酒；課本改成我們比較熟悉的草莓汁和葡萄酒。", "img": "s1b"}, {"k": "想一想", "t": "想要男孩，卻來了女孩", "b": "馬修和瑪麗亞本來想領養男孩，最後還是把安妮留下來。你覺得是為什麼？"}], "fill": [{"pre": "這一課改寫自小說《", "post": "》。", "a": "綠屋的安妮", "o": ["綠屋的安妮", "小婦人"], "f": "這一課改寫自小說《綠屋的安妮》"}, {"pre": "馬修和瑪麗亞原本想領養", "post": "來幫忙農事。", "a": "男孩", "o": ["男孩", "小狗"], "f": "原本想領養一個男孩來幫忙農事"}], "q": [["《綠屋的安妮》還有另一個書名，是什麼？", ["《小王子》", "《清秀佳人》", "《湯姆歷險記》"], 1, "《綠屋的安妮》又叫《清秀佳人》。", "又叫《清秀佳人》"], ["這個故事發生在哪一個國家？", ["加拿大", "日本", "臺灣"], 0, "故事發生在加拿大的愛德華王子島。", "故事發生在加拿大的愛德華王子島"], ["馬修和瑪麗亞原本想領養什麼人？", ["會唱歌的女孩", "年紀很小的嬰兒", "能幫忙農事的男孩"], 2, "他們原本想領養男孩來幫忙農事，沒想到來的是安妮。", "原本想領養一個男孩來幫忙農事"]], "vid": [{"id": "k6UUFsmGgU8", "t": "《清秀佳人》第一章", "n": "聽聽小說一開始說了什麼。（中文朗讀）", "pl": "小說朗讀"}, {"id": "VO8zaa_vd-U", "t": "拜訪愛德華王子島", "n": "看看故事發生的地方：加拿大的愛德華王子島。", "pl": "旅遊介紹"}]}, {"n": "人", "lb": "認識人物", "t": "故事人物卡", "s": "認識人物", "per": "第 1 節", "text": ["馬修和瑪麗亞是一對年老的兄妹，住在綠屋。他們收養了安妮。", "安妮在鎮上認識了好朋友戴安娜。戴安娜的妹妹叫蜜妮，巴利夫人是她們的媽媽。", "可是，一場誤會讓她們的友誼出現了風波。"], "v": [], "r": [["結構", "故事裡有誰", ["馬修和瑪麗亞是一對年老的兄妹", "安妮在鎮上認識了好朋友戴安娜"], "讀故事前，先弄清楚人物和他們的關係：安妮住在綠屋，戴安娜住在巴利家，兩家是鄰居。"]], "cap": "上排：安妮、戴安娜；中排：瑪麗亞、馬修；下排：巴利夫人、蜜妮", "img": "p0", "sup": [{"k": "小知識", "t": "兩個家庭", "b": "馬修和瑪麗亞是兄妹，兩人都沒有結婚，住在屋頂是綠色的「綠屋」。戴安娜、蜜妮和爸爸媽媽住在附近的巴利家，兩家是鄰居。"}, {"k": "想一想", "t": "「風波」是什麼？", "b": "課名是「下午茶風波」。風波就是發生了糾紛或麻煩。猜一猜：喝下午茶，會發生什麼麻煩呢？"}], "fill": [{"pre": "收養安妮的人是馬修和", "post": "。", "a": "瑪麗亞", "o": ["瑪麗亞", "巴利夫人"], "f": "馬修和瑪麗亞是一對年老的兄妹"}, {"pre": "蜜妮是戴安娜的", "post": "。", "a": "妹妹", "o": ["姐姐", "妹妹"], "f": "戴安娜的妹妹叫蜜妮"}], "q": [["安妮和戴安娜是什麼關係？", ["姐妹", "好朋友", "同事"], 1, "安妮和戴安娜是最要好的朋友，也叫摯友。", "安妮在鎮上認識了好朋友戴安娜"], ["巴利夫人是誰的媽媽？", ["安妮", "馬修", "戴安娜和蜜妮"], 2, "巴利夫人是戴安娜和蜜妮的媽媽。", "巴利夫人是她們的媽媽"], ["「下午茶風波」的「風波」是什麼意思？", ["發生了麻煩", "刮大風", "喝茶的方法"], 0, "風波在這裡是說發生了糾紛或麻煩。", "一場誤會讓她們的友誼出現了風波"]], "vid": [{"id": "0xlglHiM_UQ", "t": "國小六上國語 第十一課 下午茶風波", "n": "用三分鐘聽聽整課在說什麼。", "pl": "課文介紹"}, {"id": "TtJZoS_3NL8", "t": "《紅髮安妮》第十六章：黛安娜來喝茶", "n": "聽聽小說裡的這一段故事。（中文朗讀，人名翻譯和課本不同）", "pl": "小說朗讀"}]}, {"n": "1～3", "lb": "第1～3段", "t": "下午茶出事了", "s": "下午茶出事了", "per": "第 1 節", "text": ["十月的綠屋，楓紅層層，{美景如畫}。安妮邀請戴安娜到家裡喝下午茶。", "兩人{有模有樣}的學大人問候，不一會兒就{恢復}{活潑}的樣子。戴安娜慢慢品嘗草莓汁，說：「真好喝！」安妮說：「喜歡的話，盡量喝！我去廚房泡茶。」", "安妮回到客廳時，戴安娜已經喝了兩大杯，安妮又請她喝第三杯。不久，戴安娜手扶{前額}說：「我覺得頭暈，我想回家。」安妮嚇得{手足無措}。戴安娜一口點心也沒吃，任憑安妮怎麼{勸說}，她都{堅持}要走。安妮只好失望的扶她回家。"], "v": [["美景如畫", "風景美得像圖畫一樣。", "v11"], ["有模有樣", "學得很像、做得不錯。", "v12"], ["恢復", "變回原來的樣子。", "v13"], ["活潑", "很有活力，不呆板。", "v14"], ["前額", "額頭，在眉毛上面。", "v21"], ["手足無措", "慌張，不知怎麼辦。", "v22"], ["勸說", "用話說服別人。", "v23"], ["堅持", "不改變自己的決定。", "v24"]], "r": [["摹寫", "眼睛看到的秋天", ["楓紅層層", "美景如畫"], "作者寫出秋天的顏色：綠色的屋子、紅色的楓葉，讓我們好像看見一幅畫。"], ["類疊", "層層", ["楓紅層層"], "「層層」是重複的字，讓人感覺楓葉好多、好茂密。"], ["句型", "任憑……都……", ["任憑安妮怎麼勸說，她都堅持要走"], "意思是：不管怎麼做，結果都不會改變。例如：任憑我怎麼叫他，他都不肯起床。"]], "cap": "安妮請戴安娜喝下午茶，戴安娜卻頭暈了", "img": "p1", "sup": [{"k": "小知識", "t": "小朋友不能喝酒", "b": "酒會傷害小朋友的腦和身體，所以法律規定，沒有滿十八歲不能喝酒。喝飲料以前，要先看清楚瓶子上的標示。"}, {"k": "想一想", "t": "安妮的心情", "b": "安妮準備了好多點心，戴安娜卻一口也沒吃就要走。你覺得安妮的心情怎麼樣？"}], "fill": [{"pre": "戴安娜覺得", "post": "，想要回家。", "a": "頭暈", "o": ["頭暈", "肚子餓"], "f": "我覺得頭暈"}, {"pre": "安妮嚇得", "post": "，不知道怎麼辦。", "a": "手足無措", "o": ["有模有樣", "手足無措"], "f": "安妮嚇得手足無措"}], "q": [["安妮邀請戴安娜到家裡做什麼？", ["寫功課", "喝下午茶", "摘楓葉"], 1, "安妮邀請戴安娜到家裡喝下午茶。", "安妮邀請戴安娜到家裡喝下午茶"], ["安妮為什麼會「手足無措」？", ["蛋糕不見了", "果汁打翻了", "戴安娜突然不舒服"], 2, "戴安娜突然頭暈，安妮嚇壞了，不知道怎麼辦。", "安妮嚇得手足無措"], ["安妮扶戴安娜回家時，心情怎麼樣？", ["很失望", "很開心", "很生氣"], 0, "安妮準備了點心，戴安娜卻一口也沒吃就要走，所以她很失望。", "安妮只好失望的扶她回家"]], "vid": [{"id": "uM-_j9RzTQE", "t": "楓葉和楓糖漿王國是哪裡？", "n": "看看加拿大秋天的楓紅。", "pl": "加拿大楓葉"}, {"id": "OFtk84S3ThI", "t": "飲酒危害：家庭聚會篇", "n": "三十秒認識喝酒對身體的傷害。", "pl": "健康小提醒"}]}, {"n": "4～6", "lb": "第4～6段", "t": "原來是葡萄酒！", "s": "原來是酒", "per": "第 1 節", "text": ["幾天後，安妮聽鄰居說，巴利夫人{暴跳如雷}，不准戴安娜再和她玩，因為安妮把戴安娜「{灌醉}」了。安妮{淚流滿面}，哭倒在沙發上。", "瑪麗亞問：「你給她喝了什麼？」安妮說：「草莓汁啊！」瑪麗亞去查看，原來那瓶不是草莓汁，而是她{釀}的葡萄酒。她跟安妮講錯位置了。", "雖然是{無心之過}，可是安妮沒有勇氣向巴利夫人解釋，只好{央求}瑪麗亞替她說，但巴利夫人不肯{原諒}她。安妮緊閉{雙脣}，下了大決心，頂著寒風奔往巴利家，含淚哀求諒解。巴利夫人仍舊板著臉說：「不要再來找戴安娜！」"], "v": [["暴跳如雷", "非常、非常生氣。", "v31"], ["灌醉", "讓人喝太多酒，醉了。", "v32"], ["淚流滿面", "滿臉都是眼淚。", "v33"], ["釀", "用水果等食材做成酒。", "v34"], ["無心之過", "不是故意犯的錯。", "v41"], ["央求", "苦苦的請求。", "v42"], ["原諒", "不再責怪對方。", "v43"], ["雙脣", "上嘴脣和下嘴脣。", "v44"]], "r": [["句型", "不是……而是……", ["那瓶不是草莓汁，而是她釀的葡萄酒"], "前面說「不對的」，後面說「正確的」。例如：這不是我的書，而是弟弟的書。"], ["句型", "雖然……可是……", ["雖然是無心之過，可是安妮沒有勇氣向巴利夫人解釋"], "後面和前面的意思相反。例如：雖然下雨了，可是我還是去上學。"], ["結構", "衝突：想做的事被擋住了", ["含淚哀求諒解", "不要再來找戴安娜"], "安妮想跟戴安娜和好，巴利夫人卻不肯原諒她。想做的事遇到阻礙，就會產生衝突，讓故事更精采。"]], "cap": "真相大白後，安妮去巴利家道歉", "img": "p2", "sup": [{"k": "小知識", "t": "葡萄酒怎麼來的？", "b": "把葡萄放一段時間，讓它發酵，就會變成酒，這叫做「釀」。葡萄酒和草莓汁都是紅色的，所以安妮和戴安娜都沒有發現。"}, {"k": "想一想", "t": "誰做錯了？", "b": "安妮拿錯瓶子，是因為瑪麗亞講錯了位置。想一想：安妮是故意的嗎？如果你是巴利夫人，你會原諒她嗎？"}], "fill": [{"pre": "巴利夫人以為安妮把戴安娜「", "post": "」了。", "a": "灌醉", "o": ["灌醉", "嚇跑"], "f": "安妮把戴安娜「灌醉」了"}, {"pre": "安妮先央求", "post": "替她解釋。", "a": "瑪麗亞", "o": ["馬修", "瑪麗亞"], "f": "只好央求瑪麗亞替她說"}, {"pre": "安妮下了大決心，奔往巴利家", "post": "。", "a": "道歉", "o": ["道歉", "喝茶"], "f": "奔往巴利家，含淚哀求諒解"}], "q": [["戴安娜喝的「草莓汁」，其實是什麼？", ["瑪麗亞釀的葡萄酒", "真的草莓汁", "熱紅茶"], 0, "那瓶不是草莓汁，而是瑪麗亞釀的葡萄酒。", "那瓶不是草莓汁，而是她釀的葡萄酒"], ["為什麼說這件事是安妮的「無心之過」？", ["她想捉弄戴安娜", "她以為那是草莓汁，不是故意的", "她討厭巴利夫人"], 1, "瑪麗亞講錯了位置，安妮以為那是草莓汁，不是故意的。", "她跟安妮講錯位置了"], ["安妮已經知道巴利夫人不原諒她，為什麼還要去巴利家？", ["她想再喝一次果汁", "瑪麗亞叫她去拿東西", "她很重視友誼，想得到原諒"], 2, "安妮很重視和戴安娜的友誼，所以鼓起勇氣親自去道歉。", "下了大決心，頂著寒風奔往巴利家"]], "vid": [{"id": "vmBdP4nQx3k", "t": "心靈環保生活教育動畫：認錯的勇氣", "n": "做錯事時，怎麼鼓起勇氣道歉？", "pl": "法鼓山"}, {"id": "99Hjqvr3u0c", "t": "葡萄酒釀製過程", "n": "看看「釀」葡萄酒是怎麼做的。", "pl": "語詞介紹"}]}, {"n": "7～8", "lb": "第7～8段", "t": "傷心的道別", "s": "傷心的道別", "per": "第 1 節", "text": ["第二天，戴安娜在窗外招手，安妮立刻飛奔出去。看見戴安娜{垂頭喪氣}，安妮也變得{無精打采}。戴安娜說：「媽媽還是不准我跟你來往。我百般{乞求}，她才准我用十分鐘跟你{話別}。」", "安妮說：「十分鐘怎麼夠呢？不論發生什麼事，我們都不能忘了彼此。」戴安娜哭了，安妮只能揮手目送她離去。"], "v": [["垂頭喪氣", "低著頭，很失望。", "v51"], ["無精打采", "沒有精神的樣子。", "v52"], ["乞求", "拜託、懇求別人。", "v53"], ["話別", "分開前，說話道別。", "v54"]], "r": [["設問", "十分鐘怎麼夠呢？", ["十分鐘怎麼夠呢？"], "安妮不是真的要問時間，她的意思是：十分鐘根本不夠！用問句來說，不捨的心情更強烈。"], ["句型", "不論……都……", ["不論發生什麼事，我們都不能忘了彼此"], "意思是：不管怎麼樣，結果都一樣。例如：不論天氣多冷，他都準時上學。"]], "cap": "兩個好朋友傷心的道別", "img": "p3", "sup": [{"k": "小知識", "t": "四個字的心情", "b": "「垂頭喪氣」和「無精打采」都是沒有精神的樣子。一個人心情不好時，頭會低低的，走路也慢慢的，看他的動作就能猜到他的心情。"}, {"k": "想一想", "t": "十分鐘可以說什麼？", "b": "如果你和最好的朋友只剩十分鐘，你最想對他說什麼？"}], "fill": [{"pre": "戴安娜誤喝了", "post": "，引起了誤會。", "a": "葡萄酒", "o": ["葡萄酒", "熱紅茶"], "f": "媽媽還是不准我跟你來往", "tag": "事件一・起因", "img": "s1b"}, {"pre": "安妮親自去", "post": "，還是不被原諒。", "a": "道歉", "o": ["道歉", "唱歌"], "f": "媽媽還是不准我跟你來往", "tag": "事件一・經過", "img": "s4b"}, {"pre": "兩人約定不能", "post": "，傷心的道別。", "a": "忘了彼此", "o": ["再說話", "忘了彼此"], "f": "我們都不能忘了彼此", "tag": "事件一・結果", "img": "s5b"}], "q": [["安妮說「十分鐘怎麼夠呢？」她真正的意思是什麼？", ["十分鐘剛剛好", "她不知道時間", "十分鐘太短了，她捨不得分開"], 2, "安妮覺得十分鐘太短了，她捨不得和戴安娜分開。", "十分鐘怎麼夠呢？"], ["巴利夫人准戴安娜用多少時間話別？", ["十分鐘", "一小時", "一整天"], 0, "媽媽只准她用十分鐘話別。", "她才准我用十分鐘跟你話別"], ["兩個人約定了什麼？", ["明天再喝下午茶", "不能忘了彼此", "一起去找瑪麗亞"], 1, "她們約定：不論發生什麼事，都不能忘了彼此。", "不論發生什麼事，我們都不能忘了彼此"]], "vid": [{"id": "E-HXDoyl5Kg", "t": "情緒劇場：我們還是好朋友", "n": "好朋友發生誤會了，要怎麼解開？", "pl": "樂樂TV"}, {"id": "qq-MGwXssGY", "t": "國小國語 認識修辭：設問", "n": "「十分鐘怎麼夠呢？」就是設問。", "pl": "修辭教學"}]}, {"n": "9～12", "lb": "第9～12段", "t": "安妮救了蜜妮", "s": "救了蜜妮", "per": "第 2 節", "text": ["{寒冬}的某一天，廚房門忽然被推開，戴安娜{臉色蒼白}的說：「我妹妹蜜妮得了{喉炎}，病得不輕。爸媽都不在家，沒人能去找醫師！」", "馬修立刻出門去請醫師。安妮說：「不用怕，我有照顧病人的{經驗}，我們快走！」", "安妮先檢查病人的情況，接著{熟練}的工作起來。她請人準備熱水，幫蜜妮換衣服。他們{不眠不休}的守候著。醫師到達時，已經是半夜三點了。", "醫師告訴巴利夫婦：「我趕到時，蜜妮已經{度過危險期}。綠屋那個女孩真是{了不起}，幸好有她救了蜜妮一命。」"], "v": [["寒冬", "很冷的冬天。", "v61"], ["臉色蒼白", "臉白白的，沒有血色。", "v62"], ["喉炎", "喉嚨發炎的病。", "v63"], ["經驗", "以前做過、學會的事。", "v64"], ["熟練", "常常做，做得很順手。", "v71"], ["不眠不休", "不睡覺，也不休息。", "v72"], ["度過危險期", "最危險的時候過去了。", "v73"], ["了不起", "很厲害，值得稱讚。", "v74"]], "r": [["類疊", "不眠不休", ["不眠不休"], "「不」字用了兩次，強調他們一直沒有睡、沒有休息，非常辛苦。"], ["句型", "先……接著……", ["安妮先檢查病人的情況，接著熟練的工作起來"], "用來說明做事的順序。例如：我先洗手，接著吃點心。"], ["結構", "轉折點：危機變成轉機", ["我妹妹蜜妮得了喉炎", "幸好有她救了蜜妮一命"], "蜜妮生病是一個危機，安妮救了她，也讓兩人的友誼有了變好的機會。"]], "cap": "安妮勇敢的去幫忙，救了蜜妮", "img": "p4", "sup": [{"k": "小知識", "t": "喉炎為什麼危險？", "b": "喉炎是喉嚨發炎腫起來。小小孩的喉嚨很窄，腫起來就會呼吸困難，所以要趕快看醫師。"}, {"k": "想一想", "t": "安妮是怎樣的人？", "b": "巴利夫人不准安妮和戴安娜來往，安妮還是馬上去救蜜妮。換成是你，你會去幫忙嗎？"}], "fill": [{"pre": "戴安娜的妹妹得了", "post": "，病得不輕。", "a": "喉炎", "o": ["喉炎", "感冒"], "f": "我妹妹蜜妮得了喉炎"}, {"order": ["檢查病人的情況", "準備熱水、換衣服", "不眠不休的守候"], "show": [1, 2, 0], "q": "安妮怎麼照顧蜜妮？按照順序點一點。", "f": "安妮先檢查病人的情況"}], "q": [["戴安娜為什麼跑來找安妮？", ["她想喝下午茶", "妹妹生病了，需要幫忙", "她要還東西"], 1, "蜜妮得了喉炎，爸媽都不在家，戴安娜來求助。", "我妹妹蜜妮得了喉炎，病得不輕"], ["安妮被禁止來往，還是馬上去幫忙。她是怎樣的人？", ["勇敢、關心朋友", "膽小、怕麻煩", "愛生氣、會記仇"], 0, "安妮沒有記仇，還馬上去幫忙，是勇敢又關心朋友的人。", "不用怕，我有照顧病人的經驗"], ["醫師為什麼說安妮「了不起」？", ["她會做蛋糕", "她跑得很快", "她救了蜜妮一命"], 2, "醫師到的時候，蜜妮已經度過危險期，是安妮救了她。", "幸好有她救了蜜妮一命"]], "vid": [{"id": "dcu1d4QLvFI", "t": "幼童哮吼症，送醫急救", "n": "喉嚨腫起來為什麼很危險？", "pl": "大愛新聞"}, {"id": "ugv0IpltKBM", "t": "品格繪本：有困難好好說", "n": "遇到困難時，可以怎麼求助？", "pl": "東雨文化"}]}, {"n": "13～14", "lb": "第13～14段", "t": "和好如初", "s": "和好如初", "per": "第 2 節", "text": ["安妮回家後，累得倒頭就睡。醒來後，瑪麗亞告訴她，巴利夫人來道謝，也知道上次安妮不是故意的，希望她和戴安娜{和好如初}。", "安妮飛也似的跑到戴安娜家。直到晚上，她才{神采煥發}的踏著雪地回來。夜空裡，星星像珍珠般閃耀，遠方的{雪橇}鈴音清脆悅耳。然而這一切，都比不上安妮{迴盪}在山野間歡喜的歌聲。"], "v": [["和好如初", "又像以前一樣要好。", "v81"], ["神采煥發", "很有精神和光彩。", "v82"], ["雪橇", "在雪地上滑行的車。", "v83"], ["迴盪", "聲音在四周來回響著。", "v84"]], "r": [["譬喻", "星星像珍珠", ["星星像珍珠般閃耀"], "把星星比成珍珠，讓我們知道星星又亮又美，也看得出安妮的心情很好。"], ["摹寫", "看到的和聽到的", ["星星像珍珠般閃耀", "遠方的雪橇鈴音清脆悅耳"], "星星是眼睛看到的，鈴音是耳朵聽到的。美麗的夜晚，讓人感受到安妮的快樂。"]], "cap": "安妮聽到好消息，開心的唱歌回家", "img": "p5", "sup": [{"k": "小知識", "t": "雪橇和鈴鐺", "b": "雪橇是在雪地上滑行的車，常常用馬來拉。馬身上掛著鈴鐺，跑起來叮叮噹噹，遠遠就聽得到，可以提醒路人小心。"}, {"k": "想一想", "t": "開頭和結尾的風景", "b": "故事開頭有美麗的楓葉，結尾有閃耀的星星。作者用風景告訴我們人物的心情。你覺得這兩個地方，安妮的心情一樣嗎？"}], "fill": [{"pre": "蜜妮得了", "post": "，戴安娜向安妮求助。", "a": "喉炎", "o": ["喉炎", "禮物"], "f": "巴利夫人來道謝", "tag": "事件二・起因", "img": "s6a"}, {"pre": "安妮不眠不休的照顧，幫助蜜妮", "post": "。", "a": "度過危險期", "o": ["去上學", "度過危險期"], "f": "巴利夫人來道謝", "tag": "事件二・經過", "img": "s7a"}, {"pre": "巴利夫人感謝安妮，希望兩人", "post": "。", "a": "和好如初", "o": ["和好如初", "不再見面"], "f": "希望她和戴安娜和好如初", "tag": "事件二・結果", "img": "s8a"}], "q": [["巴利夫人為什麼來道謝？", ["安妮送她禮物", "馬修替安妮道歉", "安妮救了蜜妮"], 2, "安妮救了蜜妮，巴利夫人很感謝她。", "巴利夫人來道謝"], ["巴利夫人知道了什麼事？", ["上次安妮不是故意的", "安妮要搬家了", "安妮喜歡喝酒"], 0, "巴利夫人知道上次安妮不是故意的，所以原諒她了。", "上次安妮不是故意的"], ["從星光、鈴音和歌聲，可以感受到安妮的心情怎麼樣？", ["緊張、害怕", "快樂、滿足", "孤單、難過"], 1, "美麗的星光、好聽的鈴音，還有歡喜的歌聲，都表示安妮很快樂。", "在山野間歡喜的歌聲"]], "vid": [{"id": "ClrvjATFekI", "t": "睡前故事：我們和好吧", "n": "好朋友怎麼和好？", "pl": "費雪阿姨說故事"}, {"id": "BC1hzuxfuOI", "t": "捷克傳統拉雪橇賽", "n": "一分鐘看看雪橇是什麼。", "pl": "語詞介紹"}]}, {"n": "◎", "lb": "整理全課", "t": "整理故事、找出衝突", "s": "整理全課", "per": "第 2 節", "text": ["事件一，誤會生波：戴安娜誤喝了葡萄酒，巴利夫人不准兩人來往。安妮去道歉，還是不被原諒，兩人只好傷心道別。", "事件二，患難相助：蜜妮得了喉炎，大人都不在家。安妮不眠不休的照顧蜜妮，救了她一命。巴利夫人感謝安妮，也原諒了她。", "迴響，歡喜重逢：安妮和戴安娜又成為好朋友，歡喜的歌聲迴盪在山野間。"], "v": [], "r": [["結構", "衝突是什麼？", ["巴利夫人不准兩人來往", "大人都不在家"], "想做的事遇到阻礙，也就是被擋住了，就會產生衝突。衝突讓故事更緊張、更好看，也讓我們看見安妮的勇敢。"], ["結構", "兩個事件加一個結局", ["事件一", "事件二", "迴響"], "這一課先說誤會，再說救人，最後兩人和好。每個事件都有起因、經過和結果。"]], "cap": "真誠付出和關懷，友誼才會長久", "img": "p6", "sup": [{"k": "說一說", "t": "我和朋友", "b": "請你說說看：當朋友遇到困難時，我會怎麼做？例如：朋友忘了帶水彩時，我會借他用。"}, {"k": "想一想", "t": "真正的朋友", "b": "安妮被誤會了，還是願意幫忙。你覺得真正的好朋友，應該怎麼對待對方？"}], "fill": [{"order": ["一起喝下午茶", "發現那是葡萄酒", "兩人傷心道別", "戴安娜跑來求助", "安妮照顧蜜妮", "和好如初"], "imgs": ["s1b", "s3b", "s5b", "s6a", "s7a", "s8b"], "show": [2, 0, 5, 4, 1, 3], "q": "看圖想一想，按照故事的順序點一點。", "f": "事件一，誤會生波"}, {"pre": "遇到的阻礙：巴利夫人不肯", "post": "。", "a": "原諒她", "o": ["原諒她", "喝下午茶"], "f": "巴利夫人不准兩人來往", "tag": "找衝突", "ctx": [["想做的事", "跟戴安娜和好"], ["安妮的行動", "請瑪麗亞解釋，又親自道歉"]], "img": "s4b"}, {"pre": "遇到的阻礙：大人都不在家，沒人能去找", "post": "。", "a": "醫師", "o": ["醫師", "葡萄"], "f": "大人都不在家", "tag": "找衝突", "ctx": [["想做的事", "救生病的蜜妮"], ["安妮的行動", "跑去照顧蜜妮"]], "img": "s7a"}], "q": [["哪一件事，讓兩人的友誼開始變好？", ["一起喝下午茶", "安妮救了蜜妮", "兩人傷心道別"], 1, "安妮救了蜜妮，巴利夫人原諒她，兩人才能和好。", "安妮不眠不休的照顧蜜妮，救了她一命"], ["安妮為什麼能得到巴利夫人的原諒？", ["她不是故意的，又救了蜜妮", "她送了很多禮物", "馬修替她道歉"], 0, "巴利夫人知道安妮不是故意的，又感謝她救了蜜妮。", "巴利夫人感謝安妮，也原諒了她"], ["「十分鐘怎麼夠呢？」用問句來說，有什麼效果？", ["表示不知道時間", "想請別人回答", "讓不捨的心情更強烈"], 2, "這是設問。用問句來說，讓不捨的心情更強烈。", "兩人只好傷心道別"], ["這篇課文想告訴我們什麼？", ["不要和鄰居來往", "真誠付出和關懷，友誼才會長久", "下午茶要準備果汁"], 1, "安妮真誠的付出和關懷，讓她和戴安娜的友誼更長久。", "安妮和戴安娜又成為好朋友"]], "vid": [{"id": "GDSsdK4WwqU", "t": "康軒版六上國語第十一課 下午茶風波", "n": "完整的課文講解（三十八分鐘），適合老師備課或課後複習。", "pl": "課文講解"}, {"id": "0xlglHiM_UQ", "t": "國小六上國語 第十一課 下午茶風波", "n": "用三分鐘聽聽整課在說什麼。", "pl": "課文介紹"}], "pc": ["sal", "sal", "sal"]}], "AUD": {"答對了！": "774ed3c93b", "好棒！": "ecd353b7e4", "太厲害了！": "3022a8de7b", "完全正確！": "51e971b7af", "再想一想，回到課文找找看！": "3f286d55eb", "這一課改寫自小說《綠屋的安妮》，": "d43cca5901", "又叫《清秀佳人》。": "dffaac001f", "作者是加拿大作家露西．莫德．蒙哥馬利。": "25ae0b2f50", "故事發生在加拿大的愛德華王子島。": "ba2adfdc7b", "馬修和瑪麗亞是一對年老的兄妹，": "a9373ef4d3", "原本想領養一個男孩來幫忙農事，": "3b85632359", "沒想到來的是紅頭髮的女孩安妮。": "891f41358a", "安妮活潑、愛說話，": "8b90b549c4", "又很會想像，": "ba921468b8", "為他們的生活帶來許多樂趣。": "8c373660dd", "後來，": "c1a6cb6bd6", "她在鎮上認識了摯友戴安娜。": "4cbae94f2a", "領養。把別人的孩子當作自己的孩子來照顧。": "29d07c84b6", "農事。田裡的工作，例如種菜、收割。": "71e2e20487", "摯友。最要好、最親密的朋友。": "9e6f6b5601", "改寫自小說《綠屋的安妮》。作者是加拿大作家露西．莫德．蒙哥馬利。故事發生在加拿大的愛德華王子島": "5fc0be3eee", "結構，認識一本小說，先問三件事。結構是作者安排文章內容的方法。讀小說前，先弄清楚：書名是什麼？作者是誰？故事發生在哪裡？知道了，讀起來就容易多了。": "bdf3b4d56d", "綠屋、寫小說的作家，還有安妮和馬修第一次見面": "6817835706", "作者：露西．莫德．蒙哥馬利。她是加拿大的女作家，在愛德華王子島長大。西元一九〇八年，她三十多歲時出版了《綠屋的安妮》，這是她的第一本長篇小說，讓她成為世界有名的作家。": "e807eda088", "故事發生在哪裡？。愛德華王子島在加拿大的東邊，離臺灣大約一萬兩千公里。島上有紅色的泥土、綠色的草原和藍色的大海。現在還有一間綠屋可以參觀，每年有很多書迷去看。": "0416b4a2ee", "這一課在小說的哪裡？。小說一共有三十八章，這一課的故事在第十六章到第十八章。小說裡，戴安娜原本要喝的是覆盆子汁，喝錯的是醋栗酒；課本改成我們比較熟悉的草莓汁和葡萄酒。": "4b63a216bc", "想要男孩，卻來了女孩。馬修和瑪麗亞本來想領養男孩，最後還是把安妮留下來。你覺得是為什麼？": "ad749f6005", "《綠屋的安妮》還有另一個書名，是什麼？。A，《小王子》。B，《清秀佳人》。C，《湯姆歷險記》": "bd7da079b6", "《綠屋的安妮》又叫《清秀佳人》。": "69bd1a8892", "又叫《清秀佳人》": "4ab1962304", "這個故事發生在哪一個國家？。A，加拿大。B，日本。C，臺灣": "120b38492a", "故事發生在加拿大的愛德華王子島": "a8ccf28578", "馬修和瑪麗亞原本想領養什麼人？。A，會唱歌的女孩。B，年紀很小的嬰兒。C，能幫忙農事的男孩": "d19e190d6b", "他們原本想領養男孩來幫忙農事，沒想到來的是安妮。": "0d967efc80", "原本想領養一個男孩來幫忙農事": "65afe42569", "挑戰完成！第一次就答對0題。完成了！再讀一次課文會更厲害喔！": "0b3d401e8d", "挑戰完成！第一次就答對1題。完成了！再讀一次課文會更厲害喔！": "d58a8226cd", "挑戰完成！第一次就答對2題。做得很好，再接再厲！": "5fa4c5a992", "挑戰完成！第一次就答對3題。全部第一次就答對，太厲害了！": "78a5870fb4", "這一課改寫自小說《，空格，》。": "cf64fd87d2", "綠屋的安妮": "3ffcbd5420", "小婦人": "8273d10068", "這一課改寫自小說《綠屋的安妮》。": "d2a1deaa4f", "這一課改寫自小說《綠屋的安妮》": "abec181b82", "馬修和瑪麗亞原本想領養，空格，來幫忙農事。": "f62a27d9ec", "男孩": "151be9ebd4", "小狗": "541167ce90", "馬修和瑪麗亞原本想領養男孩來幫忙農事。": "5d208dc84c", "閱讀填寫完成！第一次就答對0題。": "c5c5e5dcd3", "閱讀填寫完成！第一次就答對1題。": "43b1dc5292", "閱讀填寫完成！第一次就答對2題。": "12a1dea3f3", "住在綠屋。": "769dc59c11", "他們收養了安妮。": "4201023dba", "安妮在鎮上認識了好朋友戴安娜。": "1e8edecd0f", "戴安娜的妹妹叫蜜妮，": "b8c0c45fda", "巴利夫人是她們的媽媽。": "e782b5b6f6", "可是，": "d3786d700e", "一場誤會讓她們的友誼出現了風波。": "6c942051b5", "馬修和瑪麗亞是一對年老的兄妹。安妮在鎮上認識了好朋友戴安娜": "56b4fddc49", "結構，故事裡有誰。結構是作者安排文章內容的方法。讀故事前，先弄清楚人物和他們的關係：安妮住在綠屋，戴安娜住在巴利家，兩家是鄰居。": "879f8c4cb8", "上排：安妮、戴安娜；中排：瑪麗亞、馬修；下排：巴利夫人、蜜妮": "f4f9ed58de", "兩個家庭。馬修和瑪麗亞是兄妹，兩人都沒有結婚，住在屋頂是綠色的綠屋。戴安娜、蜜妮和爸爸媽媽住在附近的巴利家，兩家是鄰居。": "36019fe8a6", "風波是什麼？。課名是下午茶風波。風波就是發生了糾紛或麻煩。猜一猜：喝下午茶，會發生什麼麻煩呢？": "757b86e234", "安妮和戴安娜是什麼關係？。A，姐妹。B，好朋友。C，同事": "2897613f33", "安妮和戴安娜是最要好的朋友，也叫摯友。": "1521b54d07", "安妮在鎮上認識了好朋友戴安娜": "a170c1d6df", "巴利夫人是誰的媽媽？。A，安妮。B，馬修。C，戴安娜和蜜妮": "06da72bd8f", "巴利夫人是戴安娜和蜜妮的媽媽。": "33f554ea50", "巴利夫人是她們的媽媽": "9df1d2539d", "下午茶風波的風波是什麼意思？。A，發生了麻煩。B，刮大風。C，喝茶的方法": "c202712ec7", "風波在這裡是說發生了糾紛或麻煩。": "b30f3af339", "一場誤會讓她們的友誼出現了風波": "97e3e27c7b", "收養安妮的人是馬修和，空格。": "0479021fea", "瑪麗亞": "81ad2c1251", "巴利夫人": "7f8b033665", "收養安妮的人是馬修和瑪麗亞。": "10261459a0", "馬修和瑪麗亞是一對年老的兄妹": "6020bbdb39", "蜜妮是戴安娜的，空格。": "e275d67c03", "姐姐": "033e1fb01c", "妹妹": "1c097b12de", "蜜妮是戴安娜的妹妹。": "87075c6cfb", "戴安娜的妹妹叫蜜妮": "4d15813249", "十月的綠屋，": "416d569192", "楓紅層層，": "4504b6457f", "美景如畫。": "fb71ba03b4", "安妮邀請戴安娜到家裡喝下午茶。": "c7b6935dad", "兩人有模有樣的學大人問候，": "be3928e732", "不一會兒就恢復活潑的樣子。": "974d322112", "戴安娜慢慢品嘗草莓汁，": "290ba3c996", "說：": "07433d874b", "真好喝！": "629a329e4e", "安妮說：": "d82db5c9ab", "喜歡的話，": "4091d0a2fa", "盡量喝！": "7d71f49d0a", "我去廚房泡茶。": "db1362e40f", "安妮回到客廳時，": "0d8c80a686", "戴安娜已經喝了兩大杯，": "26fc9bc305", "安妮又請她喝第三杯。": "a5cae02eae", "不久，": "ed8d2118e0", "戴安娜手扶前額說：": "082d11baa4", "我覺得頭暈，": "64fd4e6c50", "我想回家。": "2d648aaa43", "安妮嚇得手足無措。": "81522ae549", "戴安娜一口點心也沒吃，": "8b571c5847", "任憑安妮怎麼勸說，": "55747ea2b4", "她都堅持要走。": "e2eadc1cfe", "安妮只好失望的扶她回家。": "7b8b01e803", "美景如畫。風景美得像圖畫一樣。": "264804f2d1", "有模有樣。學得很像、做得不錯。": "0c02a64eba", "恢復。變回原來的樣子。": "952eab9dd5", "活潑。很有活力，不呆板。": "560d53b011", "前額。額頭，在眉毛上面。": "3fbd3e5b80", "手足無措。慌張，不知怎麼辦。": "e3461ccafc", "勸說。用話說服別人。": "65bada0760", "堅持。不改變自己的決定。": "8bbdba31c1", "楓紅層層。美景如畫": "f099ffe35b", "摹寫，眼睛看到的秋天。摹寫是把眼睛看到、耳朵聽到的樣子和聲音寫出來，讓讀者好像親眼看見、親耳聽見。作者寫出秋天的顏色：綠色的屋子、紅色的楓葉，讓我們好像看見一幅畫。": "e0d3d1db31", "楓紅層層": "e956199b2c", "類疊，層層。類疊是把同一個字或詞重複使用，讀起來更有節奏，也讓感覺更強烈。層層是重複的字，讓人感覺楓葉好多、好茂密。": "16847934c7", "任憑安妮怎麼勸說，她都堅持要走": "113e73c7a0", "句型，任憑……都……。句型是一種可以學起來、用在自己說話和寫作的說法。意思是：不管怎麼做，結果都不會改變。例如：任憑我怎麼叫他，他都不肯起床。": "a55f99450b", "安妮請戴安娜喝下午茶，戴安娜卻頭暈了": "c9439d9393", "小朋友不能喝酒。酒會傷害小朋友的腦和身體，所以法律規定，沒有滿十八歲不能喝酒。喝飲料以前，要先看清楚瓶子上的標示。": "422a36024a", "安妮的心情。安妮準備了好多點心，戴安娜卻一口也沒吃就要走。你覺得安妮的心情怎麼樣？": "d86b470572", "安妮邀請戴安娜到家裡做什麼？。A，寫功課。B，喝下午茶。C，摘楓葉": "f4707eb68b", "安妮邀請戴安娜到家裡喝下午茶": "6215b5f812", "安妮為什麼會手足無措？。A，蛋糕不見了。B，果汁打翻了。C，戴安娜突然不舒服": "e5855befff", "戴安娜突然頭暈，安妮嚇壞了，不知道怎麼辦。": "e384e616ff", "安妮嚇得手足無措": "eeb3e40dd1", "安妮扶戴安娜回家時，心情怎麼樣？。A，很失望。B，很開心。C，很生氣": "1153643966", "安妮準備了點心，戴安娜卻一口也沒吃就要走，所以她很失望。": "368a62aa32", "安妮只好失望的扶她回家": "af63571596", "戴安娜覺得，空格，想要回家。": "ba17aeca48", "頭暈": "a6eb9c98e0", "肚子餓": "cff737c6e6", "戴安娜覺得頭暈，想要回家。": "43a1046593", "我覺得頭暈": "842da4cd0b", "安妮嚇得，空格，不知道怎麼辦。": "98cde69445", "有模有樣": "532c503210", "手足無措": "a089aee1c2", "安妮嚇得手足無措，不知道怎麼辦。": "efbd72b3bd", "幾天後，": "a2199e4768", "安妮聽鄰居說，": "95bd132445", "巴利夫人暴跳如雷，": "9cdd7a9050", "不准戴安娜再和她玩，": "06d83dfa0c", "因為安妮把戴安娜灌醉了。": "9f5e76823c", "安妮淚流滿面，": "abd53257ce", "哭倒在沙發上。": "6a69d57073", "瑪麗亞問：": "c8b784e785", "你給她喝了什麼？": "80c34ba765", "草莓汁啊！": "0bdf3e6a7f", "瑪麗亞去查看，": "667e6307ad", "原來那瓶不是草莓汁，": "5e2d4e53cd", "而是她釀的葡萄酒。": "6f889cd682", "她跟安妮講錯位置了。": "c780e3ff94", "雖然是無心之過，": "33d4df782a", "可是安妮沒有勇氣向巴利夫人解釋，": "f7988caba6", "只好央求瑪麗亞替她說，": "ad386b69e3", "但巴利夫人不肯原諒她。": "0b383fae1f", "安妮緊閉雙脣，": "c250f26e2c", "下了大決心，": "1cccb0e6ef", "頂著寒風奔往巴利家，": "812f943e82", "含淚哀求諒解。": "7676396414", "巴利夫人仍舊板著臉說：": "b018f6d347", "不要再來找戴安娜！": "ae0b2c9b4a", "暴跳如雷。非常、非常生氣。": "8efb97be3e", "灌醉。讓人喝太多酒，醉了。": "47b722a9f0", "淚流滿面。滿臉都是眼淚。": "f334b7419a", "釀。用水果等食材做成酒。": "64458ea556", "無心之過。不是故意犯的錯。": "1c4783b987", "央求。苦苦的請求。": "c6d09b8118", "原諒。不再責怪對方。": "62be93b15e", "雙脣。上嘴脣和下嘴脣。": "60be731149", "那瓶不是草莓汁，而是她釀的葡萄酒": "33818ac5b3", "句型，不是……而是……。句型是一種可以學起來、用在自己說話和寫作的說法。前面說不對的，後面說正確的。例如：這不是我的書，而是弟弟的書。": "cddcaf4d60", "雖然是無心之過，可是安妮沒有勇氣向巴利夫人解釋": "7e2ab4a723", "句型，雖然……可是……。句型是一種可以學起來、用在自己說話和寫作的說法。後面和前面的意思相反。例如：雖然下雨了，可是我還是去上學。": "400b1fd018", "含淚哀求諒解。不要再來找戴安娜": "1c495cf27a", "結構，衝突：想做的事被擋住了。結構是作者安排文章內容的方法。安妮想跟戴安娜和好，巴利夫人卻不肯原諒她。想做的事遇到阻礙，就會產生衝突，讓故事更精采。": "b2204c609d", "真相大白後，安妮去巴利家道歉": "3ee9f4dab2", "葡萄酒怎麼來的？。把葡萄放一段時間，讓它發酵，就會變成酒，這叫做釀。葡萄酒和草莓汁都是紅色的，所以安妮和戴安娜都沒有發現。": "9b5af0bdfa", "誰做錯了？。安妮拿錯瓶子，是因為瑪麗亞講錯了位置。想一想：安妮是故意的嗎？如果你是巴利夫人，你會原諒她嗎？": "a2e1215c4f", "戴安娜喝的草莓汁，其實是什麼？。A，瑪麗亞釀的葡萄酒。B，真的草莓汁。C，熱紅茶": "a91f95815f", "那瓶不是草莓汁，而是瑪麗亞釀的葡萄酒。": "9a60fcda5e", "為什麼說這件事是安妮的無心之過？。A，她想捉弄戴安娜。B，她以為那是草莓汁，不是故意的。C，她討厭巴利夫人": "66ef99bc36", "瑪麗亞講錯了位置，安妮以為那是草莓汁，不是故意的。": "c6c60b321e", "她跟安妮講錯位置了": "c48b7155ea", "安妮已經知道巴利夫人不原諒她，為什麼還要去巴利家？。A，她想再喝一次果汁。B，瑪麗亞叫她去拿東西。C，她很重視友誼，想得到原諒": "58639300c6", "安妮很重視和戴安娜的友誼，所以鼓起勇氣親自去道歉。": "5b2fb1e9c8", "下了大決心，頂著寒風奔往巴利家": "0b6bf5b70e", "巴利夫人以為安妮把戴安娜，空格，了。": "3ac28e2aac", "灌醉": "481ef23c28", "嚇跑": "03743a871f", "巴利夫人以為安妮把戴安娜灌醉了。": "2e4b107515", "安妮把戴安娜灌醉了": "5d32a82a05", "安妮先央求，空格，替她解釋。": "dc77966894", "馬修": "67bbcac09a", "安妮先央求瑪麗亞替她解釋。": "7a4ebdf23f", "只好央求瑪麗亞替她說": "e6635109aa", "安妮下了大決心，奔往巴利家，空格。": "f6f190bc58", "道歉": "a371c70f97", "喝茶": "43354521aa", "安妮下了大決心，奔往巴利家道歉。": "a3481008ea", "奔往巴利家，含淚哀求諒解": "26b4f15563", "閱讀填寫完成！第一次就答對3題。": "f024f3d809", "第二天，": "e706db7be9", "戴安娜在窗外招手，": "fc7cafdb60", "安妮立刻飛奔出去。": "6eb868421d", "看見戴安娜垂頭喪氣，": "c8ee342ba6", "安妮也變得無精打采。": "daedd6414a", "戴安娜說：": "8697be5668", "媽媽還是不准我跟你來往。": "6026e344e2", "我百般乞求，": "f39c0c0c5c", "她才准我用十分鐘跟你話別。": "064bc77c66", "十分鐘怎麼夠呢？": "73296fef91", "不論發生什麼事，": "a9b1c420b0", "我們都不能忘了彼此。": "d7b7ed48a8", "戴安娜哭了，": "bfe1ab9e32", "安妮只能揮手目送她離去。": "728157acbd", "垂頭喪氣。低著頭，很失望。": "ec78836c51", "無精打采。沒有精神的樣子。": "ea871e98bc", "乞求。拜託、懇求別人。": "b895971ee6", "話別。分開前，說話道別。": "afade42882", "設問，十分鐘怎麼夠呢？。設問是故意提出問題，引起讀者的注意和思考，讓話說得更有力量。安妮不是真的要問時間，她的意思是：十分鐘根本不夠！用問句來說，不捨的心情更強烈。": "274c633a84", "不論發生什麼事，我們都不能忘了彼此": "fd7317976a", "句型，不論……都……。句型是一種可以學起來、用在自己說話和寫作的說法。意思是：不管怎麼樣，結果都一樣。例如：不論天氣多冷，他都準時上學。": "c3605d2a5a", "兩個好朋友傷心的道別": "841eacda21", "四個字的心情。垂頭喪氣和無精打采都是沒有精神的樣子。一個人心情不好時，頭會低低的，走路也慢慢的，看他的動作就能猜到他的心情。": "40589d15ff", "十分鐘可以說什麼？。如果你和最好的朋友只剩十分鐘，你最想對他說什麼？": "d5fd1fa482", "安妮說十分鐘怎麼夠呢？她真正的意思是什麼？。A，十分鐘剛剛好。B，她不知道時間。C，十分鐘太短了，她捨不得分開": "fc01402891", "安妮覺得十分鐘太短了，她捨不得和戴安娜分開。": "9cbe4e8194", "巴利夫人准戴安娜用多少時間話別？。A，十分鐘。B，一小時。C，一整天": "885da6cbfb", "媽媽只准她用十分鐘話別。": "a1cf0e97a1", "她才准我用十分鐘跟你話別": "2eb893ee81", "兩個人約定了什麼？。A，明天再喝下午茶。B，不能忘了彼此。C，一起去找瑪麗亞": "8036c563b9", "她們約定：不論發生什麼事，都不能忘了彼此。": "7bd13e9d02", "戴安娜誤喝了，空格，引起了誤會。": "2e011d4681", "葡萄酒": "45aecb4935", "熱紅茶": "c9184834f9", "戴安娜誤喝了葡萄酒，引起了誤會。": "ca68d34c0c", "媽媽還是不准我跟你來往": "4c882029b8", "安妮親自去，空格，還是不被原諒。": "b47637325f", "唱歌": "d49c9b66f6", "安妮親自去道歉，還是不被原諒。": "3a74bd567f", "兩人約定不能，空格，傷心的道別。": "4e3a33920f", "再說話": "04f891a286", "忘了彼此": "9509bd3ef5", "兩人約定不能忘了彼此，傷心的道別。": "42c380daff", "我們都不能忘了彼此": "0522bd897b", "寒冬的某一天，": "613fdee00b", "廚房門忽然被推開，": "8f5f153be2", "戴安娜臉色蒼白的說：": "52dac65d15", "我妹妹蜜妮得了喉炎，": "2c33b3a488", "病得不輕。": "344f5f2b8e", "爸媽都不在家，": "6e07d6a8b8", "沒人能去找醫師！": "2c0f6f1e0a", "馬修立刻出門去請醫師。": "2d29643658", "不用怕，": "ee152abca8", "我有照顧病人的經驗，": "43820d91d6", "我們快走！": "d86fc371ad", "安妮先檢查病人的情況，": "78c630d46d", "接著熟練的工作起來。": "bf4b2aa4fa", "她請人準備熱水，": "8ee6abbdc4", "幫蜜妮換衣服。": "bc1eb348ee", "他們不眠不休的守候著。": "7f0c9ccd17", "醫師到達時，": "7f3ab44f11", "已經是半夜三點了。": "3c68bf7551", "醫師告訴巴利夫婦：": "6903e50b93", "我趕到時，": "d4629dbe51", "蜜妮已經度過危險期。": "b04584ce25", "綠屋那個女孩真是了不起，": "eea8be72a9", "幸好有她救了蜜妮一命。": "0e8d78d007", "寒冬。很冷的冬天。": "05bce9d806", "臉色蒼白。臉白白的，沒有血色。": "b6a837ec8b", "喉炎。喉嚨發炎的病。": "f77f76af2f", "經驗。以前做過、學會的事。": "f54c084886", "熟練。常常做，做得很順手。": "9a7d4e479e", "不眠不休。不睡覺，也不休息。": "98e8db6996", "度過危險期。最危險的時候過去了。": "bb26b84e48", "了不起。很厲害，值得稱讚。": "16b7c3a679", "不眠不休": "b0d6cc8019", "類疊，不眠不休。類疊是把同一個字或詞重複使用，讀起來更有節奏，也讓感覺更強烈。不字用了兩次，強調他們一直沒有睡、沒有休息，非常辛苦。": "45559d427f", "安妮先檢查病人的情況，接著熟練的工作起來": "8fbcb3a459", "句型，先……接著……。句型是一種可以學起來、用在自己說話和寫作的說法。用來說明做事的順序。例如：我先洗手，接著吃點心。": "d7b842dc19", "我妹妹蜜妮得了喉炎。幸好有她救了蜜妮一命": "fdc3a0a958", "結構，轉折點：危機變成轉機。結構是作者安排文章內容的方法。蜜妮生病是一個危機，安妮救了她，也讓兩人的友誼有了變好的機會。": "19e836ce1d", "安妮勇敢的去幫忙，救了蜜妮": "7c2209f431", "喉炎為什麼危險？。喉炎是喉嚨發炎腫起來。小小孩的喉嚨很窄，腫起來就會呼吸困難，所以要趕快看醫師。": "1ecc1579f5", "安妮是怎樣的人？。巴利夫人不准安妮和戴安娜來往，安妮還是馬上去救蜜妮。換成是你，你會去幫忙嗎？": "e552287c64", "戴安娜為什麼跑來找安妮？。A，她想喝下午茶。B，妹妹生病了，需要幫忙。C，她要還東西": "50ec4b2840", "蜜妮得了喉炎，爸媽都不在家，戴安娜來求助。": "74d8b5e5fb", "我妹妹蜜妮得了喉炎，病得不輕": "18bb7db4fd", "安妮被禁止來往，還是馬上去幫忙。她是怎樣的人？。A，勇敢、關心朋友。B，膽小、怕麻煩。C，愛生氣、會記仇": "958f72de13", "安妮沒有記仇，還馬上去幫忙，是勇敢又關心朋友的人。": "f7eb3c7f88", "不用怕，我有照顧病人的經驗": "2e191b44de", "醫師為什麼說安妮了不起？。A，她會做蛋糕。B，她跑得很快。C，她救了蜜妮一命": "d121e88c49", "醫師到的時候，蜜妮已經度過危險期，是安妮救了她。": "df0412dbc0", "幸好有她救了蜜妮一命": "199ae9679e", "戴安娜的妹妹得了，空格，病得不輕。": "e33dced02d", "喉炎": "15726e1cfb", "感冒": "68448a045c", "戴安娜的妹妹得了喉炎，病得不輕。": "19593ebc68", "我妹妹蜜妮得了喉炎": "97bf696f73", "安妮怎麼照顧蜜妮？按照順序點一點。": "7b9104e1f9", "安妮先檢查病人的情況": "c7f5ca9e8d", "檢查病人的情況": "db982e7218", "準備熱水、換衣服": "fc78d0914a", "不眠不休的守候": "3c66838c36", "安妮回家後，": "9a42864e0f", "累得倒頭就睡。": "4339eeacdf", "醒來後，": "c64f9506c0", "瑪麗亞告訴她，": "36f47e3487", "巴利夫人來道謝，": "9e82af12ab", "也知道上次安妮不是故意的，": "faa7f5dbd6", "希望她和戴安娜和好如初。": "f23d5c90a8", "安妮飛也似的跑到戴安娜家。": "ddd65ed457", "直到晚上，": "233d3b7c94", "她才神采煥發的踏著雪地回來。": "c2283e240c", "夜空裡，": "5b4deb1029", "星星像珍珠般閃耀，": "4df4d370b7", "遠方的雪橇鈴音清脆悅耳。": "6da9844d5d", "然而這一切，": "43195819f8", "都比不上安妮迴盪在山野間歡喜的歌聲。": "55cbe136cd", "和好如初。又像以前一樣要好。": "0ea6e4c55b", "神采煥發。很有精神和光彩。": "87c725f33a", "雪橇。在雪地上滑行的車。": "a5bfdf2506", "迴盪。聲音在四周來回響著。": "895c03f91c", "星星像珍珠般閃耀": "6fbb468feb", "譬喻，星星像珍珠。譬喻是用一個相像的東西來比另一個東西，常常會用到像這個字。把星星比成珍珠，讓我們知道星星又亮又美，也看得出安妮的心情很好。": "32e2bf8d05", "星星像珍珠般閃耀。遠方的雪橇鈴音清脆悅耳": "c7ca9b1752", "摹寫，看到的和聽到的。摹寫是把眼睛看到、耳朵聽到的樣子和聲音寫出來，讓讀者好像親眼看見、親耳聽見。星星是眼睛看到的，鈴音是耳朵聽到的。美麗的夜晚，讓人感受到安妮的快樂。": "298dddee75", "安妮聽到好消息，開心的唱歌回家": "54e3979eed", "雪橇和鈴鐺。雪橇是在雪地上滑行的車，常常用馬來拉。馬身上掛著鈴鐺，跑起來叮叮噹噹，遠遠就聽得到，可以提醒路人小心。": "8b9b1a0a09", "開頭和結尾的風景。故事開頭有美麗的楓葉，結尾有閃耀的星星。作者用風景告訴我們人物的心情。你覺得這兩個地方，安妮的心情一樣嗎？": "4c1c7932aa", "巴利夫人為什麼來道謝？。A，安妮送她禮物。B，馬修替安妮道歉。C，安妮救了蜜妮": "e22b6f17b0", "安妮救了蜜妮，巴利夫人很感謝她。": "49c618a77b", "巴利夫人來道謝": "f869bb7ce2", "巴利夫人知道了什麼事？。A，上次安妮不是故意的。B，安妮要搬家了。C，安妮喜歡喝酒": "a72c62ef7f", "巴利夫人知道上次安妮不是故意的，所以原諒她了。": "6a2d27424c", "上次安妮不是故意的": "e0dc2be353", "從星光、鈴音和歌聲，可以感受到安妮的心情怎麼樣？。A，緊張、害怕。B，快樂、滿足。C，孤單、難過": "c627f72969", "美麗的星光、好聽的鈴音，還有歡喜的歌聲，都表示安妮很快樂。": "ec25a24282", "在山野間歡喜的歌聲": "33a9efecc7", "蜜妮得了，空格，戴安娜向安妮求助。": "0c5a3eec34", "禮物": "de88eb4bde", "蜜妮得了喉炎，戴安娜向安妮求助。": "9569529125", "安妮不眠不休的照顧，幫助蜜妮，空格。": "cdf8b8a06a", "去上學": "29fc3c816c", "度過危險期": "a88821a382", "安妮不眠不休的照顧，幫助蜜妮度過危險期。": "d9e349eb11", "巴利夫人感謝安妮，希望兩人，空格。": "9b2471834f", "和好如初": "09923a7b22", "不再見面": "0dd3f1f440", "巴利夫人感謝安妮，希望兩人和好如初。": "86f2672a74", "希望她和戴安娜和好如初": "7693cc39ed", "事件一，": "353e98d60b", "誤會生波：": "95f1b45eb7", "戴安娜誤喝了葡萄酒，": "f635537767", "巴利夫人不准兩人來往。": "2ad257593e", "安妮去道歉，": "5607629301", "還是不被原諒，": "07f1c84d0a", "兩人只好傷心道別。": "d6be71e9c2", "事件二，": "a54c44313e", "患難相助：": "564818ef5a", "蜜妮得了喉炎，": "50a4c6b011", "大人都不在家。": "ddf4e60a47", "安妮不眠不休的照顧蜜妮，": "a0216c6b7e", "救了她一命。": "62a681cb84", "巴利夫人感謝安妮，": "19e828f88a", "也原諒了她。": "b731e860c7", "迴響，": "02f5ca9b41", "歡喜重逢：": "61d0c6b1a2", "安妮和戴安娜又成為好朋友，": "c98ec383e4", "歡喜的歌聲迴盪在山野間。": "cea3479ca7", "巴利夫人不准兩人來往。大人都不在家": "add182809f", "結構，衝突是什麼？。結構是作者安排文章內容的方法。想做的事遇到阻礙，也就是被擋住了，就會產生衝突。衝突讓故事更緊張、更好看，也讓我們看見安妮的勇敢。": "5e1dbc5150", "事件一。事件二。迴響": "db91ffe487", "結構，兩個事件加一個結局。結構是作者安排文章內容的方法。這一課先說誤會，再說救人，最後兩人和好。每個事件都有起因、經過和結果。": "fde237d4f5", "真誠付出和關懷，友誼才會長久": "abdaf2240f", "我和朋友。請你說說看：當朋友遇到困難時，我會怎麼做？例如：朋友忘了帶水彩時，我會借他用。": "f152d0c4e1", "真正的朋友。安妮被誤會了，還是願意幫忙。你覺得真正的好朋友，應該怎麼對待對方？": "0050c26aaa", "哪一件事，讓兩人的友誼開始變好？。A，一起喝下午茶。B，安妮救了蜜妮。C，兩人傷心道別": "031fb04952", "安妮救了蜜妮，巴利夫人原諒她，兩人才能和好。": "976dd86402", "安妮不眠不休的照顧蜜妮，救了她一命": "a33f730dfb", "安妮為什麼能得到巴利夫人的原諒？。A，她不是故意的，又救了蜜妮。B，她送了很多禮物。C，馬修替她道歉": "b0f5ee64e1", "巴利夫人知道安妮不是故意的，又感謝她救了蜜妮。": "4be9e38474", "巴利夫人感謝安妮，也原諒了她": "52410b13ab", "十分鐘怎麼夠呢？用問句來說，有什麼效果？。A，表示不知道時間。B，想請別人回答。C，讓不捨的心情更強烈": "e75ef8c533", "這是設問。用問句來說，讓不捨的心情更強烈。": "f99d52de77", "兩人只好傷心道別": "af6ff48fa6", "這篇課文想告訴我們什麼？。A，不要和鄰居來往。B，真誠付出和關懷，友誼才會長久。C，下午茶要準備果汁": "f0e0429eb4", "安妮真誠的付出和關懷，讓她和戴安娜的友誼更長久。": "48703e8ff2", "安妮和戴安娜又成為好朋友": "d538460883", "挑戰完成！第一次就答對3題。做得很好，再接再厲！": "61ebf5a5ec", "挑戰完成！第一次就答對4題。全部第一次就答對，太厲害了！": "4755bd47dc", "看圖想一想，按照故事的順序點一點。": "86f4e9338a", "事件一，誤會生波": "d22555ec86", "一起喝下午茶": "f9ed06d46e", "發現那是葡萄酒": "d162bbce0d", "兩人傷心道別": "a2937dba7d", "戴安娜跑來求助": "1af01478f2", "安妮照顧蜜妮": "f9dd9a8344", "想做的事，跟戴安娜和好。安妮的行動，請瑪麗亞解釋，又親自道歉。遇到的阻礙：巴利夫人不肯，空格。": "13f4ec6dc2", "原諒她": "824ae4c010", "喝下午茶": "a728f2707c", "遇到的阻礙：巴利夫人不肯原諒她。": "48ada8a45b", "巴利夫人不准兩人來往": "fb6aa09c76", "想做的事，救生病的蜜妮。安妮的行動，跑去照顧蜜妮。遇到的阻礙：大人都不在家，沒人能去找，空格。": "cb6e5fbf7d", "醫師": "088b488749", "葡萄": "05b1b3102b", "遇到的阻礙：大人都不在家，沒人能去找醫師。": "2b4f4ead9d", "大人都不在家": "791fbeced1"}};
+const P=D.P, RT=D.RT, RDEF=D.RDEF, AUD=D.AUD;
+const VID=P.map(p=>p.vid), SUP=P.map(p=>p.sup);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IMG=k=>'img/'+k+'.jpg';
+const LB=p=>{if(p.lb) return p.lb;const m=String(p.n).match(/^(\d)(上|下)?$/);return '第'+m[1]+'段'+(m[2]?'（'+m[2]+'）':'');};
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+
+/* ---------- 朗讀：edge-tts 曉臻 mp3 優先，沒有才用瀏覽器語音 ---------- */
+let curAudio=null; const synth=window.speechSynthesis;
+let rate=1, voice=null, speakToken=0, stopHooks=[];
+function pickVoice(){ if(!synth) return; const vs=synth.getVoices();
+  voice=vs.find(v=>/HsiaoChen/i.test(v.name))||vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null; }
+if(synth){pickVoice(); synth.onvoiceschanged=pickVoice;}
+const key=s=>s.replace(/[「」]/g,'');
+function stopAll(){ speakToken++; if(synth) synth.cancel(); if(curAudio){curAudio.pause();curAudio=null;} stopHooks.forEach(f=>f()); stopHooks=[]; }
+function sayList(items,onEach,onDone,delay){
+  stopAll(); const tk=++speakToken; let i=0;
+  const next=()=>{ if(tk!==speakToken) return;
+    if(i>=items.length){ onEach&&onEach(-1); onDone&&onDone(); return; }
+    const h=AUD[key(items[i])];
+    const fallback=()=>{ if(tk!==speakToken) return; if(!synth){ i++; next(); return; }
+      const u=new SpeechSynthesisUtterance(key(items[i])); u.lang='zh-TW'; if(voice) u.voice=voice; u.rate=rate*.9;
+      u.onend=()=>{ if(tk===speakToken){i++;next();} }; u.onerror=()=>{ if(tk===speakToken){onEach&&onEach(-1);} }; synth.speak(u); };
+    onEach&&onEach(i);
+    if(!h){ fallback(); return; }
+    const a=new Audio('a/'+h+'.mp3'); curAudio=a; try{a.preservesPitch=true;}catch(e){} a.playbackRate=rate;
+    a.onended=()=>{ if(tk===speakToken){curAudio=null;i++;setTimeout(next,220);} };
+    a.onerror=()=>{ curAudio=null; fallback(); };
+    a.play().catch(()=>{ curAudio=null; fallback(); }); };
+  setTimeout(next,delay||60);
+}
+const say=(t,done,delay)=>sayList([t],null,done,delay);
+document.querySelectorAll('.pill[data-rate]').forEach(b=>b.addEventListener('click',()=>{
+  rate=+b.dataset.rate; document.querySelectorAll('.pill[data-rate]').forEach(x=>x.setAttribute('aria-pressed',x===b)); if(curAudio) curAudio.playbackRate=rate;
+  try{localStorage.setItem('g6l11rates',rate)}catch(e){} }));
+try{const r=localStorage.getItem('g6l11rates'); if(r){const b=document.querySelector(`.pill[data-rate="${r}"]`); if(b) b.click();}}catch(e){}
+
+/* ---------- 音效 ---------- */
+let AC=null, sfxOn=true;
+const sfxBtn=document.getElementById('sfx');
+sfxBtn.onclick=()=>{ sfxOn=!sfxOn; sfxBtn.setAttribute('aria-pressed',sfxOn); sfxBtn.textContent='音效 '+(sfxOn?'開':'關'); try{localStorage.setItem('g6l11sfxs',sfxOn?'1':'0')}catch(e){} };
+try{ if(localStorage.getItem('g6l11sfxs')==='0') sfxBtn.click(); }catch(e){}
+function tone(freq,start,dur,type,vol){ const o=AC.createOscillator(), g=AC.createGain(); o.type=type||'triangle'; o.frequency.value=freq;
+  const t=AC.currentTime+start; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol||.25,t+.015); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t+dur+.05); }
+function sfx(kind){ if(!sfxOn) return;
+  try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){ return; }
+  if(kind==='right'){ [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,i*.09,.35,'triangle',.22)); tone(1568,.36,.4,'sine',.12); }
+  else if(kind==='wrong'){ tone(330,0,.18,'square',.08); tone(247,.16,.3,'square',.08); }
+  else if(kind==='win'){ [523.25,659.25,783.99,659.25,783.99,1046.5].forEach((f,i)=>tone(f,i*.13,.3,'triangle',.22)); [1046.5,1318.5,1568].forEach(f=>tone(f,.8,.9,'sine',.1)); }
+  else if(kind==='pop'){ tone(880,0,.12,'sine',.12); } }
+
+/* ---------- 彩帶 ---------- */
+const fx=document.getElementById('fx'), cx=fx.getContext('2d'); let parts=[], raf=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLORS=['#efaa22','#dd5548','#3d55c4','#2e9a63','#7b52c4','#ffd76b'];
+function resizeFx(){ const d=devicePixelRatio||1; fx.width=innerWidth*d; fx.height=innerHeight*d; cx.setTransform(d,0,0,d,0,0); }
+addEventListener('resize',resizeFx); resizeFx();
+function confetti(x,y,n,spread){ if(reduce) return;
+  for(let i=0;i<n;i++){ const a=-Math.PI/2+(Math.random()-.5)*(spread||2.2), v=6+Math.random()*9;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:5+Math.random()*6,c:COLORS[i%COLORS.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:0,shape:Math.random()<.3?1:0}); }
+  if(!raf) raf=requestAnimationFrame(tick); }
+function rain(){ for(let k=0;k<5;k++) setTimeout(()=>confetti(innerWidth*(.15+Math.random()*.7),innerHeight*.35,45,3.2),k*180); }
+function tick(){ cx.clearRect(0,0,innerWidth,innerHeight); parts=parts.filter(p=>p.life<160&&p.y<innerHeight+30);
+  parts.forEach(p=>{ p.life++; p.vy+=.28; p.vx*=.985; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.fillStyle=p.c; cx.globalAlpha=Math.min(1,(160-p.life)/40);
+    if(p.shape){cx.beginPath();cx.arc(0,0,p.r*.55,0,7);cx.fill();} else cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); cx.restore(); });
+  raf=parts.length?requestAnimationFrame(tick):0; if(!raf) cx.clearRect(0,0,innerWidth,innerHeight); }
+
+/* ---------- 進度 ---------- */
+let done={}; try{done=JSON.parse(localStorage.getItem('g6l11dones')||'{}')}catch(e){done={}}
+let fdone={}; try{fdone=JSON.parse(localStorage.getItem('g6l11fdones')||'{}')}catch(e){fdone={}}
+const saveDone=()=>{try{localStorage.setItem('g6l11dones',JSON.stringify(done));localStorage.setItem('g6l11fdones',JSON.stringify(fdone))}catch(e){}};
+let mode='learn', cur=0;
+
+/* ---------- 路線 ---------- */
+const route=document.getElementById('route');
+P.forEach((p,i)=>{ const li=document.createElement('li'); li.className='stop'+(done[i]?' done':'')+(fdone[i]?' fdone':''); li.id='stop'+i;
+  li.innerHTML=`<button type="button" aria-label="${LB(p)} ${esc(p.t)}"><span class="dot">${p.n}<span class="okf" title="閱讀填寫完成">✏️</span><span class="ok" title="閱讀小測驗完成">🍁</span></span><span class="nm">${esc(p.s)}</span><span class="per ${p.per==='第 1 節'?'a':'b'}">${esc(p.per)}</span></button>`;
+  li.querySelector('button').onclick=()=>go(i,mode,true); route.appendChild(li); });
+document.getElementById('m-learn').onclick=()=>go(cur,'learn',true);
+document.getElementById('m-quiz').onclick=()=>go(cur,'quiz',true);
+document.getElementById('m-fill').onclick=()=>go(cur,'fill',true);
+
+/* ---------- 課文切句 ---------- */
+function parsePara(src){ let plain='',vocab=[]; const re=/\{([^}]+)\}/g; let last=0,m;
+  while((m=re.exec(src))){ plain+=src.slice(last,m.index); const s=plain.length; plain+=m[1]; vocab.push({s,e:plain.length,key:m[1]}); last=re.lastIndex; }
+  return {plain:plain+src.slice(last),vocab}; }
+function clauseEnds(t){ const e=[]; for(let i=0;i<t.length;i++){ if('，。；！？：'.includes(t[i])){ let j=i+1; if(t[j]==='」') j++; e.push(j); i=j-1; } }
+  if(!e.length||e[e.length-1]!==t.length) e.push(t.length); return e; }
+function buildText(p){
+  const clauses=[]; let html='';
+  p.text.forEach((src,pi)=>{
+    const {plain,vocab}=parsePara(src), ends=clauseEnds(plain), rr=[];
+    p.r.forEach((r,ri)=>r[2].forEach(f=>{let k=plain.indexOf(f); while(k>=0){rr.push({s:k,e:k+f.length,id:ri}); k=plain.indexOf(f,k+1);} }));
+    const b=new Set([0,plain.length]); ends.forEach(e=>b.add(e)); vocab.forEach(v=>{b.add(v.s);b.add(v.e)}); rr.forEach(r=>{b.add(r.s);b.add(r.e)});
+    const pts=[...b].sort((a,c)=>a-c); const pcv=(p.pc&&p.pc[pi])||''; let pre='',post=''; let pcls=pcv;
+    if(pcv.startsWith('k:')){const [,c,h]=pcv.split(':'); pre=`<div class="kcard kc-${c}"><div class="kh">${esc(h)}</div>`; post='</div>'; pcls='';}
+    else if(pcv.startsWith('r:')){const h=pcv.slice(2); pre=`<div class="lrow2"><span class="lk">${esc(h)}</span>`; post='</div>'; pcls='';}
+    let out=pre+'<p'+(pcls?' class="'+pcls+'"':'')+'>', cs=0;
+    ends.forEach(ce=>{ const cid=clauses.length; clauses.push(plain.slice(cs,ce));
+      out+=`<span class="clause" data-c="${cid}" tabindex="0">`; let openV=null;
+      for(let k=0;k<pts.length-1;k++){ const a=pts[k],z=pts[k+1]; if(a<cs||z>ce) continue;
+        const v=vocab.find(v=>v.s<=a&&z<=v.e);
+        if(v!==openV){ if(openV) out+='</button>'; if(v) out+=`<button class="vw" data-k="${esc(v.key)}" type="button">`; openV=v; }
+        const ids=[...new Set(rr.filter(r=>r.s<=a&&z<=r.e).map(r=>r.id))];
+        const cls=ids.length?' '+RT[p.r[ids[0]][0]][0]:'';
+        out+=`<span class="seg${cls}"${ids.length?` data-r="${ids.join(' ')}"`:''}>${esc(plain.slice(a,z))}</span>`; }
+      if(openV) out+='</button>'; out+='</span>'; cs=ce; });
+    html+=out+'</p>'+post; });
+  html=html.replace(/(<button class="vw"[^>]*>(?:(?!<\/button>).)*<\/button>)(<span class="seg[^>]*>)([，。；！？：」]{1,2})/g,'<span class="nb">$1$2$3</span></span>$2');
+  return {html,clauses};
+}
+
+/* ---------- 跳出框 ---------- */
+let scrim=null, lastFocus=null;
+function openModal(inner,cls){ closeModal(); lastFocus=document.activeElement;
+  scrim=document.createElement('div'); scrim.className='scrim';
+  scrim.innerHTML=`<div class="modal ${cls||''}" role="dialog" aria-modal="true"><button class="x" type="button" aria-label="關閉">×</button>${inner}</div>`;
+  document.body.appendChild(scrim);
+  scrim.addEventListener('click',e=>{ if(e.target===scrim||e.target.closest('.x')) closeModal(); });
+  scrim.querySelector('.x').focus(); return scrim.querySelector('.modal'); }
+function closeModal(){ if(!scrim) return; stopAll(); scrim.remove(); scrim=null; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+function vocabModal(pi,vi){
+  const v=P[pi].v[vi];
+  const m=openModal(`<div class="mv"><img src="${IMG(v[2])}" alt="${esc(v[0])}的插圖"><div class="bd"><span class="kind">重要語詞</span><span class="word">${esc(v[0])}</span><p class="mean">${esc(v[1])}</p><div class="acts"><button class="btn" type="button" id="mSay">${SPK}再聽一次</button></div></div></div>`);
+  const s=()=>say(`${v[0]}。${v[1]}`); m.querySelector('#mSay').onclick=s; sfx('pop'); s();
+}
+function rhetModal(pi,ids,onFind){
+  const p=P[pi];
+  const items=ids.map(ri=>{ const r=p.r[ri], rt=RT[r[0]]; return `<div class="ritem noimg">
+    <div class="rb"><div class="rname"><span class="chipb ${rt[0]}">${r[0]}${r[1]?'（'+r[1]+'）':''}</span><span class="clue">${rt[1]}</span></div>
+    <p class="rdef">${RDEF[r[0]]}</p>
+    <p class="rex">${r[2].map(s=>`<q>${esc(s)}</q>`).join('、')}</p><p class="rwhy">${esc(r[3])}</p>
+    <div class="acts"><button class="btn" type="button" data-ex="${ri}">${SPK}唸句子</button><button class="btn soft" type="button" data-why="${ri}">${SPK}聽說明</button>${onFind?`<button class="btn sun" type="button" data-find="${ri}">在課文中找</button>`:''}</div></div></div>`; }).join('');
+  const m=openModal(`<div class="mr"><h3>${LB(p)}・結構・句型・修辭</h3>
+    <div class="struct">${[...new Set(p.r.map(r=>r[0]))].map(k=>`<span class="${RT[k][0]}">${k}<small>${RT[k][1]}</small></span>`).join('')}</div>${items}</div>`,'wide');
+  const sayR=r=>say(`${r[0]}${r[1]?'，'+r[1]:''}。${RDEF[r[0]]}${r[3]}`);
+  m.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>say(p.r[+b.dataset.ex][2].join('。')));
+  m.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>sayR(p.r[+b.dataset.why]));
+  m.querySelectorAll('[data-find]').forEach(b=>b.onclick=()=>{ const ri=+b.dataset.find; closeModal(); onFind(ri); });
+  sfx('pop');
+}
+function videoModal(pi){
+  const cards=VID[pi].map(v=>`<a class="vcard" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">
+     <span class="vthumb"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" onerror="this.src='${IMG(P[pi].img)}'"><span class="play"><span>${PLAY}</span></span></span>
+     <span class="vbd"><span class="chipb t-rice" style="align-self:flex-start">${esc(v.pl)}</span><span class="vt">${esc(v.t)}</span><span class="vn">${esc(v.n)}</span><span class="vgo">到 YouTube 觀看 ↗</span></span></a>`).join('');
+  const local=(pi===0&&D.BOOK)?`<button class="vcard" type="button" id="vBook" style="border:0;text-align:left;font:inherit"><span class="vthumb"><img src="img/d0.jpg" alt=""><span class="play"><span>${PLAY}</span></span></span><span class="vbd"><span class="chipb t-sun" style="align-self:flex-start">老師的繪本</span><span class="vt">一千零一夜・魔法繪本</span><span class="vn">書名是怎麼來的？聽聽莎赫拉札德說故事。</span><span class="vgo">在這裡播放 ▶</span></span></button>`:'';
+  openModal(`<div class="mr"><h3 style="color:var(--rice)">${LB(P[pi])}・相關影片</h3><div class="vlist">${local}${cards}</div><p class="vtip">影片會在新分頁的 YouTube 播放，看完關掉分頁就能回到課文。</p></div>`,'wide');
+  const vb=document.getElementById('vBook'); if(vb) vb.onclick=()=>bookModal(0);
+  sfx('pop');
+}
+function supModal(pi){
+  const items=SUP[pi].map((s,k)=>`<div class="ritem${s.img?(s.img==='map'?' noimg mapimg':''):' noimg'}">${s.img?`<img src="${IMG(s.img)}" alt="">`:''}
+    <div class="rb"><div class="rname"><span class="chipb t-sun">${esc(s.k)}</span></div><h4 class="stt">${esc(s.t)}</h4>
+    <p class="rwhy">${esc(s.b)}</p><div class="acts"><button class="btn soft" type="button" data-s="${k}">${SPK}聽說明</button></div></div></div>`).join('');
+  const m=openModal(`<div class="mr"><h3 style="color:var(--sun-d)">${LB(P[pi])}・補充小知識</h3>${items}</div>`,'wide');
+  m.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ const s=SUP[pi][+b.dataset.s]; say(`${s.t}。${s.b}`); });
+  sfx('pop');
+}
+
+/* ---------- 看課文（提示用） ---------- */
+function textModal(pi,phrase){
+  const p=P[pi];
+  const html=p.text.map(src=>{ const t=esc(parsePara(src).plain); return '<p>'+(phrase?t.split(esc(phrase)).join('<mark>'+esc(phrase)+'</mark>'):t)+'</p>'; }).join('');
+  const m=openModal(`<div class="mr"><h3 style="color:var(--sea)">${LB(p)}・${esc(p.t)}</h3><div class="ptext${p.poem?' poem':''}">${html}</div>
+    <div class="acts">${phrase?`<button class="btn sun" type="button" id="tmSay">${SPK}念標出來的句子</button>`:''}</div><p class="vtip">讀完後按右上角 × 回到題目。</p></div>`,'wide');
+  const b=m.querySelector('#tmSay'); if(b) b.onclick=()=>say(phrase);
+  const mk=m.querySelector('mark'); if(mk) mk.scrollIntoView({block:'center'});
+}
+/* ---------- 魔法繪本影片（本機 mp4） ---------- */
+function bookModal(k){
+  stopAll(); const B=D.BOOK||[]; k=k||0;
+  const m=openModal(`<div class="mr"><h3 style="color:var(--sea)">🎬 一千零一夜・魔法繪本</h3>
+    <div class="bookver">${B.map((b,j)=>`<button class="btn soft" type="button" data-bk="${j}" aria-pressed="${j===k}">${esc(b.t)}</button>`).join('')}</div>
+    <video class="bookv" id="bookV" controls playsinline preload="metadata" poster="img/d0.jpg" src="${esc(B[k].f)}"></video>
+    <p class="vtip">一千零一夜這個書名是怎麼來的？看完繪本再回到課文吧！</p></div>`,'wide');
+  m.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>bookModal(+b.dataset.bk));
+  sfx('pop');
+}
+
+
+/* ---------- QR ---------- */
+document.getElementById('qrBtn').onclick=()=>{
+  const url='https://liniris1023.github.io/sped-exam-reader/guoyu6-l11-tea/'; let svg='';
+  try{const q=qrcode(0,'M'); q.addData(url); q.make(); svg=q.createSvgTag(8,2);}catch(e){svg='<p>無法產生 QR code</p>';}
+  const local=false;
+  openModal(`<div class="qrbox"><h3 style="margin:0;font-size:26px">📱 用平板掃一掃</h3>${svg}<div class="url">${esc(url)}</div>${local?'<p class="notice">這是電腦裡的檔案網址，放上 GitHub Pages 後學生才掃得開。</p>':''}</div>`);
+};
+
+/* ---------- 閱讀填寫 ---------- */
+const fillSay=f=>{if(f.ctx) return f.ctx.map(c=>c[0]+'，'+c[1]+'。').join('')+f.pre+'，空格。';const post=f.post.replace(/[。，]/g,'');return f.pre+'，空格'+(post?'，'+post:'')+'。';};
+function renderFill(i){
+  const p=P[i], N=p.fill.length; const st={qi:0,first:[]};
+  main.innerHTML=`<div class="ptitle"><span class="tag">${LB(p)}</span><h2>${esc(p.t)}・閱讀填寫</h2></div><section class="qcard" id="fcard"></section>
+  <div class="nav"><button class="btn soft" id="back" type="button">← 回到課文</button><button class="btn sun" id="toQ" type="button">🍁 去做閱讀小測驗 →</button></div>`;
+  document.getElementById('back').onclick=()=>go(i,'learn',true);
+  document.getElementById('toQ').onclick=()=>go(i,'quiz',true);
+  const card=document.getElementById('fcard');
+  const dots=()=>`<div class="pdots">${p.fill.map((_,k)=>`<span class="pd ${k<st.qi?(st.first[k]?'good':'meh'):k===st.qi?'now':''}">${k+1}</span>`).join('')}</div>`;
+  function showQ(){
+    const f=p.fill[st.qi], qi=st.qi; if(f.order){ showOrder(f,qi); return; }
+    card.innerHTML=`<div class="qtop">${dots()}<span class="clue">選一選，填一填：第 ${qi+1} 題 / 共 ${N} 題</span></div>${f.tag?`<span class="ftag">${esc(f.tag)}</span>`:''}${f.img?`<div class="ftop"><img src="${IMG(f.img)}" alt="">${f.ctx?`<div class="fctx">${f.ctx.map(c=>`<div><b>${esc(c[0])}</b>${esc(c[1])}</div>`).join('')}</div>`:''}</div>`:''}
+      <div class="fsent"><span class="fs">${esc(f.pre)}<span class="blank" id="blank">　　　</span>${esc(f.post)}</span><button class="qspk" type="button" id="fs" aria-label="唸題目">${SPK}</button></div>
+      <p class="clue" style="margin:0">從詞語框選一個詞，填進空格：</p>
+      <div class="wbox">${f.o.map((o,oi)=>`<span class="wopt"><button class="wbtn" type="button" data-oi="${oi}">${esc(o)}</button><button class="qspk" type="button" data-sw="${oi}" aria-label="唸語詞">${SPK}</button></span>`).join('')}</div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+      <div class="qnav"><button class="btn green" id="nextQ" type="button" hidden>${qi<N-1?'下一題 →':'看成績 →'}</button></div>`;
+    card.querySelector('#fs').onclick=()=>say(fillSay(f));
+    card.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>say(f.o[+b.dataset.sw]));
+    const fb=card.querySelector('#fb');
+    card.querySelectorAll('.wbtn').forEach(b=>b.onclick=()=>{
+      const o=f.o[+b.dataset.oi];
+      if(o===f.a){
+        if(st.first[qi]===undefined) st.first[qi]=true;
+        b.classList.add('right'); card.querySelectorAll('.wbtn').forEach(x=>x.disabled=true);
+        const bl=card.querySelector('#blank'); bl.textContent=o; bl.classList.add('filled');
+        const praise=PRAISE[Math.floor(Math.random()*4)]; fb.className='fb good'; fb.textContent=praise;
+        sfx('right'); const r=b.getBoundingClientRect(); confetti(r.left+r.width/2,r.top+r.height/2,60);
+        sayList([praise,f.pre+o+f.post],null,null,450);
+        const n=card.querySelector('#nextQ'); n.hidden=false; n.focus();
+        n.onclick=()=>{ st.qi++; st.qi<N?showQ():showEnd(); };
+      } else {
+        st.first[qi]=false; b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); b.disabled=true;
+        fb.className='fb bad'; fb.innerHTML='再想一想，回到課文找找看！ <button class="btn soft" type="button" data-look>📖 看課文</button>';
+        fb.querySelector('[data-look]').onclick=()=>textModal(i,f.f); sfx('wrong'); say('再想一想，回到課文找找看！',null,300);
+      }
+    });
+  }
+  function showOrder(f,qi){
+    let k=0;
+    card.innerHTML=`<div class="qtop">${dots()}<span class="clue">排一排：第 ${qi+1} 題 / 共 ${N} 題</span></div>
+      <div class="qq"><span class="qt">${esc(f.q)}</span><button class="qspk" type="button" id="fs" aria-label="唸題目">${SPK}</button></div>
+      <div class="obox">${f.show.map(o=>`<button class="obtn" type="button" data-o="${o}">${f.imgs?`<img src="${IMG(f.imgs[o])}" alt="">`:''}${esc(f.order[o])}</button>`).join('')}</div>
+      <div class="fb" id="fb" aria-live="polite">先點第 1 個</div><div class="qnav"><button class="btn green" id="nextQ" type="button" hidden>${qi<N-1?'下一題 →':'看成績 →'}</button></div>`;
+    card.querySelector('#fs').onclick=()=>say(f.q); const fb=card.querySelector('#fb');
+    card.querySelectorAll('.obtn').forEach(b=>b.onclick=()=>{ const o=+b.dataset.o;
+      if(o===k){ k++; b.disabled=true; b.classList.remove('wrong'); b.classList.add('right'); b.insertAdjacentHTML('beforeend',`<span class="num">${k}</span>`); sfx('right');
+        if(k<f.order.length){ fb.className='fb good'; fb.textContent='對了！再點第 '+(k+1)+' 個'; say(f.order[o],null,250); }
+        else { if(st.first[qi]===undefined) st.first[qi]=true; const pr=PRAISE[Math.floor(Math.random()*4)]; fb.className='fb good'; fb.textContent=pr+' 順序排好了！'; confetti(innerWidth/2,innerHeight/2,70); sayList([pr,...f.order],null,null,450);
+          const n=card.querySelector('#nextQ'); n.hidden=false; n.focus(); n.onclick=()=>{ st.qi++; st.qi<N?showQ():showEnd(); }; } }
+      else { st.first[qi]=false; b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); setTimeout(()=>b.classList.remove('wrong'),900);
+        fb.className='fb bad'; fb.innerHTML='再想一想，回到課文找找看！ <button class="btn soft" type="button" data-look>📖 看課文</button>'; fb.querySelector('[data-look]').onclick=()=>textModal(i,f.f); sfx('wrong'); say('再想一想，回到課文找找看！',null,300); } });
+  }
+  function showEnd(){
+    const good=st.first.filter(Boolean).length;
+    fdone[i]=true; saveDone(); document.getElementById('stop'+i).classList.add('fdone');
+    card.innerHTML=`<div class="qtop">${dots()}</div><div class="finish"><h3>${LB(p)} 閱讀填寫完成！✏️</h3>
+      <div class="stars">${p.fill.map((_,k)=>`<span class="star ${k<good?'on':''}">${STAR}</span>`).join('')}</div>
+      <div class="ptext" style="font-size:clamp(24px,3vw,30px);line-height:1.8;text-align:left">${p.fill.map(f=>f.order?`<p style="text-indent:0">${f.order.map((o,k)=>(k+1)+'. '+esc(o)).join(' → ')}</p>`:`<p style="text-indent:0">${esc(f.pre)}<mark>${esc(f.a)}</mark>${esc(f.post)}</p>`).join('')}</div>
+      <div class="qnav"><button class="btn soft" id="again" type="button">再做一次</button>${i<P.length-1?`<button class="btn" id="nextP" type="button">下一段填寫 →</button>`:''}<button class="btn sun" id="toQ2" type="button">🍁 去做閱讀小測驗</button></div></div>`;
+    sfx('win'); rain(); say('閱讀填寫完成！第一次就答對'+good+'題。',null,900);
+    card.querySelector('#again').onclick=()=>renderFill(i);
+    card.querySelector('#toQ2').onclick=()=>go(i,'quiz',true);
+    const np=card.querySelector('#nextP'); if(np) np.onclick=()=>go(i+1,'fill',true);
+  }
+  showQ();
+}
+
+/* ---------- 切換 ---------- */
+const main=document.getElementById('main');
+function go(i,m,scroll){
+  stopAll(); closeModal(); cur=i; mode=m;
+  document.getElementById('m-learn').setAttribute('aria-pressed',m==='learn');
+  document.getElementById('m-quiz').setAttribute('aria-pressed',m==='quiz');
+  document.getElementById('m-fill').setAttribute('aria-pressed',m==='fill');
+  document.querySelectorAll('.stop').forEach((s,k)=>s.setAttribute('aria-current',k===i));
+  try{history.replaceState(null,'',({quiz:'#q',fill:'#f',learn:'#p'})[m]+(i+1))}catch(e){}
+  ({learn:renderLearn,quiz:renderQuiz,fill:renderFill})[m](i);
+  if(scroll) main.scrollIntoView({block:'start',behavior:'smooth'});
+}
+
+function renderLearn(i){
+  const p=P[i], T=buildText(p);
+  const vUsed=p.v.map((v,vi)=>`<button class="chipb vchip" type="button" data-vi="${vi}">${esc(v[0])}</button>`).join('');
+  main.innerHTML=`<div class="ptitle"><span class="tag">${LB(p)}</span><h2>${esc(p.t)}</h2>${p.sub?'<span class="psub">'+esc(p.sub)+'</span>':''}</div>
+  <section class="paper${p.wide?' wide':''}">
+    <div>
+      <div class="controls">
+        <button class="btn" id="playAll" type="button">${SPK}朗讀課文</button>
+        <button class="btn soft" id="stopBtn" type="button">${STOP}停止</button>
+        <button class="btn coral" id="rBtn" type="button">🧱 結構・句型・修辭（${p.r.length}）</button>
+        <button class="btn green" id="vBtn" type="button">${PLAY}相關影片</button>
+        <button class="btn sun" id="sBtn" type="button">💡 補充小知識（${SUP[i].length}）</button>${i===0&&D.BOOK?'<button class="btn" id="bookBtn2" type="button">🎬 魔法繪本影片</button>':''}
+        <span class="litbar" id="litbar" hidden><button class="chipb t-coral" id="unlit" type="button">取消標示 ×</button></span>
+      </div>
+      <div class="ptext${p.poem?' poem':''}" id="ptext">${p.wide?`<img class="floatimg" src="${IMG(p.img)}" alt="">`:''}${T.html}</div>
+      ${vUsed?`<div class="legend"><div class="lrow"><span class="lb">重要語詞</span>${vUsed}</div></div>`:''}
+      ${p.prac?`<div class="prac"><div class="ph">✋ 先練習</div><div id="pracBox"></div></div>`:''}
+    </div>
+    <figure class="scene"${p.wide?' hidden':''}><img src="${IMG(p.img)}" alt="${LB(p)}情境插圖：${esc(p.cap)}" id="sceneImg"><figcaption><span>${p.photo?'':'情境插圖：'}${esc(p.cap)}</span><button class="mini" id="capSay" type="button" aria-label="唸說明">${SPK}</button></figcaption></figure>
+  </section>
+  <div class="nav"><button class="btn soft" id="prev" type="button" ${i===0?'disabled':''}>← 上一段</button>
+    <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="toFill" type="button">✏️ 去做閱讀填寫</button><button class="btn sun" id="toQuiz" type="button">🍁 去做閱讀小測驗</button></span>
+    <button class="btn" id="next" type="button" ${i===P.length-1?'disabled':''}>下一段 →</button></div>`;
+  const ptext=document.getElementById('ptext'), clEls=[...ptext.querySelectorAll('.clause')];
+  const mark=k=>clEls.forEach((el,j)=>el.classList.toggle('reading',j===k));
+  document.getElementById('playAll').onclick=()=>{ sayList(T.clauses,k=>{mark(k); if(k>=0) clEls[k].scrollIntoView({block:'nearest',behavior:'smooth'});}); stopHooks.push(()=>mark(-1)); };
+  document.getElementById('stopBtn').onclick=stopAll;
+  const litbar=document.getElementById('litbar');
+  const setLit=ri=>{ ptext.querySelectorAll('.seg[data-r]').forEach(s=>s.classList.toggle('lit',ri>=0&&s.dataset.r.split(' ').includes(String(ri))));
+    litbar.hidden=ri<0; if(ri>=0){ const f=ptext.querySelector('.seg.lit'); if(f) f.scrollIntoView({block:'center',behavior:'smooth'}); } };
+  document.getElementById('unlit').onclick=()=>setLit(-1);
+  document.getElementById('vBtn').onclick=()=>videoModal(i);
+  if(p.prac){ const box=document.getElementById('pracBox'); let qi=0;
+    const show=()=>{ if(qi>=p.prac.length){ box.innerHTML='<div class="pq">🎉 練習完成！你已經會看一封信了。</div>'; return; }
+      const q=p.prac[qi];
+      box.innerHTML=`<div class="pq"><span>${qi+1}. ${esc(q[0])}</span><button class="mini" type="button" data-say aria-label="唸題目">${SPK}</button></div><div class="popts">${q[1].map((o,k)=>`<button class="pbtn" type="button" data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="pfb" aria-live="polite"></div>`;
+      box.querySelector('[data-say]').onclick=()=>sayList([q[0],...q[1]]);
+      box.querySelectorAll('.pbtn').forEach(b=>b.onclick=()=>{ const fb=box.querySelector('.pfb');
+        if(+b.dataset.k===q[2]){ b.classList.add('ok'); const g=['答對了！','好棒！','太厲害了！','完全正確！'][qi%4]; fb.textContent='⭕ '+g; sfx('right'); say(g); box.querySelectorAll('.pbtn').forEach(x=>x.disabled=true); setTimeout(()=>{qi++;show();},1600); }
+        else { b.classList.add('no'); fb.textContent='再想一想，看看信的開頭和最後！'; sfx('wrong'); say('再想一想，回到課文找找看！'); } }); };
+    show(); }
+  document.getElementById('sBtn').onclick=()=>supModal(i);
+  const bb2=document.getElementById('bookBtn2'); if(bb2) bb2.onclick=()=>bookModal(0);
+  document.getElementById('rBtn').onclick=()=>rhetModal(i,p.r.map((_,k)=>k),setLit);
+  document.getElementById('sceneImg').onclick=()=>{ openModal(`<img src="${IMG(p.img)}" alt="">`,'img'); say(p.cap); };
+  document.getElementById('capSay').onclick=()=>say(p.cap);
+  ptext.addEventListener('click',e=>{
+    const w=e.target.closest('.vw');
+    if(w){ vocabModal(i,p.v.findIndex(x=>x[0]===w.dataset.k)); return; }
+    const s=e.target.closest('.seg[data-r]');
+    if(s&&s.classList.contains('lit')){ rhetModal(i,s.dataset.r.split(' ').map(Number)); return; }
+    const c=e.target.closest('.clause'); if(!c) return; const k=+c.dataset.c;
+    sayList([T.clauses[k]],j=>mark(j===0?k:-1)); stopHooks.push(()=>mark(-1));
+  });
+  ptext.addEventListener('keydown',e=>{ const c=e.target.closest('.clause'); if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); const k=+c.dataset.c; sayList([T.clauses[k]],j=>mark(j===0?k:-1)); stopHooks.push(()=>mark(-1)); } });
+  main.querySelectorAll('.vchip').forEach(b=>b.onclick=()=>vocabModal(i,+b.dataset.vi));
+  document.getElementById('prev').onclick=()=>go(i-1,'learn',true);
+  document.getElementById('next').onclick=()=>go(i+1,'learn',true);
+  document.getElementById('toQuiz').onclick=()=>go(i,'quiz',true);
+  document.getElementById('toFill').onclick=()=>go(i,'fill',true);
+}
+
+const PRAISE=['答對了！','好棒！','太厲害了！','完全正確！'];
+function renderQuiz(i){
+  const p=P[i], N=p.q.length; const st={qi:0,first:[]};
+  main.innerHTML=`<div class="ptitle"><span class="tag">${LB(p)}</span><h2>${esc(p.t)}・閱讀小測驗</h2></div><section class="qcard" id="qcard"></section>
+  <div class="nav"><button class="btn soft" id="back" type="button">← 回到課文</button><span></span></div>`;
+  document.getElementById('back').onclick=()=>go(i,'learn',true);
+  const card=document.getElementById('qcard');
+  const dots=()=>`<div class="pdots">${p.q.map((_,k)=>`<span class="pd ${k<st.qi?(st.first[k]?'good':'meh'):k===st.qi?'now':''}">${k+1}</span>`).join('')}</div>`;
+  const readQ=q=>say(`${q[0]}。${q[1].map((o,k)=>'ABCD'[k]+'，'+o).join('。')}`);
+  function showQ(){
+    const q=p.q[st.qi], qi=st.qi;
+    card.innerHTML=`<div class="qtop">${dots()}<span class="clue">第 ${qi+1} 題 / 共 ${N} 題</span></div>
+      <div class="qq"><span class="qt">${esc(q[0])}</span><button class="qspk" type="button" id="qs" aria-label="唸題目">${SPK}</button></div>
+      <div class="opts">${q[1].map((o,oi)=>`<button class="opt" type="button" data-oi="${oi}"><span class="l">${'ABCD'[oi]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+      <div class="fb" id="fb" aria-live="polite"></div><div id="ex"></div>
+      <div class="qnav"><button class="btn green" id="nextQ" type="button" hidden>${qi<N-1?'下一題 →':'看成績 →'}</button></div>`;
+    card.querySelector('#qs').onclick=()=>readQ(q);
+    const fb=card.querySelector('#fb');
+    card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const oi=+b.dataset.oi;
+      if(oi===q[2]){
+        if(st.first[qi]===undefined) st.first[qi]=true;
+        b.classList.add('right'); card.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+        const praise=PRAISE[Math.floor(Math.random()*4)];
+        fb.className='fb good'; fb.textContent=praise;
+        card.querySelector('#ex').innerHTML=`<div class="exp"><span>💡 ${esc(q[3])}</span><button class="mini" id="exSay" type="button" aria-label="唸說明">${SPK}</button></div>`;
+        card.querySelector('#exSay').onclick=()=>say(q[3]);
+        sfx('right'); const r=b.getBoundingClientRect(); confetti(r.left+r.width/2,r.top+r.height/2,70);
+        sayList([praise,q[3]],null,null,450);
+        const n=card.querySelector('#nextQ'); n.hidden=false; n.focus();
+        n.onclick=()=>{ st.qi++; st.qi<N?showQ():showEnd(); };
+      } else {
+        st.first[qi]=false; b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); b.disabled=true;
+        fb.className='fb bad'; fb.innerHTML='再想一想，回到課文找找看！ <button class="btn soft" type="button" data-look>📖 看課文</button>'; fb.querySelector('[data-look]').onclick=()=>textModal(i,q[4]); sfx('wrong'); say('再想一想，回到課文找找看！',null,300);
+      }
+    });
+  }
+  function showEnd(){
+    const good=st.first.filter(Boolean).length;
+    done[i]=true; saveDone(); document.getElementById('stop'+i).classList.add('done');
+    const msg=good===N?'全部第一次就答對，太厲害了！':good>=N/2?'做得很好，再接再厲！':'完成了！再讀一次課文會更厲害喔！';
+    card.innerHTML=`<div class="qtop">${dots()}</div><div class="finish"><h3>${LB(p)} 挑戰完成！收集一片楓葉 🍁</h3>
+      <div class="stars">${p.q.map((_,k)=>`<span class="star ${k<good?'on':''}">${STAR}</span>`).join('')}</div>
+      <p>第一次就答對 <b>${good}</b> 題。${msg}</p>
+      <div class="qnav"><button class="btn soft" id="again" type="button">再做一次</button>${i<P.length-1?`<button class="btn sun" id="nextP" type="button">下一段測驗 →</button>`:''}</div></div>`;
+    sfx('win'); rain(); say(`挑戰完成！第一次就答對${good}題。${msg}`,null,900);
+    card.querySelector('#again').onclick=()=>renderQuiz(i);
+    const np=card.querySelector('#nextP'); if(np) np.onclick=()=>go(i+1,'quiz',true);
+  }
+  showQ();
+}
+
+const hm=location.hash.match(/^#([pqf])([1-9])$/);
+go(hm?+hm[2]-1:0, hm?({p:'learn',q:'quiz',f:'fill'})[hm[1]]:'learn', false);
+</script>
+</body>
+</html>

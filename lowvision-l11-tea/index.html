@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下午茶風波 弱視生閱讀樂園</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, one thing at a time, for a student with vision 0.003
+   IDEA: a 竹簡 read line by line, each sentence its own screen
+   PICTURE: the sentence itself, huge, with key words underlined
+   COLOUR and TYPE: high-contrast modes (黑底黃字 default), Noto Sans TC 900
+   LAYOUT: thin top bar, one giant card, two giant buttons at the bottom */
+:root{--nx:#0a5bd8;--qbg:#2b2600;--spk:#ff3b3b;--bg:#000;--ink:#ffe600;--key:#ffffff;--dim:#8a7d00;--ok:#5dff7a;--no:#ff7b7b;--z:1}
+body.m2{--qbg:#262626;--bg:#000;--ink:#fff;--key:#ffe600;--dim:#888;--ok:#5dff7a;--no:#ff8a8a}
+body.m3{--qbg:#fff3a8;--spk:#d40000;--bg:#fff;--ink:#000;--key:#0033cc;--dim:#777;--ok:#007a1f;--no:#c00000}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:900;display:flex;flex-direction:column;overflow-x:clip}
+button{font:inherit;color:var(--ink);background:var(--bg);border:4px solid var(--ink);border-radius:16px;cursor:pointer;min-height:56px}
+button:focus-visible{outline:6px solid var(--key);outline-offset:4px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-bottom:4px solid var(--ink);font-size:22px}
+.bar button{font-size:22px;padding:4px 14px}
+.bar .where{flex:1 1 200px;font-size:26px}
+main{flex:1;display:flex;flex-direction:column;justify-content:safe center;padding:clamp(16px,3vw,40px);overflow-y:auto}
+.lab{font-size:calc(28px*var(--z));margin-bottom:.4em;display:flex;gap:.5em;align-items:center}
+.lab span{border:3px solid var(--ink);padding:0 .4em;border-radius:10px}
+.big{font-size:calc(clamp(44px,7.5vw,110px)*var(--z));line-height:1.35;letter-spacing:.04em;overflow-wrap:anywhere}
+.mid{font-size:calc(clamp(36px,5.5vw,80px)*var(--z));line-height:1.4;overflow-wrap:anywhere}
+.small{font-size:calc(clamp(26px,3.6vw,52px)*var(--z));line-height:1.4;margin-bottom:.5em;padding-bottom:.3em;border-bottom:4px solid var(--ink)}
+u{text-decoration-thickness:.09em;text-underline-offset:.15em;color:var(--key)}
+.vocab div{padding:.15em 0;border-bottom:3px dashed var(--dim)}
+.vocab b{color:var(--key)}
+.opts{display:grid;gap:20px;margin-top:.6em}
+.opt{font-size:calc(clamp(34px,5vw,72px)*var(--z));text-align:left;padding:.3em .6em;line-height:1.3}
+.opt.ok{border-color:var(--ok);color:var(--ok);border-width:8px}
+.opt.no{border-color:var(--no);color:var(--no);text-decoration:line-through}
+.fb{font-size:calc(clamp(30px,4.5vw,64px)*var(--z));margin-top:.5em;min-height:1.4em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.nav{display:flex;gap:12px;padding:12px;border-top:4px solid var(--ink)}
+.nav button{flex:1;font-size:clamp(30px,4.5vw,56px);padding:.15em}
+.nav #next{background:var(--nx);color:#fff;border-color:var(--nx)}
+.nav #next:hover{filter:brightness(1.1)}
+.nav .say{flex:0 0 auto;padding:.15em .6em}
+.home{display:grid;gap:20px;max-width:1100px;width:100%;margin:auto}
+.hg{display:grid;grid-template-columns:1fr;gap:18px}.per{grid-column:1/-1;font-size:clamp(34px,4.5vw,56px);border-bottom:5px solid var(--ink)}.hr{display:flex;gap:10px;align-items:center}.hr{gap:20px}.hr .spk{padding:0;margin:0;font-size:56px;flex:none;width:clamp(110px,12vw,150px);height:110px;border-width:6px}.nav button{white-space:nowrap}@media(max-width:900px){.nav button{font-size:28px}}.hr button:not(.spk){flex:1}
+.home h1{font-size:clamp(56px,8vw,110px);margin:0;line-height:1.1}
+.home button:not(.spk){font-size:clamp(34px,4.4vw,58px);padding:.2em;text-align:left;padding-left:.5em}
+.spk{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;font-size:.8em;width:1.5em;height:1.5em;min-width:84px;min-height:84px;margin-right:.3em;padding:0;border-width:5px;border-radius:50%;line-height:1}
+.spk svg{width:62%;height:62%;fill:currentColor}
+@media(max-height:850px){main.quiz>.lab{display:none}.quiz .opts{gap:10px;margin-top:.3em}.quiz .fb{margin-top:.25em}main.quiz{padding-block:12px}}.big .spk{max-width:150px;max-height:150px}
+.spk{color:var(--spk);border-color:var(--spk)}
+.spk.on{background:var(--spk);color:#fff}
+.row{display:flex;gap:16px;align-items:stretch}.row .opt{flex:1}.row .spk{height:auto;width:clamp(96px,11vw,150px);font-size:40px;margin:0;border-radius:20px}
+.qrbox{position:fixed;inset:0;background:var(--bg);z-index:9;display:flex;align-items:center;justify-content:center;padding:16px}
+.qrbox[hidden]{display:none}
+.qrin{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center;text-align:center}
+.qrsvg{background:#fff;padding:12px;border-radius:12px;width:min(70vh,80vw)}.qrsvg svg{display:block;width:100%;height:auto}.qrsvg path{fill:#000}
+.qrt{font-size:clamp(28px,4vw,52px);line-height:1.4}.qrin button{font-size:36px;padding:0 1em}
+main.quiz{background:var(--qbg)}
+.score{font-size:calc(clamp(40px,6vw,90px)*var(--z))}
+@media (prefers-reduced-motion:no-preference){main>*{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(12px)}}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="where" id="where">下午茶風波</div>
+  <button id="zm" aria-label="字變小">字－</button>
+  <button id="zp" aria-label="字變大">字＋</button>
+  <button id="mode">換顏色</button>
+  <button id="auto">自動朗讀：開</button>
+  <button id="rate">語速：慢</button>
+  <button id="voiceBtn">聲音：曉臻</button>
+  <button id="qrBtn">QR碼</button>
+  <button id="homeBtn">目錄</button>
+</div>
+<div id="qrBox" class="qrbox" hidden><div class="qrin"><div class="qrsvg" id="qrSvg"></div><div class="qrt" id="qrMsg"></div><button id="qrClose">關閉</button></div></div>
+<main id="main" aria-live="polite"></main>
+<div class="nav" id="nav">
+  <button id="prev">◀ 上一頁</button>
+  <button id="say" class="say" aria-label="再念一次">🔊 念</button>
+  <button id="home2" class="say" aria-label="回首頁">🏠 首頁</button>
+  <button id="next">下一頁 ▶</button>
+</div>
+<script src="lib/qrcode.js"></script>
+<script>
+{
+const P=[{"name": "故事背景", "per": "第1節", "s": [{"k": null, "a": "這一課改寫自小說《綠屋的安妮》，", "v": []}, {"k": null, "a": "又叫《清秀佳人》。", "v": []}, {"k": null, "a": "作者是加拿大作家，露西．莫德．蒙哥馬利。", "v": []}, {"k": null, "a": "故事發生在加拿大的愛德華王子島。", "v": []}, {"k": null, "a": "馬修和瑪麗亞是一對年老的兄妹，住在綠屋。", "v": []}, {"k": null, "a": "他們原本想[領養]一個男孩來幫忙[農事]，", "v": [["領養", "把別人的孩子當作自己的孩子照顧"], ["農事", "田裡的工作"]]}, {"k": null, "a": "沒想到來的是紅頭髮的女孩安妮。", "v": []}, {"k": null, "a": "安妮活潑、愛說話，又很會想像。", "v": []}], "q": [{"q": "這一課改寫自哪一本小說？", "o": ["小婦人", "綠屋的安妮"], "a": 1, "h": "第一句說：這一課改寫自小說《綠屋的安妮》。"}, {"q": "故事發生在哪一個國家？", "o": ["加拿大", "日本"], "a": 0, "h": "故事發生在加拿大的愛德華王子島。"}, {"q": "馬修和瑪麗亞原本想領養誰？", "o": ["女孩", "男孩"], "a": 1, "h": "他們想領養男孩來幫忙農事，來的卻是安妮。"}], "title": "這一課取自哪本小說"}, {"name": "認識人物", "per": "第1節", "s": [{"k": null, "a": "安妮，住在綠屋，十一歲，紅頭髮、綁兩條辮子。", "v": []}, {"k": null, "a": "瑪麗亞和馬修，是收養安妮的兄妹。", "v": []}, {"k": null, "a": "戴安娜，是安妮的[摯友]，黑色長頭髮。", "v": [["摯友", "最要好的朋友"]]}, {"k": null, "a": "巴利夫人，是戴安娜的媽媽。", "v": []}, {"k": null, "a": "蜜妮，是戴安娜的妹妹，年紀很小。", "v": []}, {"k": null, "a": "可是，一場誤會讓安妮和戴安娜的友誼出現了[風波]。", "v": [["風波", "發生了糾紛或麻煩"]]}], "q": [{"q": "安妮和戴安娜是什麼關係？", "o": ["最要好的朋友", "姐妹"], "a": 0, "h": "戴安娜是安妮的摯友，就是最要好的朋友。"}, {"q": "巴利夫人是誰的媽媽？", "o": ["安妮", "戴安娜和蜜妮"], "a": 1, "h": "戴安娜和蜜妮是姐妹，巴利夫人是她們的媽媽。"}], "title": "故事裡有誰"}, {"name": "第1到3段", "per": "第1節", "s": [{"k": 1, "a": "十月的綠屋，[楓紅層層]，[美景如畫]。", "v": [["楓紅層層", "一層一層紅色的楓葉"], ["美景如畫", "風景美得像圖畫一樣"]]}, {"k": 1, "a": "安妮邀請戴安娜到家裡喝下午茶。", "v": []}, {"k": 2, "a": "兩人[有模有樣]的學大人問候，", "v": [["有模有樣", "學得很像、做得不錯"]]}, {"k": 2, "a": "不一會兒就[恢復][活潑]的樣子。", "v": [["恢復", "變回原來的樣子"], ["活潑", "很有活力，不呆板"]]}, {"k": 2, "a": "戴安娜慢慢品嘗草莓汁，說：「真好喝！」", "v": []}, {"k": 2, "a": "安妮說：「喜歡的話，盡量喝！我去廚房泡茶。」", "v": []}, {"k": 3, "a": "安妮回到客廳時，戴安娜已經喝了兩大杯，", "v": []}, {"k": 3, "a": "安妮又請她喝第三杯。", "v": []}, {"k": 3, "a": "不久，戴安娜手扶[前額]說：「我覺得頭暈，我想回家。」", "v": [["前額", "額頭，在眉毛上面"]]}, {"k": 3, "a": "安妮嚇得[手足無措]。", "v": [["手足無措", "慌張，不知怎麼辦"]]}, {"k": 3, "a": "戴安娜一口點心也沒吃，", "v": []}, {"k": 3, "a": "任憑安妮怎麼[勸說]，她都[堅持]要走。", "v": [["勸說", "用話說服別人"], ["堅持", "不改變自己的決定"]]}, {"k": 3, "a": "安妮只好失望的扶她回家。", "v": []}], "q": [{"q": "安妮請戴安娜到家裡做什麼？", "o": ["喝下午茶", "寫功課"], "a": 0, "h": "安妮邀請戴安娜到家裡喝下午茶。"}, {"q": "戴安娜喝了三杯以後，怎麼了？", "o": ["肚子餓", "頭暈，想回家"], "a": 1, "h": "戴安娜說：我覺得頭暈，我想回家。"}, {"q": "安妮為什麼會手足無措？", "o": ["蛋糕不見了", "戴安娜突然不舒服"], "a": 1, "h": "戴安娜突然頭暈，安妮嚇壞了，不知道怎麼辦。"}], "title": "下午茶出事了"}, {"name": "第4到6段", "per": "第1節", "s": [{"k": 4, "a": "幾天後，安妮聽鄰居說，巴利夫人[暴跳如雷]，", "v": [["暴跳如雷", "非常、非常生氣"]]}, {"k": 4, "a": "不准戴安娜再和她玩，", "v": []}, {"k": 4, "a": "因為安妮把戴安娜「[灌醉]」了。", "v": [["灌醉", "讓人喝太多酒，醉了"]]}, {"k": 4, "a": "安妮[淚流滿面]，哭倒在沙發上。", "v": [["淚流滿面", "滿臉都是眼淚"]]}, {"k": 5, "a": "瑪麗亞問：「你給她喝了什麼？」", "v": []}, {"k": 5, "a": "安妮說：「草莓汁啊！」", "v": []}, {"k": 5, "a": "瑪麗亞去查看，原來那瓶不是草莓汁，", "v": []}, {"k": 5, "a": "而是她[釀]的葡萄酒。", "v": [["釀", "用水果等食材做成酒"]]}, {"k": 5, "a": "她跟安妮講錯位置了。", "v": []}, {"k": 6, "a": "雖然是[無心之過]，可是安妮沒有勇氣向巴利夫人解釋，", "v": [["無心之過", "不是故意犯的錯"]]}, {"k": 6, "a": "只好[央求]瑪麗亞替她說，", "v": [["央求", "苦苦的請求"]]}, {"k": 6, "a": "但巴利夫人不肯[原諒]她。", "v": [["原諒", "不再責怪對方"]]}, {"k": 6, "a": "安妮緊閉[雙脣]，下了大決心，", "v": [["雙脣", "上嘴脣和下嘴脣"]]}, {"k": 6, "a": "頂著寒風奔往巴利家，含淚哀求[諒解]。", "v": [["諒解", "了解之後，原諒對方"]]}, {"k": 6, "a": "巴利夫人仍舊板著臉說：「不要再來找戴安娜！」", "v": []}], "q": [{"q": "戴安娜喝的草莓汁，其實是什麼？", "o": ["葡萄酒", "熱紅茶"], "a": 0, "h": "那瓶不是草莓汁，而是瑪麗亞釀的葡萄酒。"}, {"q": "是誰講錯了位置？", "o": ["馬修", "瑪麗亞"], "a": 1, "h": "瑪麗亞跟安妮講錯了草莓汁的位置。"}, {"q": "安妮是故意灌醉戴安娜的嗎？", "o": ["不是，她以為是草莓汁", "是，她想捉弄人"], "a": 0, "h": "這是無心之過，就是不是故意犯的錯。"}, {"q": "安妮為什麼還要去巴利家？", "o": ["想拿東西", "想得到原諒"], "a": 1, "h": "安妮很重視和戴安娜的友誼，所以去哀求諒解。"}], "title": "原來是葡萄酒"}, {"name": "第7到8段", "per": "第1節", "s": [{"k": 7, "a": "第二天，戴安娜在窗外招手，安妮立刻飛奔出去。", "v": []}, {"k": 7, "a": "看見戴安娜[垂頭喪氣]，安妮也變得[無精打采]。", "v": [["垂頭喪氣", "低著頭，很失望"], ["無精打采", "沒有精神的樣子"]]}, {"k": 7, "a": "戴安娜說：「媽媽還是不准我跟你來往。", "v": []}, {"k": 7, "a": "我百般[乞求]，她才准我用十分鐘跟你[話別]。」", "v": [["乞求", "拜託、懇求別人"], ["話別", "分開前，說話道別"]]}, {"k": 8, "a": "安妮說：「十分鐘怎麼夠呢？", "v": []}, {"k": 8, "a": "不論發生什麼事，我們都不能忘了彼此。」", "v": []}, {"k": 8, "a": "戴安娜哭了，安妮只能揮手目送她離去。", "v": []}], "q": [{"q": "安妮說「十分鐘怎麼夠呢？」是什麼意思？", "o": ["十分鐘剛剛好", "十分鐘太短，她捨不得"], "a": 1, "h": "安妮覺得十分鐘不夠，她捨不得和戴安娜分開。"}, {"q": "兩人約定了什麼？", "o": ["不能忘了彼此", "明天再喝下午茶"], "a": 0, "h": "不論發生什麼事，我們都不能忘了彼此。"}, {"q": "巴利夫人准她們用多少時間話別？", "o": ["一整天", "十分鐘"], "a": 1, "h": "她才准我用十分鐘跟你話別。"}], "title": "傷心的道別"}, {"name": "第9到12段", "per": "第2節", "s": [{"k": 9, "a": "[寒冬]的某一天，廚房門忽然被推開，", "v": [["寒冬", "很冷的冬天"]]}, {"k": 9, "a": "戴安娜[臉色蒼白]的說：", "v": [["臉色蒼白", "臉白白的，沒有血色"]]}, {"k": 9, "a": "「我妹妹蜜妮得了[喉炎]，病得不輕。", "v": [["喉炎", "喉嚨發炎的病"]]}, {"k": 9, "a": "爸媽都不在家，沒人能去找醫師！」", "v": []}, {"k": 10, "a": "馬修立刻出門去請醫師。", "v": []}, {"k": 10, "a": "安妮說：「不用怕，我有照顧病人的[經驗]，我們快走！」", "v": [["經驗", "以前做過、學會的事"]]}, {"k": 11, "a": "安妮先檢查病人的情況，接著[熟練]的工作起來。", "v": [["熟練", "常常做，做得很順手"]]}, {"k": 11, "a": "她請人準備熱水，幫蜜妮換衣服。", "v": []}, {"k": 11, "a": "他們[不眠不休]的守候著。", "v": [["不眠不休", "不睡覺，也不休息"]]}, {"k": 11, "a": "醫師到達時，已經是半夜三點了。", "v": []}, {"k": 12, "a": "醫師告訴巴利夫婦：「我趕到時，蜜妮已經[度過危險期]。", "v": [["度過危險期", "最危險的時候過去了"]]}, {"k": 12, "a": "綠屋那個女孩真是[了不起]，", "v": [["了不起", "很厲害，值得稱讚"]]}, {"k": 12, "a": "幸好有她救了蜜妮一命。」", "v": []}], "q": [{"q": "是誰生病了？", "o": ["戴安娜", "蜜妮"], "a": 1, "h": "戴安娜說：我妹妹蜜妮得了喉炎。"}, {"q": "誰去請醫師？", "o": ["馬修", "安妮"], "a": 0, "h": "馬修立刻出門去請醫師，安妮去照顧蜜妮。"}, {"q": "安妮一開始先做什麼？", "o": ["先檢查病人", "先吃點心"], "a": 0, "h": "安妮先檢查病人的情況。"}, {"q": "安妮是怎樣的人？", "o": ["愛生氣、會記仇", "勇敢、關心朋友"], "a": 1, "h": "安妮被誤會了，還是馬上去幫忙救人。"}], "title": "安妮救了蜜妮"}, {"name": "第13到14段", "per": "第2節", "s": [{"k": 13, "a": "安妮回家後，累得倒頭就睡。", "v": []}, {"k": 13, "a": "醒來後，瑪麗亞告訴她，巴利夫人來道謝，", "v": []}, {"k": 13, "a": "也知道上次安妮不是故意的，", "v": []}, {"k": 13, "a": "希望她和戴安娜[和好如初]。", "v": [["和好如初", "又像以前一樣要好"]]}, {"k": 14, "a": "安妮飛也似的跑到戴安娜家。", "v": []}, {"k": 14, "a": "直到晚上，她才[神采煥發]的踏著雪地回來。", "v": [["神采煥發", "很有精神和光彩"]]}, {"k": 14, "a": "夜空裡，星星像珍珠般閃耀，", "v": []}, {"k": 14, "a": "遠方的[雪橇]鈴音[清脆悅耳]。", "v": [["雪橇", "在雪地上滑行的車"], ["清脆悅耳", "聲音清楚又好聽"]]}, {"k": 14, "a": "然而這一切，都比不上安妮[迴盪]在山野間歡喜的歌聲。", "v": [["迴盪", "聲音在四周來回響著"]]}], "q": [{"q": "巴利夫人為什麼來道謝？", "o": ["安妮救了蜜妮", "安妮送她禮物"], "a": 0, "h": "安妮救了蜜妮一命，巴利夫人很感謝她。"}, {"q": "巴利夫人希望安妮和戴安娜怎麼樣？", "o": ["不要再見面", "和好如初"], "a": 1, "h": "和好如初，就是又像以前一樣要好。"}, {"q": "安妮唱著歌回家，心情怎麼樣？", "o": ["很快樂", "很害怕"], "a": 0, "h": "神采煥發和歡喜的歌聲，都表示她很快樂。"}], "title": "和好如初"}, {"name": "整理全課", "per": "第2節", "s": [{"k": null, "a": "第一件事，安妮請戴安娜喝下午茶，戴安娜誤喝了葡萄酒。", "v": []}, {"k": null, "a": "第二件事，巴利夫人不准兩人來往，安妮道歉也不被原諒。", "v": []}, {"k": null, "a": "第三件事，兩人傷心道別，約定不能忘了彼此。", "v": []}, {"k": null, "a": "第四件事，蜜妮得了喉炎，安妮救了她一命。", "v": []}, {"k": null, "a": "最後，巴利夫人原諒安妮，兩人和好如初。", "v": []}], "q": [{"q": "哪一件事，讓兩人的友誼變好？", "o": ["安妮救了蜜妮", "一起喝下午茶"], "a": 0, "h": "安妮救了蜜妮，巴利夫人才原諒她。"}, {"q": "哪一件事先發生？", "o": ["安妮照顧蜜妮", "戴安娜誤喝了葡萄酒"], "a": 1, "h": "先喝下午茶發生誤會，後來蜜妮才生病。"}, {"q": "這個故事告訴我們什麼？", "o": ["不要和鄰居來往", "真誠付出和關懷，友誼才會長久"], "a": 1, "h": "安妮真誠的付出和關懷，讓友誼更長久。"}], "title": "故事的順序"}];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mark=s=>esc(s).replace(/\[([^\]]+)\]/g,"<u>$1</u>");
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const spk=t=>`<button class="spk" data-say="${esc(t)}" aria-label="念這一句">${ICON}</button>`;
+const plain=s=>s.replace(/[\[\]]/g,"");
+const rd=s=>s.replace(/[\[\]「」《》]/g,"");
+let st={z:1,m:2,auto:true,rate:0,v:0};
+try{Object.assign(st,JSON.parse(localStorage.getItem("tea-lv1")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("tea-lv1",JSON.stringify(st))}catch(e){}};
+const RATES=[[0.75,"慢",0.85],[0.95,"中",1],[1.1,"快",1.2]];
+
+/* speech */
+let voice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/HsiaoChen|曉臻/.test(v.name))||vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+const AUD={"下午茶風波。請選一個段落。": "126dcd6409", "黑底黃字": "be551aa525", "黑底白字": "8a755c0bd3", "白底黑字": "f6740d54ae", "自動朗讀開": "4419b53556", "自動朗讀關": "ea8ba35f46", "語速慢": "166a39b912", "語速中": "6928f8e6b3", "語速快": "12791406fb", "曉臻語音": "39ef509568", "答對了！": "774ed3c93b", "再想一想。": "b572c8e91e", "故事背景，這一課取自哪本小說。": "4ec611a30f", "這一課改寫自小說綠屋的安妮，": "94ef9be4cc", "又叫清秀佳人。": "cbd753489d", "作者是加拿大作家，露西．莫德．蒙哥馬利。": "3e7b1d0dbc", "故事發生在加拿大的愛德華王子島。": "ba2adfdc7b", "馬修和瑪麗亞是一對年老的兄妹，住在綠屋。": "8f6f69c261", "他們原本想領養一個男孩來幫忙農事，": "acf6034840", "領養，把別人的孩子當作自己的孩子照顧": "7cecf1c3fa", "農事，田裡的工作": "3d6ff4d36d", "領養，把別人的孩子當作自己的孩子照顧。農事，田裡的工作": "145087f499", "沒想到來的是紅頭髮的女孩安妮。": "891f41358a", "安妮活潑、愛說話，又很會想像。": "05670088a4", "這一課改寫自小說綠屋的安妮，又叫清秀佳人。作者是加拿大作家，露西．莫德．蒙哥馬利。故事發生在加拿大的愛德華王子島。馬修和瑪麗亞是一對年老的兄妹，住在綠屋。他們原本想領養一個男孩來幫忙農事，沒想到來的是紅頭髮的女孩安妮。安妮活潑、愛說話，又很會想像。": "dd64697db2", "這一課改寫自哪一本小說？": "12a08d4654", "這一課改寫自哪一本小說？。第一個，小婦人。第二個，綠屋的安妮。": "6af28274bd", "答對了！綠屋的安妮。": "0a303f83ca", "再想一想。第一句說：這一課改寫自小說《綠屋的安妮》。": "b86f3bbf80", "第1個，小婦人": "1bdd9d1c03", "第2個，綠屋的安妮": "0bbd0c00b8", "故事發生在哪一個國家？": "3749dc77e0", "故事發生在哪一個國家？。第一個，加拿大。第二個，日本。": "9002b6eae7", "答對了！加拿大。": "721a97c5db", "再想一想。故事發生在加拿大的愛德華王子島。": "894cff93c5", "第1個，加拿大": "8e7e7e8f5a", "第2個，日本": "0fc633105f", "馬修和瑪麗亞原本想領養誰？": "cac95ee102", "馬修和瑪麗亞原本想領養誰？。第一個，女孩。第二個，男孩。": "f6d4cf3062", "答對了！男孩。": "4752b64a18", "再想一想。他們想領養男孩來幫忙農事，來的卻是安妮。": "60e312e5a6", "第1個，女孩": "6fdadfe00e", "第2個，男孩": "90d7668101", "故事背景測驗結果，一次就答對0題，共3題。全部完成，好棒！": "ca16310a2d", "故事背景測驗結果，一次就答對0題，共3題。還有1題沒有答對。": "9d6745cde8", "故事背景測驗結果，一次就答對0題，共3題。還有2題沒有答對。": "d178bf0fe0", "故事背景測驗結果，一次就答對0題，共3題。還有3題沒有答對。": "ffa1ba086c", "故事背景測驗結果，一次就答對1題，共3題。全部完成，好棒！": "77b761b5a5", "故事背景測驗結果，一次就答對1題，共3題。還有1題沒有答對。": "501a4e535e", "故事背景測驗結果，一次就答對1題，共3題。還有2題沒有答對。": "2d5864975c", "故事背景測驗結果，一次就答對2題，共3題。全部完成，好棒！": "f070b94201", "故事背景測驗結果，一次就答對2題，共3題。還有1題沒有答對。": "0792293111", "故事背景測驗結果，一次就答對3題，共3題。全部完成，好棒！": "155c061f7a", "認識人物，故事裡有誰。": "36d9912f22", "安妮，住在綠屋，十一歲，紅頭髮、綁兩條辮子。": "43d9e6e9e7", "瑪麗亞和馬修，是收養安妮的兄妹。": "b1943ce502", "戴安娜，是安妮的摯友，黑色長頭髮。": "9f10a72c17", "摯友，最要好的朋友": "64e1646e7a", "巴利夫人，是戴安娜的媽媽。": "1529099e47", "蜜妮，是戴安娜的妹妹，年紀很小。": "8ba3fb12d0", "可是，一場誤會讓安妮和戴安娜的友誼出現了風波。": "acdd36fd13", "風波，發生了糾紛或麻煩": "cec4d2f26b", "安妮，住在綠屋，十一歲，紅頭髮、綁兩條辮子。瑪麗亞和馬修，是收養安妮的兄妹。戴安娜，是安妮的摯友，黑色長頭髮。巴利夫人，是戴安娜的媽媽。蜜妮，是戴安娜的妹妹，年紀很小。可是，一場誤會讓安妮和戴安娜的友誼出現了風波。": "b608a21e14", "安妮和戴安娜是什麼關係？": "8c64000e7f", "安妮和戴安娜是什麼關係？。第一個，最要好的朋友。第二個，姐妹。": "5088677b34", "答對了！最要好的朋友。": "de91b44125", "再想一想。戴安娜是安妮的摯友，就是最要好的朋友。": "697e3e373c", "第1個，最要好的朋友": "d2b8406030", "第2個，姐妹": "dd49e625eb", "巴利夫人是誰的媽媽？": "343bca5f0c", "巴利夫人是誰的媽媽？。第一個，安妮。第二個，戴安娜和蜜妮。": "e742d685bc", "答對了！戴安娜和蜜妮。": "9b4cdc2243", "再想一想。戴安娜和蜜妮是姐妹，巴利夫人是她們的媽媽。": "015bf9da16", "第1個，安妮": "8dd5693e48", "第2個，戴安娜和蜜妮": "f9e3d9db26", "認識人物測驗結果，一次就答對0題，共2題。全部完成，好棒！": "97a835ebbd", "認識人物測驗結果，一次就答對0題，共2題。還有1題沒有答對。": "7fc3db7e40", "認識人物測驗結果，一次就答對0題，共2題。還有2題沒有答對。": "f34a6fdf57", "認識人物測驗結果，一次就答對1題，共2題。全部完成，好棒！": "8748e5fb9a", "認識人物測驗結果，一次就答對1題，共2題。還有1題沒有答對。": "8765dd557c", "認識人物測驗結果，一次就答對2題，共2題。全部完成，好棒！": "c8915da22d", "第1到3段，下午茶出事了。": "79de76df41", "十月的綠屋，楓紅層層，美景如畫。": "e7c843c91d", "楓紅層層，一層一層紅色的楓葉": "cc86a8dbce", "美景如畫，風景美得像圖畫一樣": "4beac3793b", "楓紅層層，一層一層紅色的楓葉。美景如畫，風景美得像圖畫一樣": "5dbd9088a3", "安妮邀請戴安娜到家裡喝下午茶。": "c7b6935dad", "兩人有模有樣的學大人問候，": "be3928e732", "有模有樣，學得很像、做得不錯": "3ec69ab288", "不一會兒就恢復活潑的樣子。": "974d322112", "恢復，變回原來的樣子": "1404ed1226", "活潑，很有活力，不呆板": "75494b382c", "恢復，變回原來的樣子。活潑，很有活力，不呆板": "7be8c1483a", "戴安娜慢慢品嘗草莓汁，說：真好喝！": "4671e3f827", "安妮說：喜歡的話，盡量喝！我去廚房泡茶。": "e4a8db9142", "安妮回到客廳時，戴安娜已經喝了兩大杯，": "71ace43ffe", "安妮又請她喝第三杯。": "a5cae02eae", "不久，戴安娜手扶前額說：我覺得頭暈，我想回家。": "bb065a4d12", "前額，額頭，在眉毛上面": "50d3ceab34", "安妮嚇得手足無措。": "81522ae549", "手足無措，慌張，不知怎麼辦": "09b00938f2", "戴安娜一口點心也沒吃，": "8b571c5847", "任憑安妮怎麼勸說，她都堅持要走。": "ef0388cc4c", "勸說，用話說服別人": "c25f656493", "堅持，不改變自己的決定": "bafd26e75e", "勸說，用話說服別人。堅持，不改變自己的決定": "c325ef04b9", "安妮只好失望的扶她回家。": "7b8b01e803", "十月的綠屋，楓紅層層，美景如畫。安妮邀請戴安娜到家裡喝下午茶。兩人有模有樣的學大人問候，不一會兒就恢復活潑的樣子。戴安娜慢慢品嘗草莓汁，說：真好喝！安妮說：喜歡的話，盡量喝！我去廚房泡茶。安妮回到客廳時，戴安娜已經喝了兩大杯，安妮又請她喝第三杯。不久，戴安娜手扶前額說：我覺得頭暈，我想回家。安妮嚇得手足無措。戴安娜一口點心也沒吃，任憑安妮怎麼勸說，她都堅持要走。安妮只好失望的扶她回家。": "7b2abf1835", "安妮請戴安娜到家裡做什麼？": "5c24da6264", "安妮請戴安娜到家裡做什麼？。第一個，喝下午茶。第二個，寫功課。": "e59b7359c9", "答對了！喝下午茶。": "cf3d9c7505", "再想一想。安妮邀請戴安娜到家裡喝下午茶。": "00cbc274f5", "第1個，喝下午茶": "3353f376f2", "第2個，寫功課": "794a993418", "戴安娜喝了三杯以後，怎麼了？": "f0b20fd1fd", "戴安娜喝了三杯以後，怎麼了？。第一個，肚子餓。第二個，頭暈，想回家。": "06ae75f1e6", "答對了！頭暈，想回家。": "302e122638", "再想一想。戴安娜說：我覺得頭暈，我想回家。": "ee0d3a910c", "第1個，肚子餓": "ff69ad22de", "第2個，頭暈，想回家": "710b876439", "安妮為什麼會手足無措？": "6a28ade6d9", "安妮為什麼會手足無措？。第一個，蛋糕不見了。第二個，戴安娜突然不舒服。": "822dc21c50", "答對了！戴安娜突然不舒服。": "5c227a22b0", "再想一想。戴安娜突然頭暈，安妮嚇壞了，不知道怎麼辦。": "1221282179", "第1個，蛋糕不見了": "669332ac28", "第2個，戴安娜突然不舒服": "bc1e7c6686", "第1到3段測驗結果，一次就答對0題，共3題。全部完成，好棒！": "b56220a95c", "第1到3段測驗結果，一次就答對0題，共3題。還有1題沒有答對。": "c856d770e6", "第1到3段測驗結果，一次就答對0題，共3題。還有2題沒有答對。": "4441b133e3", "第1到3段測驗結果，一次就答對0題，共3題。還有3題沒有答對。": "ea8b87e6ae", "第1到3段測驗結果，一次就答對1題，共3題。全部完成，好棒！": "275e248dcc", "第1到3段測驗結果，一次就答對1題，共3題。還有1題沒有答對。": "4b859dcf73", "第1到3段測驗結果，一次就答對1題，共3題。還有2題沒有答對。": "6bc28b66b8", "第1到3段測驗結果，一次就答對2題，共3題。全部完成，好棒！": "50ab21a6a6", "第1到3段測驗結果，一次就答對2題，共3題。還有1題沒有答對。": "05c6427a48", "第1到3段測驗結果，一次就答對3題，共3題。全部完成，好棒！": "10abe59d1a", "第4到6段，原來是葡萄酒。": "d604f3cd0d", "幾天後，安妮聽鄰居說，巴利夫人暴跳如雷，": "9a9e633f36", "暴跳如雷，非常、非常生氣": "b5c77a6f8e", "不准戴安娜再和她玩，": "06d83dfa0c", "因為安妮把戴安娜灌醉了。": "9f5e76823c", "灌醉，讓人喝太多酒，醉了": "de678799e7", "安妮淚流滿面，哭倒在沙發上。": "171d22f19d", "淚流滿面，滿臉都是眼淚": "43fb8aaddb", "瑪麗亞問：你給她喝了什麼？": "8a56148fc1", "安妮說：草莓汁啊！": "62179ea0da", "瑪麗亞去查看，原來那瓶不是草莓汁，": "2cee34a0e1", "而是她釀的葡萄酒。": "6f889cd682", "釀，用水果等食材做成酒": "b2ba8f88d3", "她跟安妮講錯位置了。": "c780e3ff94", "雖然是無心之過，可是安妮沒有勇氣向巴利夫人解釋，": "7f61483313", "無心之過，不是故意犯的錯": "a5ae1a3b7f", "只好央求瑪麗亞替她說，": "ad386b69e3", "央求，苦苦的請求": "4d5d721a0b", "但巴利夫人不肯原諒她。": "0b383fae1f", "原諒，不再責怪對方": "fb1a99dc28", "安妮緊閉雙脣，下了大決心，": "9d1ab58434", "雙脣，上嘴脣和下嘴脣": "b925f28f85", "頂著寒風奔往巴利家，含淚哀求諒解。": "f008658164", "諒解，了解之後，原諒對方": "e0b304b05e", "巴利夫人仍舊板著臉說：不要再來找戴安娜！": "9b0ad3b303", "幾天後，安妮聽鄰居說，巴利夫人暴跳如雷，不准戴安娜再和她玩，因為安妮把戴安娜灌醉了。安妮淚流滿面，哭倒在沙發上。瑪麗亞問：你給她喝了什麼？安妮說：草莓汁啊！瑪麗亞去查看，原來那瓶不是草莓汁，而是她釀的葡萄酒。她跟安妮講錯位置了。雖然是無心之過，可是安妮沒有勇氣向巴利夫人解釋，只好央求瑪麗亞替她說，但巴利夫人不肯原諒她。安妮緊閉雙脣，下了大決心，頂著寒風奔往巴利家，含淚哀求諒解。巴利夫人仍舊板著臉說：不要再來找戴安娜！": "dac32fb1b6", "戴安娜喝的草莓汁，其實是什麼？": "fded85a0c1", "戴安娜喝的草莓汁，其實是什麼？。第一個，葡萄酒。第二個，熱紅茶。": "264a6e0374", "答對了！葡萄酒。": "cd80a9867a", "再想一想。那瓶不是草莓汁，而是瑪麗亞釀的葡萄酒。": "b59bf4872b", "第1個，葡萄酒": "f7db6cdfed", "第2個，熱紅茶": "e8b0e6b542", "是誰講錯了位置？": "05eec9571c", "是誰講錯了位置？。第一個，馬修。第二個，瑪麗亞。": "e1036858ca", "答對了！瑪麗亞。": "e9ba93885d", "再想一想。瑪麗亞跟安妮講錯了草莓汁的位置。": "9300816c96", "第1個，馬修": "931fff5928", "第2個，瑪麗亞": "e4c03c4923", "安妮是故意灌醉戴安娜的嗎？": "85ca1ca587", "安妮是故意灌醉戴安娜的嗎？。第一個，不是，她以為是草莓汁。第二個，是，她想捉弄人。": "8e44b7708e", "答對了！不是，她以為是草莓汁。": "20869764c5", "再想一想。這是無心之過，就是不是故意犯的錯。": "65689f20f7", "第1個，不是，她以為是草莓汁": "4e9d4c9d61", "第2個，是，她想捉弄人": "5a84258cba", "安妮為什麼還要去巴利家？": "3da256c8b4", "安妮為什麼還要去巴利家？。第一個，想拿東西。第二個，想得到原諒。": "77bde76887", "答對了！想得到原諒。": "ec3e0d320b", "再想一想。安妮很重視和戴安娜的友誼，所以去哀求諒解。": "4296cd374f", "第1個，想拿東西": "60f594f429", "第2個，想得到原諒": "dca36c551c", "第4到6段測驗結果，一次就答對0題，共4題。全部完成，好棒！": "209c98fc09", "第4到6段測驗結果，一次就答對0題，共4題。還有1題沒有答對。": "ccc62bf785", "第4到6段測驗結果，一次就答對0題，共4題。還有2題沒有答對。": "36d32a4564", "第4到6段測驗結果，一次就答對0題，共4題。還有3題沒有答對。": "0288ecae2d", "第4到6段測驗結果，一次就答對0題，共4題。還有4題沒有答對。": "88daad35a3", "第4到6段測驗結果，一次就答對1題，共4題。全部完成，好棒！": "56e3e5722d", "第4到6段測驗結果，一次就答對1題，共4題。還有1題沒有答對。": "3d12ffe437", "第4到6段測驗結果，一次就答對1題，共4題。還有2題沒有答對。": "060a5637da", "第4到6段測驗結果，一次就答對1題，共4題。還有3題沒有答對。": "83fc27a835", "第4到6段測驗結果，一次就答對2題，共4題。全部完成，好棒！": "18ef99b525", "第4到6段測驗結果，一次就答對2題，共4題。還有1題沒有答對。": "6b4b4daddc", "第4到6段測驗結果，一次就答對2題，共4題。還有2題沒有答對。": "42f9ed73d9", "第4到6段測驗結果，一次就答對3題，共4題。全部完成，好棒！": "e5488aaa85", "第4到6段測驗結果，一次就答對3題，共4題。還有1題沒有答對。": "5edfc64b98", "第4到6段測驗結果，一次就答對4題，共4題。全部完成，好棒！": "abe94ec835", "第7到8段，傷心的道別。": "c080139069", "第二天，戴安娜在窗外招手，安妮立刻飛奔出去。": "df7085dd04", "看見戴安娜垂頭喪氣，安妮也變得無精打采。": "076f0e2d75", "垂頭喪氣，低著頭，很失望": "0574112af7", "無精打采，沒有精神的樣子": "25204f7a45", "垂頭喪氣，低著頭，很失望。無精打采，沒有精神的樣子": "d2b6c50dff", "戴安娜說：媽媽還是不准我跟你來往。": "77292c5afa", "我百般乞求，她才准我用十分鐘跟你話別。": "83c19b1242", "乞求，拜託、懇求別人": "c2eccaf8cc", "話別，分開前，說話道別": "97e121f9d2", "乞求，拜託、懇求別人。話別，分開前，說話道別": "e15932c4f2", "安妮說：十分鐘怎麼夠呢？": "b62e9d0257", "不論發生什麼事，我們都不能忘了彼此。": "ce3ef122d9", "戴安娜哭了，安妮只能揮手目送她離去。": "a609142fa1", "第二天，戴安娜在窗外招手，安妮立刻飛奔出去。看見戴安娜垂頭喪氣，安妮也變得無精打采。戴安娜說：媽媽還是不准我跟你來往。我百般乞求，她才准我用十分鐘跟你話別。安妮說：十分鐘怎麼夠呢？不論發生什麼事，我們都不能忘了彼此。戴安娜哭了，安妮只能揮手目送她離去。": "267842c769", "安妮說「十分鐘怎麼夠呢？」是什麼意思？": "7ec00c49ee", "安妮說「十分鐘怎麼夠呢？」是什麼意思？。第一個，十分鐘剛剛好。第二個，十分鐘太短，她捨不得。": "1f28d74616", "答對了！十分鐘太短，她捨不得。": "b851c40a5e", "再想一想。安妮覺得十分鐘不夠，她捨不得和戴安娜分開。": "89ace3fedb", "第1個，十分鐘剛剛好": "4b82332ff8", "第2個，十分鐘太短，她捨不得": "eccdd81493", "兩人約定了什麼？": "9efb02436c", "兩人約定了什麼？。第一個，不能忘了彼此。第二個，明天再喝下午茶。": "0ef662941d", "答對了！不能忘了彼此。": "bc7731498f", "再想一想。不論發生什麼事，我們都不能忘了彼此。": "2006ad5fd4", "第1個，不能忘了彼此": "ae903c7ebd", "第2個，明天再喝下午茶": "a9989a4f7b", "巴利夫人准她們用多少時間話別？": "4a4bf65872", "巴利夫人准她們用多少時間話別？。第一個，一整天。第二個，十分鐘。": "0bba591187", "答對了！十分鐘。": "e0c5c498c0", "再想一想。她才准我用十分鐘跟你話別。": "ba44a1a3a5", "第1個，一整天": "47ec71f9d3", "第2個，十分鐘": "a66c42898e", "第7到8段測驗結果，一次就答對0題，共3題。全部完成，好棒！": "a1071e58b2", "第7到8段測驗結果，一次就答對0題，共3題。還有1題沒有答對。": "38dd740922", "第7到8段測驗結果，一次就答對0題，共3題。還有2題沒有答對。": "a6bbce0f03", "第7到8段測驗結果，一次就答對0題，共3題。還有3題沒有答對。": "67d4892aa4", "第7到8段測驗結果，一次就答對1題，共3題。全部完成，好棒！": "c8b0af7535", "第7到8段測驗結果，一次就答對1題，共3題。還有1題沒有答對。": "a249e1889f", "第7到8段測驗結果，一次就答對1題，共3題。還有2題沒有答對。": "6ce5c5f43c", "第7到8段測驗結果，一次就答對2題，共3題。全部完成，好棒！": "be56e64415", "第7到8段測驗結果，一次就答對2題，共3題。還有1題沒有答對。": "0dfe589e05", "第7到8段測驗結果，一次就答對3題，共3題。全部完成，好棒！": "79291c1b8c", "第9到12段，安妮救了蜜妮。": "1ac77e3ed3", "寒冬的某一天，廚房門忽然被推開，": "a9a5041f5f", "寒冬，很冷的冬天": "e5a1f2edaa", "戴安娜臉色蒼白的說：": "52dac65d15", "臉色蒼白，臉白白的，沒有血色": "9f5ccf8038", "我妹妹蜜妮得了喉炎，病得不輕。": "f937c94f31", "喉炎，喉嚨發炎的病": "40979231a2", "爸媽都不在家，沒人能去找醫師！": "dcff4a91af", "馬修立刻出門去請醫師。": "2d29643658", "安妮說：不用怕，我有照顧病人的經驗，我們快走！": "8f68379d8c", "經驗，以前做過、學會的事": "415375cf50", "安妮先檢查病人的情況，接著熟練的工作起來。": "9905f1b405", "熟練，常常做，做得很順手": "b4d7111376", "她請人準備熱水，幫蜜妮換衣服。": "6093932ddc", "他們不眠不休的守候著。": "7f0c9ccd17", "不眠不休，不睡覺，也不休息": "6a23ef51e4", "醫師到達時，已經是半夜三點了。": "85eb0bfa6e", "醫師告訴巴利夫婦：我趕到時，蜜妮已經度過危險期。": "54feba4574", "度過危險期，最危險的時候過去了": "ee109b025a", "綠屋那個女孩真是了不起，": "eea8be72a9", "了不起，很厲害，值得稱讚": "b4a5b88ea2", "幸好有她救了蜜妮一命。": "0e8d78d007", "寒冬的某一天，廚房門忽然被推開，戴安娜臉色蒼白的說：我妹妹蜜妮得了喉炎，病得不輕。爸媽都不在家，沒人能去找醫師！馬修立刻出門去請醫師。安妮說：不用怕，我有照顧病人的經驗，我們快走！安妮先檢查病人的情況，接著熟練的工作起來。她請人準備熱水，幫蜜妮換衣服。他們不眠不休的守候著。醫師到達時，已經是半夜三點了。醫師告訴巴利夫婦：我趕到時，蜜妮已經度過危險期。綠屋那個女孩真是了不起，幸好有她救了蜜妮一命。": "810669685e", "是誰生病了？": "2c38104f20", "是誰生病了？。第一個，戴安娜。第二個，蜜妮。": "4e4bf0b428", "答對了！蜜妮。": "a88f49e1fe", "再想一想。戴安娜說：我妹妹蜜妮得了喉炎。": "706b681fa5", "第1個，戴安娜": "b79ca0ed9a", "第2個，蜜妮": "5561ef3f14", "誰去請醫師？": "bc77c9571a", "誰去請醫師？。第一個，馬修。第二個，安妮。": "e3b76d502f", "答對了！馬修。": "89da738581", "再想一想。馬修立刻出門去請醫師，安妮去照顧蜜妮。": "0fe7db2fdf", "第2個，安妮": "d318999a76", "安妮一開始先做什麼？": "0edf3a0cb0", "安妮一開始先做什麼？。第一個，先檢查病人。第二個，先吃點心。": "b85f8f0b5b", "答對了！先檢查病人。": "2214e3ade3", "再想一想。安妮先檢查病人的情況。": "1b7ab03a7e", "第1個，先檢查病人": "57fe863ba1", "第2個，先吃點心": "1c6ecc2f60", "安妮是怎樣的人？": "9828416c79", "安妮是怎樣的人？。第一個，愛生氣、會記仇。第二個，勇敢、關心朋友。": "da2ae959f9", "答對了！勇敢、關心朋友。": "23f0d4cc4f", "再想一想。安妮被誤會了，還是馬上去幫忙救人。": "66d6a2131d", "第1個，愛生氣、會記仇": "925e2a3c80", "第2個，勇敢、關心朋友": "31a4c5659c", "第9到12段測驗結果，一次就答對0題，共4題。全部完成，好棒！": "f14434310d", "第9到12段測驗結果，一次就答對0題，共4題。還有1題沒有答對。": "1a500da61c", "第9到12段測驗結果，一次就答對0題，共4題。還有2題沒有答對。": "5841277a71", "第9到12段測驗結果，一次就答對0題，共4題。還有3題沒有答對。": "e1393d5c41", "第9到12段測驗結果，一次就答對0題，共4題。還有4題沒有答對。": "4067192370", "第9到12段測驗結果，一次就答對1題，共4題。全部完成，好棒！": "1a913b0296", "第9到12段測驗結果，一次就答對1題，共4題。還有1題沒有答對。": "933b13561b", "第9到12段測驗結果，一次就答對1題，共4題。還有2題沒有答對。": "48f6b5fe47", "第9到12段測驗結果，一次就答對1題，共4題。還有3題沒有答對。": "900a440f04", "第9到12段測驗結果，一次就答對2題，共4題。全部完成，好棒！": "a1f87a9907", "第9到12段測驗結果，一次就答對2題，共4題。還有1題沒有答對。": "b5aae5e904", "第9到12段測驗結果，一次就答對2題，共4題。還有2題沒有答對。": "ec3201c999", "第9到12段測驗結果，一次就答對3題，共4題。全部完成，好棒！": "1d1c1655d9", "第9到12段測驗結果，一次就答對3題，共4題。還有1題沒有答對。": "fb205784f4", "第9到12段測驗結果，一次就答對4題，共4題。全部完成，好棒！": "857a806e71", "第13到14段，和好如初。": "0b37afd673", "安妮回家後，累得倒頭就睡。": "c737547410", "醒來後，瑪麗亞告訴她，巴利夫人來道謝，": "baec83f3ac", "也知道上次安妮不是故意的，": "faa7f5dbd6", "希望她和戴安娜和好如初。": "f23d5c90a8", "和好如初，又像以前一樣要好": "df59ee5e5b", "安妮飛也似的跑到戴安娜家。": "ddd65ed457", "直到晚上，她才神采煥發的踏著雪地回來。": "c6b567c4be", "神采煥發，很有精神和光彩": "3fe50f1010", "夜空裡，星星像珍珠般閃耀，": "a7099dbacb", "遠方的雪橇鈴音清脆悅耳。": "6da9844d5d", "雪橇，在雪地上滑行的車": "3d401b0064", "清脆悅耳，聲音清楚又好聽": "b245b6c943", "雪橇，在雪地上滑行的車。清脆悅耳，聲音清楚又好聽": "b2c2a806ed", "然而這一切，都比不上安妮迴盪在山野間歡喜的歌聲。": "59144b3a3b", "迴盪，聲音在四周來回響著": "3bc91eb42c", "安妮回家後，累得倒頭就睡。醒來後，瑪麗亞告訴她，巴利夫人來道謝，也知道上次安妮不是故意的，希望她和戴安娜和好如初。安妮飛也似的跑到戴安娜家。直到晚上，她才神采煥發的踏著雪地回來。夜空裡，星星像珍珠般閃耀，遠方的雪橇鈴音清脆悅耳。然而這一切，都比不上安妮迴盪在山野間歡喜的歌聲。": "d5d06259c9", "巴利夫人為什麼來道謝？": "6b77ddbf88", "巴利夫人為什麼來道謝？。第一個，安妮救了蜜妮。第二個，安妮送她禮物。": "6ede59dfd4", "答對了！安妮救了蜜妮。": "7b075ce1f6", "再想一想。安妮救了蜜妮一命，巴利夫人很感謝她。": "5b6495527a", "第1個，安妮救了蜜妮": "f4d0ef9c2f", "第2個，安妮送她禮物": "82a1f0ba9e", "巴利夫人希望安妮和戴安娜怎麼樣？": "afe6e1aeb5", "巴利夫人希望安妮和戴安娜怎麼樣？。第一個，不要再見面。第二個，和好如初。": "182dfd0665", "答對了！和好如初。": "a0b107b081", "再想一想。和好如初，就是又像以前一樣要好。": "ce6ef24496", "第1個，不要再見面": "241f95888d", "第2個，和好如初": "033c27281c", "安妮唱著歌回家，心情怎麼樣？": "6064cf7d0d", "安妮唱著歌回家，心情怎麼樣？。第一個，很快樂。第二個，很害怕。": "46ae93ea5b", "答對了！很快樂。": "b1bb8ad4b8", "再想一想。神采煥發和歡喜的歌聲，都表示她很快樂。": "d1401834db", "第1個，很快樂": "719e5c3057", "第2個，很害怕": "ac2b0f38cd", "第13到14段測驗結果，一次就答對0題，共3題。全部完成，好棒！": "c9278b895f", "第13到14段測驗結果，一次就答對0題，共3題。還有1題沒有答對。": "4adcb16c43", "第13到14段測驗結果，一次就答對0題，共3題。還有2題沒有答對。": "cd376b78f9", "第13到14段測驗結果，一次就答對0題，共3題。還有3題沒有答對。": "c5edaa444d", "第13到14段測驗結果，一次就答對1題，共3題。全部完成，好棒！": "0d991df4db", "第13到14段測驗結果，一次就答對1題，共3題。還有1題沒有答對。": "479d88d0d0", "第13到14段測驗結果，一次就答對1題，共3題。還有2題沒有答對。": "c299fef533", "第13到14段測驗結果，一次就答對2題，共3題。全部完成，好棒！": "27f8ce8926", "第13到14段測驗結果，一次就答對2題，共3題。還有1題沒有答對。": "d1a3f33f34", "第13到14段測驗結果，一次就答對3題，共3題。全部完成，好棒！": "31827f3dbb", "整理全課，故事的順序。": "32269dbbd5", "第一件事，安妮請戴安娜喝下午茶，戴安娜誤喝了葡萄酒。": "454ac4eb62", "第二件事，巴利夫人不准兩人來往，安妮道歉也不被原諒。": "70df7104ef", "第三件事，兩人傷心道別，約定不能忘了彼此。": "913aa83866", "第四件事，蜜妮得了喉炎，安妮救了她一命。": "98f0356280", "最後，巴利夫人原諒安妮，兩人和好如初。": "fff4a6b47f", "第一件事，安妮請戴安娜喝下午茶，戴安娜誤喝了葡萄酒。第二件事，巴利夫人不准兩人來往，安妮道歉也不被原諒。第三件事，兩人傷心道別，約定不能忘了彼此。第四件事，蜜妮得了喉炎，安妮救了她一命。最後，巴利夫人原諒安妮，兩人和好如初。": "75d10554cc", "哪一件事，讓兩人的友誼變好？": "5aaea46999", "哪一件事，讓兩人的友誼變好？。第一個，安妮救了蜜妮。第二個，一起喝下午茶。": "65dce10b4a", "再想一想。安妮救了蜜妮，巴利夫人才原諒她。": "91cf420ed6", "第2個，一起喝下午茶": "bc700df2b8", "哪一件事先發生？": "f7aacfaf63", "哪一件事先發生？。第一個，安妮照顧蜜妮。第二個，戴安娜誤喝了葡萄酒。": "75d33025c1", "答對了！戴安娜誤喝了葡萄酒。": "b0ce4a557b", "再想一想。先喝下午茶發生誤會，後來蜜妮才生病。": "a7c7d8f3bc", "第1個，安妮照顧蜜妮": "c5545df4ea", "第2個，戴安娜誤喝了葡萄酒": "b7ae58d300", "這個故事告訴我們什麼？": "74f3f1ec6b", "這個故事告訴我們什麼？。第一個，不要和鄰居來往。第二個，真誠付出和關懷，友誼才會長久。": "d11df58457", "答對了！真誠付出和關懷，友誼才會長久。": "6c5d1b8ab0", "再想一想。安妮真誠的付出和關懷，讓友誼更長久。": "be3fd98898", "第1個，不要和鄰居來往": "6188299a41", "第2個，真誠付出和關懷，友誼才會長久": "b0e84a116d", "整理全課測驗結果，一次就答對0題，共3題。全部完成，好棒！": "a3993baa79", "整理全課測驗結果，一次就答對0題，共3題。還有1題沒有答對。": "8b8681401b", "整理全課測驗結果，一次就答對0題，共3題。還有2題沒有答對。": "f64ce3ddbd", "整理全課測驗結果，一次就答對0題，共3題。還有3題沒有答對。": "90c37f5de6", "整理全課測驗結果，一次就答對1題，共3題。全部完成，好棒！": "a1e6482beb", "整理全課測驗結果，一次就答對1題，共3題。還有1題沒有答對。": "c76ab27c67", "整理全課測驗結果，一次就答對1題，共3題。還有2題沒有答對。": "fa9c3dc075", "整理全課測驗結果，一次就答對2題，共3題。全部完成，好棒！": "c74bb11094", "整理全課測驗結果，一次就答對2題，共3題。還有1題沒有答對。": "4ee550b86c", "整理全課測驗結果，一次就答對3題，共3題。全部完成，好棒！": "017293c30c"};
+let player=null;
+function gv(){try{const vs=speechSynthesis.getVoices();return vs.find(v=>/Google/i.test(v.name)&&/zh[-_]TW/i.test(v.lang))||vs.find(v=>/Google/i.test(v.name)&&/(國語|臺灣|台灣|Taiwan)/.test(v.name))||vs.find(v=>/zh[-_]TW/i.test(v.lang))||voice}catch(e){return voice}}
+function tts(t,g){try{speechSynthesis.cancel();const vo=g?gv():voice;(t.match(/[^。！？；]+[。！？；]*|[。！？；]+/g)||[t]).forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang="zh-TW";if(vo)u.voice=vo;u.rate=RATES[st.rate][g?2:0];speechSynthesis.speak(u)})}catch(e){}}
+function speak(t){
+  try{speechSynthesis.cancel()}catch(e){}
+  if(player){player.pause();player=null}
+  if(st.v===1)return tts(t,true);const h=AUD[t];if(!h)return tts(t);
+  const a=new Audio("audio/"+h+".mp3");a.playbackRate=RATES[st.rate][2];player=a;
+  const p=a.play();if(p&&p.catch)p.catch(()=>{if(player===a)tts(t)});
+}
+
+/* build cards for one paragraph */
+function cards(pi){
+  const p=P[pi],c=[],n=p.s.length;
+  p.s.forEach((s,i)=>{
+    const say=rd(s.a),tag=`${s.k?`第${s.k}段`:p.name}　第${i+1}句／共${n}句`;
+    c.push({tag,html:`<div class="lab"><span>${s.k?"課文":p.name}</span></div><div class="big">${spk(say)}${mark(s.a)}</div>`,say});
+    if(s.v.length)c.push({tag,html:`<div class="small">${spk(say)}${mark(s.a)}</div><div class="lab"><span>重要語詞</span></div><div class="mid vocab">${s.v.map(v=>`<div>${spk(v[0]+"，"+v[1])}<b>${esc(v[0])}</b>＝${esc(v[1])}</div>`).join("")}</div>`,
+      say:s.v.map(v=>`${v[0]}，${v[1]}`).join("。")});
+  });
+  c.push({tag:`${p.name}　全部聽一次`,html:`<div class="lab"><span>全部聽一次</span></div><div class="mid vocab">${p.s.map(x=>`<div>${spk(rd(x.a))}${esc(plain(x.a))}</div>`).join("")}</div>`,say:p.s.map(x=>rd(x.a)).join("")});
+  p.q.forEach((q,i)=>c.push({tag:`${p.name}　小測驗 第${i+1}題／共${p.q.length}題`,quiz:q,pi,qi:i}));
+  c.push({tag:`${p.name}　測驗結果`,result:pi});
+  return c;
+}
+let deck=[],k=0,cur=-1;
+const score=P.map(p=>p.q.map(()=>null)); // null / true(first try) / false
+
+function home(){$("main").classList.remove("quiz");
+  cur=-1;deck=[];$("nav").style.display="none";$("where").textContent="下午茶風波";
+  $("main").innerHTML=`<div class="home"><h1>下午茶風波</h1><div class="hg">${P.map((p,i)=>{const d=score[i].filter(x=>x!==null).length;
+    return `${i===0||P[i-1].per!==p.per?`<div class="per">${p.per}</div>`:""}<div class="hr">${spk(p.name+"，"+p.title+"。")}<button data-p="${i}">${p.name}　${esc(p.title)}${d===p.q.length?"　✓":""}</button></div>`}).join("")}</div></div>`;
+  $("main").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>openP(+b.dataset.p));
+  if(st.auto)speak("下午茶風波。請選一個段落。");
+}
+function openP(pi){cur=pi;deck=cards(pi);k=0;$("nav").style.display="flex";show()}
+function show(){
+  const c=deck[k];$("where").textContent=c.tag;$("main").classList.toggle("quiz",!!(c.quiz||c.result!==undefined));
+  $("prev").disabled=k===0;$("next").textContent=k===deck.length-1?(cur<P.length-1?"下一段 ▶":"回目錄 ▶"):"下一頁 ▶";
+  if(c.quiz)return showQuiz(c);
+  if(c.result!==undefined)return showResult(c.result);
+  $("main").innerHTML=c.html;fit();if(st.auto)speak(c.say);
+}
+/* 課文字自動放大到剛好填滿畫面，字＋／字－ 再調整 */
+function fit(){const b=$("main").querySelector(".big"),m=$("main");if(!b)return;m.scrollTop=0;let x=230;
+  for(;x>44;x-=2){b.style.fontSize=x+"px";if(b.scrollWidth<=b.clientWidth+1&&b.offsetHeight+b.previousElementSibling.offsetHeight+parseFloat(getComputedStyle(b.previousElementSibling).marginBottom)+2*parseFloat(getComputedStyle(m).paddingTop)<=m.clientHeight)break}
+  b.style.fontSize=Math.round(x*st.z)+"px"}
+addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+function quizSay(q){return `${q.q}。第一個，${q.o[0]}。第二個，${q.o[1]}。`}
+function showQuiz(c){
+  const q=c.quiz,done=score[c.pi][c.qi];
+  $("main").innerHTML=`<div class="lab"><span>小測驗</span></div><div class="mid">${spk(q.q)}${esc(q.q)}</div>
+   <div class="opts">${q.o.map((o,i)=>`<div class="row">${spk("第"+(i+1)+"個，"+o)}<button class="opt" data-i="${i}">${i+1}．${esc(o)}</button></div>`).join("")}</div><div class="fb" id="fb"></div>`;
+  const bs=[...$("main").querySelectorAll(".opt")];
+  let tried=false;
+  if(done!==null){bs[q.a].classList.add("ok");$("fb").className="fb ok";$("fb").textContent="✓ 這題已經答對了"}
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;
+    if(i===q.a){b.classList.add("ok");$("fb").className="fb ok";$("fb").textContent="✓ 答對了！";
+      if(score[c.pi][c.qi]===null)score[c.pi][c.qi]=!tried;speak("答對了！"+q.o[i]+"。");}
+    else{tried=true;b.classList.add("no");$("fb").className="fb no";$("fb").textContent="再想一想："+q.h;$("main").scrollTop=$("main").scrollHeight;speak("再想一想。"+q.h)}
+  });
+  if(st.auto)speak(quizSay(q));
+}
+function showResult(pi){
+  const s=score[pi],ok=s.filter(x=>x).length,miss=s.filter(x=>x===null).length;
+  $("main").innerHTML=`<div class="lab"><span>${esc(P[pi].name)} 測驗結果</span></div>
+   <div class="score">一次就答對：${ok}／${s.length} 題</div>
+   ${miss?`<div class="mid" style="color:var(--no)">還有 ${miss} 題沒有答對喔</div>`:`<div class="mid" style="color:var(--ok)">全部完成，好棒！</div>`}
+   <div class="opts"><button class="opt" id="redo">↻ 這一段重新測驗</button></div>`;
+  $("redo").onclick=()=>{score[pi]=score[pi].map(()=>null);k=deck.findIndex(c=>c.quiz);show()};
+  speak(`${P[pi].name}測驗結果，一次就答對${ok}題，共${s.length}題。`+(miss?`還有${miss}題沒有答對。`:"全部完成，好棒！"));
+}
+function next(){if(cur<0)return;if(k<deck.length-1){k++;show()}else if(cur<P.length-1)openP(cur+1);else home()}
+function prev(){if(cur>=0&&k>0){k--;show()}}
+function again(){if(cur<0)return home();const c=deck[k];if(c.quiz)speak(quizSay(c.quiz));else if(c.result!==undefined)showResult(c.result);else speak(c.say)}
+
+function applySt(){document.body.className=["","m2","m3"][st.m];document.documentElement.style.setProperty("--z",st.z);fit();
+  $("auto").textContent="自動朗讀："+(st.auto?"開":"關");$("rate").textContent="語速："+RATES[st.rate][1];$("voiceBtn").textContent="聲音："+(st.v?"Google":"曉臻");save()}
+$("zp").onclick=()=>{st.z=Math.min(1.8,+(st.z+.15).toFixed(2));applySt()};
+$("zm").onclick=()=>{st.z=Math.max(.55,+(st.z-.15).toFixed(2));applySt()};
+$("mode").onclick=()=>{st.m=(st.m+1)%3;applySt();speak(["黑底黃字","黑底白字","白底黑字"][st.m])};
+$("auto").onclick=()=>{st.auto=!st.auto;applySt();speak(st.auto?"自動朗讀開":"自動朗讀關")};
+$("rate").onclick=()=>{st.rate=(st.rate+1)%3;applySt();speak("語速"+RATES[st.rate][1])};
+$("main").addEventListener("click",e=>{const b=e.target.closest(".spk");if(!b)return;
+  document.querySelectorAll(".spk.on").forEach(x=>x.classList.remove("on"));b.classList.add("on");setTimeout(()=>b.classList.remove("on"),1200);speak(b.dataset.say)});
+$("homeBtn").onclick=home;$("home2").onclick=home;$("voiceBtn").onclick=()=>{st.v=st.v?0:1;applySt();speak(st.v?"Google語音":"曉臻語音")};$("qrBtn").onclick=()=>{const u="https://liniris1023.github.io/sped-exam-reader/lowvision-l11-tea/",web=true;$("qrSvg").hidden=!web;if(web){const q=qrcode(0,"M");q.addData(u);q.make();$("qrSvg").innerHTML=q.createSvgTag(8,2)}$("qrMsg").textContent=web?"用平板掃一掃":"這是電腦裡的檔案，放到網路上以後才會有 QR 碼。";$("qrBox").hidden=false};$("qrClose").onclick=()=>{$("qrBox").hidden=true};$("next").onclick=next;$("prev").onclick=prev;$("say").onclick=again;
+document.addEventListener("keydown",e=>{
+  if(e.target.closest&&e.target.closest(".bar"))return;
+  if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();next()}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();prev()}
+  else if(e.key===" "){e.preventDefault();again()}
+  else if((e.key==="1"||e.key==="2")&&cur>=0&&deck[k].quiz){const b=$("main").querySelectorAll(".opt")[+e.key-1];b&&b.click()}
+});
+applySt();
+cur=-1;$("nav").style.display="none";$("where").textContent="下午茶風波";
+$("main").innerHTML="";home();
+}
+</script>
+</body>
+</html>
