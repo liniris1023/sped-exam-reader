@@ -64,7 +64,7 @@ const nt=(z,a)=>missNeg(z,a)?` <span class="tag r">沒圈到${esc(z.tk[neg(z)].w
 const tog=()=>`<label class="mut" style="margin-left:auto"><input type="checkbox" id="tt" ${showTest?'checked':''}> 顯示測試紀錄</label>`;
 function render(){const{names,by,s,cur}=chosen(),now=JSON.stringify([s,names,cur,showTest]);if(now===sig)return;if(document.activeElement&&document.activeElement.tagName==='SELECT')return;sig=now;ls.s('g4l11-explain',JSON.stringify(cur.map((r,x)=>({n:s[x],a:r.a}))));
   const M=$('#main');$('#all').hidden=!cur.length;
-  if(!names.length){M.innerHTML=`<div class="box"><p style="margin:0 0 6px;font-size:22px">還沒有學生作答</p><p class="mut" style="margin:0 0 12px">按「學生 QR Code」讓學生掃描。學生寫上名字出發後，這裡會自動出現。</p>${tog()}</div>`;return bind()}
+  if(!names.length){M.innerHTML=`<div class="box"><p style="margin:0 0 6px;font-size:22px">還沒有學生作答</p><p class="mut" style="margin:0 0 12px">讓學生用平板掃描下面的 QR Code。學生寫上名字出發後，這裡會自動出現。</p><img src="img/qr.svg" alt="學生端 QR Code" style="display:block;width:min(340px,76vw);margin:0 auto 10px">${tog()}</div>`;return bind()}
   const W=Z.map((z,i)=>({z,i,who:cur.map((r,x)=>x).filter(x=>st(cur[x],i)==='x')})).filter(w=>w.who.length).sort((a,b)=>b.who.length-a.who.length||a.i-b.i);
   M.innerHTML=`<div class="row chips"><span class="mut">顯示的學生</span>${names.map(n=>`<button type="button" data-n="${esc(n)}" aria-pressed="${s.includes(n)}">${esc(n)}</button>`).join('')}${tog()}</div>
   <div class="studs">${cur.map((r,x)=>{const ok=Z.filter((_,i)=>st(r,i)==='o').length,did=Z.filter((_,i)=>st(r,i)).length,list=by.get(s[x]),bad=Z.map((_,i)=>i).filter(i=>st(r,i)==='x'),look=Object.values(r.a).reduce((n,a)=>n+(a.v||0),0);

@@ -25,6 +25,10 @@ body{background:var(--night)}
 .name{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .name input{flex:1 1 200px;min-width:0;min-height:62px;border:3px solid var(--teal);border-radius:14px;padding:6px 16px;font-size:26px;background:#fff}
 .sign .msg{min-height:1.4em;margin:8px 0 0;color:var(--red)}
+.sign{display:flex;gap:20px;align-items:center}.sign>div{flex:1;min-width:0}
+.qr{flex:none;border:3px solid var(--teal);border-radius:16px;background:#fff;color:var(--teal);padding:4px 6px 8px;font-size:18px;line-height:1.25}.qr img{display:block;width:142px;height:142px;margin:0 auto}
+#qrd{text-align:center;width:min(600px,calc(100% - 24px));font-size:27px}#qrd img{display:block;width:min(100%,64vh);margin:4px auto 10px}#qrd p{margin:0}
+@media (max-width:760px){.sign{flex-direction:column;align-items:stretch;gap:12px}.qr{display:flex;align-items:center;justify-content:center;gap:10px}.qr img{width:74px;height:74px;margin:0}}
 /* 上方工具 */
 .top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px;color:#fff}
 .top .where{margin-right:auto;font-size:23px}
@@ -111,6 +115,7 @@ dialog{border:0;border-radius:20px;padding:22px 24px;color:var(--ink);width:min(
 <body><main class="wrap" id="app"></main><div id="nav"></div>
 <dialog id="ask"><p></p><div class="end"><button class="btn" type="button" id="no"></button><button class="btn go" type="button" id="yes"></button></div></dialog>
 <dialog id="book"></dialog>
+<dialog id="qrd"><p>用平板掃描，一起追兔子！</p><img src="img/qr.svg" alt="學生端 QR Code"><button class="btn go" type="button" onclick="this.parentNode.close()">關閉</button></dialog>
 <script src="../cloud.js"></script><script src="data.js?v=1"></script>
 <script>
 {
@@ -159,9 +164,10 @@ function ask(t,y,n,fn){const d=$('#ask');d.querySelector('p').textContent=t;$('#
 function home(){stop();nav.innerHTML='';app.dataset.v='h';const go=st&&!st.t2;
   app.innerHTML=`<div class="home"><p class="les">小四國語　第十一課〈兔子先生等等我〉閱讀測驗${TEST?'【測試版】':''}</p><h1>追上兔子先生！</h1>
   <div class="run"><img class="al" src="img/c_alice.webp" alt="愛麗絲"><img class="ra" src="img/c_rabbit.webp" alt="拿著懷錶奔跑的兔子先生"></div>
-  <div class="sign"><ul class="how"><li><b>圈</b>　圈出重要的語詞</li><li><b>翻</b>　撲克牌翻開，選答案</li><li><b>開</b>　用十二把鑰匙去開門</li></ul>
+  <div class="sign"><div><ul class="how"><li><b>圈</b>　圈出重要的語詞</li><li><b>翻</b>　撲克牌翻開，選答案</li><li><b>開</b>　用十二把鑰匙去開門</li></ul>
   ${go?`<div class="name"><button class="btn go" id="cont" type="button">${esc(st.name)}，繼續追兔子</button><button class="btn" id="anew" type="button">換人玩／重新開始</button></div>`
-  :`<form class="name" id="f">${spk('x','聽說明')}<input id="nm" aria-label="姓名" placeholder="寫上你的名字" maxlength="10" autocomplete="off" value="${esc(get(KEY+'-n',''))}"><button class="btn go">出發！</button></form><p class="msg" id="m" role="alert"></p>`}</div></div>`;
+  :`<form class="name" id="f">${spk('x','聽說明')}<input id="nm" aria-label="姓名" placeholder="寫上你的名字" maxlength="10" autocomplete="off" value="${esc(get(KEY+'-n',''))}"><button class="btn go">出發！</button></form><p class="msg" id="m" role="alert"></p>`}</div><button class="qr" type="button" id="qr"><img src="img/qr.svg" alt="學生端 QR Code">點一下放大</button></div></div>`;
+  $('#qr').onclick=()=>$('#qrd').showModal();
   if(go){$('#cont').onclick=()=>show(st.cur);$('#anew').onclick=()=>ask('重新開始，剛剛的答案就不能再繼續寫。確定嗎？','重新開始','不要',()=>{put(KEY+'-n','');st=null;save();home()})}
   else $('#f').onsubmit=e=>{e.preventDefault();const n=$('#nm').value.replace(/[|=+@<>]/g,'').trim();if(!n){$('#m').textContent='請先寫上名字。';$('#nm').focus();return}
     put(KEY+'-n',n);st={name:n,t1:Date.now(),cur:0,max:0,a:{},fix:{},got:0};fix=-1;save();net='';sync(0);SF.key();show(0)}}
