@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>六上自然作業簿｜老師端</title>
+<style>
+:root{--bg:#f3f5f9;--paper:#fff;--ink:#111827;--muted:#5b6472;--line:#c8cfdb;--accent:#0b4ea2;--ok:#176b3a;--bad:#b3261e;--warn:#fff4cc}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:.2rem 0 .6rem} h2{font-size:1.2rem;margin:1rem 0 .4rem}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+button,select,input{font:inherit} button{cursor:pointer}
+.btn{border:2px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;padding:.45rem 1rem;font-weight:800}
+.btn.ghost{background:#fff;color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+input[type=text],input[type=password],select{border:2px solid var(--line);border-radius:10px;padding:.45rem .7rem;background:#fff;min-width:9rem}
+table{border-collapse:collapse;width:100%} th,td{border:1px solid var(--line);padding:.35rem .5rem;text-align:center;font-size:.98rem}
+th{background:#eef2f8;position:sticky;top:0} td.l,th.l{text-align:left}
+.scroll{overflow:auto;max-height:70vh}
+.s100{background:#d9f3e2;font-weight:800}.s80{background:#eaf7ee}.s60{background:#fff7dd}.slow{background:#fde8e6}.none{color:#aaa}
+.tag{display:inline-block;padding:0 .45rem;border-radius:8px;background:#e8eefb;font-size:.85rem;font-weight:700}
+.tag.t{background:#ffe8c7}
+.msg{margin:.4rem 0;font-weight:700}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.tabs button{border:2px solid var(--accent);background:#fff;color:var(--accent);padding:.4rem 1rem;border-radius:10px;font-weight:800}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#fff}
+.note{background:var(--warn);border-radius:10px;padding:.5rem .8rem;font-size:.95rem}
+a{color:var(--accent);font-weight:800}
+#qr{display:inline-block;background:#fff;padding:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>老師端：六年級自然作業簿　成績</h1>
+  <div class="card" id="login">
+    <div class="row"><label for="key"><b>老師密碼</b></label><input id="key" type="password" autocomplete="current-password" placeholder="輸入老師密碼"><button class="btn" id="go" type="button">讀取成績</button></div>
+    <p class="msg" id="lmsg"></p>
+  </div>
+  <div id="main" hidden>
+    <div class="card">
+      <div class="row"><button type="button" class="btn ghost" id="reload">重新整理</button><label><input type="checkbox" id="showTest"> 也顯示測試</label><span id="count" class="msg"></span></div>
+      <div class="scroll" style="margin-top:.6rem"><table id="detail"></table></div>
+    </div>
+  </div>
+</div>
+<script src="../cloud.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let KEY="", ROWS=[];
+try{ const h=location.hash.match(/k=([^&]+)/); if(h){ localStorage.setItem("sci6wb-teacher-key",decodeURIComponent(h[1])); history.replaceState(null,"",location.pathname); } KEY=localStorage.getItem("sci6wb-teacher-key")||""; }catch(e){}
+$("key").value=KEY;
+const clsOf=(sc,mx)=>{ const p=mx?sc/mx:0; return p>=1?"s100":p>=.8?"s80":p>=.6?"s60":"slow"; };
+function wrongOf(r){ const m=String(r.link||"").match(/[#&]w=([0-9,]+)/); return m?m[1].split(",").join("、"):(String(r.link||"").includes("receive.html")?"全對":"—"); }
+function render(){
+  const rows=ROWS.filter(r=>String(r.exam)==="自然作業簿"&&($("showTest").checked||!r.test)).sort((a,b)=>String(b.submitted).localeCompare(String(a.submitted)));
+  $("count").textContent="共 "+rows.length+" 次作答";
+  $("detail").innerHTML='<tr><th>回</th><th>分數</th><th>答錯題號</th><th>交卷時間</th><th></th></tr>'+(rows.length?rows.map(r=>`<tr><td><b>第${esc(r.r)}回</b>${r.test?' <span class="tag t">測試</span>':""}</td><td class="${clsOf(r.score,r.max)}" style="font-size:1.3rem"><b>${esc(r.score)}</b> / ${esc(r.max)}</td><td>${esc(wrongOf(r))}</td><td>${esc(r.submitted)}</td><td>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">看</a>`:""}</td></tr>`).join(""):'<tr><td colspan="5" class="none">還沒有作答。</td></tr>');
+}
+async function load(key){
+  $("lmsg").className="msg"; $("lmsg").textContent="讀取中…";
+  try{
+    if(!window.CLOUD_URL) throw new Error("雲端還沒設定好。");
+    ROWS=await window.cloudList(key); KEY=key; try{ localStorage.setItem("sci6wb-teacher-key",key); }catch(e){}
+    $("login").hidden=true; $("main").hidden=false; render();
+  }catch(e){ $("lmsg").className="msg bad"; $("lmsg").textContent=String(e.message||e); $("login").hidden=false; $("main").hidden=true; }
+}
+$("go").onclick=()=>load($("key").value.trim()); $("key").addEventListener("keydown",e=>{ if(e.key==="Enter") $("go").click(); });
+$("reload").onclick=()=>load(KEY); $("showTest").onchange=render;
+if(KEY) load(KEY);
+</script>
+</body>
+</html>
