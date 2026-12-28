@@ -84,7 +84,7 @@
     dlg('<h2>設定</h2><label>音效<input type="checkbox" id="s1"></label><label>背景音樂<input type="checkbox" id="s2"></label><label>走到生字自動開始聽<input type="checkbox" id="s3"></label><p id="mt"></p><div class="row"><button class="btn y sm" id="s4">麥克風測試</button><button class="btn sm" data-x>完成</button></div>');
     $('#s1').checked = Snd.cfg.sfx; $('#s2').checked = Snd.cfg.bgm; $('#s3').checked = LS.get('auto', true);
     $('#s1').onchange = function () { Snd.cfg.sfx = this.checked; Snd.save(); }; $('#s2').onchange = function () { Snd.cfg.bgm = this.checked; Snd.save(); }; $('#s3').onchange = function () { LS.set('auto', this.checked); };
-    $('#s4').onclick = function () { Voice.prime(); $('#mt').textContent = '請念「沙灘」…'; Voice.start({ maxSec: 5 }).then(function (r) { var a = r.alternatives.map(function (x) { return x.text; }).join('、'); $('#mt').textContent = '瀏覽器聽到：' + (a || '（沒有）') + '，AI 再聽一次…'; return hear({ c: '灘', p: '沙灘' }, r).then(function (x) { $('#mt').textContent = '瀏覽器聽到：' + (a || '（沒有）') + '　AI 聽到：' + (x && x.text || '（沒有）'); }); }).catch(function (e) { $('#mt').textContent = e.message; }).then(function () { Voice.leave(); }); };
+    $('#s4').onclick = function () { Voice.prime(); $('#mt').innerHTML = '請念「沙灘」…<span class="vu"><i id="vu"></i></span>'; Voice.start({ maxSec: 5, onLevel: function (v) { var e = $('#vu'); if (e) e.style.width = v * 100 + '%'; } }).then(function (r) { var a = r.alternatives.map(function (x) { return x.text; }).join('、'); $('#mt').textContent = '瀏覽器聽到：' + (a || '（沒有）') + '，AI 再聽一次…'; return hear({ c: '灘', p: '沙灘' }, r).then(function (x) { $('#mt').innerHTML = '音量：' + (r.silent ? '沒有收到聲音 ❌' : r.quiet ? '有點小，請靠近一點 ⚠' : '清楚 ✔') + '<br>瀏覽器聽到：' + esc(a || '（沒有）') + '<br>AI 聽到：' + esc(x && x.text || (hear.err || '（沒有）')) + '<br><button class="btn sm" id="mtP">播放錄到的聲音</button>'; $('#mtP').onclick = function () { r.audio.then(function (a) { new Audio(URL.createObjectURL(a.blob)).play(); }); }; }); }).catch(function (e) { $('#mt').textContent = e.message; }).then(function () { Voice.leave(); }); };
   };
 
   // ---------- 4 選場景 ----------
@@ -144,10 +144,9 @@
   function listen(g) {
     if (G !== g || g.state !== 'ready') return; var w = g.ws[g.i], t0 = Date.now(), p = g.per[g.i];
     Snd.stop(); Snd.fx('listen'); g.state = 'rec'; mic('rec'); say(p.demo ? '換你念一次' : g.phrase ? '我在聽，念出整個語詞！' : '我在聽，念出這個字！'); if (g.lv === LV[3] && !p.demo) { $('#gTm').hidden = false; $('#gTm').innerHTML = '<i style="animation-duration:' + g.maxSec + 's"></i>'; }
-    setTimeout(function () { if (G === g && g.state === 'rec') Snd.mute(true); }, 230);
-    g.token = {}; var tk = g.token;
-    Voice.start({ maxSec: g.maxSec, onLevel: function (v) { $('#bMic').style.setProperty('--lv', 1 + Math.min(.45, v * 4)); },
-      onInterim: function (t) { return !short(g, w, [{ text: t }]) && Judge.isCorrect(Judge.judge(w.c, w.a, [{ text: t, confidence: .9 }], { strictness: g.strict, phrase: w.p }).result); } })
+    g.token = {}; var tk = g.token; Voice.prime();
+    pause(300).then(function () { if (g.token !== tk || G !== g) return new Promise(function () {}); Snd.mute(true); return Voice.start({ maxSec: g.maxSec, onLevel: function (v) { $('#bMic').style.setProperty('--lv', 1 + v * .5); }, onSpeech: function () { if (g.token === tk && g.state === 'rec') say('有聽到你的聲音！'); },
+      onInterim: function (t) { return !short(g, w, [{ text: t }]) && Judge.isCorrect(Judge.judge(w.c, w.a, [{ text: t, confidence: .9 }], { strictness: g.strict, phrase: w.p }).result); } }); })
       .then(function (r) { if (g.token !== tk) return; Snd.mute(false); heard(g, r, t0 - g.shownAt); })
       .catch(function (e) { Snd.mute(false); if (G !== g) return; g.noMic = true; g.state = 'ready'; mic('idle'); micErr(e.message); });
   }
@@ -159,7 +158,7 @@
   function hear(w, r) { // 瀏覽器沒聽到或判錯時，請雲端 AI 再聽一次
     if (API.mode !== 'cloud') return Promise.resolve(null); var n = Array.from(w.p).length, k = n > 1 && (!G || G.phrase) ? 'phrase' : 'char';
     return r.audio.then(function (a) { return a.b64 ? Promise.race([API.call('asr', { token: S.token, b64: a.b64, mime: a.mime, target: w.c, kind: k, n: k === 'phrase' ? n : 1 }), new Promise(function (r) { setTimeout(r, 9000); })]) : null; })
-      .then(function (x) { if (!x || x.disabled || x.error || !(x.text || x.zhuyin)) return null; var z = String(x.zhuyin || '').trim().split(/\s+/); return { text: x.text || '', z: z.length === 1 ? z[0] : z.length === n ? z[Array.from(w.p).indexOf(w.c)] : '' }; }, function () { return null; });
+      .then(function (x) { hear.err = x && x.error ? (/429|quota/i.test(x.error) ? '（AI 今天的免費次數用完了）' : '（AI 暫時連不上）') : ''; if (!x || x.disabled || x.error || !(x.text || x.zhuyin)) return null; var z = String(x.zhuyin || '').trim().split(/\s+/); return { text: x.text || '', z: z.length === 1 ? z[0] : z.length === n ? z[Array.from(w.p).indexOf(w.c)] : '' }; }, function () { return null; });
   }
   function heard(g, r, resp) {
     if (G !== g || g.end) return; var w = g.ws[g.i], p = g.per[g.i], opt = { strictness: g.strict, phrase: w.p }, j = Judge.judge(w.c, w.a, r.alternatives, opt);
@@ -170,13 +169,20 @@
       result(g, res);
     }
     function part(res, alts) { if (Judge.isCorrect(res) && !p.demo && short(g, w, alts) && !p.part) { p.part = 1; r.audio.catch(function () {}); g.state = 'ready'; mic('idle'); Snd.fx('retry'); say('念對一個字了！把整個語詞念完'); setTimeout(function () { if (G === g && g.state === 'ready') ask(g); }, 1500); return true; } }
+    // 音近：簡單、普通直接算對；困難再請他念一次。紀錄會標「音近」，老師可以聽錄音確認
+    function near(alts, z) {
+      var h = Near.hit(w, alts, z, g.phrase); if (!h) return false;
+      if (g.lv === LV[3] && !p.demo && !p.near) { p.near = 1; g.state = 'ready'; mic('idle'); Snd.fx('retry'); say('很接近了！再念清楚一次'); setTimeout(function () { if (G === g && g.state === 'ready') ask(g); }, 1300); return true; }
+      att.alternatives = [{ text: g.phrase ? w.p : w.c, confidence: .6, engine: 'near', heard: h }].concat(alts).slice(0, 6); done('homophone'); return true;
+    }
     if (Judge.isCorrect(j.result) && !short(g, w, r.alternatives)) return done(j.result);
-    if (r.silent && !r.alternatives.length) return done('no_speech');
+    if (r.silent && !r.alternatives.length) return done('no_speech'); g.soft = r.quiet;
     say('仔細聽一聽…');
     hear(w, r).then(function (x) {
       if (G !== g || g.end) return;
-      if (x) { att.alternatives = r.alternatives.concat(x.text ? [{ text: x.text, confidence: .75, engine: 'gemini' }] : []); var jr = Judge.judge(w.c, w.a, att.alternatives, Object.assign({ heardZhuyin: x.z }, opt)).result; return part(jr, att.alternatives) || done(jr); }
+      if (x) { att.alternatives = r.alternatives.concat(x.text ? [{ text: x.text, confidence: .75, engine: 'gemini' }] : []); var jr = Judge.judge(w.c, w.a, att.alternatives, Object.assign({ heardZhuyin: x.z }, opt)).result; if (part(jr, att.alternatives)) return; if (!Judge.isCorrect(jr) && near(att.alternatives, x.z)) return; return done(jr); }
       if (part(j.result, r.alternatives)) return;
+      if (!Judge.isCorrect(j.result) && near(r.alternatives, '')) return;
       done(r.alternatives.length ? j.result : r.levelKnown ? 'uncertain' : 'no_speech');
     });
   }
@@ -185,7 +191,7 @@
     if (Judge.isCorrect(res)) { p.n++; return good(g, false); }
     if (res === 'no_speech' || res === 'uncertain') { // 沒聽清楚：不算錯
       g.quiet++; if (p.demo && g.quiet >= 2) return good(g, true);
-      g.state = 'ready'; mic('idle'); say(res === 'no_speech' ? '沒有聽到聲音，按麥克風再念一次' : '沒有聽清楚，按麥克風再念一次'); if (g.quiet === 1 && LS.get('auto', true)) { say(res === 'no_speech' ? '沒有聽到聲音，再念一次' : '沒有聽清楚，再念一次'); setTimeout(function () { if (G === g && g.state === 'ready') listen(g); }, 1300); } return;
+      g.state = 'ready'; mic('idle'); say(res === 'no_speech' ? '沒有聽到聲音，按麥克風再念一次' : '沒有聽清楚，按麥克風再念一次'); if (g.quiet === 1 && LS.get('auto', true)) { say(res === 'no_speech' ? '沒有聽到聲音，靠近平板再念一次' : g.soft ? '聲音有點小，靠近一點再念一次' : '沒有聽清楚，再念一次'); setTimeout(function () { if (G === g && g.state === 'ready') listen(g); }, 1300); } return;
     }
     p.n++; p.wrong++; g.combo = g.streak = 0; $('#gCombo').hidden = true; Engine.setCombo(0);
     if (p.demo) return good(g, true); // 跟念過了就往前走，仍記成還不會

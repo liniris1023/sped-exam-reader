@@ -78,8 +78,9 @@
     },
     rc: function () {
       var l = atts(sel).slice(0, 150), nm = {}; D.st.forEach(function (s) { nm[s.studentId] = s.nickname; });
-      $('#pg').innerHTML = '<div class="row"><label>學生 ' + stuSel(true) + '</label><span class="mut">AI 判斷不對時，按「念對」或「念錯」就會改過來。最多顯示最近 150 筆。</span></div>' + (l.length ? '<div class="tw"><table><tr><th>時間</th><th>學生</th><th>生字</th><th>語詞</th><th>挑戰</th><th>AI 聽到</th><th>結果</th><th>錄音</th><th>老師改判</th></tr>' + l.map(function (a) {
+      $('#pg').innerHTML = '<div class="row"><label>學生 ' + stuSel(true) + '</label><span class="mut">AI 判斷不對時，按「念對」或「念錯」就會改過來。「音近算對」是 AI 聽到很像的音（例如鷹、音），建議聽一下。最多顯示最近 150 筆。</span></div>' + (l.length ? '<div class="tw"><table><tr><th>時間</th><th>學生</th><th>生字</th><th>語詞</th><th>挑戰</th><th>AI 聽到</th><th>結果</th><th>錄音</th><th>老師改判</th></tr>' + l.map(function (a) {
         var r = res(a), w = word(a.char, null, a.wordId), k = Judge.isCorrect(r) ? (a.usedAudio === true ? ['m', '跟念正確'] : ['', '念對']) : r === 'wrong' || r === 'retry' ? ['w', '念錯'] : ['q', '待確認'];
+        var nr = nearOf(a); if (nr && Judge.isCorrect(r) && !a.teacherResult && a.usedAudio !== true) k = ['m', '音近算對'];
         return '<tr><td>' + when(a.createdAt) + '</td><td>' + esc(nm[a.studentId]) + '</td><td class="c">' + a.char + '</td><td>' + esc(w.p) + '</td><td>' + kind(a) + '</td><td>' + txt(a) + '</td><td><span class="tg ' + k[0] + '">' + k[1] + '</span>' + (a.teacherResult ? ' <span class="mut">老師已改</span>' : '') + '</td><td>' + (a.audioPath ? '<button class="b s" data-play="' + a.attemptId + '">▶ 聽</button>' : '') + '</td><td style="white-space:nowrap"><button class="b s" data-rv="correct" data-id2="' + a.attemptId + '">念對</button> <button class="b s" data-rv="wrong" data-id2="' + a.attemptId + '">念錯</button></td></tr>'; }).join('') + '</table></div>' : '<div class="em">還沒有錄音紀錄。</div>');
       $('#ss').onchange = function () { sel = this.value; draw(); };
     },
@@ -91,7 +92,8 @@
     }
   };
   function kind(a) { var m = /^jump_([cp])([123])_/.exec(a.sessionId); return m ? (m[1] === 'c' ? '念生字' : '念語詞') + '<br><span class="mut">' + ['', '簡單', '普通', '困難'][m[2]] + '</span>' : ''; }
-  function txt(a) { return a.recognizedText === '不不不' ? '（按了「我不會念」）' : esc(a.recognizedText || '（沒有聽到）'); }
+  function nearOf(a) { var l = Array.isArray(a.alternatives) ? a.alternatives : []; return l[0] && l[0].engine === 'near' ? l[0] : null; }
+  function txt(a) { var nr = nearOf(a); if (nr) return esc(nr.heard) + '<br><span class="mut">音近，請聽錄音</span>'; return a.recognizedText === '不不不' ? '（按了「我不會念」）' : esc(a.recognizedText || '（沒有聽到）'); }
   var pl = new Audio();
   document.addEventListener('click', function (e) {
     var n = e.target.closest('[data-play]'), b; if (n) { n.textContent = '讀取中'; call('getAudio', { attemptId: n.dataset.play }).then(function (r) { pl.src = 'data:' + String(r.mime).split(';')[0] + ';base64,' + r.b64; n.textContent = '▶ 播放中'; pl.onended = function () { n.textContent = '▶ 聽'; }; return pl.play(); }).catch(function (x) { n.textContent = '▶ 聽'; toast('播放失敗：' + x.message); }); }

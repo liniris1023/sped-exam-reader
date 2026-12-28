@@ -122,3 +122,4 @@ button:focus-visible,a:focus-visible{outline:4px solid #fff;outline-offset:2px}
 @media(max-width:560px){.cheer{font-size:21px;padding:8px 18px 8px 8px}}
 #rKind{font-size:22px;opacity:.9}
 @media(prefers-reduced-motion:reduce){.cheer.go,.cheer b,.card.ok{animation:none}}
+.vu{display:block;height:18px;background:#e6dcc0;border-radius:9px;overflow:hidden;margin:8px 0}.vu i{display:block;height:100%;width:0;background:var(--leaf)}
