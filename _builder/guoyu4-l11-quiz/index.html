@@ -116,7 +116,7 @@ dialog{border:0;border-radius:20px;padding:22px 24px;color:var(--ink);width:min(
 <dialog id="ask"><p></p><div class="end"><button class="btn" type="button" id="no"></button><button class="btn go" type="button" id="yes"></button></div></dialog>
 <dialog id="book"></dialog>
 <dialog id="qrd"><p>用平板掃描，一起追兔子！</p><img src="img/qr.svg" alt="學生端 QR Code"><button class="btn go" type="button" onclick="this.parentNode.close()">關閉</button></dialog>
-<script src="../cloud.js"></script><script src="data.js?v=1"></script>
+<script src="../cloud.js"></script><script src="data.js?v=2"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app'),nav=$('#nav'),Z=QZ.q,N=Z.length,UI=QZ.ui;
@@ -196,7 +196,7 @@ function q(){app.dataset.v='q';document.documentElement.style.setProperty('--fs'
   <ul class="cards${lk?' lock':''}" role="radiogroup" aria-label="選項">${z.op.map((o,k)=>{const sel=F?fx.ok&&k===z.a:a.p===k,x=F&&(a.p===k||fx.w.includes(k));
     return`<li class="cd" role="presentation"><button class="op${k%2?' rd':''}${x?' x':''}${F&&sel?' right':''}" id="o${k}" type="button" role="radio" aria-checked="${sel&&!F}" data-p="${k}" ${x||(F&&fx.ok)?'disabled':''}><b>${k+1}<i>${SU[k]}</i></b>${PIC[o]?`<img src="img/${PIC[o]}.jpg" alt="">`:''}<span>${esc(o)}</span></button>${spk('o'+k,'聽選項'+(k+1))}<button class="bk" type="button" data-back="1" aria-label="還沒翻開的牌"><span>${SU[k]}</span></button></li>`}).join('')}</ul></div>`;
   nav.innerHTML=F?`<div class="nav"><div><button class="btn${fx.ok?' go':''}" type="button" id="hall">回到十二扇門</button><span></span></div></div>`
-  :`<div class="nav"><div><button class="btn" type="button" id="prev" ${i?'':'disabled'}>上一題</button><p>鑰匙 ${st.got} 把，共 ${N} 把<br><span class="net" id="net">${netText()}</span></p><button class="btn go" type="button" id="next">${i<N-1?'往前走':'去開門！'}</button></div></div>`;
+  :`<div class="nav"><div><button class="btn" type="button" id="prev" ${i?'':'disabled'}>上一題</button><p>鑰匙 ${st.got} 把，共 ${N} 把<br><span class="net" id="net">${netText()}</span></p><button class="btn go" type="button" id="next">${i<N-1?'下一題':'去開門！'}</button></div></div>`;
   $('#play').onclick=()=>toggle(()=>[[z.say,'stem'],...(!F&&locked(i)?[]:z.os.map((t,k)=>[t,'o'+k]))]);$('#open').onclick=()=>book(F?z.ev[0][0]:0);
   $('#sfx').onclick=e=>{pref.sfx=!pref.sfx;keepPref();e.target.setAttribute('aria-pressed',pref.sfx);SF.pick()};
   if(F){$('#hall').onclick=()=>{fix=-1;note=null;result()};return}
