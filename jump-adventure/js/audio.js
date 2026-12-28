@@ -4,7 +4,7 @@ var Snd = (function () {
   try { Object.assign(cfg, JSON.parse(localStorage.getItem('jp-sound') || '{}')); } catch (e) {}
   var player = new Audio(); player.preload = 'auto';
   function ac() {
-    if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value = .5; master.connect(ctx.destination);
+    if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value = .85; master.connect(ctx.destination);
       bgmG = ctx.createGain(); bgmG.gain.value = .09; bgmG.connect(ctx.destination); }
     if (ctx.state === 'suspended') ctx.resume();
     return ctx;
@@ -28,6 +28,9 @@ var Snd = (function () {
     stomp: function () { tone(420, 0, .16, 'sawtooth', .16, 90); noise(0, .12, .22, 900); },
     slash: function () { noise(0, .13, .3, 1800); tone(900, 0, .12, 'triangle', .14, 260); },
     hit: function () { tone(190, 0, .16, 'square', .26, 60); noise(0, .12, .3, 500); tone(1200, .02, .08, 'triangle', .15); },
+    correct: function () { [784, 1047, 1319, 1568].forEach(function (f, i) { tone(f, i * .085, i === 3 ? .5 : .2, 'triangle', .38); tone(f * 2, i * .085, .16, 'sine', .12); }); for (var i = 0; i < 9; i++) noise(.28 + i * .055 + Math.random() * .03, .05, .13, 1400); },
+    super: function () { [523, 659, 784, 1047, 1319, 1568, 2093].forEach(function (f, i) { tone(f, i * .07, .32, 'triangle', .34); }); for (var i = 0; i < 16; i++) noise(.2 + i * .05 + Math.random() * .03, .05, .15, 1300); },
+    retry: function () { tone(494, 0, .16, 'sine', .3); tone(392, .15, .16, 'sine', .28); tone(523, .34, .3, 'triangle', .26); },
     land: function () { noise(0, .07, .12, 300); },
     chest: function () { [523, 659, 784, 1047, 1319, 1568].forEach(function (f, i) { tone(f, i * .07, .28, 'triangle', .22); }); },
     gem: function () { [1319, 1568, 2093].forEach(function (f, i) { tone(f, i * .08, .3, 'sine', .22); }); },

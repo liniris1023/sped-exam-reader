@@ -15,7 +15,7 @@
   // ---------- 統計 ----------
   function grade(s) { return (s.settings && s.settings.grade) || ''; }
   function studs() { return D.st.filter(function (s) { return GR.indexOf(grade(s)) >= 0 || s.nickname === '測試者'; }); }
-  function atts(sid) { var src = $('#fSrc').value, day = +$('#fDay').value, cut = day ? new Date(Date.now() - day * 864e5).toISOString() : ''; return D.at.filter(function (a) { return (!sid || a.studentId === sid) && (src === 'all' || /^jump_/.test(a.sessionId)) && a.createdAt >= cut && WB[a.char]; }); }
+  function atts(sid) { var src = $('#fSrc').value, day = +$('#fDay').value, cut = day ? new Date(Date.now() - day * 864e5).toISOString() : ''; return D.at.filter(function (a) { return (!sid || a.studentId === sid) && (src === 'all' || (src === 'jump' ? /^jump_/ : src === 'c' ? /^jump_c/ : /^jump_p/).test(a.sessionId)) && a.createdAt >= cut && WB[a.char]; }); }
   function res(a) { return a.finalResult || a.aiResult; }
   /** 每個字的狀態：w 不會念、m 不穩（錯過但最近唸對）、o 會念、q 沒聽清楚待確認 */
   function chars(sid) {
@@ -78,18 +78,19 @@
     },
     rc: function () {
       var l = atts(sel).slice(0, 150), nm = {}; D.st.forEach(function (s) { nm[s.studentId] = s.nickname; });
-      $('#pg').innerHTML = '<div class="row"><label>學生 ' + stuSel(true) + '</label><span class="mut">AI 判斷不對時，按「念對」或「念錯」就會改過來。最多顯示最近 150 筆。</span></div>' + (l.length ? '<div class="tw"><table><tr><th>時間</th><th>學生</th><th>生字</th><th>語詞</th><th>AI 聽到</th><th>結果</th><th>錄音</th><th>老師改判</th></tr>' + l.map(function (a) {
+      $('#pg').innerHTML = '<div class="row"><label>學生 ' + stuSel(true) + '</label><span class="mut">AI 判斷不對時，按「念對」或「念錯」就會改過來。最多顯示最近 150 筆。</span></div>' + (l.length ? '<div class="tw"><table><tr><th>時間</th><th>學生</th><th>生字</th><th>語詞</th><th>挑戰</th><th>AI 聽到</th><th>結果</th><th>錄音</th><th>老師改判</th></tr>' + l.map(function (a) {
         var r = res(a), w = word(a.char, null, a.wordId), k = Judge.isCorrect(r) ? (a.usedAudio === true ? ['m', '跟念正確'] : ['', '念對']) : r === 'wrong' || r === 'retry' ? ['w', '念錯'] : ['q', '待確認'];
-        return '<tr><td>' + when(a.createdAt) + '</td><td>' + esc(nm[a.studentId]) + '</td><td class="c">' + a.char + '</td><td>' + esc(w.p) + '</td><td>' + txt(a) + '</td><td><span class="tg ' + k[0] + '">' + k[1] + '</span>' + (a.teacherResult ? ' <span class="mut">老師已改</span>' : '') + '</td><td>' + (a.audioPath ? '<button class="b s" data-play="' + a.attemptId + '">▶ 聽</button>' : '') + '</td><td style="white-space:nowrap"><button class="b s" data-rv="correct" data-id2="' + a.attemptId + '">念對</button> <button class="b s" data-rv="wrong" data-id2="' + a.attemptId + '">念錯</button></td></tr>'; }).join('') + '</table></div>' : '<div class="em">還沒有錄音紀錄。</div>');
+        return '<tr><td>' + when(a.createdAt) + '</td><td>' + esc(nm[a.studentId]) + '</td><td class="c">' + a.char + '</td><td>' + esc(w.p) + '</td><td>' + kind(a) + '</td><td>' + txt(a) + '</td><td><span class="tg ' + k[0] + '">' + k[1] + '</span>' + (a.teacherResult ? ' <span class="mut">老師已改</span>' : '') + '</td><td>' + (a.audioPath ? '<button class="b s" data-play="' + a.attemptId + '">▶ 聽</button>' : '') + '</td><td style="white-space:nowrap"><button class="b s" data-rv="correct" data-id2="' + a.attemptId + '">念對</button> <button class="b s" data-rv="wrong" data-id2="' + a.attemptId + '">念錯</button></td></tr>'; }).join('') + '</table></div>' : '<div class="em">還沒有錄音紀錄。</div>');
       $('#ss').onchange = function () { sel = this.value; draw(); };
     },
     st: function () {
-      $('#pg').innerHTML = '<div class="qr"><img src="qr.png" alt="學生端 QR 碼"><div><h2>學生端入口</h2><p>平板掃描就能玩，換哪一台都會讀到同一份進度。</p><p><a href="./" target="_blank">' + location.href.replace(/teacher\.html.*/, '') + '</a></p></div></div><h2 class="gt">學生</h2><div class="tw"><table><tr><th>姓名</th><th>年級</th><th>畫面顯示</th><th>金幣</th></tr>' + studs().map(function (s) {
-        return '<tr><td>' + esc(s.nickname) + '</td><td>' + (grade(s) || '試玩') + '</td><td><select data-rm="' + s.studentId + '"><option value="phrase">生字＋語詞</option><option value="char"' + ((s.settings || {}).readMode === 'char' ? ' selected' : '') + '>只有生字（較難）</option></select></td><td>' + s.wallet.coins + '</td></tr>'; }).join('') + '</table></div><p class="mut">「畫面顯示」也會套用到生字冒險谷。選「只有生字」時，單一個字的發音很短，AI 比較容易聽錯，建議搭配聽錄音。</p><div class="row"><input class="in" id="nn" placeholder="新學生姓名"><select id="ng"><option>四年級</option><option>五年級</option></select><button class="b" id="na">新增學生</button></div>';
+      $('#pg').innerHTML = '<div class="qr"><img src="qr.png" alt="學生端 QR 碼"><div><h2>學生端入口</h2><p>平板掃描就能玩，換哪一台都會讀到同一份進度。</p><p><a href="./" target="_blank">' + location.href.replace(/teacher\.html.*/, '') + '</a></p></div></div><h2 class="gt">學生</h2><div class="tw"><table><tr><th>姓名</th><th>年級</th><th>預設挑戰</th><th>金幣</th></tr>' + studs().map(function (s) {
+        return '<tr><td>' + esc(s.nickname) + '</td><td>' + (grade(s) || '試玩') + '</td><td><select data-rm="' + s.studentId + '"><option value="phrase">念語詞</option><option value="char"' + ((s.settings || {}).readMode === 'char' ? ' selected' : '') + '>念生字</option></select></td><td>' + s.wallet.coins + '</td></tr>'; }).join('') + '</table></div><p class="mut">學生每次出發前都可以自己改挑戰和難度，這裡是第一次的預設，也會套用到生字冒險谷。單一個字的發音很短，AI 比較容易聽錯，「念生字」建議搭配聽錄音。</p><div class="row"><input class="in" id="nn" placeholder="新學生姓名"><select id="ng"><option>四年級</option><option>五年級</option></select><button class="b" id="na">新增學生</button></div>';
       document.querySelectorAll('[data-rm]').forEach(function (e) { e.onchange = function () { var s = D.st.filter(function (x) { return x.studentId === e.dataset.rm; })[0]; s.settings = Object.assign({}, s.settings, { readMode: e.value }); call('saveStudent', { student: s }).then(function () { toast('已更新 ' + s.nickname); }, function (x) { toast(x.message); }); }; });
       $('#na').onclick = function () { var n = $('#nn').value.trim(); if (!n) return toast('請輸入姓名'); call('saveStudent', { student: { nickname: n, consent: true, settings: { grade: $('#ng').value } } }).then(function () { toast('已新增 ' + n); return load(); }, function (x) { toast(x.message); }); };
     }
   };
+  function kind(a) { var m = /^jump_([cp])([123])_/.exec(a.sessionId); return m ? (m[1] === 'c' ? '念生字' : '念語詞') + '<br><span class="mut">' + ['', '簡單', '普通', '困難'][m[2]] + '</span>' : ''; }
   function txt(a) { return a.recognizedText === '不不不' ? '（按了「我不會念」）' : esc(a.recognizedText || '（沒有聽到）'); }
   var pl = new Audio();
   document.addEventListener('click', function (e) {

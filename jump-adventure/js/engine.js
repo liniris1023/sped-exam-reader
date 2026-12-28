@@ -36,7 +36,7 @@ var Engine = (function () {
     var mk = -1; slashes = [];
     o.words.forEach(function (w, k) {
       var x = 700 + k * 900, types = ['crate', 'monster', 'arc', 'monster', 'chest', 'gap', 'monster', 'cloud'], t = types[k % types.length]; if (k === o.words.length - 1 && k) t = 'boss';
-      if (t === 'monster') mk++; var b = { mi: (scene.mon + mk) % 9, stomp: mk % 3 === 0, x: x, hop: 0, dx: 0, dy: 0, r: 0, hit: 0, k: k, c: w.c, type: t, st: 0, by: 0, sq: 1, a: 1 };
+      if (t === 'monster') mk++; var b = { mi: (scene.mon + mk) % 9, stomp: mk % 3 === 0, x: x, hop: 0, dx: 0, dy: 0, r: 0, hit: 0, k: k, c: o.label ? o.label(w) : w.c, type: t, st: 0, by: 0, sq: 1, a: 1 };
       if (t === 'gap') pits.push([x - 95, x + 125]);
       obs.push(b);
     });
@@ -116,7 +116,7 @@ var Engine = (function () {
     tw(170, function (k) { b.sq = 1 - .75 * k; }).then(function () { return tw(320, function (k) { b.a = 1 - k; }); });
     hero.y = 78; return jump(170, 0, 90, 560).then(function () { hero.pose = 'cheer'; return wait(340); });
   }
-  function wrong() { Snd.fx('oops'); hero.face = '?'; var x = hero.x, m = obs[asking]; combo = 0; if (m && (m.type === 'monster' || m.type === 'boss')) tw(700, function (k) { m.dy = Math.abs(Math.sin(k * 9.42)) * 34 * (1 - k * .5); });
+  function wrong() { hero.face = '?'; var x = hero.x, m = obs[asking]; combo = 0; if (m && (m.type === 'monster' || m.type === 'boss')) tw(700, function (k) { m.dy = Math.abs(Math.sin(k * 9.42)) * 34 * (1 - k * .5); });
     return tw(480, function (k) { hero.x = x + Math.sin(k * 22) * 9 * (1 - k); }).then(function () { hero.x = x; return wait(500); }).then(function () { hero.face = ''; }); }
   function finish() {
     return runTo(flagX - 95).then(function () { return jump(95, 0, 170, 760); }).then(function () { hero.pose = 'cheer'; Snd.fx('win'); confetti(); return wait(1100); }).then(function () { confetti(); return jump(0, 0, 90, 520); }).then(function () { hero.pose = 'cheer'; return wait(700); });
@@ -149,8 +149,8 @@ var Engine = (function () {
   }
   function sign(b, y) { // 關卡上方的字牌
     if (b.st || b.k === asking || b.done) return; var x = b.x, bob = Math.sin(T * 3 + b.k) * 4; y = Math.max(58, y) + bob;
-    cx.save(); cx.translate(x, y); cx.fillStyle = '#7a4a1e'; rr(-41, -41, 82, 82, 16); cx.fill(); cx.fillStyle = '#fff8e6'; rr(-35, -36, 70, 70, 11); cx.fill();
-    cx.fillStyle = '#2b2350'; cx.font = '56px Iansui,"DFKai-SB",serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(b.c, 0, 2);
+    cx.save(); cx.translate(x, y); var hw = 12 + 23 * Math.max(1, Array.from(b.c).length) + (b.c.length > 1 ? 0 : 0); cx.fillStyle = '#7a4a1e'; rr(-hw - 6, -41, hw * 2 + 12, 82, 16); cx.fill(); cx.fillStyle = '#fff8e6'; rr(-hw, -36, hw * 2, 70, 11); cx.fill();
+    cx.fillStyle = '#2b2350'; cx.font = (b.c.length > 1 ? 44 : 56) + 'px Iansui,"DFKai-SB",serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(b.c, 0, 2);
     cx.fillStyle = '#7a4a1e'; cx.beginPath(); cx.moveTo(-9, 40); cx.lineTo(9, 40); cx.lineTo(0, 53); cx.fill(); cx.restore();
   }
   function rr(x, y, w, h, r) { cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); }

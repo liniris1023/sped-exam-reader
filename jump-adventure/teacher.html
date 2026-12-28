@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>生字跳跳冒險｜老師端</title>
-<meta name="robots" content="noindex"><link rel="icon" href="img/icon.png"><link rel="stylesheet" href="css.css"><link rel="stylesheet" href="teacher.css"></head>
+<meta name="robots" content="noindex"><link rel="icon" href="img/icon.png"><link rel="stylesheet" href="css.css?v=2"><link rel="stylesheet" href="teacher.css?v=2"></head>
 <body>
 <section id="lg"><form id="lf"><img src="img/icon.png" width="96" height="96" alt=""><h1>生字跳跳冒險 老師端</h1><label>帳號<input id="u" value="老師" autocomplete="username"></label><label>密碼<input id="p" type="password" autocomplete="current-password"></label><button class="b pri">登入</button><p id="le" role="alert"></p><p class="mut">帳號密碼和「生字冒險谷」老師端相同。</p></form></section>
 <div id="main" hidden>
 <header class="hd"><h1>生字跳跳冒險</h1><nav id="nav"><button data-t="ov">全班總覽</button><button data-t="ch">不會念的字</button><button data-t="ws">描寫學習單</button><button data-t="rc">錄音紀錄</button><button data-t="st">學生與設定</button></nav><button class="b" id="rf">重新整理</button></header>
-<div class="flt" id="flt"><label>資料範圍<select id="fSrc"><option value="jump">只看跳跳冒險</option><option value="all">加上生字冒險谷</option></select></label><label>時間<select id="fDay"><option value="0">全部</option><option value="7">最近 7 天</option><option value="30">最近 30 天</option></select></label><span id="upd" class="mut"></span></div>
+<div class="flt" id="flt"><label>資料範圍<select id="fSrc"><option value="jump">只看跳跳冒險</option><option value="c">只看念生字</option><option value="p">只看念語詞</option><option value="all">加上生字冒險谷</option></select></label><label>時間<select id="fDay"><option value="0">全部</option><option value="7">最近 7 天</option><option value="30">最近 30 天</option></select></label><span id="upd" class="mut"></span></div>
 <main id="pg"></main></div>
 <div id="toast"></div><div id="printArea"></div>
-<script src="js/config.js"></script><script src="js/words.js"></script><script src="js/dict.js"></script><script src="js/judge.js"></script><script src="js/api.js"></script><script src="js/sheet.js"></script><script src="js/teacher.js"></script>
+<script src="js/config.js?v=2"></script><script src="js/words.js?v=2"></script><script src="js/dict.js?v=2"></script><script src="js/judge.js?v=2"></script><script src="js/api.js?v=2"></script><script src="js/sheet.js?v=2"></script><script src="js/teacher.js?v=2"></script>
 </body></html>
