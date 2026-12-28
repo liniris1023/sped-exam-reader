@@ -87,7 +87,7 @@ function pop(h){const d=$('#dlg');d.innerHTML=h+'<div style="text-align:right;ma
 function explain(who,q){const w=Math.min(1500,screen.availWidth-60),h=Math.min(950,screen.availHeight-80),p=window.open('explain.html#'+new URLSearchParams({s:who,q}),'g4l11explain',`popup,width=${w},height=${h},left=${Math.round((screen.availWidth-w)/2)},top=20`);
   if(p)p.focus();else pop('<p style="margin:0;font-size:21px">瀏覽器擋住了新視窗。請在網址列旁邊按「允許彈出式視窗」，再按一次檢討。</p>')}
 $('#all').onclick=()=>{const{cur}=chosen(),i=Z.findIndex((_,i)=>cur.some(r=>st(r,i)==='x'));explain('',Math.max(0,i))};
-$('#qrb').onclick=()=>{const u=new URL('./',location.href.split(/[?#]/)[0]).href,q=qrcode(0,'M');q.addData(u);q.make();pop(`<p style="font-size:26px;margin:0 0 6px;text-align:center">用平板掃描，出發追兔子！</p><div id="qr">${q.createSvgTag({cellSize:6,margin:12,scalable:true})}</div><p style="word-break:break-all;margin:6px 0 0;text-align:center"><a href="${u}" target="_blank" rel="noopener">${u}</a></p>`)};
+$('#qrb').onclick=()=>{const u=location.protocol==='file:'?'https://liniris1023.github.io/sped-exam-reader/guoyu4-l11-quiz/':new URL('./',location.href.split(/[?#]/)[0]).href,q=qrcode(0,'M');q.addData(u);q.make();pop(`<p style="font-size:26px;margin:0 0 6px;text-align:center">用平板掃描，出發追兔子！</p><div id="qr">${q.createSvgTag({cellSize:6,margin:12,scalable:true})}</div><p style="word-break:break-all;margin:6px 0 0;text-align:center"><a href="${u}" target="_blank" rel="noopener">${u}</a></p>`)};
 if(KEY)load();else $('#login').hidden=false;
 }
 </script></body></html>
