@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>生字跳跳冒險</title>
+<meta name="theme-color" content="#2b2350">
+<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="css.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main id="app">
+  <!-- 1 選名字 -->
+  <section id="login" class="scr show">
+    <img class="hero-pic l" id="lgA" alt=""><img class="hero-pic r" id="lgB" alt="">
+    <h1 class="logo"><i>生</i><i>字</i><i>跳</i><i>跳</i><b>冒險</b></h1>
+    <p class="lead">動物勇士出動！念對生字，吃金幣、打怪獸！</p>
+    <div class="panel"><h2>點你的名字</h2><div id="who"></div></div>
+    <div class="foot"><button class="lk" id="qrBtn">QR 碼</button><a class="lk" href="teacher.html">老師端</a></div>
+  </section>
+  <!-- 2 選角色 -->
+  <section id="pick" class="scr">
+    <header class="top"><button class="ic back" data-go="login" aria-label="回上一頁">◀</button><h2>選你的動物勇士</h2></header>
+    <div class="pickwrap"><div class="stagebox"><div class="spot"></div><canvas id="pv" width="460" height="460"></canvas><h3 id="pvN"></h3></div>
+      <div id="heroes" class="heroes"></div></div>
+    <button class="btn big go" id="pickOk">就是牠，出發！</button>
+  </section>
+  <!-- 3 冒險地圖 -->
+  <section id="map" class="scr">
+    <header class="top"><button class="ic back" data-go="pick" aria-label="換角色"><img id="mpFace" alt=""></button><h2 id="mpName"></h2><span class="chip coin"><i class="cn"></i><b id="mpCoin">0</b></span><button class="ic" id="setBtn" aria-label="設定">⚙</button></header>
+    <div class="tabs" id="banks"></div>
+    <div id="weakBar"></div>
+    <div class="path" id="lessons"></div>
+  </section>
+  <!-- 4 選場景 -->
+  <section id="scene" class="scr">
+    <header class="top"><button class="ic back" data-go="map" aria-label="回地圖">◀</button><h2>選冒險場景</h2></header>
+    <div class="scenes" id="scenes"></div>
+    <div class="num"><span>這一關念</span><div id="nums"></div></div>
+  </section>
+  <!-- 5 遊戲 -->
+  <section id="play" class="scr">
+    <canvas id="cv"></canvas>
+    <div class="hud"><button class="ic" id="quit" aria-label="離開">✕</button><span class="chip coin" id="hudCoin"><i class="cn"></i><b id="gCoin">0</b></span>
+      <div class="bar"><div id="gBar"></div><img id="gFace" alt=""></div><span class="chip combo" id="gCombo" hidden></span></div>
+    <div class="card" id="card" hidden><div class="ch" id="gChar"></div><div class="ph" id="gPh"></div></div>
+    <div class="say" id="say" role="status"></div>
+    <div class="ctl" id="ctl" hidden>
+      <button class="side" id="bNo"><span>🙋</span>我不會念</button>
+      <button class="mic" id="bMic" aria-label="按一下，開始念"><span class="ring"></span><svg viewBox="0 0 24 24" width="52" height="52"><path fill="currentColor" d="M12 15a4 4 0 0 0 4-4V6a4 4 0 1 0-8 0v5a4 4 0 0 0 4 4Zm7-4a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V21a1 1 0 1 0 2 0v-3.08A7 7 0 0 0 19 11Z"/></svg></button>
+      <button class="side" id="bPic"><span>🖼️</span>看圖</button>
+    </div>
+    <div class="picpop" id="picpop" hidden></div>
+    <div class="cnt" id="cnt" hidden></div>
+  </section>
+  <!-- 6 結果 -->
+  <section id="result" class="scr">
+    <div class="res"><canvas id="rv" width="360" height="360"></canvas>
+      <div><h1 id="rTitle"></h1><div class="stars" id="rStars"></div><p class="rc"><i class="cn"></i><b id="rCoin"></b><span id="rSync"></span></p></div></div>
+    <div id="rNeed"></div><div id="rOk"></div>
+    <div class="acts"><button class="btn" id="rAgain">再玩一次</button><button class="btn go" id="rMap">回地圖</button></div>
+  </section>
+</main>
+<div id="ov" class="ov" hidden><div class="dlg" id="dlg"></div></div>
+<div id="toast"></div>
+<div id="printArea"></div>
+<script src="js/config.js"></script><script src="js/words.js"></script><script src="js/dict.js"></script><script src="js/judge.js"></script>
+<script src="js/api.js"></script><script src="js/recorder.js"></script><script src="js/audio.js"></script><script src="js/sheet.js"></script><script src="js/engine.js"></script><script src="js/game.js"></script>
+</body></html>

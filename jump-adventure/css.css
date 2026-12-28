@@ -1,0 +1,30 @@
+@font-face{font-family:Iansui;src:url(fonts/iansui.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Huninn;src:url(fonts/huninn.woff2) format("woff2");font-display:swap}
+:root{--ink:#2b2350;--night:#2b2350;--sun:#ffcb2e;--sund:#d98e00;--coral:#ff6b57;--corald:#c83c2c;--sky:#38a9f0;--skyd:#1874b4;--leaf:#4fc05a;--leafd:#2b8637;--paper:#fff8e6;--line:#e7d8b0;--ui:Huninn,"jf-openhuninn","Noto Sans TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+/* ===== 描寫學習單（A4） ===== */
+.sp{width:210mm;height:297mm;padding:9mm 10mm 8mm;background:#fff;color:#111;font-family:var(--ui);overflow:hidden;page-break-after:always;break-after:page}
+.sp header{display:flex;align-items:baseline;gap:8mm;border-bottom:.9mm solid #2b6a4d;padding-bottom:1.5mm;font-size:5mm}
+.sp header b{font-size:8mm;font-weight:400;color:#2b6a4d;flex:1}
+.sp header u{text-decoration:none;border-bottom:.3mm solid #111;padding:0 3mm;font-size:6mm}
+.sp .pg{color:#777;font-size:4mm}
+.sp .tip{margin:2mm 0 2mm;font-size:5mm;color:#444}
+.sr{display:flex;gap:2mm;height:var(--rh);margin-bottom:2mm;border:.35mm solid #cdd8d0;border-radius:3mm;padding:1.6mm;align-items:center}
+.sr .pic{width:2.9cm;text-align:center;flex:none}
+.sr .pic img{width:2.75cm;height:2.75cm;object-fit:contain;display:block;margin:auto}
+.sr .ph{font:7mm/1.15 Iansui,"DFKai-SB",serif;white-space:nowrap}
+.sr em{font-style:normal;color:#d5321f}
+.sr .big{flex:none;width:1.65cm;text-align:center}
+.sr .big .sc{--s:1.65cm}
+.sr .big small{display:block;font-size:4mm;margin-top:1mm}
+.sr .wr{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2.5mm;overflow:hidden}
+.ln{display:flex}
+.ln .gap{width:3mm}
+.sc{width:var(--s);height:var(--s);flex:none;border:.35mm solid #4b8d6b;margin-right:-.35mm;position:relative;display:grid;place-items:center;background:linear-gradient(#b9d8c6,#b9d8c6) center/.2mm 100% no-repeat,linear-gradient(#b9d8c6,#b9d8c6) center/100% .2mm no-repeat}
+.sc span{font:calc(var(--s)*.86)/1 Iansui,"DFKai-SB",serif;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sc.tr span{color:#b9b9b9}
+.sc,.sr em{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printArea{display:none}
+@page{size:A4 portrait;margin:0}
+@media print{html,body{background:#fff!important;overflow:visible!important;height:auto!important;margin:0!important}body>*:not(#printArea){display:none!important}#printArea{display:block!important}}
