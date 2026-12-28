@@ -196,7 +196,7 @@ function q(){app.dataset.v='q';document.documentElement.style.setProperty('--fs'
   <ul class="cards${lk?' lock':''}" role="radiogroup" aria-label="選項">${z.op.map((o,k)=>{const sel=F?fx.ok&&k===z.a:a.p===k,x=F&&(a.p===k||fx.w.includes(k));
     return`<li class="cd" role="presentation"><button class="op${k%2?' rd':''}${x?' x':''}${F&&sel?' right':''}" id="o${k}" type="button" role="radio" aria-checked="${sel&&!F}" data-p="${k}" ${x||(F&&fx.ok)?'disabled':''}><b>${k+1}<i>${SU[k]}</i></b>${PIC[o]?`<img src="img/${PIC[o]}.jpg" alt="">`:''}<span>${esc(o)}</span></button>${spk('o'+k,'聽選項'+(k+1))}<button class="bk" type="button" data-back="1" aria-label="還沒翻開的牌"><span>${SU[k]}</span></button></li>`}).join('')}</ul></div>`;
   nav.innerHTML=F?`<div class="nav"><div><button class="btn${fx.ok?' go':''}" type="button" id="hall">回到十二扇門</button><span></span></div></div>`
-  :`<div class="nav"><div><button class="btn" type="button" id="prev" ${i?'':'disabled'}>上一題</button><p>鑰匙 ${st.got} 把，共 ${N} 把<br><span class="net" id="net">${netText()}</span></p><button class="btn go" type="button" id="next">${i<N-1?'下一題':'去開門！'}</button></div></div>`;
+  :`<div class="nav"><div><button class="btn" type="button" id="prev" ${i?'':'disabled'}>上一題</button><p>鑰匙 ${st.got} 把，共 ${N} 把<br><span class="net" id="net">${netText()}</span></p><button class="btn go" type="button" id="next">${i<N-1?'下一題':'交卷'}</button></div></div>`;
   $('#play').onclick=()=>toggle(()=>[[z.say,'stem'],...(!F&&locked(i)?[]:z.os.map((t,k)=>[t,'o'+k]))]);$('#open').onclick=()=>book(F?z.ev[0][0]:0);
   $('#sfx').onclick=e=>{pref.sfx=!pref.sfx;keepPref();e.target.setAttribute('aria-pressed',pref.sfx);SF.pick()};
   if(F){$('#hall').onclick=()=>{fix=-1;note=null;result()};return}
@@ -204,7 +204,7 @@ function q(){app.dataset.v='q';document.documentElement.style.setProperty('--fs'
   $('#prev').onclick=()=>show(i-1);
   $('#next').onclick=e=>{const b=e.currentTarget;if(a.p==null||locked(i)){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');SF.lock();return tell(locked(i)?UI.locked:UI.need)}
     const on=()=>{if(i<N-1)return show(i+1);const m=Z.findIndex((_,j)=>!st.a[j]||st.a[j].p==null||locked(j));if(m>=0){show(m);return tell(UI.miss)}
-      ask('十二把鑰匙都拿到了！要去開門了嗎？開門以後就不能改答案。','去開門','再檢查',submit)};
+      ask('十二把鑰匙都拿到了！要交卷了嗎？交卷以後就不能改答案。','交卷','再檢查',submit)};
     if(i>=st.got){st.got=i+1;save();gotKey(i,on)}else on()};
   $('#clr').onclick=()=>{a.c=[];note=null;save();sync(1000);$('#stem').innerHTML=stemHTML(z,a.c);lockUI(i,true)};
   draw(i)}
