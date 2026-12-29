@@ -289,3 +289,33 @@ body.world::before{content:'';position:fixed;inset:0;z-index:-1;background:linea
 .world .prompt .pic{max-width:min(360px,38vh)}
 @media (max-width:820px){.world .pad-box,.world .trace-box{max-width:min(520px,max(300px,calc(100vh - 480px)))}.world .prompt .pic{max-width:min(240px,22vh)}.world .prompt .word{font-size:48px}}
 .t-stone{order:2}.t-top{order:1}
+
+/* ===== 小島主人的專屬動作 ===== */
+.isle-item.mv-bounce{animation:mvBounce 1.6s ease-in-out infinite}
+.isle-item.mv-stomp{animation:mvStomp 1.3s ease-in-out infinite}
+.isle-item.mv-swim{animation:mvSwim 2.6s ease-in-out infinite}
+.isle-item.mv-float{animation:mvFloat 3.4s ease-in-out infinite}
+.isle-item.mv-buzz{animation:mvBuzz 1s linear infinite}
+.isle-item.mv-sway{transform-origin:50% 100%;animation:mvSway 2.4s ease-in-out infinite}
+.isle-item.mv-pop{transform-origin:50% 100%;animation:mvPop 2.8s ease-in-out infinite}
+.isle-item.mv-slide{animation:mvSlide 2.4s ease-in-out infinite}
+@keyframes mvBounce{0%,100%{transform:translate(-50%,-94%) scale(1.04,.95)}50%{transform:translate(-50%,-104%) scale(.98,1.03)}}
+@keyframes mvStomp{0%,100%{transform:translate(-50%,-94%) rotate(-5deg)}50%{transform:translate(-50%,-94%) rotate(5deg)}25%,75%{transform:translate(-50%,-99%)}}
+@keyframes mvSwim{0%,100%{transform:translate(-50%,-94%) rotate(-5deg)}50%{transform:translate(-50%,-106%) rotate(5deg)}}
+@keyframes mvFloat{0%,100%{transform:translate(-50%,-98%)}50%{transform:translate(-50%,-114%) rotate(2deg)}}
+@keyframes mvBuzz{0%,100%{transform:translate(-50%,-100%)}25%{transform:translate(-46%,-106%) rotate(3deg)}50%{transform:translate(-50%,-110%)}75%{transform:translate(-54%,-106%) rotate(-3deg)}}
+@keyframes mvSway{0%,100%{transform:translate(-50%,-94%) rotate(-6deg)}50%{transform:translate(-50%,-94%) rotate(6deg)}}
+@keyframes mvPop{0%,55%,100%{transform:translate(-50%,-94%)}65%{transform:translate(-50%,-94%) scale(1.1,.82)}78%{transform:translate(-50%,-94%) scale(.94,1.12)}}
+@keyframes mvSlide{0%,100%{transform:translate(-62%,-94%) rotate(-7deg)}50%{transform:translate(-38%,-94%) rotate(7deg)}}
+.isle-item.kid.boing{animation:boing .6s 2}
+.say{position:absolute;z-index:998;transform:translate(-50%,-100%);background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:6px 14px;font-size:22px;font-weight:700;white-space:nowrap;pointer-events:none;animation:sayIn .3s ease}
+.say::after{content:'';position:absolute;left:50%;bottom:-13px;margin-left:-9px;border:9px solid transparent;border-top-color:var(--ink);border-bottom:0}
+@keyframes sayIn{0%{opacity:0;transform:translate(-50%,-80%) scale(.6)}100%{opacity:1;transform:translate(-50%,-100%)}}
+.t-kid.yay{animation:yay .6s ease 2}
+@keyframes yay{0%,100%{margin-bottom:0}50%{margin-bottom:16px}}
+.done-pal{height:170px;object-fit:contain;animation:hop 1.2s ease-in-out infinite;margin-right:10px}
+.kid-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.kid-grid .pet-btn:hover .kid-img{animation:hop 1s ease-in-out infinite}
+@media (max-width:600px){.say{font-size:16px;padding:4px 10px}.kid-grid{grid-template-columns:repeat(3,1fr)}.done-pal{height:120px}}
+@media (prefers-reduced-motion:reduce){.t-kid.yay,.done-pal{animation:none!important}}
+.demo-row button{color:var(--ink)}

@@ -15,6 +15,7 @@
   async function init() {
     try { CFG = await Store.getConfig(); }
     catch (e) { $('nameEmpty').innerHTML = '連不到老師後台，請檢查網路後重新整理。'; $('nameEmpty').classList.remove('hidden'); return; }
+    Isle.setRoster(CFG.students);
     const ha = $('homeAnimals'); ha.innerHTML = '';
     const pool = [].concat(window.HZ_ANIMALS.cheer || [], window.HZ_ANIMALS.think || []);
     if (pool.length) pool.slice(0, 7).forEach((src, i) => { const im = HZ.animalImg(src); im.style.animationDelay = (i * 0.15) + 's'; ha.appendChild(im); });
@@ -136,9 +137,9 @@
     const g = $('kidGrid'); g.innerHTML = '';
     for (let i = 1; i <= Isle.KIDS; i++) {
       const b = document.createElement('button'); b.className = 'pet-btn' + (kidOf(s) === i ? ' on' : '');
-      b.setAttribute('aria-label', '小島主人 ' + i);
-      b.innerHTML = `<img class="kid-img" src="${Isle.DIR}kid${i}.webp" alt="">`;
-      b.onclick = () => { setWho(s, i, petOf(s)); sfx('win'); b.classList.add('picked'); setTimeout(() => pickStudent(s, true), 700); };
+      const pal = Isle.PALS[i - 1];
+      b.innerHTML = `<img class="kid-img" src="${pal.img}" alt=""><span>${pal.name}</span>`;
+      b.onclick = () => { setWho(s, i, petOf(s)); sfx('win'); b.classList.add('picked'); b.querySelector('img').src = pal.happy; setTimeout(() => pickStudent(s, true), 1000); };
       g.appendChild(b);
     }
     show('scrKid');
@@ -162,6 +163,24 @@
     const sp = document.createElement('span'); sp.className = 'spark'; sp.textContent = ['✨', '💖', '🌟', '🎵'][Math.floor(Math.random() * 4)];
     sp.style.left = im.style.left; sp.style.top = `calc(${im.style.top} - 12%)`;
     im.parentNode.appendChild(sp); setTimeout(() => sp.remove(), 1000);
+    if (im.classList.contains('kid')) palTalk(im);
+  }
+  // 開心一下：換成開心的圖，過一會兒變回來
+  function cheerPal(im, ms) {
+    const pal = Isle.palOf(Isle.balance(ME.id).island, ME.id);
+    im.src = pal.happy; clearTimeout(im._h); im._h = setTimeout(() => { im.src = pal.img; }, ms || 1800);
+    return pal;
+  }
+  // 點小主人：跳一下、說一句話
+  function palTalk(im) {
+    const pal = cheerPal(im, 2600), st = im.parentNode;
+    st.querySelectorAll('.say').forEach(x => x.remove());
+    const t = pal.say[Math.floor(Math.random() * pal.say.length)], d = document.createElement('div');
+    d.className = 'say'; d.textContent = t;
+    d.style.left = Math.min(72, Math.max(28, parseFloat(im.style.left))) + '%';
+    d.style.top = `calc(${im.style.top} - ${im.offsetHeight + 8}px)`;
+    st.appendChild(d); setTimeout(() => d.remove(), 2600);
+    speak(t, CFG.settings.rate);
   }
   // 小主人和夥伴在島上散步
   setInterval(() => {
@@ -169,7 +188,8 @@
     const st = ['scrTests', 'scrIsle'].map(id => !$(id).classList.contains('hidden') && $(id).querySelector('.isle-stage')).find(Boolean);
     if (!st || !st.querySelector('.kid')) return;
     const x = 28 + Math.random() * 40, y = 57 + Math.random() * 8;
-    [['.kid', 0], ['.pet', 9]].forEach(([q, dx]) => {
+    if (st.querySelector('.say')) return;
+    [['.kid', 0], ['.pet', 12]].forEach(([q, dx]) => {
       const el = st.querySelector(q); if (!el) return;
       el.style.left = x + dx + '%'; el.style.top = y + (dx ? 1 : 0) + '%'; el.style.zIndex = Math.round(y * 10) + 5;
       el.classList.add('walk'); setTimeout(() => el.classList.remove('walk'), 2400);
@@ -299,7 +319,7 @@
       let h = `<img class="t-flag" src="${D}flag.webp" alt="" style="left:${pos(0)}%">`;
       for (let i = 0; i < n; i++) h += `<div class="t-cell" style="left:${pos(i + 1)}%;width:${100 / (n + 2)}%"><img class="t-stone" src="${D}stone.webp" alt=""><span class="t-top"></span></div>`;
       h += last ? `<img class="t-chest" src="${D}chest-closed.webp" alt="" style="left:${pos(n + 1)}%">` : `<span class="t-more" style="left:${pos(n + 1)}%">➜</span>`;
-      h += `<img class="t-kid" src="${D}kid${kidOf(ME) || Isle.defaultKid(ME.id)}.webp" alt="">`;
+      h += `<img class="t-kid" src="${Isle.palOf(Isle.balance(ME.id).island, ME.id).img}" alt="">`;
       t.innerHTML = h;
     }
     t.querySelectorAll('.t-cell').forEach((c, j) => {
@@ -577,6 +597,7 @@
     if (QI === ITEMS.length - 1 && ITEMS.length >= 5) Q.hints.push('寶箱+' + ((RESULTS.filter(x => x.correct === 'Y').length + (Q.correct === 'Y')) / ITEMS.length >= .6 ? 3 : 2));
     TRAIL[QI] = Q.correct === 'Y' ? 'Y' : Q.correct === '?' ? 'Q' : Q.hints.includes('部件提示後寫對') ? 'H' : 'N';
     drawTrail(true); drawCombo();
+    if (TRAIL[QI] === 'Y' || TRAIL[QI] === 'H') { const k = $('trail').querySelector('.t-kid'); cheerPal(k, 2200); k.classList.remove('yay'); void k.offsetWidth; k.classList.add('yay'); }
     if (streak) { comboPop(`🔥 連續寫對 ${COMBO} 個！多 1 顆星`); setTimeout(() => sfx('combo', COMBO), 500); }
     const r = {
       id: HZ.uid(), ts: new Date().toISOString(), student: ME.name, sid: ME.id, group: HZ.GROUP_NAMES[Q.group] || Q.group,
@@ -638,7 +659,8 @@
     $('earnBox').classList.add('hidden');
     cBtn.onclick = () => { cBtn.disabled = true; cBtn.classList.add('open'); cImg.src = Isle.DIR + 'chest.webp'; cTxt.textContent = `寶箱裡有 ${ch} 顆星！`; sfx('chest'); party(true, true); reveal(); };
     if (!ch) reveal();
-    $('doneMascot').innerHTML = ''; $('doneMascot').appendChild(buddyImg(stars >= 2 ? 'cheer' : 'comfort', 'done-animal'));
+    const pal = Isle.palOf(Isle.balance(ME.id).island, ME.id);
+    $('doneMascot').innerHTML = `<img class="done-pal" src="${stars >= 2 ? pal.happy : pal.img}" alt="">`; $('doneMascot').appendChild(buddyImg(stars >= 2 ? 'cheer' : 'comfort', 'done-animal'));
     if (stars >= 2) setTimeout(() => party(false, true), 300);
     show('scrDone');
     speak($('doneTitle').textContent + $('doneScore').textContent + (need.length ? '。要加強練習的字有：' + need.map(r => r.char).join('、') : ''), CFG.settings.rate);

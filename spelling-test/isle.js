@@ -13,7 +13,19 @@
     ['balloon', '熱氣球', 18, 12, 'sky'], ['rainbow', '彩虹拱門', 20, 18], ['chest', '星星寶箱', 20, 11],
   ].map(([k, name, cost, w, zone]) => ({ k, name, cost, w, zone: zone || 'land', img: DIR + k + '.webp' }));
   const BY = Object.fromEntries(CATALOG.map(c => [c.k, c]));
-  const KIDS = 9, MAX_ITEMS = 40;
+  // 小島主人：每位有自己的動作（mv）和會說的話；happy 是開心時的圖
+  const PALS = [
+    ['莓莓', 'bounce', ['今天也要甜甜的！', '寫對字，草莓就長大囉！', '你寫的字好可愛！']],
+    ['阿吼', 'stomp', ['吼～你好厲害！', '恐龍也想學寫字！', '一起把字寫大大！']],
+    ['波波', 'swim', ['跟著鯨魚出發！', '噗咻～噴水囉！', '慢慢寫，不用急！']],
+    ['綿綿', 'float', ['呼～好舒服喔！', '我釣到一顆星星了！', '寫累了就休息一下。']],
+    ['蜜蜜', 'buzz', ['嗡嗡嗡，加油加油！', '蜂蜜分你吃一口！', '你今天好認真！']],
+    ['小宇', 'float', ['三、二、一，發射！', '我從星星上看到你了！', '這個字，像星星一樣亮！']],
+    ['葵葵', 'sway', ['今天天氣真好！', '你來了，我好開心！', '每天寫一點，就會長大！']],
+    ['咻咻', 'pop', ['變變變！', '看我把字變成星星！', '噹啷～你答對了嗎？']],
+    ['滑滑', 'slide', ['哇哇哇～好滑喔！', '跌倒了，再站起來就好！', '再寫一個字吧！']],
+  ].map(([name, mv, say], i) => ({ name, mv, say, img: `${DIR}pal${i + 1}.webp`, happy: `${DIR}pal${i + 1}-happy.webp` }));
+  const KIDS = PALS.length, MAX_ITEMS = 40;
   // who 一個數字存兩件事：小島主人 + 動物夥伴 × 16（兩個都要跨平板同步）
   const kidOf = isl => (isl.who || 0) % 16;
   const petOf = isl => Math.floor((isl.who || 0) / 16);
@@ -137,7 +149,12 @@
     }
     return best;
   }
-  const defaultKid = sid => { let h = 0; for (const ch of String(sid)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % KIDS + 1; };
+  // 還沒選主人時照名單順序分配，才不會重複
+  let roster = [];
+  const setRoster = list => { roster = list.map(s => String(s.id)); };
+  const defaultKid = sid => { const at = roster.indexOf(String(sid)); if (at >= 0) return at % KIDS + 1; let h = 0; for (const ch of String(sid)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % KIDS + 1; };
+
+  const palOf = (isl, sid) => PALS[(kidOf(isl) || defaultKid(sid)) - 1] || PALS[0];
 
   /* ---------- 畫小島 ---------- */
   function render(el, sid, isl, opt) {
@@ -161,10 +178,11 @@
       if (opt.tap) { im.classList.add('tap'); im.onclick = () => opt.tap(im, c); }
       if (opt.onmove) drag(el, im, c, p => opt.onmove(id, p));
     });
-    put(DIR + `kid${kidOf(isl) || defaultKid(sid)}.webp`, 47, 65, opt.small ? 16 : 9.5, 'kid', '小島主人');
+    const pal = palOf(isl, sid);
+    put(pal.img, 45, 66, opt.small ? 22 : 13, 'kid mv-' + pal.mv, pal.name);
     if (opt.tap) el.querySelectorAll('.kid').forEach(k => { k.classList.add('tap'); k.onclick = () => opt.tap(k, null); });
     const pet = petOf(isl);
-    if (pet) put(`images/animals/cheer${pet}.webp`, opt.small ? 63 : 57, 66, opt.small ? 14 : 8.5, 'pet' + (opt.tap ? ' tap' : ''), '動物夥伴').onclick = e => opt.tap && opt.tap(e.target, null);
+    if (pet) put(`images/animals/cheer${pet}.webp`, opt.small ? 66 : 58, 67, opt.small ? 14 : 8.5, 'pet' + (opt.tap ? ' tap' : ''), '動物夥伴').onclick = e => opt.tap && opt.tap(e.target, null);
   }
   function drag(el, im, c, done) {
     let off = null, pos = null;
@@ -182,5 +200,5 @@
     im.addEventListener('pointerup', end); im.addEventListener('pointercancel', end);
   }
 
-  window.Isle = { DEMO, resetDemo, bonusOf, cleanHints, DAILY_GOAL, DAILY_STARS, totalOf, levelOf, DIR, CATALOG, BY, KIDS, MAX_ITEMS, kidOf, petOf, points, spent, merge, balance, addResult, change, sync, freeSpot, defaultKid, render };
+  window.Isle = { setRoster, DEMO, resetDemo, bonusOf, cleanHints, DAILY_GOAL, DAILY_STARS, totalOf, levelOf, DIR, PALS, palOf, CATALOG, BY, KIDS, MAX_ITEMS, kidOf, petOf, points, spent, merge, balance, addResult, change, sync, freeSpot, defaultKid, render };
 })();

@@ -323,6 +323,7 @@
   setInterval(() => { if (PIN && !document.hidden && !$('tabIsle').classList.contains('hidden')) loadIsles(); }, 30000);
   const dayOf = d => { d = new Date(d); return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`; };
   function renderIsles(islands, students) {
+    Isle.setRoster(students);
     const body = $('iBody'); body.innerHTML = '';
     HZ.byGrade(students).forEach(([g, list]) => {
       body.insertAdjacentHTML('beforeend', `<div class="section-title" style="margin-top:16px">📘 ${esc(g)}</div>`);
