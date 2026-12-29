@@ -11,6 +11,7 @@ def say(t):
     return re.sub(r'\d+',lambda m:zh(m[0]),t).replace(' ','')
 A={}
 for i,q in enumerate(QS): A[f'q{i}']=q['say'];A[f'h{i}a']=say(q['h'][0]);A[f'h{i}b']=say(q['h'][1])
+for i,t in enumerate(['好厲害！','真棒！','答對了！','你好會！','太強了！']): A[f'p{i}']=t
 open(O+'/aud.js','w').write('window.AUD='+json.dumps(A,ensure_ascii=False)+';'); 
 for k,v in A.items(): print(k,v)
 txt=src+''.join(open(f'{O}/{f}').read() for f in('index.html','teacher.html','explain.html'))+open('src/world.js').read()+'0123456789／（），。、？！：；'

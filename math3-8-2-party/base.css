@@ -1,4 +1,4 @@
-@font-face{font-family:ZY;src:url(lib/zy.woff2) format('woff2');font-display:block}
+@font-face{font-family:ZY;src:url(lib/zy.woff2?v=2) format('woff2');font-display:block}
 *{box-sizing:border-box}[hidden]{display:none!important}
 :root{--ink:#3b2a57;--pink:#ff5d8f;--sun:#ffd23f;--sky:#3aa0f2;--ok:#1f9d6b;--red:#d32f2f;--blue:#1565c0;--line:#e3d8f5}
 body{margin:0;color:var(--ink);font-family:ZY,"BpmfIansui","Microsoft JhengHei","PingFang TC",sans-serif;-webkit-tap-highlight-color:transparent}
