@@ -50,6 +50,8 @@
   function lens(st) { return st.map(s => { let l = 0; for (let i = 1; i < s.length; i++) l += Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]); return l; }); }
   // 筆畫資料和台灣標準字（芫荽字形）寫法不同的地方，不拿來扣分
   const SKIP = {"姿": [1], "螺": [4], "登": [2], "咖": [7], "器": [9], "斧": [4], "醉": [5], "蝶": [4], "葵": [5], "譯": [6, 14], "悅": [4], "昂": [5], "銳": [8, 9]};
+  // 同一個字的不同寫法，不當成「寫成別的字」
+  const SAME = { 內: '内', 戶: '户戸', 遙: '遥', 麵: '麺麪', 衛: '衞', 慎: '愼', 卷: '巻', 鷹: '鹰', 鹵: '卤', 票: '票', 緩: '缓', 訊: '讯', 羽: '羽' };
   const NO_EXTRA = '姿螺轉躍警偷與遙彈揮蕾登峰咖郁醋器扁掉鑰扇謎穩掃讚障似妒慚甕泉斧醉浸愈鱗霜蝶葵麥椒譯究扭勸繫禱悅昂銳歸戶車魚';
   // 用「外框」和「重心」兩種方式對齊，取比較合的那一次，某一筆寫得特別長也不會整個字歪掉
   function compare(strokes, sd, ch) {
@@ -130,7 +132,7 @@
     const ranks = lists.map(l => l.indexOf(ch)).filter(i => i >= 0), best = ranks.length ? Math.min(...ranks) : 99;
     if (!sd || level < 0) return { ok: best < topK, why: '' };
     const q = compare(strokes, sd, ch), st = structure(q, level);
-    let riv = null; (rivals || []).forEach(r => { if (r.sd) { const s = compare(strokes, r.sd, r.c).score; if (!riv || s > riv.s) riv = { c: r.c, s }; } });
+    let riv = null; (rivals || []).forEach(r => { if (r.sd && !(SAME[ch] || '').includes(r.c)) { const s = compare(strokes, r.sd, r.c).score; if (!riv || s > riv.s) riv = { c: r.c, s }; } });
     const parts = [...new Set(st.miss.map(i => q.g[i]))];
     if (riv && riv.s > q.score + (best === 0 ? .05 : -.02)) return { ok: false, why: 'other', like: riv.c, score: q.score, parts };
     if (best < topK || (st.ok && q.score > .86)) { // 結構很完整但辨識服務沒認出來，也算對
