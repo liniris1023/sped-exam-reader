@@ -24,7 +24,26 @@
     ['葵葵', 'sway', ['今天天氣真好！', '你來了，我好開心！', '每天寫一點，就會長大！']],
     ['咻咻', 'pop', ['變變變！', '看我把字變成星星！', '噹啷～你答對了嗎？']],
     ['滑滑', 'slide', ['哇哇哇～好滑喔！', '跌倒了，再站起來就好！', '再寫一個字吧！']],
-  ].map(([name, mv, say], i) => ({ name, mv, say, img: `${DIR}pal${i + 1}.webp`, happy: `${DIR}pal${i + 1}-happy.webp` }));
+  ].map(([name, mv, say], i) => {
+    const f = x => `${DIR}pal${i + 1}${x}.webp`;
+    // 每個動作是幾張圖輪流播：[圖…]、每張幾毫秒
+    return { name, mv, say, img: f(''), happy: f('-happy'), pitch: [1.35, .8, 1.2, .95, 1.45, 1.05, 1.25, 1, 1.15][i], acts: {
+      wave: [[f('-wave'), f('')], 320], talk: [[f('-wave'), f('-happy')], 260], walk: [[f('-walk1'), f('-walk2')], 230],
+      dance: [[f('-dance1'), f('-dance2')], 380], cheer: [[f('-happy'), f('-dance1'), f('-happy'), f('-dance2')], 300],
+      think: [[f('-think')], 1000], care: [[f('-care')], 1000] } };
+  });
+  // 播動作：ms 後回到平常的樣子
+  const motionOff = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function act(im, pal, name, ms) {
+    clearInterval(im._f); clearTimeout(im._e);
+    im.classList.remove(...[...im.classList].filter(c => c.startsWith('act-')));
+    const a = pal.acts[name]; if (!a) { im.src = pal.img; return; }
+    let i = 0; im.src = a[0][0]; im.classList.add('act-' + name);
+    if (a[0].length > 1 && !motionOff()) im._f = setInterval(() => { if (!im.isConnected) return clearInterval(im._f); im.src = a[0][++i % a[0].length]; }, a[1]);
+    if (ms) im._e = setTimeout(() => act(im, pal, ''), ms);
+  }
+  // 先把這位角色的圖載好，第一次動才不會閃
+  function preload(pal) { if (pal._p) return; pal._p = [pal.happy].concat(...Object.values(pal.acts).map(a => a[0])).map(s => { const m = new Image(); m.src = s; return m; }); }
   const KIDS = PALS.length, MAX_ITEMS = 40;
   // who 一個數字存兩件事：小島主人 + 動物夥伴 × 16（兩個都要跨平板同步）
   const kidOf = isl => (isl.who || 0) % 16;
@@ -179,10 +198,11 @@
       if (opt.onmove) drag(el, im, c, p => opt.onmove(id, p));
     });
     const pal = palOf(isl, sid);
-    put(pal.img, 45, 66, opt.small ? 22 : 13, 'kid mv-' + pal.mv, pal.name);
-    if (opt.tap) el.querySelectorAll('.kid').forEach(k => { k.classList.add('tap'); k.onclick = () => opt.tap(k, null); });
+    put(pal.img, 45, 66, opt.small ? 23 : 14.5, 'kid mv-' + pal.mv, pal.name);
+    const palTap = opt.tap || opt.palTap;
+    if (palTap) { preload(pal); const k = el.querySelector('.kid'); k.classList.add('tap'); k.onclick = () => palTap(k, null); }
     const pet = petOf(isl);
-    if (pet) put(`images/animals/cheer${pet}.webp`, opt.small ? 66 : 58, 67, opt.small ? 14 : 8.5, 'pet' + (opt.tap ? ' tap' : ''), '動物夥伴').onclick = e => opt.tap && opt.tap(e.target, null);
+    if (pet) put(`images/animals/cheer${pet}.webp`, opt.small ? 66 : 58, 67, opt.small ? 14 : 8.5, 'pet' + (palTap ? ' tap' : ''), '動物夥伴').onclick = e => palTap && palTap(e.target, null);
   }
   function drag(el, im, c, done) {
     let off = null, pos = null;
@@ -200,5 +220,5 @@
     im.addEventListener('pointerup', end); im.addEventListener('pointercancel', end);
   }
 
-  window.Isle = { setRoster, DEMO, resetDemo, bonusOf, cleanHints, DAILY_GOAL, DAILY_STARS, totalOf, levelOf, DIR, PALS, palOf, CATALOG, BY, KIDS, MAX_ITEMS, kidOf, petOf, points, spent, merge, balance, addResult, change, sync, freeSpot, defaultKid, render };
+  window.Isle = { setRoster, DEMO, resetDemo, bonusOf, cleanHints, DAILY_GOAL, DAILY_STARS, totalOf, levelOf, DIR, PALS, palOf, act, preload, motionOff, CATALOG, BY, KIDS, MAX_ITEMS, kidOf, petOf, points, spent, merge, balance, addResult, change, sync, freeSpot, defaultKid, render };
 })();

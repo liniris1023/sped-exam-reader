@@ -1,5 +1,5 @@
 /**
- * 生字聽寫小勇士 — 老師後台（Google Apps Script）
+ * 聽寫小島嶼 — 老師後台（Google Apps Script）
  * 1. 到 https://script.google.com 新增專案，把這整份貼上（取代原本內容）。
  * 2. 改下面的 TEACHER_PIN（老師端登入密碼）。
  * 3. 右上「部署」→「新增部署作業」→ 類型選「網頁應用程式」

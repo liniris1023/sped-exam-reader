@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>生字聽寫小勇士｜學生端</title>
-<link rel="stylesheet" href="style.css?v=20261229d">
+<title>聽寫小島嶼｜學生端</title>
+<link rel="stylesheet" href="style.css?v=20261229e">
 </head>
 <body class="world">
 <div class="wrap">
@@ -12,7 +12,7 @@
   <!-- 1. 選名字 -->
   <section id="scrName">
     <div class="home-animals" id="homeAnimals"></div>
-    <h1 class="title">生字聽寫小勇士</h1>
+    <h1 class="title">聽寫小島嶼</h1>
     <div class="sub">點自己的名字，回到你的小島</div>
     <div id="nameGrid" class="name-grid"></div>
     <div class="actions"><button class="btn small" id="demoBtn">🎮 試玩（不會留下成績）</button></div>
@@ -35,6 +35,7 @@
     <div class="hub-isle">
       <div class="isle-head"><span class="isle-name" id="isleName"></span><span class="star-pill" id="hubStars"></span></div>
       <div id="hubStage"></div>
+      <div class="pal-bar" id="palBar"><button data-do="hello">👋<span>打招呼</span></button><button data-do="talk">💬<span>說說話</span></button><button data-do="walk">🚶<span>散步</span></button><button data-do="dance">💃<span>跳舞</span></button></div>
       <div class="lv-row"><span class="lv-tag" id="lvTag"></span><div class="lv-bar"><div id="lvBar"></div></div><span id="lvNeed"></span></div>
       <div class="mission" id="mission"></div>
       <div class="demo-row hidden" id="demoRow">試玩組別：<button data-g="high">高組</button><button data-g="mid">中組</button><button data-g="low">低組</button></div>
@@ -64,7 +65,9 @@
   <!-- 2.3 選小島主人 -->
   <section id="scrKid" class="hidden">
     <h1>誰是你的小島主人？</h1>
+    <div class="kid-say" id="kidSay"></div>
     <div class="kid-grid" id="kidGrid"></div>
+    <div class="kid-ok"><button class="btn green" id="kidOk" disabled>先點一位</button></div>
   </section>
 
   <!-- 2.5 自己選：課次、題數 -->
@@ -176,8 +179,8 @@
 <script src="images/words-kx4.js"></script>
 <script src="groups.js"></script>
 <script src="hanzi-writer.min.js"></script>
-<script src="common.js?v=20261229d"></script>
-<script src="isle.js?v=20261229d"></script>
-<script src="student.js?v=20261229d"></script>
+<script src="common.js?v=20261229e"></script>
+<script src="isle.js?v=20261229e"></script>
+<script src="student.js?v=20261229e"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* 生字聽寫小勇士 — 共用程式（資料、儲存、語音、辨識、部件） */
+/* 聽寫小島嶼 — 共用程式（資料、儲存、語音、辨識、部件） */
 (function () {
   'use strict';
   const LS = {
@@ -201,7 +201,7 @@
       setTimeout(fin, 1500);
     });
   }
-  function speak(text, rate) {
+  function speak(text, rate, pitch) {
     return new Promise(async resolve => {
       if (!('speechSynthesis' in window) || !text) return resolve();
       try {
@@ -210,7 +210,7 @@
         const u = new SpeechSynthesisUtterance(text);
         const v = pickVoice();
         if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'zh-TW';
-        u.rate = rate || 0.8;
+        u.rate = rate || 0.8; if (pitch) u.pitch = pitch;
         u.onend = resolve; u.onerror = resolve;
         speechSynthesis.speak(u);
         setTimeout(resolve, 8000);
@@ -403,7 +403,8 @@
         g.gain.exponentialRampToValueAtTime(0.0001, T + t + d);
         o.connect(g); g.connect(ac.destination); o.start(T + t); o.stop(T + t + d + 0.05);
       };
-      if (kind === 'jump') tone(320, 0, 0.16, 'sine', 0.2, 760);
+      if (kind === 'note') { tone(523 * Math.pow(2, [0, 0, 2, 4, 5, 7, 9][n] / 12), 0, 0.4, 'triangle', 0.2); tone(262, 0, 0.12, 'sine', 0.14); }
+      else if (kind === 'jump') tone(320, 0, 0.16, 'sine', 0.2, 760);
       else if (kind === 'combo') { // 連擊越多，音越高
         const k = Math.pow(1.06, Math.min(12, n || 1));
         [784, 988, 1318].forEach((f, i) => tone(f * k, i * 0.07, 0.25, 'triangle', 0.22));

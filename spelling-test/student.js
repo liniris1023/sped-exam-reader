@@ -84,7 +84,7 @@
     ['hubStars', 'isleStars', 'gameStars'].forEach(id => { $(id).textContent = starTxt(b.left); });
     if (!$('scrTests').classList.contains('hidden')) { Isle.render($('hubStage'), ME.id, b.island, { tap: tapItem }); drawMission(b); }
     if (!$('scrIsle').classList.contains('hidden')) {
-      if (!$('isleStage').querySelector('.drag')) Isle.render($('isleStage'), ME.id, b.island, { fresh: FRESH, onmove: moveItem });
+      if (!$('isleStage').querySelector('.drag')) Isle.render($('isleStage'), ME.id, b.island, { fresh: FRESH, onmove: moveItem, palTap: tapItem });
       const n = Object.keys(b.island.items).length;
       $('shop').querySelectorAll('.shop-btn').forEach(el => {
         const c = Isle.BY[el.dataset.k], ok = b.left >= c.cost && n < Isle.MAX_ITEMS;
@@ -139,9 +139,19 @@
       const b = document.createElement('button'); b.className = 'pet-btn' + (kidOf(s) === i ? ' on' : '');
       const pal = Isle.PALS[i - 1];
       b.innerHTML = `<img class="kid-img" src="${pal.img}" alt=""><span>${pal.name}</span>`;
-      b.onclick = () => { setWho(s, i, petOf(s)); sfx('win'); b.classList.add('picked'); b.querySelector('img').src = pal.happy; setTimeout(() => pickStudent(s, true), 1000); };
+      // 點一下先跟角色打招呼，喜歡再按下面的按鈕選他
+      b.onclick = () => {
+        g.querySelectorAll('.pet-btn').forEach(x => { x.classList.toggle('on', x === b); if (x !== b) x._stop && x._stop(); });
+        const im = b.querySelector('img'); Isle.preload(pal); Isle.act(im, pal, 'wave', 2600);
+        b._stop = () => Isle.act(im, pal, '');
+        sfx('pop'); speak(`嗨！我是${pal.name}。${pal.say[0]}`, CFG.settings.rate, pal.pitch);
+        $('kidSay').textContent = `「嗨！我是${pal.name}。${pal.say[0]}」`;
+        $('kidOk').disabled = false; $('kidOk').textContent = `選${pal.name} ✔`;
+        $('kidOk').onclick = () => { $('kidOk').disabled = true; setWho(s, i, petOf(s)); sfx('win'); Isle.act(im, pal, 'dance', 1500); setTimeout(() => pickStudent(s, true), 1300); };
+      };
       g.appendChild(b);
     }
+    $('kidSay').textContent = '點一點，跟他們打招呼！'; $('kidOk').disabled = true; $('kidOk').textContent = '先點一位';
     show('scrKid');
   }
   /* 等級、每日任務 */
@@ -163,38 +173,74 @@
     const sp = document.createElement('span'); sp.className = 'spark'; sp.textContent = ['✨', '💖', '🌟', '🎵'][Math.floor(Math.random() * 4)];
     sp.style.left = im.style.left; sp.style.top = `calc(${im.style.top} - 12%)`;
     im.parentNode.appendChild(sp); setTimeout(() => sp.remove(), 1000);
-    if (im.classList.contains('kid')) palTalk(im);
+    if (im.classList.contains('kid')) palDo(pickOne(['hello', 'talk', 'talk', 'dance']), true);
   }
-  // 開心一下：換成開心的圖，過一會兒變回來
-  function cheerPal(im, ms) {
-    const pal = Isle.palOf(Isle.balance(ME.id).island, ME.id);
-    im.src = pal.happy; clearTimeout(im._h); im._h = setTimeout(() => { im.src = pal.img; }, ms || 1800);
-    return pal;
-  }
-  // 點小主人：跳一下、說一句話
-  function palTalk(im) {
-    const pal = cheerPal(im, 2600), st = im.parentNode;
-    st.querySelectorAll('.say').forEach(x => x.remove());
-    const t = pal.say[Math.floor(Math.random() * pal.say.length)], d = document.createElement('div');
-    d.className = 'say'; d.textContent = t;
-    d.style.left = Math.min(72, Math.max(28, parseFloat(im.style.left))) + '%';
+  /* ---------- 小島主人：說話、走路、揮手、跳舞、表情 ---------- */
+  const myPal = () => Isle.palOf(Isle.balance(ME.id).island, ME.id);
+  const pickOne = a => a[Math.floor(Math.random() * a.length)];
+  function bubble(im, t, ms) {
+    const st = im.parentNode; st.querySelectorAll('.say').forEach(x => x.remove());
+    const d = document.createElement('div'); d.className = 'say'; d.textContent = t;
+    d.style.left = Math.min(70, Math.max(30, parseFloat(im.style.left))) + '%';
     d.style.top = `calc(${im.style.top} - ${im.offsetHeight + 8}px)`;
-    st.appendChild(d); setTimeout(() => d.remove(), 2600);
-    speak(t, CFG.settings.rate);
+    st.appendChild(d); setTimeout(() => d.remove(), ms);
   }
-  // 小主人和夥伴在島上散步
-  setInterval(() => {
-    if (!ME || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const st = ['scrTests', 'scrIsle'].map(id => !$(id).classList.contains('hidden') && $(id).querySelector('.isle-stage')).find(Boolean);
-    if (!st || !st.querySelector('.kid')) return;
-    const x = 28 + Math.random() * 40, y = 57 + Math.random() * 8;
-    if (st.querySelector('.say')) return;
-    [['.kid', 0], ['.pet', 12]].forEach(([q, dx]) => {
-      const el = st.querySelector(q); if (!el) return;
-      el.style.left = x + dx + '%'; el.style.top = y + (dx ? 1 : 0) + '%'; el.style.zIndex = Math.round(y * 10) + 5;
-      el.classList.add('walk'); setTimeout(() => el.classList.remove('walk'), 2400);
+  const say = t => speak(t, CFG.settings.rate, myPal().pitch);
+  function hello() {
+    const h = new Date().getHours(), hi = h < 11 ? '早安' : h < 17 ? '你好' : '晚安';
+    return `${ME.name}，${hi}！${pickOne(['我們來寫字吧！', '看到你好開心！', '今天也一起加油！'])}`;
+  }
+  let palBusy = 0; // 做動作做到什麼時候
+  const palStage = () => ['scrTests', 'scrIsle'].map(id => !$(id).classList.contains('hidden') && $(id).querySelector('.isle-stage')).find(Boolean);
+  // 按按鈕或點角色：有聲音；角色自己動：只有動作和對話框，不出聲
+  function palDo(what, loud) {
+    const st = palStage(), im = st && st.querySelector('.kid'); if (!im) return;
+    const pal = myPal(), go = (name, ms) => { stopWalk(im); Isle.act(im, pal, name, ms); palBusy = Date.now() + ms + 900 + Math.random() * 1200; };
+    if (what === 'hello') { const t = hello(); go('wave', 3200); bubble(im, t, 3200); if (loud) say(t); }
+    else if (what === 'talk') { const t = pickOne(pal.say); go('talk', 2800); bubble(im, t, 2800); if (loud) say(t); }
+    else if (what === 'dance') { go('dance', 4200); notes(st, im); if (loud) { danceTune(); } const p = st.querySelector('.pet'); if (p) { p.classList.add('act-dance'); setTimeout(() => p.classList.remove('act-dance'), 4200); } }
+    else if (what === 'cheer') go('cheer', 2400);
+    else if (what === 'walk') walkTo(st, im, pal);
+  }
+  function stopWalk(im) { // 停在現在走到的地方
+    if (!im.classList.contains('act-walk')) return;
+    const r = im.parentNode.getBoundingClientRect(), c = getComputedStyle(im);
+    const x = parseFloat(c.left) / r.width * 100, y = parseFloat(c.top) / r.height * 100;
+    im.style.transitionDuration = '0s'; im.style.left = x + '%'; im.style.top = y + '%'; im.style.scale = '1 1';
+  }
+  function walkTo(st, im, pal) {
+    st.querySelectorAll('.say').forEach(x => x.remove());
+    const x0 = parseFloat(im.style.left), y0 = parseFloat(im.style.top);
+    let x, y, n = 0; do { x = 24 + Math.random() * 50; y = 54 + Math.random() * 11; } while (Math.abs(x - x0) < 14 && n++ < 20);
+    const ms = Math.max(1500, Math.hypot(x - x0, (y - y0) * 1.5) / 9 * 1000), left = x < x0;
+    const pet = st.querySelector('.pet'), gap = left ? 12 : -12;
+    im.style.scale = left ? '-1 1' : '1 1'; // 圖是朝右走，往左走就翻面
+    Isle.act(im, pal, 'walk', ms);
+    setTimeout(() => { if (im.isConnected && !im.classList.contains('act-walk')) im.style.scale = '1 1'; }, ms + 30);
+    [[im, x, y], [pet, Math.min(84, Math.max(16, x + gap)), y + 1]].forEach(([el, a, b]) => {
+      if (!el) return;
+      el.style.transitionDuration = ms + 'ms'; el.style.left = a + '%'; el.style.top = b + '%'; el.style.zIndex = Math.round(b * 10) + 5;
     });
-  }, 5000);
+    if (pet) { pet.classList.add('walk'); setTimeout(() => pet.classList.remove('walk'), ms); }
+    palBusy = Date.now() + ms + 700 + Math.random() * 1500;
+  }
+  function notes(st, im) {
+    for (let i = 0; i < 7; i++) setTimeout(() => {
+      if (!im.isConnected) return;
+      const s = document.createElement('span'); s.className = 'spark'; s.textContent = pickOne(['🎵', '🎶', '💖', '✨']);
+      s.style.left = parseFloat(im.style.left) - 8 + Math.random() * 16 + '%'; s.style.top = `calc(${im.style.top} - ${8 + Math.random() * 14}%)`;
+      st.appendChild(s); setTimeout(() => s.remove(), 1000);
+    }, i * 560);
+  }
+  function danceTune() { [1, 3, 5, 3, 6, 5, 3, 1].forEach((n, i) => setTimeout(() => sfx('note', n), i * 480)); }
+  document.querySelectorAll('#palBar button').forEach(b => { b.onclick = () => { sfx('pop'); palDo(b.dataset.do, true); }; });
+  // 沒人理他時，自己走走、跳舞、揮手
+  setInterval(() => {
+    if (!ME || document.hidden || Isle.motionOff() || Date.now() < palBusy) return;
+    const st = palStage(); if (!st || st.querySelector('.drag')) return;
+    const r = Math.random();
+    palDo(r < .5 ? 'walk' : r < .65 ? 'dance' : r < .8 ? 'hello' : r < .92 ? 'talk' : 'cheer', false);
+  }, 700);
 
   $('goIsle').onclick = $('toIsle').onclick = openIsle;
   $('backHub').onclick = () => pickStudent(ME);
@@ -208,6 +254,7 @@
     // 這台平板第一次用：先看後台有沒有選過主人和夥伴
     if (!s.demo && (!kidOf(s) || !petOf(s))) { toast('正在找你的小島…', 6000); await Isle.sync(s.id); toast('找到了！', 600); if (ME !== s) return; }
     pickStudent(s);
+    if (!$('scrTests').classList.contains('hidden')) palDo('hello', true);
   }
   function pickStudent(s, fromPet) {
     ME = s; LS.set('hz_last_student', s.id);
@@ -226,7 +273,6 @@
     $('teacherTests').classList.toggle('hidden', !tests.length);
     renderBanks();
     show('scrTests'); drawIsle(); syncIsle();
-    if (tests.length === 1) speak('你好，' + s.name + '。按開始，就可以挑戰囉！', CFG.settings.rate);
   }
   function assigned(t, s) {
     const tg = t.target || { type: 'all' };
@@ -329,7 +375,7 @@
       c.classList.toggle('now', i === QI && !s);
     });
     const kid = t.querySelector('.t-kid'), left = pos(Math.min(QI - from, n)) + '%';
-    if (kid.style.left !== left) { kid.style.left = left; kid.classList.remove('hop'); void kid.offsetWidth; kid.classList.add('hop'); }
+    if (kid.style.left !== left) { kid.style.left = left; kid.classList.remove('hop'); void kid.offsetWidth; kid.classList.add('hop'); Isle.act(kid, myPal(), QI ? 'walk' : 'wave', QI ? 700 : 1800); }
   }
   function drawCombo() {
     $('comboPill').classList.toggle('hidden', COMBO < 2);
@@ -342,7 +388,7 @@
   /* ---------- 2. 開始測驗 ---------- */
   function startTest(t) {
     TEST = t; ITEMS = t.items.slice(); QI = 0; RESULTS = []; COMBO = 0; TRAIL = []; LV0 = Isle.balance(ME.id).level.n; DAY0 = Isle.balance(ME.id).today;
-    drawCombo();
+    drawCombo(); Isle.preload(myPal());
     $('whoG').textContent = '👤 ' + ME.name;
     show('scrGame'); drawIsle();
     if (!pad) {
@@ -526,7 +572,7 @@
   function afterTrace() { sfx('snap'); showNext(); }
 
   /* ---------- 寫好了：AI 辨識 ---------- */
-  const CHEERS = ['太棒了！寫對了！', '答對了，好厲害！', '完全正確！', '哇！你是生字小勇士！', '寫得好漂亮！'];
+  const CHEERS = ['太棒了！寫對了！', '答對了，好厲害！', '完全正確！', '哇！你是寫字小高手！', '寫得好漂亮！'];
   const ENCOURAGE = ['沒關係！看看部件提示，再寫一次', '差一點點！看提示想一想', '別擔心，看部件拼拼看，你可以的！'];
   $('submitBtn').onclick = async () => {
     if (pad.isEmpty()) { toast('先在格子裡寫字喔！'); return; }
@@ -566,6 +612,7 @@
       HZ.sfx('oops'); buddySay('comfort', msg);
       $('fb').textContent = msg; $('fb').className = 'feedback no';
       $('tryTag').textContent = '第 2 次（有提示）';
+      Isle.act($('trail').querySelector('.t-kid'), myPal(), 'think', 6000);
       speak(msg, CFG.settings.rate);
       Q.hints.push('部件');
       setTimeout(() => {
@@ -597,7 +644,8 @@
     if (QI === ITEMS.length - 1 && ITEMS.length >= 5) Q.hints.push('寶箱+' + ((RESULTS.filter(x => x.correct === 'Y').length + (Q.correct === 'Y')) / ITEMS.length >= .6 ? 3 : 2));
     TRAIL[QI] = Q.correct === 'Y' ? 'Y' : Q.correct === '?' ? 'Q' : Q.hints.includes('部件提示後寫對') ? 'H' : 'N';
     drawTrail(true); drawCombo();
-    if (TRAIL[QI] === 'Y' || TRAIL[QI] === 'H') { const k = $('trail').querySelector('.t-kid'); cheerPal(k, 2200); k.classList.remove('yay'); void k.offsetWidth; k.classList.add('yay'); }
+    if (TRAIL[QI] === 'Y' || TRAIL[QI] === 'H') { const k = $('trail').querySelector('.t-kid'); Isle.act(k, myPal(), 'dance', 2600); k.classList.remove('yay'); void k.offsetWidth; k.classList.add('yay'); }
+    else if (TRAIL[QI] === 'N') Isle.act($('trail').querySelector('.t-kid'), myPal(), 'care', 4000);
     if (streak) { comboPop(`🔥 連續寫對 ${COMBO} 個！多 1 顆星`); setTimeout(() => sfx('combo', COMBO), 500); }
     const r = {
       id: HZ.uid(), ts: new Date().toISOString(), student: ME.name, sid: ME.id, group: HZ.GROUP_NAMES[Q.group] || Q.group,
@@ -659,8 +707,7 @@
     $('earnBox').classList.add('hidden');
     cBtn.onclick = () => { cBtn.disabled = true; cBtn.classList.add('open'); cImg.src = Isle.DIR + 'chest.webp'; cTxt.textContent = `寶箱裡有 ${ch} 顆星！`; sfx('chest'); party(true, true); reveal(); };
     if (!ch) reveal();
-    const pal = Isle.palOf(Isle.balance(ME.id).island, ME.id);
-    $('doneMascot').innerHTML = `<img class="done-pal" src="${stars >= 2 ? pal.happy : pal.img}" alt="">`; $('doneMascot').appendChild(buddyImg(stars >= 2 ? 'cheer' : 'comfort', 'done-animal'));
+    $('doneMascot').innerHTML = '<img class="done-pal" alt="">'; Isle.act($('doneMascot').firstChild, myPal(), stars >= 2 ? 'dance' : 'care'); $('doneMascot').appendChild(buddyImg(stars >= 2 ? 'cheer' : 'comfort', 'done-animal'));
     if (stars >= 2) setTimeout(() => party(false, true), 300);
     show('scrDone');
     speak($('doneTitle').textContent + $('doneScore').textContent + (need.length ? '。要加強練習的字有：' + need.map(r => r.char).join('、') : ''), CFG.settings.rate);
@@ -686,7 +733,7 @@
       layer.appendChild(e);
     }
     if (noBig) { setTimeout(() => { layer.innerHTML = ''; }, 2600); return; }
-    const big = $('bigCheer'); big.innerHTML = ''; big.appendChild(buddyImg('cheer'));
+    const big = $('bigCheer'); big.innerHTML = ''; { const pal = myPal(), pi = new Image(); pi.alt = ''; big.appendChild(pi); Isle.act(pi, pal, 'cheer', 2400); }
     big.classList.remove('show'); void big.offsetWidth; big.classList.add('show');
     setTimeout(() => { layer.innerHTML = ''; big.classList.remove('show'); }, 2600);
   }
