@@ -389,7 +389,7 @@
     clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms || 2200);
   }
   /* 可愛音效（Web Audio 合成，不用下載音檔） */
-  function sfx(kind) {
+  function sfx(kind, n) {
     try {
       const ac = sfx.ac || (sfx.ac = new (window.AudioContext || window.webkitAudioContext)());
       if (ac.state === 'suspended') ac.resume();
@@ -403,7 +403,16 @@
         g.gain.exponentialRampToValueAtTime(0.0001, T + t + d);
         o.connect(g); g.connect(ac.destination); o.start(T + t); o.stop(T + t + d + 0.05);
       };
-      if (kind === 'win') {          // 叮叮噹～ 小鈴鐺上行＋閃亮尾音
+      if (kind === 'jump') tone(320, 0, 0.16, 'sine', 0.2, 760);
+      else if (kind === 'combo') { // 連擊越多，音越高
+        const k = Math.pow(1.06, Math.min(12, n || 1));
+        [784, 988, 1318].forEach((f, i) => tone(f * k, i * 0.07, 0.25, 'triangle', 0.22));
+      } else if (kind === 'chest') {
+        tone(180, 0, 0.25, 'triangle', 0.25, 120);
+        [523, 659, 784, 1046, 1318, 1568].forEach((f, i) => tone(f, 0.25 + i * 0.08, 0.4, 'triangle', 0.18));
+      } else if (kind === 'level') {
+        [523, 523, 523, 698, 880, 1046].forEach((f, i) => tone(f, [0, .12, .24, .38, .54, .72][i], i > 4 ? 0.8 : 0.22, 'triangle', 0.24));
+      } else if (kind === 'win') {          // 叮叮噹～ 小鈴鐺上行＋閃亮尾音
         [784, 988, 1175, 1568].forEach((f, i) => { tone(f, i * 0.11, 0.35, 'triangle', 0.22); tone(f * 2, i * 0.11, 0.2, 'sine', 0.06); });
         [2093, 2637, 3136].forEach((f, i) => tone(f, 0.5 + i * 0.07, 0.25, 'sine', 0.08));
       } else if (kind === 'ok') {

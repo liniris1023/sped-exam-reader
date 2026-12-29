@@ -81,7 +81,7 @@
     const b = Isle.balance(ME.id);
     $('isleName').textContent = $('isleName2').textContent = `🏝️ ${ME.name}的小島`;
     ['hubStars', 'isleStars', 'gameStars'].forEach(id => { $(id).textContent = starTxt(b.left); });
-    if (!$('scrTests').classList.contains('hidden')) Isle.render($('hubStage'), ME.id, b.island);
+    if (!$('scrTests').classList.contains('hidden')) { Isle.render($('hubStage'), ME.id, b.island, { tap: tapItem }); drawMission(b); }
     if (!$('scrIsle').classList.contains('hidden')) {
       if (!$('isleStage').querySelector('.drag')) Isle.render($('isleStage'), ME.id, b.island, { fresh: FRESH, onmove: moveItem });
       const n = Object.keys(b.island.items).length;
@@ -102,7 +102,7 @@
     const s = ME; $('syncLine').textContent = '☁️ 同步中…';
     const ok = await Isle.sync(s.id);
     if (ME !== s) return;
-    $('syncLine').textContent = ok ? (Store.isRemote() ? '☁️ 小島已同步，換平板也看得到' : '') : '⚠️ 現在沒有網路，先存在這台平板';
+    $('syncLine').textContent = ME.demo ? '🎮 試玩中，不會留下成績' : ok ? (Store.isRemote() ? '☁️ 小島已同步，換平板也看得到' : '') : '⚠️ 現在沒有網路，先存在這台平板';
     drawIsle();
   }
   function openIsle() {
@@ -143,6 +143,39 @@
     }
     show('scrKid');
   }
+  /* 等級、每日任務 */
+  function drawMission(b) {
+    $('lvTag').textContent = `Lv.${b.level.n} ${b.level.name}`;
+    $('lvBar').style.width = b.level.pct + '%';
+    $('lvNeed').textContent = b.level.need ? `再 ${b.level.need} ⭐ 升級` : '最高等級！';
+    const n = Math.min(b.today, Isle.DAILY_GOAL), ok = n >= Isle.DAILY_GOAL;
+    $('mission').innerHTML = `<div><b>${ok ? '✅ 今日任務完成！' : '🎯 今日任務：寫 ' + Isle.DAILY_GOAL + ' 個字'}</b><span>${ok ? '得到' : '獎勵'} ⭐ ${Isle.DAILY_STARS}</span></div>
+      <div class="dots">${Array.from({ length: Isle.DAILY_GOAL }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>${b.streak > 1 ? `<div class="streak">🔥 連續 ${b.streak} 天來寫字</div>` : ''}`;
+    $('demoRow').classList.toggle('hidden', !ME.demo);
+    document.querySelectorAll('#demoRow button').forEach(x => x.classList.toggle('on', x.dataset.g === ME.group));
+  }
+  document.querySelectorAll('#demoRow button').forEach(x => { x.onclick = () => { ME.group = x.dataset.g; sfx('pop'); drawIsle(); }; });
+  $('demoBtn').onclick = () => { Isle.resetDemo(); enterStudent({ id: Isle.DEMO, name: '試玩', group: 'high', demo: true }); };
+  // 點小島上的東西會彈一下
+  function tapItem(im) {
+    sfx('pop'); im.classList.remove('boing'); void im.offsetWidth; im.classList.add('boing');
+    const sp = document.createElement('span'); sp.className = 'spark'; sp.textContent = ['✨', '💖', '🌟', '🎵'][Math.floor(Math.random() * 4)];
+    sp.style.left = im.style.left; sp.style.top = `calc(${im.style.top} - 12%)`;
+    im.parentNode.appendChild(sp); setTimeout(() => sp.remove(), 1000);
+  }
+  // 小主人和夥伴在島上散步
+  setInterval(() => {
+    if (!ME || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const st = ['scrTests', 'scrIsle'].map(id => !$(id).classList.contains('hidden') && $(id).querySelector('.isle-stage')).find(Boolean);
+    if (!st || !st.querySelector('.kid')) return;
+    const x = 28 + Math.random() * 40, y = 57 + Math.random() * 8;
+    [['.kid', 0], ['.pet', 9]].forEach(([q, dx]) => {
+      const el = st.querySelector(q); if (!el) return;
+      el.style.left = x + dx + '%'; el.style.top = y + (dx ? 1 : 0) + '%'; el.style.zIndex = Math.round(y * 10) + 5;
+      el.classList.add('walk'); setTimeout(() => el.classList.remove('walk'), 2400);
+    });
+  }, 5000);
+
   $('goIsle').onclick = $('toIsle').onclick = openIsle;
   $('backHub').onclick = () => pickStudent(ME);
   $('changeKid').onclick = () => showKidPicker(ME);
@@ -153,7 +186,7 @@
   async function enterStudent(s) {
     ME = s; LS.set('hz_last_student', s.id);
     // 這台平板第一次用：先看後台有沒有選過主人和夥伴
-    if (!kidOf(s) || !petOf(s)) { toast('正在找你的小島…', 6000); await Isle.sync(s.id); toast('找到了！', 600); if (ME !== s) return; }
+    if (!s.demo && (!kidOf(s) || !petOf(s))) { toast('正在找你的小島…', 6000); await Isle.sync(s.id); toast('找到了！', 600); if (ME !== s) return; }
     pickStudent(s);
   }
   function pickStudent(s, fromPet) {
@@ -161,7 +194,7 @@
     if (!kidOf(s)) return showKidPicker(s);
     if (!petOf(s)) return showPetPicker(s);
     $('whoT').textContent = '👤 ' + s.name;
-    const tests = CFG.tests.filter(t => t.active !== false && assigned(t, s));
+    const tests = CFG.tests.filter(t => t.active !== false && (s.demo || assigned(t, s)));
     const list = $('testList'); list.innerHTML = '';
     tests.forEach(t => {
       const b = document.createElement('button');
@@ -254,9 +287,42 @@
   $('pickStart').onclick = startSelf;
   $('backTests').onclick = () => pickStudent(ME);
 
+  /* ---------- 闖關路線：寫對字，迷霧精靈就變成星星 ---------- */
+  let COMBO = 0, TRAIL = [], LV0 = 1, DAY0 = 0;
+  const PAGE = 10; // 題目很多時，一次顯示 10 格
+  function drawTrail(anim) {
+    const from = Math.floor(Math.min(QI, ITEMS.length - 1) / PAGE) * PAGE, to = Math.min(from + PAGE, ITEMS.length);
+    const n = to - from, t = $('trail'), last = to === ITEMS.length;
+    const D = Isle.DIR, pos = i => (i + .5) / (n + 2) * 100;
+    if (t._k !== from + '/' + ITEMS.length + ME.id || !t.children.length) {
+      t._k = from + '/' + ITEMS.length + ME.id;
+      let h = `<img class="t-flag" src="${D}flag.webp" alt="" style="left:${pos(0)}%">`;
+      for (let i = 0; i < n; i++) h += `<div class="t-cell" style="left:${pos(i + 1)}%;width:${100 / (n + 2)}%"><img class="t-stone" src="${D}stone.webp" alt=""><span class="t-top"></span></div>`;
+      h += last ? `<img class="t-chest" src="${D}chest-closed.webp" alt="" style="left:${pos(n + 1)}%">` : `<span class="t-more" style="left:${pos(n + 1)}%">➜</span>`;
+      h += `<img class="t-kid" src="${D}kid${kidOf(ME) || Isle.defaultKid(ME.id)}.webp" alt="">`;
+      t.innerHTML = h;
+    }
+    t.querySelectorAll('.t-cell').forEach((c, j) => {
+      const i = from + j, s = TRAIL[i], top = c.querySelector('.t-top');
+      const html = s === 'Y' || s === 'H' ? '<b class="t-star">⭐</b>' : s === 'N' ? `<img src="${D}fog-sleep.webp" alt="">` : s === 'Q' ? '<b class="t-star">❔</b>' : `<img src="${D}fog${i % 3 + 1}.webp" alt="">`;
+      if (top._h !== html) { top._h = html; top.innerHTML = html; if (anim && i === QI) { top.classList.remove('poof'); void top.offsetWidth; top.classList.add('poof'); } }
+      c.classList.toggle('now', i === QI && !s);
+    });
+    const kid = t.querySelector('.t-kid'), left = pos(Math.min(QI - from, n)) + '%';
+    if (kid.style.left !== left) { kid.style.left = left; kid.classList.remove('hop'); void kid.offsetWidth; kid.classList.add('hop'); }
+  }
+  function drawCombo() {
+    $('comboPill').classList.toggle('hidden', COMBO < 2);
+    $('comboPill').textContent = `🔥 連續寫對 ${COMBO} 個`;
+  }
+  function comboPop(txt) {
+    const p = $('comboPop'); p.textContent = txt; p.classList.remove('show'); void p.offsetWidth; p.classList.add('show');
+  }
+
   /* ---------- 2. 開始測驗 ---------- */
   function startTest(t) {
-    TEST = t; ITEMS = t.items.slice(); QI = 0; RESULTS = [];
+    TEST = t; ITEMS = t.items.slice(); QI = 0; RESULTS = []; COMBO = 0; TRAIL = []; LV0 = Isle.balance(ME.id).level.n; DAY0 = Isle.balance(ME.id).today;
+    drawCombo();
     $('whoG').textContent = '👤 ' + ME.name;
     show('scrGame'); drawIsle();
     if (!pad) {
@@ -314,7 +380,9 @@
     const group = ME.group || 'high';
     Q = { item: it, group, tries: 0, cands: [], hints: [], t0: Date.now(), traceMiss: null, puzzle: '', done: false, sd: null };
     $('qno').textContent = `第 ${QI + 1} / ${ITEMS.length} 題`;
-    $('prog').style.width = (QI / ITEMS.length * 100) + '%';
+    clearParty(); window.scrollTo(0, 0); $('rightCard').classList.remove('done');
+    drawTrail(); if (QI) sfx('jump');
+    $('submitBtn').classList.remove('hidden');
     $('pWord').innerHTML = wordHtml(it);
     $('pZy').textContent = CFG.settings.showZhuyin && it.z ? it.z : '';
     $('pSent').innerHTML = sentHtml(it);
@@ -502,6 +570,14 @@
   function saveResult() {
     if (Q.saved) return; Q.saved = true;
     const it = Q.item;
+    // 連擊：每連續寫對 3 個多 1 顆星；寫完一輪（5 個字以上）有寶箱
+    if (Q.correct === 'Y') COMBO++; else if (Q.correct !== '?') COMBO = 0;
+    const streak = Q.correct === 'Y' && COMBO % 3 === 0;
+    if (streak) Q.hints.push('連擊+1');
+    if (QI === ITEMS.length - 1 && ITEMS.length >= 5) Q.hints.push('寶箱+' + ((RESULTS.filter(x => x.correct === 'Y').length + (Q.correct === 'Y')) / ITEMS.length >= .6 ? 3 : 2));
+    TRAIL[QI] = Q.correct === 'Y' ? 'Y' : Q.correct === '?' ? 'Q' : Q.hints.includes('部件提示後寫對') ? 'H' : 'N';
+    drawTrail(true); drawCombo();
+    if (streak) { comboPop(`🔥 連續寫對 ${COMBO} 個！多 1 顆星`); setTimeout(() => sfx('combo', COMBO), 500); }
     const r = {
       id: HZ.uid(), ts: new Date().toISOString(), student: ME.name, sid: ME.id, group: HZ.GROUP_NAMES[Q.group] || Q.group,
       testId: it.tid || TEST.id, testName: it.tname || TEST.name, char: it.c, word: it.w || '', correct: Q.correct || 'Y', firstTry: Q.firstTry || (Q.correct === 'Y' ? 'Y' : 'N'),
@@ -509,23 +585,24 @@
       secs: Math.round((Date.now() - Q.t0) / 1000), img: (Q.imgs || []).slice(-1)[0] || '',
     };
     RESULTS.push(r);
-    const got = Isle.addResult(ME.id, r);
+    const got = Isle.addResult(ME.id, r) - Isle.bonusOf(r.hints, '寶箱');
+    if (DAY0 < Isle.DAILY_GOAL && Isle.balance(ME.id).today === Isle.DAILY_GOAL) setTimeout(() => { if (!$('scrDone').classList.contains('hidden')) return; comboPop(`🎯 今日任務完成！多 ${Isle.DAILY_STARS} 顆星`); sfx('level'); }, streak ? 2200 : 900);
     if (got) {
       const gs = $('gameStars'); gs.dataset.plus = `+${got}⭐`; drawIsle();
       gs.classList.remove('gain'); void gs.offsetWidth; gs.classList.add('gain');
     }
-    Store.addResult(r).then(ok => $('offline').classList.toggle('hidden', ok !== false));
+    if (!ME.demo) Store.addResult(r).then(ok => $('offline').classList.toggle('hidden', ok !== false));
   }
   function showNext() {
     if (Q.done) return; Q.done = true;
-    $('submitBtn').disabled = true;
-    $('nextBtn').classList.remove('hidden');
+    $('submitBtn').disabled = true; $('submitBtn').classList.add('hidden');
+    $('nextBtn').classList.remove('hidden'); $('rightCard').classList.add('done');
+    setTimeout(() => $('nextBtn').scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60);
     $('nextBtn').textContent = QI + 1 < ITEMS.length ? '下一題 ➜' : '看成績 🏆';
   }
   $('nextBtn').onclick = () => { QI++; if (QI < ITEMS.length) loadQuestion(); else done(); };
 
   function done() {
-    $('prog').style.width = '100%';
     const ok = RESULTS.filter(r => r.correct === 'Y').length;
     const need = RESULTS.filter(r => (r.hints || '').includes('需加強'));
     const ratio = ok / RESULTS.length;
@@ -542,19 +619,38 @@
     $('needBox').classList.toggle('hidden', !need.length);
     $('needChars').textContent = need.map(r => r.char).join('　');
     const got = RESULTS.reduce((a, r) => a + Isle.points(r), 0);
-    $('earnBox').textContent = `🏝️ 這次得到 ⭐ ${got}，可以拿去蓋小島！`;
-    $('earnBox').classList.toggle('hidden', !got);
+    clearParty();
+    const sum = k => RESULTS.reduce((a, r) => a + Isle.bonusOf(r.hints, k), 0);
+    const cb = sum('連擊'), ch = sum('寶箱'), b = Isle.balance(ME.id);
+    const dy = DAY0 < Isle.DAILY_GOAL && b.today >= Isle.DAILY_GOAL ? Isle.DAILY_STARS : 0;
+    const lines = [['✏️ 寫字', got - cb - ch], ['🔥 連擊', cb], ['🎁 寶箱', ch], ['🎯 今日任務', dy]].filter(x => x[1]);
+    $('earnBox').innerHTML = `<div class="earn-list">${lines.map(x => `<span>${x[0]} ⭐ ${x[1]}</span>`).join('')}</div>一共得到 ⭐ ${got + dy}，拿去蓋小島吧！`;
+    const reveal = () => {
+      $('earnBox').classList.toggle('hidden', !(got + dy));
+      if (b.level.n > LV0) setTimeout(() => {
+        if ($('scrDone').classList.contains('hidden')) return;
+        $('lvUp').textContent = `Lv.${b.level.n} ${b.level.name}`; $('lvModal').classList.remove('hidden'); sfx('level'); clearParty(); party(false, true);
+      }, 1300);
+    };
+    const cBtn = $('chestBtn'), cImg = cBtn.querySelector('img'), cTxt = cBtn.querySelector('span');
+    cBtn.classList.toggle('hidden', !ch); cBtn.classList.remove('open'); cBtn.disabled = false;
+    cImg.src = Isle.DIR + 'chest-closed.webp'; cTxt.textContent = '點一下，打開寶箱！';
+    $('earnBox').classList.add('hidden');
+    cBtn.onclick = () => { cBtn.disabled = true; cBtn.classList.add('open'); cImg.src = Isle.DIR + 'chest.webp'; cTxt.textContent = `寶箱裡有 ${ch} 顆星！`; sfx('chest'); party(true, true); reveal(); };
+    if (!ch) reveal();
     $('doneMascot').innerHTML = ''; $('doneMascot').appendChild(buddyImg(stars >= 2 ? 'cheer' : 'comfort', 'done-animal'));
-    if (stars >= 2) setTimeout(() => party(), 300);
+    if (stars >= 2) setTimeout(() => party(false, true), 300);
     show('scrDone');
     speak($('doneTitle').textContent + $('doneScore').textContent + (need.length ? '。要加強練習的字有：' + need.map(r => r.char).join('、') : ''), CFG.settings.rate);
   }
+  $('lvOk').onclick = () => $('lvModal').classList.add('hidden');
   $('againBtn').onclick = () => TEST.self ? startSelf() : startTest(TEST); // 自選的會重新抽字
   $('homeBtn').onclick = () => pickStudent(ME);
   $('backName').onclick = () => { ME = null; show('scrName'); init(); };
   $('quitGame').onclick = () => { if (confirm('確定要離開嗎？已作答的題目會保留。')) pickStudent(ME); };
 
-  function party(small) {
+  function clearParty() { $('confetti').innerHTML = ''; $('bigCheer').classList.remove('show'); $('comboPop').classList.remove('show'); }
+  function party(small, noBig) {
     const layer = $('confetti'); layer.innerHTML = '';
     const items = ['⭐', '🌟', '💖', '🎉', '🍬', '🌸', '✨', '🎈'];
     const n = small ? 14 : 34;
@@ -567,6 +663,7 @@
       e.style.animationDuration = (1.4 + Math.random() * 1.2) + 's';
       layer.appendChild(e);
     }
+    if (noBig) { setTimeout(() => { layer.innerHTML = ''; }, 2600); return; }
     const big = $('bigCheer'); big.innerHTML = ''; big.appendChild(buddyImg('cheer'));
     big.classList.remove('show'); void big.offsetWidth; big.classList.add('show');
     setTimeout(() => { layer.innerHTML = ''; big.classList.remove('show'); }, 2600);

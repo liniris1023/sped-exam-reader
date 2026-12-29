@@ -20,10 +20,36 @@
 
   /* 一次寫對 2 顆星，看提示後寫對 1 顆星；老師改判後會跟著變 */
   function points(r) {
-    const f = r.override || r.correct;
-    if (f === 'Y') return 2;
-    if (!r.override && (r.hints || '').includes('部件提示後寫對')) return 1;
-    return 0;
+    const f = r.override || r.correct, h = String(r.hints || '');
+    return (f === 'Y' ? 2 : !r.override && h.includes('部件提示後寫對') ? 1 : 0) + bonusOf(h, '連擊') + bonusOf(h, '寶箱');
+  }
+  // 獎勵跟著那一題存在 hints（連擊+1、寶箱+3），後台不用另外記就能跨平板同步
+  function bonusOf(h, name) { const m = new RegExp(name + '\\+(\\d)').exec(h || ''); return m ? Math.min(3, +m[1]) : 0; }
+  const cleanHints = h => String(h || '').split('、').filter(x => x && !/^(連擊|寶箱)\+\d$/.test(x)).join('、');
+
+  /* 每日任務：一天寫 10 個字（不管對錯）多 3 顆星。作答編號前 8 碼就是作答時間 */
+  const DAILY_GOAL = 10, DAILY_STARS = 3;
+  function dayKey(id) {
+    const t = parseInt(String(id).slice(0, 8), 36);
+    if (!(t > 1.7e12 && t < Date.now() + 864e5)) return '';
+    return new Date(t).toDateString();
+  }
+  function daysOf(ids) { const m = {}; ids.forEach(id => { const k = dayKey(id); if (k) m[k] = (m[k] || 0) + 1; }); return m; }
+  const dailyStars = days => Object.values(days).filter(n => n >= DAILY_GOAL).length * DAILY_STARS;
+  function streakOf(days) {
+    const d = new Date(); let n = 0;
+    if (!days[d.toDateString()]) d.setDate(d.getDate() - 1);
+    while (days[d.toDateString()]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  const totalOf = rs => rs.reduce((a, r) => a + points(r), 0) + dailyStars(daysOf(rs.map(r => r.id)));
+
+  /* 小島等級：看總共得過幾顆星，花掉也不會降級 */
+  const LEVELS = [[0, '新芽小島'], [20, '花園小島'], [50, '森林小島'], [90, '星光小島'], [140, '彩虹小島'], [200, '夢幻小島'], [300, '傳說小島'], [450, '星星王國']];
+  function levelOf(earned) {
+    let i = LEVELS.length - 1; while (earned < LEVELS[i][0]) i--;
+    const next = LEVELS[i + 1];
+    return { n: i + 1, name: LEVELS[i][1], need: next ? next[0] - earned : 0, pct: next ? (earned - LEVELS[i][0]) / (next[0] - LEVELS[i][0]) * 100 : 100 };
   }
   const spent = isl => Object.values(isl.items || {}).reduce((a, x) => a + (BY[x.k] ? BY[x.k].cost : 0), 0);
   function merge(a, b) {
@@ -34,14 +60,19 @@
     return { items, who: n.who || 0, whoT: n.whoT || 0 };
   }
 
+  /* 試玩：只存在這台平板，每次進來重新開始，不送成績 */
+  const DEMO = '__demo__';
+  function resetDemo() { LS.set('hz_pet_' + DEMO, 0); LS.set('hz_isle_' + DEMO, { rows: { start: { p: 40, t: 0 } }, island: { items: {}, who: 0, whoT: 0 }, dirty: false }); }
+
   /* ---------- 每位學生的小島（平板先存一份，再跟後台合併） ---------- */
   const key = sid => 'hz_isle_' + sid;
   const load = sid => Object.assign({ rows: {}, island: { items: {}, who: 0, whoT: 0 }, dirty: false }, LS.get(key(sid), {}));
   const store = (sid, d) => LS.set(key(sid), d);
   function balance(sid) {
     const d = load(sid);
-    const earned = Object.values(d.rows).reduce((a, r) => a + r.p, 0);
-    return { earned, left: Math.max(0, earned - spent(d.island)), island: d.island, dirty: d.dirty };
+    const days = daysOf(Object.keys(d.rows));
+    const earned = Object.values(d.rows).reduce((a, r) => a + r.p, 0) + dailyStars(days);
+    return { earned, level: levelOf(earned), today: days[new Date().toDateString()] || 0, streak: streakOf(days), left: Math.max(0, earned - spent(d.island)), island: d.island, dirty: d.dirty };
   }
   function addResult(sid, r) {
     const d = load(sid); d.rows[r.id] = { p: points(r), t: Date.now() }; store(sid, d);
@@ -53,6 +84,7 @@
   }
   // 送出這台的修改 → 讀回後台最新的小島與作答；連不上就用這台存的
   async function sync(sid) {
+    if (sid === DEMO) return true;
     if (!Store.isRemote()) {
       const d = load(sid); d.rows = {}; d.dirty = false;
       LS.get('hz_results', []).filter(r => r.sid === sid).forEach(r => { d.rows[r.id] = { p: points(r), t: 0 }; });
@@ -110,6 +142,9 @@
   /* ---------- 畫小島 ---------- */
   function render(el, sid, isl, opt) {
     opt = opt || {};
+    const sig = JSON.stringify([sid, isl, opt.fresh, !!opt.small]);
+    if (el._sig === sig) return; // 沒有變就不重畫，散步動畫才不會跳
+    el._sig = sig;
     el.className = 'isle-stage' + (opt.small ? ' small' : '');
     el.style.backgroundImage = `url(${DIR}island${opt.small ? '-s' : ''}.webp)`;
     el.innerHTML = '';
@@ -123,11 +158,13 @@
       const c = BY[it.k]; if (!c) return;
       const [x, y] = clamp(c.zone, +it.x || 50, +it.y || 50);
       const im = put(c.img, x, y, c.w, 'z-' + c.zone + (opt.fresh === id ? ' fresh' : ''), c.name);
+      if (opt.tap) { im.classList.add('tap'); im.onclick = () => opt.tap(im, c); }
       if (opt.onmove) drag(el, im, c, p => opt.onmove(id, p));
     });
     put(DIR + `kid${kidOf(isl) || defaultKid(sid)}.webp`, 47, 65, opt.small ? 16 : 9.5, 'kid', '小島主人');
+    if (opt.tap) el.querySelectorAll('.kid').forEach(k => { k.classList.add('tap'); k.onclick = () => opt.tap(k, null); });
     const pet = petOf(isl);
-    if (pet) put(`images/animals/cheer${pet}.webp`, opt.small ? 63 : 57, 66, opt.small ? 14 : 8.5, 'pet', '動物夥伴');
+    if (pet) put(`images/animals/cheer${pet}.webp`, opt.small ? 63 : 57, 66, opt.small ? 14 : 8.5, 'pet' + (opt.tap ? ' tap' : ''), '動物夥伴').onclick = e => opt.tap && opt.tap(e.target, null);
   }
   function drag(el, im, c, done) {
     let off = null, pos = null;
@@ -145,5 +182,5 @@
     im.addEventListener('pointerup', end); im.addEventListener('pointercancel', end);
   }
 
-  window.Isle = { DIR, CATALOG, BY, KIDS, MAX_ITEMS, kidOf, petOf, points, spent, merge, balance, addResult, change, sync, freeSpot, defaultKid, render };
+  window.Isle = { DEMO, resetDemo, bonusOf, cleanHints, DAILY_GOAL, DAILY_STARS, totalOf, levelOf, DIR, CATALOG, BY, KIDS, MAX_ITEMS, kidOf, petOf, points, spent, merge, balance, addResult, change, sync, freeSpot, defaultKid, render };
 })();

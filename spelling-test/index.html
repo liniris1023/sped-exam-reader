@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>生字聽寫小勇士｜學生端</title>
-<link rel="stylesheet" href="style.css?v=20261229b">
+<link rel="stylesheet" href="style.css?v=20261229c">
 </head>
 <body class="world">
 <div class="wrap">
@@ -15,6 +15,7 @@
     <h1 class="title">生字聽寫小勇士</h1>
     <div class="sub">點自己的名字，回到你的小島</div>
     <div id="nameGrid" class="name-grid"></div>
+    <div class="actions"><button class="btn small" id="demoBtn">🎮 試玩（不會留下成績）</button></div>
     <div class="sub" id="voiceTip" style="font-size:14px;margin-top:24px"></div>
     <div id="nameEmpty" class="card hidden" style="text-align:center">老師還沒有加入學生喔！<br><small>請老師先到「老師端」新增學生。</small></div>
   </section>
@@ -34,6 +35,9 @@
     <div class="hub-isle">
       <div class="isle-head"><span class="isle-name" id="isleName"></span><span class="star-pill" id="hubStars"></span></div>
       <div id="hubStage"></div>
+      <div class="lv-row"><span class="lv-tag" id="lvTag"></span><div class="lv-bar"><div id="lvBar"></div></div><span id="lvNeed"></span></div>
+      <div class="mission" id="mission"></div>
+      <div class="demo-row hidden" id="demoRow">試玩組別：<button data-g="high">高組</button><button data-g="mid">中組</button><button data-g="low">低組</button></div>
       <div class="actions"><button class="btn green" id="goIsle">🔨 蓋我的小島</button></div>
       <div class="sync-line" id="syncLine"></div>
     </div>
@@ -82,8 +86,9 @@
       <button class="btn small" id="quitGame">⬅ 離開</button>
       <span class="who" id="whoG"></span>
       <span class="qno" id="qno"></span><span class="star-pill" id="gameStars"></span>
-      <div class="progress"><div id="prog" style="width:0%"></div></div>
+      <span class="combo-pill hidden" id="comboPill"></span>
     </div>
+    <div class="trail" id="trail" aria-hidden="true"></div>
     <div class="game">
       <div class="card prompt">
         <div class="pic" id="pPic"></div>
@@ -102,7 +107,6 @@
 
       <div class="card pad-card" id="rightCard">
         <div class="buddy" id="buddy"><img alt=""><div class="bubble" id="buddyText"></div></div>
-        <div class="try-row"><span class="try-tag" id="tryTag">第 1 次</span></div>
         <div class="need-badge hidden" id="needBadge">⚠️ 這個字要加強練習！老師會知道，我們一起多練幾次 💪</div>
         <div class="step-tabs hidden" id="steps"><span data-s="puzzle">① 拼一拼</span><span data-s="trace">② 描一描</span><span data-s="write">③ 寫一寫</span></div>
 
@@ -126,7 +130,7 @@
             <button class="tool" id="tEraser" title="橡皮擦">🧽</button>
             <button class="tool" id="tUndo" title="上一步">↶</button>
             <button class="tool" id="tClear" title="清除">🗑️</button>
-            <span class="sp"></span>
+            <span class="sp"></span><span class="try-tag" id="tryTag">第 1 次</span>
           </div>
           <div class="pad-box"><canvas id="pad"></canvas></div>
           <div class="actions"><button class="btn green" id="submitBtn" style="font-size:26px;padding:14px 40px">✔ 寫好了</button></div>
@@ -147,6 +151,7 @@
       <div class="stars" id="doneStars"></div>
       <div style="font-size:26px" id="doneScore"></div>
       <div class="need-box hidden" id="needBox">⚠️ 要加強練習的字：<b id="needChars"></b><div class="muted-s">這些字老師會幫你多練習，回家也可以多寫幾次喔！</div></div>
+      <button class="chest-btn hidden" id="chestBtn"><img src="images/isle/chest-closed.webp" alt="寶箱"><span>點一下，打開寶箱！</span></button>
       <div class="earn hidden" id="earnBox"></div>
       <div class="sum-grid" id="doneGrid"></div>
       <div class="actions" style="margin-top:20px"><button class="btn green" id="toIsle">🏝️ 去蓋小島</button><button class="btn blue" id="againBtn">再挑戰一次</button><button class="btn" id="homeBtn">回到關卡</button></div>
@@ -155,6 +160,9 @@
 </div>
 <div class="modal hidden" id="buyModal"><div class="card"><img id="buyImg" alt=""><h1 id="buyTitle"></h1><div class="buy-cost" id="buyCost"></div>
   <div class="actions"><button class="btn green" id="buyYes">🔨 蓋！</button><button class="btn" id="buyNo">再想想</button></div></div></div>
+<div class="modal hidden" id="lvModal"><div class="card"><img src="images/isle/trophy.webp" alt=""><h1>小島升級了！</h1><div class="lv-up" id="lvUp"></div>
+  <div class="actions"><button class="btn green" id="lvOk">太棒了！</button></div></div></div>
+<div class="combo-pop" id="comboPop"></div>
 <div class="celebrate" id="celebrate">⭐</div>
 <div class="confetti" id="confetti"></div>
 <div class="big-cheer" id="bigCheer"></div>
@@ -168,8 +176,8 @@
 <script src="images/words-kx4.js"></script>
 <script src="groups.js"></script>
 <script src="hanzi-writer.min.js"></script>
-<script src="common.js?v=20261229b"></script>
-<script src="isle.js?v=20261229b"></script>
-<script src="student.js?v=20261229b"></script>
+<script src="common.js?v=20261229c"></script>
+<script src="isle.js?v=20261229c"></script>
+<script src="student.js?v=20261229c"></script>
 </body>
 </html>

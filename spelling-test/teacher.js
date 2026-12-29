@@ -278,7 +278,7 @@
       const f = finalOf(r);
       const tr = document.createElement('tr'); if (isNeed(r)) tr.className = 'need-row';
       const d = new Date(r.ts);
-      const extra = [r.hints && '提示:' + r.hints, r.puzzle && '拼字' + r.puzzle, r.traceMiss !== '' && r.traceMiss != null && '描錯' + r.traceMiss + '筆'].filter(Boolean).join('<br>');
+      const hint = Isle.cleanHints(r.hints), extra = [hint && '提示:' + hint, r.puzzle && '拼字' + r.puzzle, r.traceMiss !== '' && r.traceMiss != null && '描錯' + r.traceMiss + '筆'].filter(Boolean).join('<br>');
       tr.innerHTML = `<td class="muted">${d.getMonth() + 1}/${d.getDate()} ${d.toTimeString().slice(0, 5)}</td>
         <td>${esc(r.student)}<div class="muted">${esc(gradeOf(r))}</div></td><td><span class="pill">${esc(r.group)}</span></td><td class="muted">${esc(r.testName)}</td>
         <td style="font-size:30px">${esc(r.char)}<div class="muted">${esc(r.word)}</div></td>
@@ -302,7 +302,7 @@
   $('refreshRes').onclick = loadResults;
   $('csvRes').onclick = () => {
     const cols = [['ts', '時間'], ['student', '學生'], ['grade', '年級'], ['group', '組別'], ['testName', '測驗'], ['char', '字'], ['word', '語詞'], ['correct', 'AI判定'], ['override', '老師改判'], ['stage', '作答歷程'], ['firstTry', '第一次就對'], ['tries', '書寫次數'], ['cands', 'AI候選字'], ['hints', '提示'], ['puzzle', '拼字時間'], ['traceMiss', '描寫錯筆'], ['secs', '秒數']];
-    const lines = [cols.map(c => c[1]).join(',')].concat(filtered().map(r => cols.map(c => '"' + String(c[0] === 'grade' ? gradeOf(r) : c[0] === 'stage' ? STAGE_TXT[stageOf(r)] : r[c[0]] == null ? '' : r[c[0]]).replace(/"/g, '""') + '"').join(',')));
+    const lines = [cols.map(c => c[1]).join(',')].concat(filtered().map(r => cols.map(c => '"' + String(c[0] === 'grade' ? gradeOf(r) : c[0] === 'stage' ? STAGE_TXT[stageOf(r)] : c[0] === 'hints' ? Isle.cleanHints(r.hints) : r[c[0]] == null ? '' : r[c[0]]).replace(/"/g, '""') + '"').join(',')));
     const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '生字測驗成績.csv'; a.click();
   };
@@ -332,7 +332,7 @@
         const rs = RESULTS.filter(r => String(r.sid) === String(s.id)).sort((a, b) => (a.ts || '').localeCompare(b.ts || ''));
         const today = rs.filter(r => dayOf(r.ts) === dayOf(Date.now()));
         const okN = a => a.filter(r => stageOf(r) === 'Y').length;
-        const earned = rs.reduce((a, r) => a + Isle.points(r), 0);
+        const earned = Isle.totalOf(rs), lv = Isle.levelOf(earned);
         // 每個字看「最近一次」：還沒一次寫對的是目前的錯字，後來寫對的算學會了
         const by = {};
         rs.forEach(r => { const o = by[r.char] = by[r.char] || { bad: 0 }; const sg = stageOf(r); if (sg === 'H' || sg === 'N') { o.bad++; if (r.img) o.img = r.img; } if (sg !== 'Q') o.last = sg; });
@@ -340,7 +340,7 @@
         const fixed = Object.entries(by).filter(([, o]) => o.bad && o.last === 'Y').map(([c]) => c);
         const n = Object.values(isl.items || {}).filter(x => Isle.BY[x.k]).length;
         const card = document.createElement('div'); card.className = 'isle-card';
-        card.innerHTML = `<div class="top"><span class="name">${esc(s.name)}</span><span class="pill">${esc(HZ.GROUP_NAMES[s.group] || '')}</span><span class="pill">⭐ 剩 ${Math.max(0, earned - Isle.spent(isl))}／共 ${earned}</span><span class="pill">🏠 ${n} 個建設</span></div>
+        card.innerHTML = `<div class="top"><span class="name">${esc(s.name)}</span><span class="pill">${esc(HZ.GROUP_NAMES[s.group] || '')}</span><span class="pill">⭐ 剩 ${Math.max(0, earned - Isle.spent(isl))}／共 ${earned}</span><span class="pill">Lv.${lv.n} ${lv.name}</span><span class="pill">🏠 ${n} 個建設</span></div>
           <div class="stage"></div>
           <div class="line"><b>今天</b>：${today.length ? `寫了 ${today.length} 題，一次寫對 ${okN(today)} 題（${pct(okN(today), today.length)}%）` : '還沒作答'}</div>
           <div class="line"><b>全部</b>：${rs.length ? `${rs.length} 題，一次寫對 ${pct(okN(rs), rs.length)}%｜最近一次 ${new Date(rs[rs.length - 1].ts).toLocaleString()}` : '還沒有作答'}</div>
