@@ -14,21 +14,32 @@ const LS = { get(k, d) { try { const v = localStorage.getItem('zc_' + k); return
   set(k, v) { try { localStorage.setItem('zc_' + k, JSON.stringify(v)); } catch (e) {} } };
 
 /* ---------- 字庫 ---------- */
-const GROUPS = [...WORDS.basic.map(g => ({ ...g, set: '基礎字' })), ...WORDS.g5.map(g => ({ ...g, set: '小五生字' }))];
+const GROUPS = [...WORDS.basic.map(g => ({ ...g, set: '基礎字' })), ...WORDS.g4.map(g => ({ ...g, set: '小四生字' })), ...WORDS.g5.map(g => ({ ...g, set: '小五生字' }))];
 const WORD = {};
 for (const g of GROUPS) for (const it of g.items) (WORD[it.c] ??= []).push({ w: it.w, g: g.id });
 const wordOf = (c, gid) => { const l = WORD[c] || []; return (l.find(x => x.g === gid) || l[0] || { w: c }).w; };
 const ALLCH = [...new Set(GROUPS.flatMap(g => g.items.map(i => i.c)))];
 
 /* ---------- 設定與資料 ---------- */
-const DEF = { students: [{ name: '政維' }, { name: '侑秀' }, { name: '偲嘉' }, { name: '測試者' }],
+const GRADES = ['四年級', '五年級'];
+const BANKS = { '四年級': ['basic', 'g4'], '五年級': ['basic', 'g5'] };          // 每個年級看得到的字庫；沒設年級（測試者）全部都有
+const TABN = { basic: '基礎字', g4: '小四生字', g5: '小五生字' }, ALLN = { basic: '全部基礎字', g4: '小四全部生字', g5: '小五全部生字' };
+const RV = 2;                                                                    // 名單版本：第 2 版加入年級與四年級學生
+const G4_STU = ['宥峯', '語宸', '軒銘'], G5_STU = ['政維', '侑秀', '偲嘉'];
+const DEF = { students: [...G5_STU, '測試者'].map(name => ({ name })),
   settings: { choices: 4, per: 10, monT: 14, race: 2 }, assign: {} };
 const clone = o => JSON.parse(JSON.stringify(o));
 let cfg = normCfg(LS.get('cfg', null));
 let local = LS.get('rounds', []);          // 本機紀錄（含尚未上傳）
 let outbox = LS.get('outbox', []);
 let serverStats = {};
-function normCfg(c) { c = c && typeof c === 'object' ? clone(c) : clone(DEF); c.students = Array.isArray(c.students) && c.students.length ? c.students : clone(DEF.students); c.settings = { ...DEF.settings, ...(c.settings || {}) }; c.assign = c.assign || {}; return c; }
+function normCfg(c) { c = c && typeof c === 'object' ? clone(c) : clone(DEF); c.students = Array.isArray(c.students) && c.students.length ? c.students : clone(DEF.students); c.settings = { ...DEF.settings, ...(c.settings || {}) }; c.assign = c.assign || {}; return upRoster(c); }
+function upRoster(c) {
+  if ((c.rv || 0) >= RV) return c;
+  c.students.forEach(s => { if (!s.grade) s.grade = G4_STU.includes(s.name) ? '四年級' : G5_STU.includes(s.name) ? '五年級' : ''; });
+  c.students = [...G4_STU.filter(n => !c.students.some(s => s.name === n)).map(name => ({ name, grade: '四年級' })), ...c.students];
+  c.rv = RV; return c;
+}
 const setMode = t => { $('#mode').textContent = t; $('#tMode').textContent = t; };
 async function apiGet(params) {
   const u = new URL(API_URL); for (const k in params) u.searchParams.set(k, params[k]);
@@ -76,6 +87,12 @@ function myStats(n) {
 }
 const myWrong = n => { const m = myStats(n); return Object.keys(m).filter(c => m[c].w > 0 && m[c].w >= m[c].o).sort((a, b) => m[b].w - m[a].w); };
 const stu = n => cfg.students.find(s => s.name === n);
+const gradeOf = n => (stu(n) || {}).grade || '';
+const banksOf = n => BANKS[gradeOf(n)] || ['basic', 'g4', 'g5'];
+const asgOf = n => [...new Set([...(cfg.assign[n] || []), ...(cfg.assign['__' + gradeOf(n)] || []), ...(cfg.assign.__all || [])])];
+const TGTS = () => [['__all', '全部學生'], ...GRADES.map(g => ['__' + g, g + '全部']), ...cfg.students.map(s => [s.name, s.name])];
+const tgtName = k => (TGTS().find(x => x[0] === k) || [k, k])[1];
+const byGrade = () => [...GRADES, ''].map(g => [g, cfg.students.map((s, i) => ({ ...s, i })).filter(s => (GRADES.includes(s.grade) ? s.grade : '') === g)]).filter(x => x[1].length);
 const avatarOf = n => (stu(n) || {}).avatar || LS.get('av_' + n, '');
 
 /* ---------- 語音：曉臻 mp3，失敗時用裝置語音 ---------- */
@@ -170,11 +187,11 @@ function refresh() { if ($('#home').classList.contains('on')) renderHome(); if (
 /* ---------- 首頁、角色 ---------- */
 let me = null;
 function renderHome() {
-  $('#kids').innerHTML = cfg.students.map((s, i) => { const a = avatarOf(s.name); return `<button class="kid" data-i="${i}">${a ? `<img src="${avSrc(a)}" alt="">` : '<div class="noav">?</div>'}${esc(s.name)}</button>`; }).join('');
+  $('#kids').innerHTML = byGrade().map(([g, l]) => `<div class="kg"><span class="kgt">${g || '其他'}</span><div class="kl">${l.map(s => { const a = avatarOf(s.name); return `<button class="kid" data-i="${s.i}">${a ? `<img src="${avSrc(a)}" alt="">` : '<div class="noav">?</div>'}${esc(s.name)}</button>`; }).join('')}</div></div>`).join('');
 }
 $('#kids').onclick = e => {
   const b = e.target.closest('.kid'); if (!b) return; actx();
-  me = cfg.students[+b.dataset.i].name; loadMyStats(me).then(() => { if ($('#hub').classList.contains('on')) renderHub(); });
+  me = cfg.students[+b.dataset.i].name; hubTab = gradeOf(me) === '四年級' ? 'g4' : 'basic'; loadMyStats(me).then(() => { if ($('#hub').classList.contains('on')) renderHub(); });
   if (!avatarOf(me)) openAv(); else go('hub');
 };
 function openAv() {
@@ -196,22 +213,24 @@ function renderHub() {
   const a = avatarOf(me);
   $('#me').innerHTML = `${a ? `<img src="${avSrc(a)}" alt="">` : ''}<b>${esc(me)}</b>`;
   const st = local.filter(r => r.name === me).reduce((s, r) => s + (r.ok || 0), 0); $('#hubStars').textContent = `★ ${st}`;
-  const asg = [...new Set((cfg.assign[me] || []).concat(cfg.assign.__all || []))];
-  const wr = myWrong(me);
-  const tabs = [['basic', '基礎字'], ['g5', '小五生字'], ['asg', `老師指定${asg.length ? '（' + asg.length + '）' : ''}`], ['wrong', `我的錯字${wr.length ? '（' + wr.length + '）' : ''}`], ['mix', '自己挑字']];
+  const asg = asgOf(me), banks = banksOf(me);
+  const wr = myWrong(me), myCh = [...new Set(myGroups().flatMap(g => g.items.map(i => i.c)))];
+  const tabs = [...banks.map(k => [k, TABN[k]]), ['asg', `老師指定${asg.length ? '（' + asg.length + '）' : ''}`], ['wrong', `我的錯字${wr.length ? '（' + wr.length + '）' : ''}`], ['mix', '自己挑字']];
   $('#hubTabs').innerHTML = tabs.map(([k, t]) => `<button class="tab ${k === hubTab ? 'on' : ''}" data-t="${k}">${t}</button>`).join('');
   const card = (id, t, chars, n) => `<button class="card" data-set="${id}"><span class="t">${esc(t)}</span><span class="c kai">${esc(chars.join(''))}</span><span class="n">${n}</span></button>`;
   let h = '';
-  if (hubTab === 'basic' || hubTab === 'g5') {
+  if (TABN[hubTab]) {
     const gs = WORDS[hubTab];
-    h = `<div class="grid cards">${gs.map(g => card(g.id, g.name, g.items.map(i => i.c), `${g.items.length} 個字`)).join('')}${card('all_' + hubTab, hubTab === 'basic' ? '全部基礎字' : '小五全部生字', gs.flatMap(g => g.items.map(i => i.c)).slice(0, 12), `${gs.reduce((s, g) => s + g.items.length, 0)} 個字・可自己挑`)}</div>`;
+    h = `<div class="grid cards">${gs.map(g => card(g.id, g.name, g.items.map(i => i.c), `${g.items.length} 個字`)).join('')}${card('all_' + hubTab, ALLN[hubTab], gs.flatMap(g => g.items.map(i => i.c)).slice(0, 12), `${gs.reduce((s, g) => s + g.items.length, 0)} 個字・可自己挑`)}</div>`;
   } else if (hubTab === 'asg') h = asg.length ? `<div class="grid cards">${card('asg', '老師指定的字', asg, `${asg.length} 個字`)}</div>` : '<div class="empty">老師還沒有指定字喔！</div>';
   else if (hubTab === 'wrong') h = wr.length ? `<div class="grid cards">${card('wrong', '我的錯字複習', wr, `${wr.length} 個字`)}</div>` : '<div class="empty">太棒了，目前沒有錯字！</div>';
-  else h = `<div class="grid cards">${card('mix', '自己挑字（全部字庫）', ALLCH.slice(0, 12), `從 ${ALLCH.length} 個字裡挑`)}</div>`;
+  else h = `<div class="grid cards">${card('mix', '自己挑字', myCh.slice(0, 12), `從 ${myCh.length} 個字裡挑`)}</div>`;
   $('#hubBody').innerHTML = h;
 }
 $('#hubTabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { hubTab = b.dataset.t; renderHub(); } };
 $('#hubBody').onclick = e => { const b = e.target.closest('.card'); if (b) openPick(b.dataset.set); };
+
+const myGroups = () => { const n = banksOf(me).map(k => TABN[k]); return GROUPS.filter(g => n.includes(g.set)); };
 
 /* ---------- 選字與選遊戲 ---------- */
 let pick = { title: '', groups: [], sel: new Set(), set: '' }, gameKey = LS.get('game', 'shoot');
@@ -224,9 +243,9 @@ const GAME_INFO = [
 function openPick(id) {
   let groups = [], title = '', pre = null;
   const fake = (n, a) => [{ id: 'x', name: n, items: a.map(c => ({ c, w: wordOf(c) })) }];
-  if (id.startsWith('all_')) { const k = id.slice(4); groups = WORDS[k]; title = k === 'basic' ? '全部基礎字' : '小五全部生字'; }
-  else if (id === 'mix') { groups = GROUPS; title = '自己挑字'; pre = []; }
-  else if (id === 'asg') { groups = fake('老師指定', [...new Set((cfg.assign[me] || []).concat(cfg.assign.__all || []))]); title = '老師指定'; }
+  if (id.startsWith('all_')) { const k = id.slice(4); groups = WORDS[k]; title = ALLN[k]; }
+  else if (id === 'mix') { groups = myGroups(); title = '自己挑字'; pre = []; }
+  else if (id === 'asg') { groups = fake('老師指定', asgOf(me)); title = '老師指定'; }
   else if (id === 'wrong') { groups = fake('我的錯字', myWrong(me)); title = '錯字複習'; }
   else { const g = GROUPS.find(g => g.id === id); groups = [g]; title = g.set + '・' + g.name; }
   pick = { title, groups, set: id, sel: new Set(pre ?? groups.flatMap(g => g.items.map(i => i.c))) };
@@ -251,7 +270,12 @@ $('#start').onclick = () => { if (!pick.sel.size) { msg('還沒選字', '請先�
 let G = null, raf = 0, timers = [], parts = [];
 const later = (f, ms) => { const t = setTimeout(f, ms); timers.push(t); return t; };
 const stage = () => $('#stage');
-function gidOf(c) { for (const g of pick.groups) if (g.items.some(i => i.c === c)) return g.id; return null; }
+function gidOf(c) {
+  const has = g => g.items.some(i => i.c === c), g = pick.groups.find(has);
+  if (g && g.id !== 'x') return g.id;
+  const own = TABN[banksOf(me)[1]], m = GROUPS.find(g => g.set === own && has(g)) || GROUPS.find(has); return m ? m.id : null;
+}
+const sayKey = c => { const g = gidOf(c); return g && g[0] === 'h' && LINES['p4_' + c] ? 'p4_' + c : 'p_' + c; };   // 小四語詞和基礎字／小五不同時，用小四的錄音
 function endGameLoop() { cancelAnimationFrame(raf); raf = 0; timers.forEach(clearTimeout); timers = []; engineOff(); if (G && G.game && G.game.destroy) G.game.destroy(); parts = []; }
 function startGame(chars, mode) {
   endGameLoop(); actx();
@@ -284,11 +308,11 @@ function rel(el) { const s = stage().getBoundingClientRect(), r = el.getBounding
 function nChoices() { let n = Math.max(2, +cfg.settings.choices || 4); if (G.mode === 'race') n = Math.min(n, 4); return n; }
 function makeOpts(c) {
   const n = nChoices(); let pool = G.chars.filter(x => x !== c);
-  if (pool.length < n - 1) { const g = GROUPS.find(g => g.items.some(i => i.c === c)); pool = [...new Set([...pool, ...(g ? g.items.map(i => i.c) : []), ...ALLCH])].filter(x => x !== c); }
+  if (pool.length < n - 1) { const id = gidOf(c), g = GROUPS.find(g => g.id === id); pool = [...new Set([...pool, ...(g ? g.items.map(i => i.c) : []), ...myGroups().flatMap(g => g.items.map(i => i.c))])].filter(x => x !== c); }
   return shuffle([c, ...shuffle(pool).slice(0, n - 1)]);
 }
 function renderChances() { const left = 2 - (G.q ? G.q.tries : 0); $('#chances').innerHTML = `<span>${'♥'.repeat(left)}</span><span class="off">${'♥'.repeat(2 - left)}</span>`; }
-function prompt() { if (G && G.q) say(['p_' + G.q.c]); }
+function prompt() { if (G && G.q) say([sayKey(G.q.c)]); }
 $('#sayBtn').onclick = () => { actx(); prompt(); };
 function nextQ() {
   if (!G) return;
@@ -315,13 +339,13 @@ function pickChar(c, el) {
 function wrong(el, why) {
   const q = G && G.q; if (!q || q.busy) return;
   q.tries++; renderChances(); G.game.onBad(el, why);
-  if (q.tries < 2) { later(() => say(why === 'time' ? ['ui_hurt', 'p_' + q.c] : ['ui_bad', 'p_' + q.c]), why === 'time' ? 400 : 250); return; }
+  if (q.tries < 2) { later(() => say(why === 'time' ? ['ui_hurt', sayKey(q.c)] : ['ui_bad', sayKey(q.c)]), why === 'time' ? 400 : 250); return; }
   q.busy = true; G.detail.push({ c: q.c, ok: false, g: gidOf(q.c), n: 2 });
   later(() => {
     G.game.onMiss(q.c);
     const r = document.createElement('div'); r.className = 'reveal kai';
     r.innerHTML = `<b>${esc(q.c)}</b><span>${esc(wordOf(q.c, gidOf(q.c)))}</span>`; stage().appendChild(r);
-    say(['ui_miss', 'p_' + q.c]);
+    say(['ui_miss', sayKey(q.c)]);
     later(() => { r.remove(); G.i++; nextQ(); }, 4200);
   }, 500);
 }
@@ -611,7 +635,8 @@ async function loadRounds() {
     if (j.ok) { tRounds = (j.rounds || []).concat(outbox.filter(o => !(j.rounds || []).some(r => r.id === o.id))); setMode('雲端同步 ✓'); }
     else if (/密碼/.test(j.error || '')) { tKey = ''; sessionStorage.removeItem('zc_tkey'); go('home'); msg('請重新登入', '老師密碼已變更'); return; }
     // 第一次：雲端還沒有設定就寫入預設值
-    const c = await apiGet({ action: 'config' }); if (c.ok && !c.cfg) await saveCfg();
+    const c = await apiGet({ action: 'config' });
+    if (c.ok && (!c.cfg || (c.cfg.rv || 0) < RV)) { if (c.cfg) cfg = normCfg(c.cfg); await saveCfg(); }
   } catch (e) { setMode('連不上雲端'); tRounds = local.slice(); }
   tRounds.sort((a, b) => a.ts - b.ts); renderT();
 }
@@ -622,9 +647,10 @@ async function saveCfg() {
   try { const j = await apiPost({ action: 'setcfg', key: tKey, cfg }); return j.ok; } catch (e) { return false; }
 }
 const fmt = ts => { const d = new Date(ts); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
-const stuOpts = (v, all) => `${all ? '<option value="">全部學生</option>' : ''}${cfg.students.map(s => `<option ${s.name === v ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}`;
+const stuOpts = (v, all) => `${all ? '<option value="">全部學生</option>' : ''}${byGrade().map(([g, l]) => `<optgroup label="${g || '其他'}">${l.map(s => `<option value="${esc(s.name)}" ${s.name === v ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</optgroup>`).join('')}`;
 const tStats = n => statsOf(tRounds.filter(r => r.name === n));
-function charPicker() { return GROUPS.map(g => `<div class="grp">${esc(g.set + '・' + g.name)} <button class="btn sm" data-tga="${g.id}">全選</button><button class="btn sm" data-tgn="${g.id}">清除</button></div><div class="chars kai">${g.items.map(i => `<button class="ch ${tSel.has(i.c) ? 'on' : ''}" data-tc="${esc(i.c)}">${esc(i.c)}</button>`).join('')}</div>`).join(''); }
+let tSet = '小四生字';
+function charPicker() { return `<div class="tabs">${Object.values(TABN).map(n => { const k = new Set(GROUPS.filter(g => g.set === n).flatMap(g => g.items.map(i => i.c)).filter(c => tSel.has(c))).size; return `<button class="tab ${n === tSet ? 'on' : ''}" data-ts="${n}">${n}${k ? `（${k}）` : ''}</button>`; }).join('')}</div>` + GROUPS.filter(g => g.set === tSet).map(g => `<div class="grp">${esc(g.set + '・' + g.name)} <button class="btn sm" data-tga="${g.id}">全選</button><button class="btn sm" data-tgn="${g.id}">清除</button></div><div class="chars kai">${g.items.map(i => `<button class="ch ${tSel.has(i.c) ? 'on' : ''}" data-tc="${esc(i.c)}">${esc(i.c)}</button>`).join('')}</div>`).join(''); }
 function renderT() {
   const tabs = [['rec', '練習紀錄'], ['stat', '錯字統計'], ['asg', '指定練習'], ['ws', '列印學習單'], ['set', '學生與設定']];
   $('#tTabs').innerHTML = tabs.map(([k, t]) => `<button class="tab ${k === tTab ? 'on' : ''}" data-t="${k}">${t}</button>`).join('');
@@ -639,9 +665,9 @@ function renderT() {
     <div class="panel">${ks.length ? `<div class="kai">${ks.map(c => `<span class="wc" style="font-size:34px">${esc(c)}<sub> ✘${m[c].w} ✔${m[c].o}</sub></span>`).join('')}</div>
     <div class="row left" style="margin-top:12px"><button class="btn go" id="statWs">這些錯字印學習單</button><button class="btn" id="statAsg">指定給${esc(n)}練習</button></div>` : '<div class="empty">這位學生目前沒有錯字紀錄</div>'}</div>`;
   } else if (tTab === 'asg') {
-    h = `<div class="fld">指定給 <select id="tTarget"><option value="__all" ${tTarget === '__all' ? 'selected' : ''}>全部學生</option>${cfg.students.map(s => `<option ${s.name === tTarget ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>
+    h = `<div class="fld">指定給 <select id="tTarget">${TGTS().map(([k, t]) => `<option value="${esc(k)}" ${k === tTarget ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
     <span class="note">已選 <b id="tCnt">${tSel.size}</b> 字</span><button class="btn go sm" id="asgSave">儲存指定</button><button class="btn sm" id="asgLoad">載入目前指定</button><button class="btn sm" id="tClr">全部清除</button></div>
-    <div class="note">目前指定：${['__all', ...cfg.students.map(s => s.name)].map(k => `${k === '__all' ? '全部學生' : esc(k)}（${(cfg.assign[k] || []).length} 字）`).join('、')}</div>
+    <div class="note">目前指定：${TGTS().map(([k, t]) => `${esc(t)}（${(cfg.assign[k] || []).length} 字）`).join('、')}</div>
     <div class="panel mt" id="tPick">${charPicker()}</div>`;
   } else if (tTab === 'ws') {
     h = `<div class="fld">學生 <select id="tStu">${stuOpts(tStu || (cfg.students[0] || {}).name)}</select><button class="btn sm" id="wsWrong">帶入此學生錯字</button><button class="btn sm" id="tClr">全部清除</button><span class="note">已選 <b id="tCnt">${tSel.size}</b> 字</span><button class="btn go" id="wsDl">列印學習單</button></div>
@@ -650,8 +676,8 @@ function renderT() {
   } else {
     const vs = voices.map(v => `<option value="${esc(v.name)}" ${LS.get('voice', 'auto') === v.name ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('');
     const S = cfg.settings;
-    h = `<div class="panel"><h2>學生名單</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">${cfg.students.map((s, i) => `<div class="fld" style="background:#fff;border-radius:16px;padding:8px">${avatarOf(s.name) ? `<img src="${avSrc(avatarOf(s.name))}" style="width:44px;height:44px;border-radius:50%" alt="">` : ''}<b style="font-weight:400;flex:1">${esc(s.name)}</b><button class="btn sm" data-rav="${i}">重選角色</button><button class="btn sm red" data-rm="${i}">移除</button></div>`).join('')}</div>
-    <div class="fld"><input id="newStu" placeholder="新學生名字" maxlength="10"><button class="btn sm go" id="addStu">加入</button></div></div>
+    h = `<div class="panel"><h2>學生名單</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(350px,1fr))">${cfg.students.map((s, i) => `<div class="fld" style="background:#fff;border-radius:16px;padding:8px">${avatarOf(s.name) ? `<img src="${avSrc(avatarOf(s.name))}" style="width:44px;height:44px;border-radius:50%" alt="">` : ''}<b style="font-weight:400;flex:1">${esc(s.name)}</b><select data-gr="${i}" aria-label="年級">${[...GRADES, ''].map(g => `<option value="${g}" ${(s.grade || '') === g ? 'selected' : ''}>${g || '不分年級'}</option>`).join('')}</select><button class="btn sm" data-rav="${i}">重選角色</button><button class="btn sm red" data-rm="${i}">移除</button></div>`).join('')}</div>
+    <div class="fld"><input id="newStu" placeholder="新學生名字" maxlength="10"><select id="newGr">${[...GRADES, ''].map(g => `<option value="${g}">${g || '不分年級'}</option>`).join('')}</select><button class="btn sm go" id="addStu">加入</button></div></div>
     <div class="panel mt"><h2>遊戲設定（所有裝置）</h2>
     <div class="fld">每題選項數 <select id="sCh">${[2, 3, 4, 5, 6].map(n => `<option ${+S.choices === n ? 'selected' : ''}>${n}</option>`).join('')}</select><span class="note">開跑車最多 4 條車道</span></div>
     <div class="fld">每回合最多題數 <select id="sPer">${[5, 8, 10, 15, 20, 0].map(n => `<option value="${n}" ${+S.per === n ? 'selected' : ''}>${n || '全部'}</option>`).join('')}</select></div>
@@ -672,6 +698,7 @@ $('#tBody').addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'tStu') { tStu = t.value; renderT(); }
   if (t.id === 'tTarget') tTarget = t.value;
+  if (t.dataset.gr) { cfg.students[+t.dataset.gr].grade = t.value; saveCfg().then(ok => { if (!ok) msg('儲存失敗', '請檢查網路後再試一次'); }); }
   if (t.id === 'sVoice') LS.set('voice', t.value);
   if (t.id === 'sVm') LS.set('vmode', t.value);
   if (t.id === 'sRate') LS.set('rate', +t.value);
@@ -682,18 +709,19 @@ $('#tBody').addEventListener('click', async e => {
   const cnt = () => { const x = $('#tCnt'); if (x) x.textContent = tSel.size; };
   if (b.dataset.del) { const id = b.dataset.del; tRounds = tRounds.filter(r => r.id !== id); local = local.filter(r => r.id !== id); LS.set('rounds', local); renderT(); if (API_URL) apiPost({ action: 'delround', key: tKey, id }).catch(() => {}); return; }
   if (b.dataset.tc) { const c = b.dataset.tc; tSel.has(c) ? tSel.delete(c) : tSel.add(c); $$(`#tPick [data-tc="${CSS.escape(c)}"]`).forEach(x => x.classList.toggle('on', tSel.has(c))); cnt(); return; }
+  if (b.dataset.ts) { tSet = b.dataset.ts; renderT(); return; }
   if (b.dataset.tga || b.dataset.tgn) { const g = GROUPS.find(g => g.id === (b.dataset.tga || b.dataset.tgn)); g.items.forEach(i => b.dataset.tga ? tSel.add(i.c) : tSel.delete(i.c)); renderT(); return; }
   if (b.dataset.rm) { const s = cfg.students[+b.dataset.rm]; $('#msgT').textContent = `移除 ${s.name}？`; $('#msgB').innerHTML = '<div class="note">練習紀錄會保留。</div><div class="row"><button class="btn red" id="rmYes">確定移除</button></div>'; $('#msgM').classList.add('on'); $('#rmYes').onclick = async () => { cfg.students.splice(+b.dataset.rm, 1); $('#msgM').classList.remove('on'); renderT(); await saveCfg(); }; return; }
   if (b.dataset.rav) { const s = cfg.students[+b.dataset.rav]; delete s.avatar; LS.set('av_' + s.name, ''); renderT(); saveCfg(); return; }
   switch (b.id) {
     case 'tClr': tSel.clear(); renderT(); break;
-    case 'asgSave': { cfg.assign[tTarget] = [...tSel]; const ok = await saveCfg(); msg(ok ? '已儲存' : '儲存失敗', ok ? `已指定 ${tSel.size} 個字給${tTarget === '__all' ? '全部學生' : esc(tTarget)}，學生在「老師指定」分頁就能練習。` : '請檢查網路後再試一次'); renderT(); break; }
+    case 'asgSave': { cfg.assign[tTarget] = [...tSel]; const ok = await saveCfg(); msg(ok ? '已儲存' : '儲存失敗', ok ? `已指定 ${tSel.size} 個字給${esc(tgtName(tTarget))}，學生在「老師指定」分頁就能練習。` : '請檢查網路後再試一次'); renderT(); break; }
     case 'asgLoad': tSel = new Set(cfg.assign[tTarget] || []); renderT(); break;
     case 'statWs': { const n = tStu || cfg.students[0].name, m = tStats(n); printWs(n, Object.keys(m).filter(c => m[c].w > 0).sort((a, c) => m[c].w - m[a].w).map(c => ({ c, w: wordOf(c, m[c].g) }))); break; }
     case 'statAsg': { const n = tStu || cfg.students[0].name, m = tStats(n); cfg.assign[n] = Object.keys(m).filter(c => m[c].w > 0); const ok = await saveCfg(); msg(ok ? '已指定' : '儲存失敗', `${esc(n)} 的「老師指定」換成 ${cfg.assign[n].length} 個錯字。`); break; }
     case 'wsWrong': { const n = $('#tStu').value; tStu = n; const m = tStats(n); Object.keys(m).filter(c => m[c].w > 0).forEach(c => tSel.add(c)); renderT(); break; }
-    case 'wsDl': printWs($('#tStu').value, [...tSel].map(c => ({ c, w: wordOf(c) }))); break;
-    case 'addStu': { const v = $('#newStu').value.trim(); if (v && !stu(v)) { cfg.students.push({ name: v }); renderT(); await saveCfg(); } break; }
+    case 'wsDl': { const n = $('#tStu').value, own = TABN[banksOf(n)[1]]; printWs(n, [...tSel].map(c => ({ c, w: wordOf(c, (GROUPS.find(g => g.set === own && g.items.some(i => i.c === c)) || {}).id) }))); }; break;
+    case 'addStu': { const v = $('#newStu').value.trim(); if (v && !stu(v)) { cfg.students.push({ name: v, grade: $('#newGr').value }); renderT(); await saveCfg(); } break; }
     case 'sSave': { const S = cfg.settings; S.choices = +$('#sCh').value; S.per = +$('#sPer').value; S.monT = +$('#sMon').value; S.race = +$('#sRace').value; if ($('#sPin')) S.pin = $('#sPin').value.trim() || '1234'; const ok = await saveCfg(); $('#sMsg').textContent = ok ? '✔ 已儲存' : '儲存失敗，請檢查網路'; break; }
     case 'sTest': actx(); say(['p_天', 'ui_ok1']); break;
   }
