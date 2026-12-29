@@ -290,7 +290,7 @@
     { key: '小五基礎字', name: '基礎字', icon: '🌱', cls: 'b0' },
   ];
   const COUNTS = [5, 10, 0]; // 0 = 全部
-  let BANK = null, PICKED = new Set(), COUNT = 5;
+  let BANK = null, PICKED = new Set(), OFF = new Set(), COUNT = 5; // OFF：取消勾選的字（課次|字）
   const lessonName = (b, l) => ((HZ.WD.lessonNames || {})[b.key] || {})[l] || `第 ${l} 課`;
   const lessonKeys = b => Object.keys(HZ.WD.lessons[b.key] || {}).map(Number).sort((x, y) => x - y);
 
@@ -305,7 +305,7 @@
     });
   }
   function openBank(b) {
-    BANK = b; PICKED = new Set();
+    BANK = b; PICKED = new Set(); OFF = new Set(); COUNT = 5;
     $('whoK').textContent = '👤 ' + ME.name;
     $('pickTitle').textContent = `${b.icon} ${b.name}`;
     const g = $('lessonGrid'); g.innerHTML = '';
@@ -315,7 +315,8 @@
       el.onclick = () => {
         PICKED.has(l) ? PICKED.delete(l) : PICKED.add(l);
         el.classList.toggle('on', PICKED.has(l)); el.setAttribute('aria-pressed', PICKED.has(l));
-        sfx('pop'); updatePick();
+        HZ.lessonChars(b.key, l).forEach(x => OFF.delete(l + '|' + x.c)); // 重新選這一課時，先全部勾起來
+        sfx('pop'); drawChars(); updatePick();
       };
       g.appendChild(el);
     });
@@ -326,20 +327,44 @@
       el.onclick = () => { COUNT = n; sfx('pop'); updatePick(); };
       row.appendChild(el);
     });
-    updatePick(); show('scrPick');
+    drawChars(); updatePick(); show('scrPick');
   }
   // 每個字記住自己的課次，老師端的成績就能依課次篩選
   function pickedItems() {
-    return [...PICKED].flatMap(l => HZ.lessonChars(BANK.key, l).map(x => ({
+    return [...PICKED].flatMap(l => HZ.lessonChars(BANK.key, l).filter(x => !OFF.has(l + '|' + x.c)).map(x => ({
       c: x.c, w: x.w, s: x.s, z: x.z,
       tid: `self-${BANK.key}-${l}`, tname: `自選・${BANK.name} ${lessonName(BANK, l)}`,
     })));
   }
+  /* 勾選生字：選了哪幾課就列出哪幾課的字 */
+  function drawChars() {
+    const ls = [...PICKED].sort((x, y) => x - y), box = $('charGroups'); box.innerHTML = '';
+    $('charPick').classList.toggle('hidden', !ls.length);
+    ls.forEach(l => {
+      const chars = HZ.lessonChars(BANK.key, l), sec = document.createElement('div'); sec.className = 'char-sec';
+      sec.innerHTML = `<div class="char-name">${esc(lessonName(BANK, l))}</div>`;
+      const g = document.createElement('div'); g.className = 'char-grid'; sec.appendChild(g);
+      chars.forEach(x => {
+        const k = l + '|' + x.c, el = document.createElement('button'); el.className = 'char-btn'; el.textContent = x.c;
+        const paint = () => { el.classList.toggle('on', !OFF.has(k)); el.setAttribute('aria-pressed', !OFF.has(k)); };
+        // 自己勾了字，就是勾幾個考幾個
+        el.onclick = () => { OFF.has(k) ? OFF.delete(k) : OFF.add(k); COUNT = 0; sfx('pop'); paint(); updatePick(); };
+        paint(); g.appendChild(el);
+      });
+      box.appendChild(sec);
+    });
+  }
+  function setAllChars(on) {
+    PICKED.forEach(l => HZ.lessonChars(BANK.key, l).forEach(x => OFF[on ? 'delete' : 'add'](l + '|' + x.c)));
+    COUNT = 0; sfx('pop'); drawChars(); updatePick();
+  }
+  $('charAll').onclick = () => setAllChars(true);
+  $('charNone').onclick = () => setAllChars(false);
   function updatePick() {
     document.querySelectorAll('.count-btn').forEach(e => e.classList.toggle('on', +e.dataset.n === COUNT));
     const all = pickedItems().length, n = COUNT ? Math.min(COUNT, all) : all;
     $('pickStart').disabled = !all;
-    $('pickStart').textContent = all ? `開始寫 ${n} 個字 ➜` : BANK.key === '小五基礎字' ? '先選一類' : '先選一課';
+    $('pickStart').textContent = all ? `開始寫 ${n} 個字 ➜` : PICKED.size ? '先勾選生字' : BANK.key === '小五基礎字' ? '先選一類' : '先選一課';
   }
   function shuffle(a) {
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }

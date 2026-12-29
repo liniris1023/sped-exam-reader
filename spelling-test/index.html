@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>聽寫小島嶼｜學生端</title>
-<link rel="stylesheet" href="style.css?v=20261229g">
+<link rel="stylesheet" href="style.css?v=20261229h">
 </head>
 <body class="world">
 <div class="wrap">
@@ -76,8 +76,12 @@
     <h1 id="pickTitle"></h1>
     <h2 class="sec-title">① 點你要挑戰的，可以選很多個</h2>
     <div id="lessonGrid" class="lesson-grid"></div>
+    <div id="charPick" class="hidden">
+      <div class="char-head"><h2 class="sec-title">② 勾選要考的生字</h2><button class="btn small" id="charAll">全部勾選</button><button class="btn small" id="charNone">全部取消</button></div>
+      <div id="charGroups"></div>
+    </div>
     <div class="pick-bar">
-      <div class="pick-count"><b>② 要寫幾個字？</b><span id="countRow"></span></div>
+      <div class="pick-count"><b>③ 要寫幾個字？</b><span id="countRow"></span></div>
       <button class="btn green" id="pickStart" disabled>先選一課</button>
     </div>
   </section>
@@ -179,9 +183,9 @@
 <script src="images/words-kx4.js"></script>
 <script src="groups.js"></script>
 <script src="hanzi-writer.min.js"></script>
-<script src="common.js?v=20261229g"></script>
-<script src="recog.js?v=20261229g"></script>
-<script src="isle.js?v=20261229g"></script>
-<script src="student.js?v=20261229g"></script>
+<script src="common.js?v=20261229h"></script>
+<script src="recog.js?v=20261229h"></script>
+<script src="isle.js?v=20261229h"></script>
+<script src="student.js?v=20261229h"></script>
 </body>
 </html>

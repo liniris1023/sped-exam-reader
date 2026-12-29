@@ -344,3 +344,13 @@ body.world::before{content:'';position:fixed;inset:0;z-index:-1;background:linea
 /* 有問題的部件會閃一閃 */
 .char-svg .hot{animation:hotPart 1s ease-in-out infinite}
 @keyframes hotPart{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* 勾選生字 */
+.char-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.char-head .sec-title{margin:0 8px 0 0}
+.char-sec{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:10px 14px 14px;margin-top:10px}
+.char-name{font-size:20px;font-weight:700;margin-bottom:8px}
+.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px}
+.char-btn{position:relative;font-size:40px;line-height:1;height:72px;border-radius:14px;border:3px solid #a9a3b0;background:#f1eff4;color:#6d6575}
+.char-btn.on{background:var(--yellow2);border-color:var(--ink);color:var(--ink)}
+.char-btn.on::after{content:'✔';position:absolute;right:-7px;top:-8px;width:26px;height:26px;line-height:26px;border-radius:50%;background:#2e7d43;color:#fff;font-size:15px}
