@@ -15,7 +15,7 @@
     return LS.get('hz_api', '') || (window.HZ_DEFAULT_API || '');
   }
 
-  const DEFAULT_SETTINGS = { leniency: 3, rate: 0.8, lowSelfWrite: true, maxTries: 2, showZhuyin: false };
+  const DEFAULT_SETTINGS = { leniency: 3, structure: 1, rate: 0.8, lowSelfWrite: true, maxTries: 2, showZhuyin: false };
 
   function emptyConfig() {
     return { students: [], tests: [], settings: Object.assign({}, DEFAULT_SETTINGS), updated: 0 };
@@ -268,13 +268,24 @@
     }
     undo() { this.strokes.pop(); this.redraw(); this.onchange && this.onchange(); }
     clear() { this.strokes = []; this.redraw(); this.onchange && this.onchange(); }
-    isEmpty() { return !this.strokes.some(s => !s.erase); }
-    ink() {
-      return this.strokes.filter(s => !s.erase).map(s => {
-        const t0 = s.pts[0][2];
-        return [s.pts.map(p => Math.round(p[0])), s.pts.map(p => Math.round(p[1])), s.pts.map(p => p[2] - t0)];
+    // 紙上真正看得到的筆畫：被橡皮擦擦掉的部分要拿掉
+    visible() {
+      let out = [];
+      this.strokes.forEach(s => {
+        if (!s.erase) { out.push(s.pts.map(p => [p[0], p[1]])); return; }
+        const dense = a => { const r = []; a.forEach((p, i) => { if (i) { const q = a[i - 1], n = Math.floor(Math.hypot(p[0] - q[0], p[1] - q[1]) / 5); for (let k = 1; k < n; k++) r.push([q[0] + (p[0] - q[0]) * k / n, q[1] + (p[1] - q[1]) * k / n]); } r.push([p[0], p[1]]); }); return r; };
+        const E = dense(s.pts), next = [];
+        out.forEach(st => {
+          let cur = [], cutAny = false; const keep = [];
+          dense(st).forEach(p => { if (E.some(e => Math.hypot(e[0] - p[0], e[1] - p[1]) < 17)) { cutAny = true; if (cur.length) keep.push(cur); cur = []; } else cur.push(p); });
+          if (cur.length) keep.push(cur);
+          if (!cutAny) next.push(st); else keep.forEach(k => { let l = 0; for (let i = 1; i < k.length; i++) l += Math.hypot(k[i][0] - k[i - 1][0], k[i][1] - k[i - 1][1]); if (l > this.w * .025) next.push(k); });
+        });
+        out = next;
       });
+      return out;
     }
+    isEmpty() { return !this.visible().length; }
     thumb(size) {
       size = size || 120;
       const o = document.createElement('canvas'); o.width = size; o.height = size;
@@ -285,17 +296,30 @@
   }
 
   /* ---------- AI 手寫辨識（Google 手寫輸入服務） ---------- */
-  async function recognize(pad) {
+  // 同一個字用三種筆順各辨識一次（見 recog.js），所以學生的筆順不影響結果
+  async function recognize(pad, strokes, sd, ch) {
+    const sets = HZR.variants(strokes, sd, ch);
     const body = {
       options: 'enable_pre_space',
-      requests: [{ writing_guide: { writing_area_width: Math.round(pad.w), writing_area_height: Math.round(pad.h) }, ink: pad.ink(), language: 'zh_TW' }],
+      requests: sets.map(st => ({ writing_guide: { writing_area_width: Math.round(pad.w), writing_area_height: Math.round(pad.h) }, ink: HZR.ink(st), language: 'zh_TW' })),
     };
     const r = await fetch('https://inputtools.google.com/request?ime=handwriting&app=mobilesearch&cs=1&oe=UTF-8', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
     });
     const j = await r.json();
     if (j[0] !== 'SUCCESS') throw new Error('辨識失敗');
-    return (j[1][0][1] || []).slice(0, 10);
+    return j[1].map(x => (x[1] || []).filter(w => Array.from(w).length === 1).slice(0, 8));
+  }
+  const within = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
+  /* 判斷學生寫得對不對：辨識是不是這個字 ＋ 每個部件、每一筆有沒有在對的位置 */
+  async function judge(pad, ch, sd, settings) {
+    const strokes = pad.visible(), lists = await recognize(pad, strokes, sd, ch);
+    const level = settings.structure == null ? 1 : +settings.structure;
+    const names = [...new Set(lists.map(l => l[0]))].filter(c => c && c !== ch).slice(0, 3);
+    const rivals = sd && level >= 0 ? await Promise.all(names.map(async c => ({ c, sd: await within(loadStrokes(c), 1500) }))) : [];
+    const res = HZR.judge({ strokes, ch, sd, lists, rivals, level, topK: Math.max(1, +settings.leniency || 3) });
+    res.cands = lists.reduce((a, l) => a.concat(l.filter(c => !a.includes(c))), []);
+    return res;
   }
 
   /* ---------- 部件 SVG ---------- */
@@ -339,7 +363,7 @@
     return g;
   }
   /* 打散部件圖（中組提示） */
-  function scatteredSvg(sd, seed) {
+  function scatteredSvg(sd, seed, hot) {
     const svg = gridSvg(false);
     svg.setAttribute('class', 'char-svg scattered');
     const parts = partGroups(sd);
@@ -363,6 +387,7 @@
       const hw = b.w * sc / 2 + 10, hh = b.h * sc / 2 + 10;
       nx = Math.max(hw, Math.min(1024 - hw, nx)); ny = Math.max(hh, Math.min(1024 - hh, ny));
       g.setAttribute('transform', `translate(${nx - cx * sc} ${ny - cy * sc}) rotate(${rot} ${cx * sc} ${cy * sc}) scale(${sc})`);
+      if (hot && hot.includes(i)) g.setAttribute('class', 'hot');
       svg.appendChild(g);
     });
     return svg;
@@ -470,7 +495,7 @@
 
   window.HZ = {
     LS, Store, WD, lessonChars, findChar, loadStrokes, promptText, blankWord, blankSentence,
-    animalImg, animalFor, wordImage, speak, voiceName, waitVoices, Pad, recognize, partGroups, partBBox, svgEl, gridSvg, partGroupEl, scatteredSvg, fullCharSvg, partColoredSvg,
+    animalImg, animalFor, wordImage, speak, voiceName, waitVoices, Pad, recognize, judge, partGroups, partBBox, svgEl, gridSvg, partGroupEl, scatteredSvg, fullCharSvg, partColoredSvg,
     uid, esc, toast, sfx, GROUP_NAMES, GRADES, NO_GRADE, byGrade, COLORS, DEFAULT_SETTINGS,
   };
 })();

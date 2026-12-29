@@ -476,7 +476,7 @@
   function showParts() {
     const box = $('partsSvg'); box.innerHTML = '';
     if (!Q.sd) { $('partsBox').classList.add('hidden'); return; }
-    box.appendChild(HZ.scatteredSvg(Q.sd, Q.item.c.charCodeAt(0)));
+    box.appendChild(HZ.scatteredSvg(Q.sd, Q.item.c.charCodeAt(0), Q.hot));
     $('partsBox').classList.remove('hidden');
   }
 
@@ -580,18 +580,23 @@
     Q.tries++;
     const img = pad.thumb(200);
     Q.imgs = (Q.imgs || []).concat(img);
-    let cands = null;
-    try { cands = await HZ.recognize(pad); } catch (e) { cands = null; }
-    if (!cands) {
+    let J = null;
+    try { J = await HZ.judge(pad, Q.item.c, Q.sd, CFG.settings); } catch (e) { console.warn(e); }
+    if (!J) {
       Q.cands.push('(無法辨識)');
       if (Q.tries === 1) { Q.correct = '?'; Q.firstTry = '?'; }
       $('fb').textContent = '網路好像不穩，老師會幫你看這個字 👍'; $('fb').className = 'feedback';
       return finishQuestion();
     }
+    const cands = J.cands, ok = J.ok;
     Q.cands.push(cands.slice(0, 5).join(''));
-    const k = Math.max(1, +CFG.settings.leniency || 3);
-    const ok = cands.slice(0, k).includes(Q.item.c);
-    $('cands').innerHTML = '小動物看到：' + cands.slice(0, 5).map(c => `<span${c === Q.item.c ? ' class="hit"' : ''}>${esc(c)}</span>`).join('');
+    Q.hot = J.parts || [];
+    // 錯在哪裡：告訴學生，也記給老師看
+    const WHY = { miss: '快對了！好像少了筆畫，看看哪裡沒寫到', extra: '快對了！好像多了筆畫，再看一看', other: '很像了！可是有一個地方不一樣' };
+    const NOTE = { miss: `結構少${J.n}筆`, extra: `結構多${J.n}筆`, other: `寫得像「${J.like}」` };
+    if (!ok && J.why) Q.hints.push(NOTE[J.why]);
+    // 寫錯時不把正確答案露出來
+    $('cands').innerHTML = ok ? `小動物看到：<span class="hit">${esc(Q.item.c)}</span>` : cands[0] && cands[0] !== Q.item.c ? `小動物看到：<span>${esc(cands[0])}</span>` : '';
 
     if (ok && Q.tries === 1) {          // 第一次就寫對
       Q.correct = 'Y'; Q.firstTry = 'Y';
@@ -608,7 +613,7 @@
     }
     if (Q.tries === 1) {               // 第一次寫錯 → 算錯，給拆字部件提示
       Q.correct = 'N'; Q.firstTry = 'N';
-      const msg = ENCOURAGE[Math.floor(Math.random() * ENCOURAGE.length)];
+      const msg = WHY[J.why] || ENCOURAGE[Math.floor(Math.random() * ENCOURAGE.length)];
       HZ.sfx('oops'); buddySay('comfort', msg);
       $('fb').textContent = msg; $('fb').className = 'feedback no';
       $('tryTag').textContent = '第 2 次（有提示）';

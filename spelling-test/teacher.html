@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>聽寫小島嶼｜老師端</title>
-<link rel="stylesheet" href="style.css?v=20261229e">
+<link rel="stylesheet" href="style.css?v=20261229f">
 <style>
   body{font-size:18px}
   .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
@@ -292,6 +292,10 @@
       <div class="row">AI 辨識寬鬆度：
         <select id="sLen"><option value="1">嚴格（AI 第 1 名要是正確字）</option><option value="3">一般（前 3 名有就算對）</option><option value="5">寬鬆（前 5 名有就算對）</option></select>
       </div>
+      <div class="row">部件結構檢查：
+        <select id="sStruct"><option value="0">寬鬆（字寫得比較歪的學生）</option><option value="1">標準（建議）</option><option value="2">嚴格（位置也要準）</option><option value="-1">不檢查（只看 AI 辨識）</option></select>
+      </div>
+      <div class="row muted">不看筆順和筆畫方向，只看寫出來的字：少筆畫、多筆畫、部件寫錯都算錯。</div>
       <div class="row muted">作答流程：第 1 次自己寫（寫錯就算錯）→ 出現拆字部件提示寫第 2 次（低組先拼部件）→ 第 2 次還錯，標記「⚠ 需加強」並看筆順描一次。</div>
       <div class="row">念題速度：<input type="range" id="sRate" min="0.5" max="1.2" step="0.1"> <span id="sRateV"></span> <button class="btn small" id="testVoice">🔊 試聽</button></div>
       <div class="row muted">這台裝置使用的聲音：<b id="voiceNow"></b></div>
@@ -314,8 +318,8 @@
 <script src="data-basic.js"></script>
 <script src="data-kx4.js"></script>
 <script src="groups.js"></script>
-<script src="common.js?v=20261229e"></script>
-<script src="isle.js?v=20261229e"></script>
-<script src="teacher.js?v=20261229e"></script>
+<script src="common.js?v=20261229f"></script>
+<script src="isle.js?v=20261229f"></script>
+<script src="teacher.js?v=20261229f"></script>
 </body>
 </html>

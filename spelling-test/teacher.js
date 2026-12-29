@@ -611,7 +611,7 @@
   function renderSettings() {
     HZ.waitVoices().then(() => { $('voiceNow').textContent = HZ.voiceName(); });
     const s = CFG.settings;
-    $('sLen').value = String(s.leniency); 
+    $('sLen').value = String(s.leniency); $('sStruct').value = String(s.structure == null ? 1 : s.structure); 
     $('sRate').value = s.rate; $('sRateV').textContent = s.rate;
     $('sZy').checked = !!s.showZhuyin;
     const url = studentUrl();
@@ -628,7 +628,7 @@
   $('sRate').oninput = () => { $('sRateV').textContent = $('sRate').value; };
   $('testVoice').onclick = () => { $('voiceNow').textContent = HZ.voiceName(); HZ.speak('鄉下的鄉', +$('sRate').value); };
   $('saveSet').onclick = async () => {
-    Object.assign(CFG.settings, { leniency: +$('sLen').value, rate: +$('sRate').value, showZhuyin: $('sZy').checked });
+    Object.assign(CFG.settings, { leniency: +$('sLen').value, structure: +$('sStruct').value, rate: +$('sRate').value, showZhuyin: $('sZy').checked });
     await save('設定已儲存 ✔');
   };
   $('copyLink').onclick = () => { navigator.clipboard && navigator.clipboard.writeText($('stuLink').value); toast('已複製'); };

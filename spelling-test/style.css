@@ -340,3 +340,7 @@ body.world::before{content:'';position:fixed;inset:0;z-index:-1;background:linea
 .kid-ok .btn[disabled]{opacity:1;background:#c9ccd8;color:#3b3340}
 .big-cheer img{width:auto;height:300px}
 @media (max-width:600px){.pal-bar span{font-size:14px}}
+
+/* 有問題的部件會閃一閃 */
+.char-svg .hot{animation:hotPart 1s ease-in-out infinite}
+@keyframes hotPart{0%,100%{opacity:1}50%{opacity:.3}}

@@ -51,9 +51,21 @@
   // 筆畫資料和台灣標準字（芫荽字形）寫法不同的地方，不拿來扣分
   const SKIP = {"姿": [1], "螺": [4], "登": [2], "咖": [7], "器": [9], "斧": [4], "醉": [5], "蝶": [4], "葵": [5], "譯": [6, 14], "悅": [4], "昂": [5], "銳": [8, 9]};
   const NO_EXTRA = '姿螺轉躍警偷與遙彈揮蕾登峰咖郁醋器扁掉鑰扇謎穩掃讚障似妒慚甕泉斧醉浸愈鱗霜蝶葵麥椒譯究扭勸繫禱悅昂銳歸戶車魚';
+  // 用「外框」和「重心」兩種方式對齊，取比較合的那一次，某一筆寫得特別長也不會整個字歪掉
   function compare(strokes, sd, ch) {
-    const skip = SKIP[ch];
-    const t = template(sd), us = fit(strokes, t.box), T = sample(t.st), U = sample(us);
+    const t = template(sd), a = one(fit(strokes, t.box), t, ch);
+    if (!a.miss.length && !a.ex.some(e => e.f < .3 && e.l > .12)) return a;
+    const b = one(fitMass(strokes, t), t, ch);
+    return b.score > a.score ? b : a;
+  }
+  function fitMass(strokes, t) {
+    const st = P => { const n = P.length, mx = P.reduce((a, p) => a + p.x, 0) / n, my = P.reduce((a, p) => a + p.y, 0) / n; return [mx, my, Math.sqrt(P.reduce((a, p) => a + (p.x - mx) ** 2, 0) / n), Math.sqrt(P.reduce((a, p) => a + (p.y - my) ** 2, 0) / n)]; };
+    const us = fit(strokes, t.box), u = st(sample(us)), v = st(sample(t.st));
+    const sx = u[2] > .05 && v[2] > .05 ? clamp(v[2] / u[2], .7, 1.4) : 1, sy = u[3] > .05 && v[3] > .05 ? clamp(v[3] / u[3], .7, 1.4) : 1;
+    return us.map(s => s.map(p => [(p[0] - u[0]) * sx + v[0], (p[1] - u[1]) * sy + v[1]]));
+  }
+  function one(us, t, ch) {
+    const skip = SKIP[ch], T = sample(t.st), U = sample(us);
     T.forEach(p => { p.x0 = p.x; p.y0 = p.y; });
     const parts = [...new Set(t.g)].map(k => T.filter(p => t.g[p.s] === k)), by = t.st.map((_, i) => T.filter(p => p.s === i));
     solve(T, U, .3, .8, 1.25, .1); solve(T, U, .22, .85, 1.18, .08);
@@ -70,10 +82,11 @@
     const frac = (P, used, i) => { let a = 0, b = 0; P.forEach((p, k) => { if (p.s === i) { b++; a += used[k]; } }); return a / b; };
     const near = (p, Q, r) => Q.some(q => Math.hypot(p.x - q.x, p.y - q.y) < r);
     const fr = t.st.map((_, i) => frac(T, tu, i)), miss = [], extra = [];
+    const low = fr.map((_, i) => i).filter(i => !(skip && skip.includes(i)));
     fr.forEach((f, i) => { if (f < (tl[i] < .12 ? .25 : .42) && !(skip && skip.includes(i))) miss.push(i); });
     us.forEach((_, i) => { if (!NO_EXTRA.includes(ch || '-') && ul[i] > .12 && frac(U, uu, i) < .3) extra.push(i); });
-    const cov = n / T.length, cu = n / U.length;
-    return { score: n ? 2 * cov * cu / (cov + cu) * (1 - sum / n * 2) : 0, cov, cu, miss, extra, missLen: miss.reduce((a, i) => a + tl[i], 0), extraLen: extra.reduce((a, i) => a + ul[i], 0), parts: [...new Set(miss.map(i => t.g[i]))], fr, order: orderOf(us, U, T, t) };
+    const ex = us.map((_, i) => ({ f: frac(U, uu, i), l: ul[i], i })); const cov = n / T.length, cu = n / U.length;
+    return { score: n ? 2 * cov * cu / (cov + cu) * (1 - sum / n * 2) : 0, cov, cu, miss, extra, missLen: miss.reduce((a, i) => a + tl[i], 0), extraLen: extra.reduce((a, i) => a + ul[i], 0), parts: [...new Set(miss.map(i => t.g[i]))], fr, tl, ex, low, g: t.g, noExtra: NO_EXTRA.includes(ch || '-'), order: orderOf(us, U, T, t) };
   }
   /* 每一筆對應到標準字的第幾筆、方向是否相反 */
   function orderOf(us, U, T, t) {
@@ -102,5 +115,29 @@
   }
   // 重新給每個點時間，辨識服務才不會受停頓影響
   function ink(st) { let t = 0; return st.map(s => { t += 180; const T0 = s.map(() => (t += 12)); return [s.map(p => Math.round(p[0])), s.map(p => Math.round(p[1])), T0]; }); }
-  root.HZR = { variants, ink, compare, sample, template, fit, box };
+  /* 結構檢查：0 寬鬆、1 標準、2 嚴格。回傳少了哪幾筆、多了幾筆 */
+  function structure(q, level) {
+    const th = [.18, .3, .42][level];
+    const miss = q.fr.map((_, i) => i).filter(i => q.miss.concat(q.low).includes(i) && q.fr[i] < (q.tl[i] < .12 ? Math.min(.25, th) : th));
+    const extra = q.ex.filter(e => !q.noExtra && e.f < [.1, .2, .3][level] && e.l > [.25, .15, .12][level]);
+    // 少一筆又多一筆、長度差不多：只是那一筆位置偏了，不算錯（嚴格時才算）
+    if (level < 2 && miss.length === 1 && extra.length === 1 && Math.abs(q.tl[miss[0]] - extra[0].l) < .12) return { ok: true, miss: [], extra: 0 };
+    return { ok: !miss.length && !extra.length, miss, extra: extra.length };
+  }
+  /* 綜合判斷。lists：三種順序的辨識結果；rivals：[{c, sd}] 辨識服務認為更像的字 */
+  function judge(o) {
+    const { strokes, ch, sd, lists, rivals, level, topK } = o;
+    const ranks = lists.map(l => l.indexOf(ch)).filter(i => i >= 0), best = ranks.length ? Math.min(...ranks) : 99;
+    if (!sd || level < 0) return { ok: best < topK, why: '' };
+    const q = compare(strokes, sd, ch), st = structure(q, level);
+    let riv = null; (rivals || []).forEach(r => { if (r.sd) { const s = compare(strokes, r.sd, r.c).score; if (!riv || s > riv.s) riv = { c: r.c, s }; } });
+    const parts = [...new Set(st.miss.map(i => q.g[i]))];
+    if (riv && riv.s > q.score + (best === 0 ? .05 : -.02)) return { ok: false, why: 'other', like: riv.c, score: q.score, parts };
+    if (best < topK || (st.ok && q.score > .86)) { // 結構很完整但辨識服務沒認出來，也算對
+      if (st.ok) return { ok: true, why: '', score: q.score };
+      return { ok: false, why: st.miss.length ? 'miss' : 'extra', n: st.miss.length || st.extra, parts, score: q.score };
+    }
+    return { ok: false, why: '', parts, score: q.score };
+  }
+  root.HZR = { structure, judge, variants, ink, compare, sample, template, fit, box };
 })(typeof window === 'undefined' ? globalThis : window);
