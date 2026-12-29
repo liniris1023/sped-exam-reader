@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>聽寫小島嶼｜學生端</title>
-<link rel="stylesheet" href="style.css?v=20261229h">
+<link rel="stylesheet" href="style.css?v=20261229i">
 </head>
 <body class="world">
 <div class="wrap">
@@ -44,12 +44,18 @@
     </div>
     <div class="hub-tests">
     <h1>寫字拿星星</h1>
-    <div id="teacherTests">
-      <h2 class="sec-title">📝 老師出的關卡</h2>
+    <div class="way-grid" id="wayMenu">
+      <button class="way-btn w-task" id="goTask"><span class="way-icon">📝</span><span class="way-text"><b>老師給的任務</b><small id="taskCount"></small></span></button>
+      <button class="way-btn w-self" id="goSelf"><span class="way-icon">🌟</span><span class="way-text"><b>自選關卡</b><small>自己選要寫的生字</small></span></button>
+    </div>
+    <div id="teacherTests" class="hidden">
+      <div class="way-head"><button class="btn small way-back">⬅ 返回</button><h2 class="sec-title">📝 老師給的任務</h2></div>
       <div id="testList" class="test-list"></div>
     </div>
-    <h2 class="sec-title">🌟 自己選挑戰</h2>
-    <div id="bankGrid" class="bank-grid"></div>
+    <div id="selfTests" class="hidden">
+      <div class="way-head"><button class="btn small way-back">⬅ 返回</button><h2 class="sec-title">🌟 自選關卡</h2></div>
+      <div id="bankGrid" class="bank-grid"></div>
+    </div>
     </div>
     </div>
   </section>
@@ -183,9 +189,9 @@
 <script src="images/words-kx4.js"></script>
 <script src="groups.js"></script>
 <script src="hanzi-writer.min.js"></script>
-<script src="common.js?v=20261229h"></script>
-<script src="recog.js?v=20261229h"></script>
-<script src="isle.js?v=20261229h"></script>
-<script src="student.js?v=20261229h"></script>
+<script src="common.js?v=20261229i"></script>
+<script src="recog.js?v=20261229i"></script>
+<script src="isle.js?v=20261229i"></script>
+<script src="student.js?v=20261229i"></script>
 </body>
 </html>

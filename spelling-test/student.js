@@ -266,14 +266,31 @@
     tests.forEach(t => {
       const b = document.createElement('button');
       b.className = 'test-btn';
-      b.innerHTML = `<span>📝 ${esc(t.name)}<br><small>${t.items.length} 個字</small></span><span>開始 ➜</span>`;
+      b.innerHTML = `<span>📝 ${esc(t.name)}<br><small>${t.items.length} 個字</small></span><span class="go">開始 ➜</span>`;
       b.onclick = () => startTest(t);
       list.appendChild(b);
     });
-    $('teacherTests').classList.toggle('hidden', !tests.length);
+    $('taskCount').textContent = tests.length ? `有 ${tests.length} 個任務` : '現在沒有任務';
+    $('goTask').disabled = !tests.length;
+    showWay('menu');
     renderBanks();
     show('scrTests'); drawIsle(); syncIsle();
   }
+  // 右邊先出現兩個大按鍵，按了才列出任務或自選關卡
+  function showWay(w) {
+    $('wayMenu').classList.toggle('hidden', w !== 'menu');
+    $('teacherTests').classList.toggle('hidden', w !== 'task');
+    $('selfTests').classList.toggle('hidden', w !== 'self');
+  }
+  function openWay(w) {
+    sfx('pop'); showWay(w);
+    // 直放的平板和手機，清單在小島下面，自動捲過去
+    const box = document.querySelector('.hub-tests');
+    if (box.getBoundingClientRect().top > 200) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('goTask').onclick = () => openWay('task');
+  $('goSelf').onclick = () => openWay('self');
+  document.querySelectorAll('.way-back').forEach(b => { b.onclick = () => { sfx('pop'); showWay('menu'); }; });
   function assigned(t, s) {
     const tg = t.target || { type: 'all' };
     if (tg.type === 'all') return true;
@@ -376,7 +393,7 @@
     startTest({ id: 'self', name: '自選', items: COUNT ? items.slice(0, COUNT) : items, self: true });
   }
   $('pickStart').onclick = startSelf;
-  $('backTests').onclick = () => pickStudent(ME);
+  $('backTests').onclick = () => { pickStudent(ME); openWay('self'); };
 
   /* ---------- 闖關路線：寫對字，迷霧精靈就變成星星 ---------- */
   let COMBO = 0, TRAIL = [], LV0 = 1, DAY0 = 0;
