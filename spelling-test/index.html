@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>生字聽寫小勇士｜學生端</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261229">
 </head>
 <body>
 <div class="wrap">
@@ -32,8 +32,24 @@
     <div class="topbar"><button class="btn small" id="backName">⬅ 換人</button><span class="who" id="whoT"></span><button class="btn small" id="changePet">🐾 換動物夥伴</button></div>
     <div class="my-pet" id="myPet"></div>
     <h1>今天要挑戰哪一關？</h1>
-    <div id="testList" class="test-list"></div>
-    <div id="testEmpty" class="card hidden" style="text-align:center;margin-top:12px">目前沒有測驗喔，等老師出題吧！</div>
+    <div id="teacherTests">
+      <h2 class="sec-title">📝 老師出的關卡</h2>
+      <div id="testList" class="test-list"></div>
+    </div>
+    <h2 class="sec-title">🌟 自己選挑戰</h2>
+    <div id="bankGrid" class="bank-grid"></div>
+  </section>
+
+  <!-- 2.5 自己選：課次、題數 -->
+  <section id="scrPick" class="hidden">
+    <div class="topbar"><button class="btn small" id="backTests">⬅ 回上一頁</button><span class="who" id="whoK"></span></div>
+    <h1 id="pickTitle"></h1>
+    <h2 class="sec-title">① 點你要挑戰的，可以選很多個</h2>
+    <div id="lessonGrid" class="lesson-grid"></div>
+    <div class="pick-bar">
+      <div class="pick-count"><b>② 要寫幾個字？</b><span id="countRow"></span></div>
+      <button class="btn green" id="pickStart" disabled>先選一課</button>
+    </div>
   </section>
 
   <!-- 3. 作答 -->
@@ -127,6 +143,6 @@
 <script src="groups.js"></script>
 <script src="hanzi-writer.min.js"></script>
 <script src="common.js"></script>
-<script src="student.js"></script>
+<script src="student.js?v=20261229"></script>
 </body>
 </html>

@@ -150,3 +150,23 @@ h1{font-size:38px;margin:8px 0 4px;text-align:center;letter-spacing:2px}
 .my-pet{display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px;font-weight:700;color:#ff6f91;margin:-4px 0 6px}
 .my-pet-img{width:90px;height:90px;object-fit:contain;animation:hop 1.6s ease-in-out infinite}
 @media (max-width:600px){.pet-img{width:90px;height:90px}.pet-btn{font-size:19px}}
+
+/* 自己選挑戰 */
+.sec-title{font-size:26px;margin:22px 0 10px}
+.bank-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bank-btn{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:32px;font-weight:700;padding:20px 8px;border-radius:26px;border:3px solid var(--ink);box-shadow:var(--shadow)}
+.bank-btn small,.lesson-btn small{font-size:18px;font-weight:400}
+.bank-icon{font-size:54px;line-height:1.1}
+.bank-btn.b4{background:var(--green2)}.bank-btn.b5{background:var(--blue2)}.bank-btn.b0{background:var(--yellow2)}
+.bank-btn:active{transform:translateY(3px)}
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.lesson-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:92px;font-size:25px;padding:10px 6px;border-radius:20px;border:3px solid var(--ink);box-shadow:var(--shadow);background:#fff}
+.lesson-btn.on{background:var(--yellow)}
+.lesson-btn.on::after{content:'✔';position:absolute;right:-6px;top:-10px;width:34px;height:34px;line-height:34px;border-radius:50%;background:#2e7d43;color:#fff;font-size:20px}
+.pick-bar{position:sticky;bottom:10px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px;padding:14px 18px;background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:var(--shadow)}
+.pick-count{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:24px}
+#countRow{display:flex;gap:8px}
+.count-btn{font-size:22px;padding:10px 18px;border-radius:14px;border:3px solid var(--ink);background:#fff}
+.count-btn.on{background:var(--yellow);font-weight:700}
+#pickStart{font-size:26px;padding:14px 28px}
+@media (max-width:600px){.bank-grid{gap:8px}.bank-btn{font-size:22px;padding:14px 4px}.bank-btn small{font-size:15px}.lesson-grid{grid-template-columns:repeat(2,1fr)}#pickStart{width:100%}}

@@ -7,7 +7,7 @@
   let pad = null, Q = null; // Q = 目前題目狀態
 
   function show(id) {
-    ['scrName', 'scrPet', 'scrTests', 'scrGame', 'scrDone'].forEach(s => $(s).classList.toggle('hidden', s !== id));
+    ['scrName', 'scrPet', 'scrTests', 'scrPick', 'scrGame', 'scrDone'].forEach(s => $(s).classList.toggle('hidden', s !== id));
     window.scrollTo(0, 0);
   }
 
@@ -87,7 +87,8 @@
       b.onclick = () => startTest(t);
       list.appendChild(b);
     });
-    $('testEmpty').classList.toggle('hidden', tests.length > 0);
+    $('teacherTests').classList.toggle('hidden', !tests.length);
+    renderBanks();
     show('scrTests');
     if (tests.length === 1) speak('你好，' + s.name + '。按開始，就可以挑戰囉！', CFG.settings.rate);
   }
@@ -99,6 +100,76 @@
     if (tg.type === 'students') return (tg.students || []).includes(s.id);
     return true;
   }
+
+  /* ---------- 自己選挑戰：小四、小五、基礎字 → 課次 → 題數 ---------- */
+  const BANKS = [
+    { key: '四上', name: '小四生字', icon: '🍀', cls: 'b4' },
+    { key: '五上', name: '小五生字', icon: '🚀', cls: 'b5' },
+    { key: '小五基礎字', name: '基礎字', icon: '🌱', cls: 'b0' },
+  ];
+  const COUNTS = [5, 10, 0]; // 0 = 全部
+  let BANK = null, PICKED = new Set(), COUNT = 5;
+  const lessonName = (b, l) => ((HZ.WD.lessonNames || {})[b.key] || {})[l] || `第 ${l} 課`;
+  const lessonKeys = b => Object.keys(HZ.WD.lessons[b.key] || {}).map(Number).sort((x, y) => x - y);
+
+  function renderBanks() {
+    const g = $('bankGrid'); g.innerHTML = '';
+    BANKS.forEach(b => {
+      const n = lessonKeys(b).reduce((t, l) => t + HZ.lessonChars(b.key, l).length, 0);
+      const el = document.createElement('button'); el.className = 'bank-btn ' + b.cls;
+      el.innerHTML = `<span class="bank-icon">${b.icon}</span><span>${b.name}</span><small>${n} 個字</small>`;
+      el.onclick = () => openBank(b);
+      g.appendChild(el);
+    });
+  }
+  function openBank(b) {
+    BANK = b; PICKED = new Set();
+    $('whoK').textContent = '👤 ' + ME.name;
+    $('pickTitle').textContent = `${b.icon} ${b.name}`;
+    const g = $('lessonGrid'); g.innerHTML = '';
+    lessonKeys(b).forEach(l => {
+      const el = document.createElement('button'); el.className = 'lesson-btn'; el.setAttribute('aria-pressed', 'false');
+      el.innerHTML = `<b>${esc(lessonName(b, l))}</b><small>${HZ.lessonChars(b.key, l).length} 個字</small>`;
+      el.onclick = () => {
+        PICKED.has(l) ? PICKED.delete(l) : PICKED.add(l);
+        el.classList.toggle('on', PICKED.has(l)); el.setAttribute('aria-pressed', PICKED.has(l));
+        sfx('pop'); updatePick();
+      };
+      g.appendChild(el);
+    });
+    const row = $('countRow'); row.innerHTML = '';
+    COUNTS.forEach(n => {
+      const el = document.createElement('button'); el.className = 'count-btn'; el.dataset.n = n;
+      el.textContent = n ? n + ' 個' : '全部';
+      el.onclick = () => { COUNT = n; sfx('pop'); updatePick(); };
+      row.appendChild(el);
+    });
+    updatePick(); show('scrPick');
+  }
+  // 每個字記住自己的課次，老師端的成績就能依課次篩選
+  function pickedItems() {
+    return [...PICKED].flatMap(l => HZ.lessonChars(BANK.key, l).map(x => ({
+      c: x.c, w: x.w, s: x.s, z: x.z,
+      tid: `self-${BANK.key}-${l}`, tname: `自選・${BANK.name} ${lessonName(BANK, l)}`,
+    })));
+  }
+  function updatePick() {
+    document.querySelectorAll('.count-btn').forEach(e => e.classList.toggle('on', +e.dataset.n === COUNT));
+    const all = pickedItems().length, n = COUNT ? Math.min(COUNT, all) : all;
+    $('pickStart').disabled = !all;
+    $('pickStart').textContent = all ? `開始寫 ${n} 個字 ➜` : BANK.key === '小五基礎字' ? '先選一類' : '先選一課';
+  }
+  function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  function startSelf() {
+    const items = shuffle(pickedItems());
+    if (!items.length) return;
+    startTest({ id: 'self', name: '自選', items: COUNT ? items.slice(0, COUNT) : items, self: true });
+  }
+  $('pickStart').onclick = startSelf;
+  $('backTests').onclick = () => pickStudent(ME);
 
   /* ---------- 2. 開始測驗 ---------- */
   function startTest(t) {
@@ -350,7 +421,7 @@
     const it = Q.item;
     const r = {
       id: HZ.uid(), ts: new Date().toISOString(), student: ME.name, sid: ME.id, group: HZ.GROUP_NAMES[Q.group] || Q.group,
-      testId: TEST.id, testName: TEST.name, char: it.c, word: it.w || '', correct: Q.correct || 'Y', firstTry: Q.firstTry || (Q.correct === 'Y' ? 'Y' : 'N'),
+      testId: it.tid || TEST.id, testName: it.tname || TEST.name, char: it.c, word: it.w || '', correct: Q.correct || 'Y', firstTry: Q.firstTry || (Q.correct === 'Y' ? 'Y' : 'N'),
       tries: Q.tries, cands: Q.cands.join(' | '), hints: Q.hints.join('、'), puzzle: Q.puzzle || '', traceMiss: Q.traceMiss == null ? '' : Q.traceMiss,
       secs: Math.round((Date.now() - Q.t0) / 1000), img: (Q.imgs || []).slice(-1)[0] || '',
     };
@@ -387,7 +458,7 @@
     show('scrDone');
     speak($('doneTitle').textContent + $('doneScore').textContent + (need.length ? '。要加強練習的字有：' + need.map(r => r.char).join('、') : ''), CFG.settings.rate);
   }
-  $('againBtn').onclick = () => startTest(TEST);
+  $('againBtn').onclick = () => TEST.self ? startSelf() : startTest(TEST); // 自選的會重新抽字
   $('homeBtn').onclick = () => pickStudent(ME);
   $('backName').onclick = () => { show('scrName'); init(); };
   $('quitGame').onclick = () => { if (confirm('確定要離開嗎？已作答的題目會保留。')) pickStudent(ME); };
