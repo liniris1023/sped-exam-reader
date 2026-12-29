@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>檢討｜分數派對大闖關 8-2</title><link rel="stylesheet" href="base.css?v=1">
+<style>
+body{background:linear-gradient(#8fd8ff,#e6f7ff);min-height:100vh;padding:12px 16px 100px}.wrap{max-width:1440px;margin:0 auto}
+.b{border:0;border-radius:16px;min-height:52px;min-width:52px;padding:4px 16px;background:#fff;font-size:22px;box-shadow:0 4px 0 rgba(59,42,87,.18)}.b[aria-pressed=true]{background:var(--ink);color:#fff}.b.go{background:var(--sun);font-size:26px;min-height:62px;box-shadow:0 5px 0 #d99a00}.b:disabled{opacity:.4}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.top .b{font-family:Arial,"Microsoft JhengHei",sans-serif}.w{background:#ffd9d6}.w[aria-pressed=true]{background:var(--red)}.push{margin-left:auto}
+.g{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}.card{background:#fff;border-radius:30px;padding:18px 28px 24px;box-shadow:0 8px 0 rgba(59,42,87,.14)}
+.pv{display:flex;justify-content:center;margin:4px 0 14px}.pv .pie{width:min(330px,40vh)}.pv .bar{max-width:1000px}.pv .pen{max-width:860px}.st{font-size:clamp(28px,3.5vw,48px);line-height:1.75;text-align:center}
+.bx{display:inline-grid;place-items:center;min-width:1.9em;height:1.4em;border:4px dashed var(--bc,#8a78ad);border-radius:14px;margin:3px 0;line-height:1;vertical-align:middle}.bx.n{--bc:#e36a6a}.bx.d{--bc:#5b93dc}.show .bx{background:#dcf6ea;border-style:solid}.pa{white-space:nowrap}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:clamp(22px,2.4vw,32px);line-height:1.5}.cells p{margin:0}.cells .pie{max-width:190px;margin:0 auto}.seq{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;font-size:clamp(28px,3.4vw,46px)}.seq div{background:#f5f0ff;border-radius:18px;padding:8px 12px}.seq em{font:normal 32px Arial;color:#f5a000}
+.tip{background:#fff5cf;border-radius:20px;padding:10px 20px;margin-top:14px;font-size:clamp(23px,2.4vw,32px);line-height:1.7}
+.who h2{font-size:25px;font-weight:400;margin:0 0 8px}.who .s{border-top:2px dashed var(--line);padding:9px 0;font-size:26px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.who .s:first-of-type{border:0}.who .s img{height:54px}.who small{font:20px "Microsoft JhengHei",sans-serif}.who .t{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;font-size:23px;background:#f5f0ff;border-radius:12px;padding:3px 10px}.show2 .t.x{background:#ffd9d6}.show2 .t.o{background:#dcf6ea}.who b{font-weight:400}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);padding:10px 16px;z-index:3}.nav div{max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.nav .b{background:#eee6fb;color:var(--ink)!important}.nav #tp[aria-pressed=true]{background:#ffe9a8}.nav .b.go{background:var(--sun)}
+@media (max-width:960px){.g{grid-template-columns:1fr}body{padding-bottom:170px}}
+</style></head><body><div class="wrap" id="app"></div>
+<script src="data.js?v=1"></script><script src="aud.js?v=1"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app'),N=QS.length;let D=[],i=0,who='',F={ans:false,tip:false,name:true},run=0,step=0;
+const read=()=>{try{D=JSON.parse(localStorage.getItem('m382-explain'))||[]}catch(e){D=[]}},hash=()=>{const p=new URLSearchParams(location.hash.slice(1));who=p.get('s')||'';i=Math.max(0,Math.min(N-1,+p.get('q')||0));F.ans=F.tip=false;step=0;run++};
+const wr=(d,k)=>((d.a[k]||{}).t||[]).filter(x=>!judge(QS[k],x).every(Boolean)),L=()=>D.filter(d=>!who||d.n===who),bad=k=>L().some(d=>wr(d,k).length);
+const au=new Audio();
+function draw(){const q=QS[i],bx=(k,t)=>`<span class="bx ${t}">${F.ans?q.a[k]:''}</span>`,P=L().filter(d=>d.a[i]&&d.a[i].t&&d.a[i].t.length);
+ app.innerHTML=`<div class="top">${QS.map((_,k)=>`<button class="b${bad(k)?' w':''}" type="button" data-q="${k}" aria-pressed="${k===i}">${k+1}</button>`).join('')}<button class="b push" type="button" id="nmb" aria-pressed="${!F.name}">${F.name?'隱藏姓名':'顯示姓名'}</button></div>
+ <div class="g"><div class="card ${F.ans?'show':''}">${q.cells||q.seq?'':`<div class="pv tap" id="pv">${pic(q.v)}</div>`}<div class="st">${fmt(q.t,bx)}</div>${q.cells?`<div class="cells">${q.cells.map((k,j)=>`<div>${pic(q.v,k)}<p>${k} 份是</p>${fmt(['<#0/6>','<#1/6>','<#2/#3>','<#4/#5>'][j],bx)}<p>個水果派</p></div>`).join('')}</div>`:''}${q.seq?`<div class="seq">${q.seq.map(s=>`<div>${fmt(s,bx)}</div>`).join('<em>➜</em>')}</div>`:''}
+ ${F.tip?`<div class="tip">${fmt(q.h[0])}${F.ans?'<br>'+fmt(q.h[1]):''}</div>`:''}</div>
+ <div class="card who ${F.ans?'show2':''}"><h2>大家的答案</h2>${P.length?P.map((d,x)=>`<div class="s"><img src="img/c${d.ch||0}.webp" alt=""><small>${F.name?esc(d.n):''}</small>${d.a[i].t.map(t=>`<span class="t ${judge(q,t).every(Boolean)?'o':'x'}">${ansText(q,t)}</span>`).join('')}</div>`).join(''):'<p style="font-size:23px;margin:0">還沒有人寫這一題。</p>'}</div></div>
+ <div class="nav"><div><button class="b" id="pv0" ${i?'':'disabled'}>上一題</button><button class="b" id="sy">聽題目</button><button class="b" id="tp" aria-pressed="${F.tip}">提示</button>${q.seq||q.cells?'':'<button class="b" id="cn">一個一個<span class="v">數</span></button>'}<button class="b go" id="an" aria-pressed="${F.ans}">${F.ans?'蓋住答案':'公布答案'}</button><button class="b" id="nx" ${i<N-1?'':'disabled'}>下一題</button></div></div>`;
+ $$('[data-q]').forEach(b=>b.onclick=()=>to(+b.dataset.q));$('#nmb').onclick=()=>{F.name=!F.name;draw()};$('#pv0').onclick=()=>to(i-1);$('#nx').onclick=()=>to(i+1);$('#tp').onclick=()=>{F.tip=!F.tip;draw();paint()};$('#an').onclick=()=>{F.ans=!F.ans;draw();paint()};$('#sy').onclick=()=>{au.src='a/q'+i+'.mp3';au.play().catch(()=>{})};
+ if($('#cn'))$('#cn').onclick=()=>{const n=QS[i].b[0];if(step>=n)step=0;step++;paint()};if($('#pv'))$$('#pv .p').forEach(p=>p.onclick=()=>{const k=+p.dataset.k;step=step===k+1?k:k+1;paint()})}
+/* 每按一次多數一份：1/9、2/9、3/9…… */
+function paint(){const q=QS[i],P=$$('#pv .p');if(!P.length||!step)return;P.forEach((p,k)=>{const y=k<step;p.classList.toggle('c',y);if(q.v[4])p.classList.toggle('on',y);if(y)p.querySelector('.ct text').textContent=k+1})}
+function to(k){location.hash=new URLSearchParams({s:who,q:k})}
+addEventListener('hashchange',()=>{hash();draw()});addEventListener('storage',e=>{if(e.key==='m382-explain'){read();draw();paint()}});addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&i<N-1)to(i+1);if(e.key==='ArrowLeft'&&i)to(i-1)});
+read();hash();document.fonts.load('20px ZY','分').then(draw,draw);
+}
+</script></body></html>

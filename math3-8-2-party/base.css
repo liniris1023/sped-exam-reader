@@ -1,0 +1,13 @@
+@font-face{font-family:ZY;src:url(lib/zy.woff2) format('woff2');font-display:block}
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--ink:#3b2a57;--pink:#ff5d8f;--sun:#ffd23f;--sky:#3aa0f2;--ok:#1f9d6b;--red:#d32f2f;--blue:#1565c0;--line:#e3d8f5}
+body{margin:0;color:var(--ink);font-family:ZY,"BpmfIansui","Microsoft JhengHei","PingFang TC",sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:4px solid var(--sky);outline-offset:2px}
+.v{font-feature-settings:'ss01'}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .16em;font-weight:400}.fr>i{align-self:stretch;height:.09em;min-width:1.15em;background:currentColor;border-radius:1em}.fr b{font-weight:400;padding:.05em .16em}.fr .n{color:var(--red)}.fr .d{color:var(--blue)}
+.pic{display:block;width:100%;height:auto;max-height:100%;overflow:visible}.pic text{font:22px ZY,Arial,sans-serif;text-anchor:middle}.pic .ct text{font-size:20px}
+.pic .lb,.pic .ct{opacity:0;transition:opacity .2s;pointer-events:none}.pic .c .lb,.pic .c .ct{opacity:1}
+.bar rect:first-child{fill:#fff;stroke:#5a4650;stroke-width:4;transition:fill .15s}.bar .on>rect:first-child{fill:var(--c)}
+.pie .cov{fill:#fff;fill-opacity:.8;stroke:#7a4a1e;stroke-width:4;transition:fill-opacity .2s}.pie .on .cov{fill-opacity:0}
+.pen image{opacity:.2;transition:opacity .15s}.pen .on image{opacity:1}
+.tap .p{cursor:pointer}
