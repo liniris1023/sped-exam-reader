@@ -52,6 +52,11 @@ function doGet(e) {
     if (p.action === 'config') {
       return json_({ ok: true, config: readConfig_() });
     }
+    if (p.action === 'island') return json_(islandGet_(String(p.stu || ''))); // 參數不能叫 sid，那是 Google 的保留字
+    if (p.action === 'islands') {
+      if (p.pin !== TEACHER_PIN) return json_({ ok: false, error: '密碼錯誤' });
+      return json_({ ok: true, islands: islandAll_() });
+    }
     if (p.action === 'results') {
       if (p.pin !== TEACHER_PIN) return json_({ ok: false, error: '密碼錯誤' });
       const sh = sheet_('results');
@@ -80,6 +85,7 @@ function doPost(e) {
       if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, COLS.length).setValues(rows);
       return json_({ ok: true, added: rows.length });
     }
+    if (b.action === 'saveIsland') return json_(islandSave_(String(b.sid || ''), b.island || {}));
     if (b.pin !== TEACHER_PIN) return json_({ ok: false, error: '密碼錯誤' });
     if (b.action === 'saveConfig') {
       writeConfig_(b.config || {});
@@ -104,4 +110,47 @@ function doPost(e) {
   } catch (err) {
     return json_({ ok: false, error: String(err) });
   } finally { lock.releaseLock(); }
+}
+
+/* ---------- 學生小島（跨載具同步） ---------- */
+function islandSheet_() {
+  const sh = sheet_('islands');
+  if (!sh.getLastRow()) sh.appendRow(['sid', 'island', 'updated']);
+  return sh;
+}
+function islandAll_() {
+  const o = {};
+  islandSheet_().getDataRange().getValues().slice(1).forEach(r => { try { o[r[0]] = JSON.parse(r[1]); } catch (e) {} });
+  return o;
+}
+function islandGet_(sid) {
+  if (!sid) return { ok: false, error: 'no sid' };
+  const sh = sheet_('results');
+  const n = sh.getLastRow() - 1;
+  const at = c => COLS.indexOf(c);
+  const rows = n > 0 ? sh.getRange(2, 1, n, at('hints') + 1).getValues().filter(r => String(r[at('sid')]) === sid)
+    .map(r => ({ id: r[at('id')], char: r[at('char')], correct: r[at('correct')], override: r[at('override')], hints: r[at('hints')] })) : [];
+  return { ok: true, rows: rows, island: islandAll_()[sid] || null };
+}
+// 兩台平板同時蓋小島時，逐件合併，以最後修改的為準
+function islandSave_(sid, inc) {
+  if (!(readConfig_().students || []).some(s => String(s.id) === sid)) return { ok: false, error: '找不到學生' };
+  const sh = islandSheet_();
+  const v = sh.getDataRange().getValues();
+  let row = -1;
+  for (let i = 1; i < v.length; i++) if (String(v[i][0]) === sid) row = i;
+  let cur = {};
+  if (row > 0) { try { cur = JSON.parse(v[row][1]); } catch (e) {} }
+  const items = cur.items || {};
+  Object.keys(inc.items || {}).slice(0, 300).forEach(k => {
+    const a = inc.items[k];
+    if (!items[k] || (+a.t || 0) >= (+items[k].t || 0)) items[k] = { k: String(a.k).slice(0, 20), x: +a.x || 0, y: +a.y || 0, t: +a.t || 0 };
+  });
+  const out = { items: items, who: cur.who || 0, whoT: cur.whoT || 0 };
+  if ((+inc.whoT || 0) > out.whoT) { out.who = +inc.who || 0; out.whoT = +inc.whoT; }
+  const s = JSON.stringify(out);
+  if (s.length > 45000) return { ok: false, error: '小島太大了' };
+  if (row > 0) sh.getRange(row + 1, 2, 1, 2).setValues([[s, new Date()]]);
+  else sh.appendRow([sid, s, new Date()]);
+  return { ok: true, island: out };
 }

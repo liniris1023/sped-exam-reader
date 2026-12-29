@@ -75,7 +75,8 @@
       try {
         const r = await fetch(this.api, { method: 'POST', body: JSON.stringify({ action: 'results', results: queue }) });
         const j = await r.json();
-        if (j.ok) { LS.set('hz_pending', []); return true; }
+        // 傳送途中可能又寫了新的字，只清掉這次送出的
+        if (j.ok) { const sent = new Set(queue.map(x => x.id)); LS.set('hz_pending', LS.get('hz_pending', []).filter(x => !sent.has(x.id))); return true; }
       } catch (e) { console.warn('flush failed', e); }
       return false;
     },
@@ -87,6 +88,18 @@
         return j.results || [];
       }
       return LS.get('hz_results', []);
+    },
+    // 老師端：全部學生的小島
+    async getIslands(pin) {
+      if (this.isRemote()) {
+        const r = await fetch(this.api + '?action=islands&pin=' + encodeURIComponent(pin) + '&t=' + Date.now());
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.error || '讀取小島失敗');
+        return j.islands || {};
+      }
+      const o = {};
+      LS.get('hz_config', { students: [] }).students.forEach(s => { o[s.id] = (LS.get('hz_isle_' + s.id, {}) || {}).island || { items: {} }; });
+      return o;
     },
     async overrideResult(pin, id, correct) {
       if (this.isRemote()) {

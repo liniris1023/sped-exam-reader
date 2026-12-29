@@ -30,8 +30,9 @@
 
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
     document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
-    ['tabStudents', 'tabMake', 'tabTests', 'tabResults', 'tabStats', 'tabPractice', 'tabSettings'].forEach(t => $(t).classList.toggle('hidden', t !== b.dataset.tab));
+    ['tabStudents', 'tabMake', 'tabTests', 'tabIsle', 'tabResults', 'tabStats', 'tabPractice', 'tabSettings'].forEach(t => $(t).classList.toggle('hidden', t !== b.dataset.tab));
     if (b.dataset.tab === 'tabResults') loadResults();
+    if (b.dataset.tab === 'tabIsle') loadIsles();
     if (b.dataset.tab === 'tabMake') renderTargets();
     if (b.dataset.tab === 'tabPractice') initPractice();
     if (b.dataset.tab === 'tabStats') initStats();
@@ -306,6 +307,62 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '生字測驗成績.csv'; a.click();
   };
 
+  /* ---------- 學生小島：小島、今天作答、錯字 ---------- */
+  let iBusy = false;
+  async function loadIsles() {
+    if (iBusy) return; iBusy = true;
+    $('iSync').textContent = '讀取中…';
+    try {
+      const [res, isl, cfg] = await Promise.all([Store.getResults(PIN), Store.getIslands(PIN), Store.getConfig()]);
+      RESULTS = res; renderIsles(isl, cfg.students);
+      $('iSync').textContent = `更新於 ${new Date().toLocaleTimeString()}`;
+    } catch (e) { $('iSync').textContent = '讀取失敗：' + e.message; }
+    iBusy = false;
+  }
+  $('iRefresh').onclick = loadIsles;
+  setInterval(() => { if (PIN && !document.hidden && !$('tabIsle').classList.contains('hidden')) loadIsles(); }, 30000);
+  const dayOf = d => { d = new Date(d); return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`; };
+  function renderIsles(islands, students) {
+    const body = $('iBody'); body.innerHTML = '';
+    HZ.byGrade(students).forEach(([g, list]) => {
+      body.insertAdjacentHTML('beforeend', `<div class="section-title" style="margin-top:16px">📘 ${esc(g)}</div>`);
+      const grid = document.createElement('div'); grid.className = 'isle-cards'; body.appendChild(grid);
+      list.forEach(({ s }) => {
+        const isl = islands[s.id] || { items: {} };
+        const rs = RESULTS.filter(r => String(r.sid) === String(s.id)).sort((a, b) => (a.ts || '').localeCompare(b.ts || ''));
+        const today = rs.filter(r => dayOf(r.ts) === dayOf(Date.now()));
+        const okN = a => a.filter(r => stageOf(r) === 'Y').length;
+        const earned = rs.reduce((a, r) => a + Isle.points(r), 0);
+        // 每個字看「最近一次」：還沒一次寫對的是目前的錯字，後來寫對的算學會了
+        const by = {};
+        rs.forEach(r => { const o = by[r.char] = by[r.char] || { bad: 0 }; const sg = stageOf(r); if (sg === 'H' || sg === 'N') { o.bad++; if (r.img) o.img = r.img; } if (sg !== 'Q') o.last = sg; });
+        const wrong = Object.entries(by).filter(([, o]) => o.last === 'H' || o.last === 'N').sort((a, b) => b[1].bad - a[1].bad);
+        const fixed = Object.entries(by).filter(([, o]) => o.bad && o.last === 'Y').map(([c]) => c);
+        const n = Object.values(isl.items || {}).filter(x => Isle.BY[x.k]).length;
+        const card = document.createElement('div'); card.className = 'isle-card';
+        card.innerHTML = `<div class="top"><span class="name">${esc(s.name)}</span><span class="pill">${esc(HZ.GROUP_NAMES[s.group] || '')}</span><span class="pill">⭐ 剩 ${Math.max(0, earned - Isle.spent(isl))}／共 ${earned}</span><span class="pill">🏠 ${n} 個建設</span></div>
+          <div class="stage"></div>
+          <div class="line"><b>今天</b>：${today.length ? `寫了 ${today.length} 題，一次寫對 ${okN(today)} 題（${pct(okN(today), today.length)}%）` : '還沒作答'}</div>
+          <div class="line"><b>全部</b>：${rs.length ? `${rs.length} 題，一次寫對 ${pct(okN(rs), rs.length)}%｜最近一次 ${new Date(rs[rs.length - 1].ts).toLocaleString()}` : '還沒有作答'}</div>
+          ${rs.length ? `<div class="line"><b>最近寫的字</b><div class="last-row">${rs.slice(-10).reverse().map(r => `<span class="l-${stageOf(r)}" title="${esc(STAGE_TXT[stageOf(r)])}">${esc(r.char)}</span>`).join('')}</div></div>` : ''}
+          <div class="line"><b>目前的錯字</b>${wrong.length ? `<div class="wrong-row">${wrong.slice(0, 12).map(([c, o]) => `<span class="wrong-c">${esc(c)}${/^data:image\//.test(o.img || '') ? `<img src="${esc(o.img)}" alt="學生寫的${esc(c)}">` : ''}<small>錯 ${o.bad} 次<br>${o.last === 'N' ? '要加強' : '提示後對'}</small></span>`).join('')}</div>${wrong.length > 12 ? `<div class="muted">還有：${esc(wrong.slice(12).map(x => x[0]).join(''))}</div>` : ''}` : '：沒有'}</div>
+          ${fixed.length ? `<div class="line" style="color:#2e7d43"><b>錯過、後來寫對</b>：<span style="font-size:24px">${esc(fixed.join(''))}</span></div>` : ''}
+          <div class="actions" style="justify-content:flex-start"><button class="btn small" data-a="res">看作答明細</button><button class="btn small pink" data-a="ws">印錯題練習單</button></div>`;
+        Isle.render(card.querySelector('.stage'), s.id, isl);
+        card.querySelector('[data-a=res]').onclick = () => goResults(s.name);
+        card.querySelector('[data-a=ws]').onclick = () => goPractice(s.name);
+        grid.appendChild(card);
+      });
+    });
+    if (!students.length) body.innerHTML = '<div class="muted">還沒有學生</div>';
+  }
+  function goResults(name) { document.querySelector('[data-tab=tabResults]').click(); setTimeout(() => { $('fStu').value = name; renderResults(); }, 600); }
+  function goPractice(name) {
+    const s = CFG.students.find(x => x.name === name);
+    document.querySelector('[data-tab=tabPractice]').click();
+    setTimeout(() => { if (s) { $('pStu').value = s.id; document.querySelector('input[name=pMode][value=first]').checked = true; collectWrong(); } }, 700);
+  }
+
   /* ---------- 學習分析 ---------- */
   // 每題作答結果分成：一次就對 Y／看提示後寫對 H／需加強 N／待確認 Q
   function stageOf(r) {
@@ -367,12 +424,8 @@
         ${c.Q.length ? `<div class="a-row">？待確認：<span class="chs">${esc(uniq(c.Q).join(''))}</span>（到「成績」改判）</div>` : ''}
         <div class="a-row muted">練習 ${days.length} 天、共 ${n} 題｜平均每題 ${avgSec} 秒｜最近一次 ${last ? new Date(last).toLocaleString() : ''}</div>
         <div class="btns"><button class="btn small" data-a="res">看作答明細</button><button class="btn small pink" data-a="ws">印這位的錯題練習單</button></div>`;
-      card.querySelector('[data-a=res]').onclick = () => { document.querySelector('[data-tab=tabResults]').click(); setTimeout(() => { $('fStu').value = name; renderResults(); }, 600); };
-      card.querySelector('[data-a=ws]').onclick = () => {
-        const s = CFG.students.find(x => x.name === name);
-        document.querySelector('[data-tab=tabPractice]').click();
-        setTimeout(() => { if (s) { $('pStu').value = s.id; document.querySelector('input[name=pMode][value=first]').checked = true; collectWrong(); } }, 700);
-      };
+      card.querySelector('[data-a=res]').onclick = () => goResults(name);
+      card.querySelector('[data-a=ws]').onclick = () => goPractice(name);
       $('aCards').appendChild(card);
     });
     if (!rows.length) $('aCards').innerHTML = '<div class="muted">這個範圍還沒有作答紀錄</div>';

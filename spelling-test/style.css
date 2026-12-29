@@ -170,3 +170,65 @@ h1{font-size:38px;margin:8px 0 4px;text-align:center;letter-spacing:2px}
 .count-btn.on{background:var(--yellow);font-weight:700}
 #pickStart{font-size:26px;padding:14px 28px}
 @media (max-width:600px){.bank-grid{gap:8px}.bank-btn{font-size:22px;padding:14px 4px}.bank-btn small{font-size:15px}.lesson-grid{grid-template-columns:repeat(2,1fr)}#pickStart{width:100%}}
+
+/* ===== 我的小島 ===== */
+.isle-stage{position:relative;isolation:isolate;width:100%;aspect-ratio:1102/689;background-size:cover;background-position:center;border-radius:28px;border:4px solid #fff;overflow:hidden;box-shadow:0 10px 30px rgba(10,16,60,.45);user-select:none}
+.isle-stage.small{border-width:3px;border-radius:18px;box-shadow:none}
+.isle-item{position:absolute;transform:translate(-50%,-94%);filter:drop-shadow(0 5px 4px rgba(10,30,20,.4));pointer-events:none;-webkit-user-drag:none}
+.isle-item.movable{pointer-events:auto;cursor:grab;touch-action:none}
+.isle-item.drag{cursor:grabbing;filter:drop-shadow(0 16px 10px rgba(10,30,20,.45))}
+.isle-item.fresh{animation:isleUp .8s cubic-bezier(.3,1.6,.5,1)}
+.isle-item.z-water{animation:bob 4s ease-in-out infinite}.isle-item.z-sky{animation:bob 5s ease-in-out infinite}
+.isle-item.drag{animation:none}
+@keyframes isleUp{0%{transform:translate(-50%,-94%) scale(0)}100%{transform:translate(-50%,-94%) scale(1)}}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-1.2%}}
+.isle-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.isle-name{font-size:28px;font-weight:700;color:#fff}
+.star-pill{position:relative;background:#fff3c4;color:#5a4200;border:3px solid var(--ink);border-radius:999px;padding:4px 16px;font-size:24px;font-weight:700;white-space:nowrap}
+.star-pill.gain{animation:bounce .6s}
+.star-pill.gain::after{content:attr(data-plus);position:absolute;left:50%;top:100%;color:#fff;text-shadow:0 2px 6px #000;font-size:30px;animation:plusUp 1.4s ease forwards;pointer-events:none}
+@keyframes plusUp{0%{opacity:0;transform:translate(-50%,24px)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px)}}
+/* 夢幻森林背景（只有學生端） */
+html.world-root{background:#1c2454}body.world{background:none}
+body.world::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(22,26,82,.45),rgba(16,40,78,.6)),url(images/isle/bg.webp) center/cover}
+.world h1,.world .sec-title,.world .sub,.world .isle-tip,.world .sync-line,.world .qno{color:#fff}
+.world .title{color:#fff3b8;text-shadow:0 0 18px rgba(255,226,120,.7)}
+.world .card h1{color:var(--ink)}
+.world #voiceTip{color:#dfe5ff}
+.world .home-animals{display:none}
+.world .grade-title{background:#fff3c4}
+.world .name-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.world .name-btn{padding:10px 10px 12px;background:#fff}
+.hub{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:start}
+.hub .bank-grid{gap:10px}.hub .bank-btn{font-size:24px;padding:14px 4px}.hub .bank-icon{font-size:42px}.hub .test-btn{font-size:22px;padding:14px 16px}
+.hub-tests h1{margin-top:0}
+.sync-line{text-align:center;font-size:17px;margin-top:10px;min-height:24px}
+@media (max-width:820px){.hub{grid-template-columns:1fr}}
+#scrIsle .isle-stage{max-width:min(100%,calc((100vh - 300px)*1.6));min-width:min(100%,480px);margin:0 auto}
+.isle-tip{text-align:center;font-size:18px;margin:8px 0}
+.shop{display:flex;gap:12px;overflow-x:auto;padding:4px 4px 14px}
+.shop-btn{flex:0 0 138px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:8px 6px;font-size:21px;font-weight:700}
+.shop-btn img{height:74px;max-width:110px;object-fit:contain}
+.shop-btn small{margin-top:4px;font-size:18px;background:var(--yellow);border-radius:999px;padding:1px 12px}
+.shop-btn.lock{background:#e4e6ef}.shop-btn.lock img{filter:grayscale(.8);opacity:.6}.shop-btn.lock small{background:#fff;color:#5b5361}
+.kid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:960px;margin:14px auto}
+.kid-img{height:min(180px,21vh);object-fit:contain}
+.modal{position:fixed;inset:0;z-index:55;background:rgba(16,20,60,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .card{text-align:center;min-width:min(420px,100%)}
+.modal img{height:190px;max-width:100%;object-fit:contain}
+.buy-cost{font-size:24px}
+.modal .btn{font-size:26px}
+.earn{font-size:26px;font-weight:700;background:#fff3c4;border-radius:18px;padding:10px;margin:12px 0}
+@media (max-width:600px){.world .name-grid{grid-template-columns:repeat(2,1fr)}.world .name-btn{font-size:24px}.kid-grid{grid-template-columns:repeat(3,1fr)}.kid-img{height:120px}.isle-name{font-size:22px}.shop-btn{flex-basis:118px}}
+/* 老師端小島卡 */
+.isle-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin:10px 0 20px}
+.isle-card{border:3px solid var(--ink);border-radius:22px;padding:14px;background:#fff}
+.isle-card .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.isle-card .name{font-size:26px;font-weight:700}
+.isle-card .line{margin-top:8px;font-size:18px}
+.wrong-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.wrong-c{display:flex;align-items:center;gap:6px;border:2px solid #ff9f43;background:#fff1e6;border-radius:14px;padding:4px 8px;font-size:32px}
+.wrong-c img{width:46px;height:46px;border-radius:8px;border:1px solid #ddd}
+.wrong-c small{font-size:14px;color:#8a4b12}
+.last-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.last-row span{font-size:20px;border-radius:8px;padding:1px 7px;background:#dff3e4}.last-row .l-H{background:#fff2c7}.last-row .l-N{background:#ffd9c7}.last-row .l-Q{background:#eee}

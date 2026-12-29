@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>生字聽寫小勇士｜老師端</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261229b">
 <style>
   body{font-size:18px}
   .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
@@ -126,6 +126,7 @@
       <button data-tab="tabStudents" class="on">👧 學生與分組</button>
       <button data-tab="tabMake">📝 出題</button>
       <button data-tab="tabTests">📚 測驗清單</button>
+      <button data-tab="tabIsle">🏝️ 學生小島</button>
       <button data-tab="tabResults">📊 成績</button>
       <button data-tab="tabStats">📈 學習分析</button>
       <button data-tab="tabPractice">✏️ 錯題練習</button>
@@ -192,6 +193,13 @@
       <div class="section-title">測驗清單</div>
       <div class="muted">關閉的測驗學生看不到；成績會保留。</div>
       <table><thead><tr><th>名稱</th><th>題目</th><th>對象</th><th>狀態</th><th></th></tr></thead><tbody id="testBody"></tbody></table>
+    </section>
+
+    <!-- 成績 -->
+    <section id="tabIsle" class="card hidden">
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="section-title" style="margin:0">🏝️ 學生小島與作答情形</div><button class="btn small" id="iRefresh">🔄 重新整理</button><span class="muted" id="iSync"></span></div>
+      <div class="muted" style="margin-top:6px">一次寫對得 2 顆星，看提示後寫對得 1 顆星。開著這一頁，每 30 秒會自動更新。</div>
+      <div id="iBody"></div>
     </section>
 
     <!-- 成績 -->
@@ -306,7 +314,8 @@
 <script src="data-basic.js"></script>
 <script src="data-kx4.js"></script>
 <script src="groups.js"></script>
-<script src="common.js"></script>
-<script src="teacher.js"></script>
+<script src="common.js?v=20261229b"></script>
+<script src="isle.js?v=20261229b"></script>
+<script src="teacher.js?v=20261229b"></script>
 </body>
 </html>

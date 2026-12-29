@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" class="world-root">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>生字聽寫小勇士｜學生端</title>
-<link rel="stylesheet" href="style.css?v=20261229">
+<link rel="stylesheet" href="style.css?v=20261229b">
 </head>
-<body>
+<body class="world">
 <div class="wrap">
 
   <!-- 1. 選名字 -->
   <section id="scrName">
     <div class="home-animals" id="homeAnimals"></div>
     <h1 class="title">生字聽寫小勇士</h1>
-    <div class="sub">點自己的名字開始</div>
+    <div class="sub">點自己的名字，回到你的小島</div>
     <div id="nameGrid" class="name-grid"></div>
     <div class="sub" id="voiceTip" style="font-size:14px;margin-top:24px"></div>
     <div id="nameEmpty" class="card hidden" style="text-align:center">老師還沒有加入學生喔！<br><small>請老師先到「老師端」新增學生。</small></div>
@@ -30,14 +30,37 @@
   <!-- 2. 選測驗 -->
   <section id="scrTests" class="hidden">
     <div class="topbar"><button class="btn small" id="backName">⬅ 換人</button><span class="who" id="whoT"></span><button class="btn small" id="changePet">🐾 換動物夥伴</button></div>
-    <div class="my-pet" id="myPet"></div>
-    <h1>今天要挑戰哪一關？</h1>
+    <div class="hub">
+    <div class="hub-isle">
+      <div class="isle-head"><span class="isle-name" id="isleName"></span><span class="star-pill" id="hubStars"></span></div>
+      <div id="hubStage"></div>
+      <div class="actions"><button class="btn green" id="goIsle">🔨 蓋我的小島</button></div>
+      <div class="sync-line" id="syncLine"></div>
+    </div>
+    <div class="hub-tests">
+    <h1>寫字拿星星</h1>
     <div id="teacherTests">
       <h2 class="sec-title">📝 老師出的關卡</h2>
       <div id="testList" class="test-list"></div>
     </div>
     <h2 class="sec-title">🌟 自己選挑戰</h2>
     <div id="bankGrid" class="bank-grid"></div>
+    </div>
+    </div>
+  </section>
+
+  <!-- 2.2 蓋小島 -->
+  <section id="scrIsle" class="hidden">
+    <div class="topbar"><button class="btn small" id="backHub">⬅ 回上一頁</button><span class="isle-name" id="isleName2"></span><span class="star-pill" id="isleStars"></span><button class="btn small" id="changeKid">👧 換小島主人</button></div>
+    <div id="isleStage"></div>
+    <div class="isle-tip">按住建築可以拖到喜歡的地方</div>
+    <div class="shop" id="shop"></div>
+  </section>
+
+  <!-- 2.3 選小島主人 -->
+  <section id="scrKid" class="hidden">
+    <h1>誰是你的小島主人？</h1>
+    <div class="kid-grid" id="kidGrid"></div>
   </section>
 
   <!-- 2.5 自己選：課次、題數 -->
@@ -58,7 +81,7 @@
     <div class="topbar">
       <button class="btn small" id="quitGame">⬅ 離開</button>
       <span class="who" id="whoG"></span>
-      <span class="qno" id="qno"></span>
+      <span class="qno" id="qno"></span><span class="star-pill" id="gameStars"></span>
       <div class="progress"><div id="prog" style="width:0%"></div></div>
     </div>
     <div class="game">
@@ -124,11 +147,14 @@
       <div class="stars" id="doneStars"></div>
       <div style="font-size:26px" id="doneScore"></div>
       <div class="need-box hidden" id="needBox">⚠️ 要加強練習的字：<b id="needChars"></b><div class="muted-s">這些字老師會幫你多練習，回家也可以多寫幾次喔！</div></div>
+      <div class="earn hidden" id="earnBox"></div>
       <div class="sum-grid" id="doneGrid"></div>
-      <div class="actions" style="margin-top:20px"><button class="btn blue" id="againBtn">再挑戰一次</button><button class="btn" id="homeBtn">回到關卡</button></div>
+      <div class="actions" style="margin-top:20px"><button class="btn green" id="toIsle">🏝️ 去蓋小島</button><button class="btn blue" id="againBtn">再挑戰一次</button><button class="btn" id="homeBtn">回到關卡</button></div>
     </div>
   </section>
 </div>
+<div class="modal hidden" id="buyModal"><div class="card"><img id="buyImg" alt=""><h1 id="buyTitle"></h1><div class="buy-cost" id="buyCost"></div>
+  <div class="actions"><button class="btn green" id="buyYes">🔨 蓋！</button><button class="btn" id="buyNo">再想想</button></div></div></div>
 <div class="celebrate" id="celebrate">⭐</div>
 <div class="confetti" id="confetti"></div>
 <div class="big-cheer" id="bigCheer"></div>
@@ -142,7 +168,8 @@
 <script src="images/words-kx4.js"></script>
 <script src="groups.js"></script>
 <script src="hanzi-writer.min.js"></script>
-<script src="common.js"></script>
-<script src="student.js?v=20261229"></script>
+<script src="common.js?v=20261229b"></script>
+<script src="isle.js?v=20261229b"></script>
+<script src="student.js?v=20261229b"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
   let pad = null, Q = null; // Q = 目前題目狀態
 
   function show(id) {
-    ['scrName', 'scrPet', 'scrTests', 'scrPick', 'scrGame', 'scrDone'].forEach(s => $(s).classList.toggle('hidden', s !== id));
+    ['scrName', 'scrPet', 'scrTests', 'scrIsle', 'scrKid', 'scrPick', 'scrGame', 'scrDone'].forEach(s => $(s).classList.toggle('hidden', s !== id));
     window.scrollTo(0, 0);
   }
 
@@ -30,9 +30,9 @@
       list.forEach(({ s }) => {
         const b = document.createElement('button');
         b.className = 'name-btn';
-        b.appendChild(HZ.animalImg(petOf(s) ? `images/animals/think${petOf(s)}.webp` : HZ.animalFor(s.id), 'name-animal'));
+        const mini = document.createElement('div'); Isle.render(mini, s.id, Isle.balance(s.id).island, { small: true }); b.appendChild(mini);
         b.insertAdjacentHTML('beforeend', `<span>${esc(s.name)}</span>`);
-        b.onclick = () => pickStudent(s);
+        b.onclick = () => enterStudent(s);
         grid.appendChild(b);
       });
     });
@@ -42,7 +42,9 @@
   }
   /* ---------- 動物夥伴（存在這台平板上，每位學生各自一隻） ---------- */
   const PETS = ['小兔子', '小熊', '小貓咪', '熊貓', '小狐狸', '柴犬', '小雞', '企鵝', '倉鼠'];
-  const petOf = s => +LS.get('hz_pet_' + s.id, 0) || 0;
+  const petOf = s => Isle.petOf(Isle.balance(s.id).island) || +LS.get('hz_pet_' + s.id, 0) || 0;
+  const kidOf = s => Isle.kidOf(Isle.balance(s.id).island);
+  function setWho(s, kid, pet) { LS.set('hz_pet_' + s.id, pet); Isle.change(s.id, x => { x.who = kid + pet * 16; x.whoT = Date.now(); }); }
   const KIND_SET = { hello: 'think', think: 'think', cheer: 'cheer', comfort: 'comfort' };
   // 有選夥伴就用夥伴的動作圖，沒選就隨機
   function buddyImg(kind, cls) {
@@ -58,7 +60,7 @@
       b.insertAdjacentHTML('beforeend', `<span>${name}</span>`);
       b.onmouseenter = () => {};
       b.onclick = () => {
-        LS.set('hz_pet_' + s.id, i + 1); HZ.sfx('win');
+        setWho(s, kidOf(s), i + 1); HZ.sfx('win');
         b.classList.add('picked');
         speak(`你選了${name}！我們一起加油吧！`, CFG.settings.rate);
         setTimeout(() => pickStudent(s, true), 1100);
@@ -69,14 +71,95 @@
     speak('選一隻你喜歡的動物夥伴', CFG.settings.rate);
   }
   $('changePet').onclick = () => showPetPicker(ME);
-  $('backName2').onclick = () => { show('scrName'); init(); };
+  $('backName2').onclick = () => { ME = null; show('scrName'); init(); };
 
+  /* ---------- 我的小島 ---------- */
+  let FRESH = null, BUY = null;
+  const starTxt = n => `⭐ ${n}`;
+  function drawIsle() {
+    if (!ME) return;
+    const b = Isle.balance(ME.id);
+    $('isleName').textContent = $('isleName2').textContent = `🏝️ ${ME.name}的小島`;
+    ['hubStars', 'isleStars', 'gameStars'].forEach(id => { $(id).textContent = starTxt(b.left); });
+    if (!$('scrTests').classList.contains('hidden')) Isle.render($('hubStage'), ME.id, b.island);
+    if (!$('scrIsle').classList.contains('hidden')) {
+      if (!$('isleStage').querySelector('.drag')) Isle.render($('isleStage'), ME.id, b.island, { fresh: FRESH, onmove: moveItem });
+      const n = Object.keys(b.island.items).length;
+      $('shop').querySelectorAll('.shop-btn').forEach(el => {
+        const c = Isle.BY[el.dataset.k], ok = b.left >= c.cost && n < Isle.MAX_ITEMS;
+        el.classList.toggle('lock', !ok);
+        el.querySelector('small').textContent = n >= Isle.MAX_ITEMS ? '小島滿了' : ok ? `⭐ ${c.cost}` : `還差 ${c.cost - b.left} ⭐`;
+      });
+    }
+  }
+  function moveItem(id, p) {
+    FRESH = null;
+    Isle.change(ME.id, x => { const it = x.items[id]; if (it) { it.x = Math.round(p[0] * 10) / 10; it.y = Math.round(p[1] * 10) / 10; it.t = Date.now(); } });
+    sfx('snap'); drawIsle();
+  }
+  async function syncIsle() {
+    if (!ME) return;
+    const s = ME; $('syncLine').textContent = '☁️ 同步中…';
+    const ok = await Isle.sync(s.id);
+    if (ME !== s) return;
+    $('syncLine').textContent = ok ? (Store.isRemote() ? '☁️ 小島已同步，換平板也看得到' : '') : '⚠️ 現在沒有網路，先存在這台平板';
+    drawIsle();
+  }
+  function openIsle() {
+    FRESH = null;
+    if (!$('shop').children.length) Isle.CATALOG.forEach(c => {
+      const el = document.createElement('button'); el.className = 'shop-btn'; el.dataset.k = c.k;
+      el.innerHTML = `<img src="${c.img}" alt=""><span>${c.name}</span><small></small>`;
+      el.onclick = () => askBuy(c);
+      $('shop').appendChild(el);
+    });
+    show('scrIsle'); drawIsle();
+  }
+  function askBuy(c) {
+    const left = Isle.balance(ME.id).left;
+    if (left < c.cost) { sfx('oops'); toast(`再寫字拿 ${c.cost - left} 顆星，就可以蓋${c.name}！`); return; }
+    if (Object.keys(Isle.balance(ME.id).island.items).length >= Isle.MAX_ITEMS) { toast('小島已經蓋滿了，好厲害！'); return; }
+    BUY = c; $('buyImg').src = c.img; $('buyTitle').textContent = `要蓋${c.name}嗎？`;
+    $('buyCost').textContent = `用掉 ⭐ ${c.cost}，還剩 ⭐ ${left - c.cost}`;
+    $('buyModal').classList.remove('hidden');
+  }
+  $('buyNo').onclick = () => $('buyModal').classList.add('hidden');
+  $('buyYes').onclick = () => {
+    $('buyModal').classList.add('hidden');
+    const c = BUY; BUY = null;
+    if (!c || Isle.balance(ME.id).left < c.cost) return;
+    FRESH = HZ.uid();
+    Isle.change(ME.id, x => { const [px, py] = Isle.freeSpot(x, c.zone); x.items[FRESH] = { k: c.k, x: Math.round(px * 10) / 10, y: Math.round(py * 10) / 10, t: Date.now() }; });
+    drawIsle(); window.scrollTo(0, 0); sfx('win'); party(true); toast(`${c.name}蓋好了！`);
+  };
+  function showKidPicker(s) {
+    const g = $('kidGrid'); g.innerHTML = '';
+    for (let i = 1; i <= Isle.KIDS; i++) {
+      const b = document.createElement('button'); b.className = 'pet-btn' + (kidOf(s) === i ? ' on' : '');
+      b.setAttribute('aria-label', '小島主人 ' + i);
+      b.innerHTML = `<img class="kid-img" src="${Isle.DIR}kid${i}.webp" alt="">`;
+      b.onclick = () => { setWho(s, i, petOf(s)); sfx('win'); b.classList.add('picked'); setTimeout(() => pickStudent(s, true), 700); };
+      g.appendChild(b);
+    }
+    show('scrKid');
+  }
+  $('goIsle').onclick = $('toIsle').onclick = openIsle;
+  $('backHub').onclick = () => pickStudent(ME);
+  $('changeKid').onclick = () => showKidPicker(ME);
+  // 換到別台平板寫字或蓋小島，回到這台時會更新
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) syncIsle(); });
+  setInterval(() => { if (ME && !document.hidden && (!$('scrTests').classList.contains('hidden') || !$('scrIsle').classList.contains('hidden'))) syncIsle(); }, 25000);
+
+  async function enterStudent(s) {
+    ME = s; LS.set('hz_last_student', s.id);
+    // 這台平板第一次用：先看後台有沒有選過主人和夥伴
+    if (!kidOf(s) || !petOf(s)) { toast('正在找你的小島…', 6000); await Isle.sync(s.id); toast('找到了！', 600); if (ME !== s) return; }
+    pickStudent(s);
+  }
   function pickStudent(s, fromPet) {
     ME = s; LS.set('hz_last_student', s.id);
-    if (!petOf(s) && !fromPet) return showPetPicker(s);
-    const p = petOf(s);
-    $('myPet').innerHTML = '';
-    if (p) { $('myPet').appendChild(HZ.animalImg(`images/animals/cheer${p}.webp`, 'my-pet-img')); $('myPet').insertAdjacentHTML('beforeend', `<span>我的夥伴：${PETS[p - 1]}</span>`); }
+    if (!kidOf(s)) return showKidPicker(s);
+    if (!petOf(s)) return showPetPicker(s);
     $('whoT').textContent = '👤 ' + s.name;
     const tests = CFG.tests.filter(t => t.active !== false && assigned(t, s));
     const list = $('testList'); list.innerHTML = '';
@@ -89,7 +172,7 @@
     });
     $('teacherTests').classList.toggle('hidden', !tests.length);
     renderBanks();
-    show('scrTests');
+    show('scrTests'); drawIsle(); syncIsle();
     if (tests.length === 1) speak('你好，' + s.name + '。按開始，就可以挑戰囉！', CFG.settings.rate);
   }
   function assigned(t, s) {
@@ -175,7 +258,7 @@
   function startTest(t) {
     TEST = t; ITEMS = t.items.slice(); QI = 0; RESULTS = [];
     $('whoG').textContent = '👤 ' + ME.name;
-    show('scrGame');
+    show('scrGame'); drawIsle();
     if (!pad) {
       pad = new HZ.Pad($('pad'));
       $('tPen').onclick = () => { pad.eraser = false; $('tPen').classList.add('on'); $('tEraser').classList.remove('on'); };
@@ -426,6 +509,11 @@
       secs: Math.round((Date.now() - Q.t0) / 1000), img: (Q.imgs || []).slice(-1)[0] || '',
     };
     RESULTS.push(r);
+    const got = Isle.addResult(ME.id, r);
+    if (got) {
+      const gs = $('gameStars'); gs.dataset.plus = `+${got}⭐`; drawIsle();
+      gs.classList.remove('gain'); void gs.offsetWidth; gs.classList.add('gain');
+    }
     Store.addResult(r).then(ok => $('offline').classList.toggle('hidden', ok !== false));
   }
   function showNext() {
@@ -453,6 +541,9 @@
     }).join('');
     $('needBox').classList.toggle('hidden', !need.length);
     $('needChars').textContent = need.map(r => r.char).join('　');
+    const got = RESULTS.reduce((a, r) => a + Isle.points(r), 0);
+    $('earnBox').textContent = `🏝️ 這次得到 ⭐ ${got}，可以拿去蓋小島！`;
+    $('earnBox').classList.toggle('hidden', !got);
     $('doneMascot').innerHTML = ''; $('doneMascot').appendChild(buddyImg(stars >= 2 ? 'cheer' : 'comfort', 'done-animal'));
     if (stars >= 2) setTimeout(() => party(), 300);
     show('scrDone');
@@ -460,7 +551,7 @@
   }
   $('againBtn').onclick = () => TEST.self ? startSelf() : startTest(TEST); // 自選的會重新抽字
   $('homeBtn').onclick = () => pickStudent(ME);
-  $('backName').onclick = () => { show('scrName'); init(); };
+  $('backName').onclick = () => { ME = null; show('scrName'); init(); };
   $('quitGame').onclick = () => { if (confirm('確定要離開嗎？已作答的題目會保留。')) pickStudent(ME); };
 
   function party(small) {
