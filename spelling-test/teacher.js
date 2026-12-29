@@ -99,7 +99,7 @@
     HZ.lessonChars(grade, lesson).forEach(it => {
       const b = document.createElement('button');
       const on = SEL.some(x => x.c === it.c);
-      b.className = 'chip' + (on ? ' on' : ''); b.textContent = it.c; b.title = it.w + '：' + it.s;
+      b.className = 'chip' + (on ? ' on' : ''); b.innerHTML = HZ.charHtml(it.c); b.title = it.w + '：' + it.s;
       b.onclick = () => { toggle(it); };
       box.appendChild(b);
     });
@@ -281,7 +281,7 @@
       const hint = Isle.cleanHints(r.hints), extra = [hint && '提示:' + hint, r.puzzle && '拼字' + r.puzzle, r.traceMiss !== '' && r.traceMiss != null && '描錯' + r.traceMiss + '筆'].filter(Boolean).join('<br>');
       tr.innerHTML = `<td class="muted">${d.getMonth() + 1}/${d.getDate()} ${d.toTimeString().slice(0, 5)}</td>
         <td>${esc(r.student)}<div class="muted">${esc(gradeOf(r))}</div></td><td><span class="pill">${esc(r.group)}</span></td><td class="muted">${esc(r.testName)}</td>
-        <td style="font-size:30px">${esc(r.char)}<div class="muted">${esc(r.word)}</div></td>
+        <td style="font-size:30px">${HZ.charHtml(r.char)}<div class="muted">${esc(r.word)}</div></td>
         <td>${r.img ? `<img class="thumb" src="${r.img}">` : ''}</td>
         <td style="font-size:18px">${esc(r.cands)}</td>
         <td class="${f === 'Y' ? 'ok' : f === 'N' ? 'no' : 'q'}">${f === 'Y' ? '✔ 對' : f === 'N' ? '✘ 錯' : '？待確認'}${isNeed(r) ? '<div class="need-tag">⚠ 需加強</div>' : ''}${r.override ? '<div class="muted">老師改判</div>' : ''}</td>
@@ -443,7 +443,7 @@
     $('aChars').innerHTML = list.map(o => {
       const rate = pct(o.H + o.N, o.n - o.Q || 1);
       const who = Object.entries(o.who).map(([n, s]) => `<span class="pill ${s === 'N' ? 'st-n' : 'st-h'}">${esc(n)}</span>`).join(' ');
-      return `<tr${o.N ? ' class="need-row"' : ''}><td style="font-size:30px">${esc(o.c)}</td><td>${esc(o.w || '')}</td><td>${o.n}</td><td>${o.Y}</td><td>${o.H}</td><td>${o.N ? '<b style="color:#c45c00">' + o.N + '</b>' : 0}</td>
+      return `<tr${o.N ? ' class="need-row"' : ''}><td style="font-size:30px">${HZ.charHtml(o.c)}</td><td>${esc(o.w || '')}</td><td>${o.n}</td><td>${o.Y}</td><td>${o.H}</td><td>${o.N ? '<b style="color:#c45c00">' + o.N + '</b>' : 0}</td>
         <td class="rate" style="color:${rate >= 50 ? '#c0392b' : rate >= 25 ? '#b7791f' : '#2e7d43'}">${rate}%</td><td>${who || '<span class="muted">—</span>'}</td></tr>`;
     }).join('') || '<tr><td colspan="8" class="muted">沒有資料</td></tr>';
   }
@@ -515,7 +515,7 @@
       if (P_CHARS.length > 1) { const h = document.createElement('div'); h.style.cssText = 'width:100%;font-weight:700;margin-top:6px'; h.textContent = grp.stu.name + '（' + (grp.stu.grade || '') + '）'; box.appendChild(h); }
       grp.items.forEach((it, i) => {
         total++;
-        const b = document.createElement('button'); b.className = 'chip on x' + (it.need ? ' need' : ''); b.textContent = it.c;
+        const b = document.createElement('button'); b.className = 'chip on x' + (it.need ? ' need' : ''); b.innerHTML = HZ.charHtml(it.c);
         b.title = (it.w || '') + (it.n ? `（錯 ${it.n} 次）` : '') + '｜點一下拿掉';
         b.onclick = () => { grp.items.splice(i, 1); renderPChips(); renderWs(); };
         box.appendChild(b);

@@ -147,9 +147,15 @@
   }
   const strokeCache = {};
   async function loadStrokes(c) {
-    const local = findChar(c);
-    if (local && local.st) return { strokes: local.st, medians: local.md, radStrokes: local.rad, g: local.g };
+    // 筆順一律用教育部標準楷書：課本生字直接載入，其他字到 strokes/ 找；真的沒有才用外部資料
+    const conv = m => ({ strokes: m.st, medians: m.md, g: m.g || null, moe: true });
+    if ((window.MOE_ST || {})[c]) return conv(MOE_ST[c]);
     if (strokeCache[c]) return strokeCache[c];
+    try {
+      const r = await fetch('strokes/' + c.codePointAt(0) % 64 + '.json');
+      const m = r.ok && (await r.json())[c];
+      if (m) return (strokeCache[c] = conv(m));
+    } catch (e) {}
     try {
       const r = await fetch('https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/' + encodeURIComponent(c) + '.json');
       if (!r.ok) throw new Error('no data');
@@ -160,6 +166,11 @@
     } catch (e) { strokeCache[c] = null; return null; }
   }
 
+  /* 單一國字用標準楷書的字形畫出來，每台平板看到的都一樣 */
+  function charHtml(c) {
+    const k = strokeCache[c], m = (window.MOE_ST || {})[c] || (k && k.moe && { st: k.strokes });
+    return m ? `<svg class="ci" role="img" aria-label="${esc(c)}" viewBox="0 0 1024 1024"><g transform="translate(0,900) scale(1,-1)">${m.st.map(d => `<path d="${d}"/>`).join('')}</g></svg>` : esc(c);
+  }
   /* 把一個題目整理成完整資訊 */
   function promptText(item) {
     const w = item.w || '';
@@ -494,7 +505,7 @@
   }
 
   window.HZ = {
-    LS, Store, WD, lessonChars, findChar, loadStrokes, promptText, blankWord, blankSentence,
+    LS, Store, WD, charHtml, lessonChars, findChar, loadStrokes, promptText, blankWord, blankSentence,
     animalImg, animalFor, wordImage, speak, voiceName, waitVoices, Pad, recognize, judge, partGroups, partBBox, svgEl, gridSvg, partGroupEl, scatteredSvg, fullCharSvg, partColoredSvg,
     uid, esc, toast, sfx, GROUP_NAMES, GRADES, NO_GRADE, byGrade, COLORS, DEFAULT_SETTINGS,
   };

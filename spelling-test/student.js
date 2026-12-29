@@ -362,7 +362,7 @@
       sec.innerHTML = `<div class="char-name">${esc(lessonName(BANK, l))}</div>`;
       const g = document.createElement('div'); g.className = 'char-grid'; sec.appendChild(g);
       chars.forEach(x => {
-        const k = l + '|' + x.c, el = document.createElement('button'); el.className = 'char-btn'; el.textContent = x.c;
+        const k = l + '|' + x.c, el = document.createElement('button'); el.className = 'char-btn'; el.dataset.c = x.c; el.innerHTML = HZ.charHtml(x.c);
         const paint = () => { el.classList.toggle('on', !OFF.has(k)); el.setAttribute('aria-pressed', !OFF.has(k)); };
         // 自己勾了字，就是勾幾個考幾個
         el.onclick = () => { OFF.has(k) ? OFF.delete(k) : OFF.add(k); COUNT = 0; sfx('pop'); paint(); updatePick(); };
@@ -475,7 +475,7 @@
       box.appendChild(img);
     } else box.appendChild(HZ.animalImg('think', 'pic-animal'));
   }
-  function fillBlank() { document.querySelectorAll('#pWord .blank,#pSent .blank').forEach(b => { b.textContent = Q.item.c; b.classList.add('ok'); }); }
+  function fillBlank() { document.querySelectorAll('#pWord .blank,#pSent .blank').forEach(b => { b.innerHTML = HZ.charHtml(Q.item.c); b.classList.add('ok'); }); }
   function buddySay(kind, text) {
     const b = $('buddy');
     (b.querySelector('img,.animal-emoji')).replaceWith(buddyImg(kind));
@@ -730,10 +730,10 @@
       const nd = (r.hints || '').includes('需加強');
       const cls = r.correct === 'Y' ? 'ok' : nd ? 'need' : r.correct === '?' ? '' : 'no';
       const tag = r.correct === 'Y' ? '✔ 一次就對' : nd ? '⚠ 要加強' : r.correct === '?' ? '待老師看' : '看提示寫對';
-      return `<div class="sum-item ${cls}">${esc(r.char)}<small>${tag}</small></div>`;
+      return `<div class="sum-item ${cls}">${HZ.charHtml(r.char)}<small>${tag}</small></div>`;
     }).join('');
     $('needBox').classList.toggle('hidden', !need.length);
-    $('needChars').textContent = need.map(r => r.char).join('　');
+    $('needChars').innerHTML = need.map(r => HZ.charHtml(r.char)).join(' ');
     const got = RESULTS.reduce((a, r) => a + Isle.points(r), 0);
     clearParty();
     const sum = k => RESULTS.reduce((a, r) => a + Isle.bonusOf(r.hints, k), 0);
