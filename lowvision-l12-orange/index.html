@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>橘子 弱視生閱讀樂園</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, one thing at a time, for a student with vision 0.003
+   IDEA: a 竹簡 read line by line, each sentence its own screen
+   PICTURE: the sentence itself, huge, with key words underlined
+   COLOUR and TYPE: high-contrast modes (黑底黃字 default), Noto Sans TC 900
+   LAYOUT: thin top bar, one giant card, two giant buttons at the bottom */
+:root{--nx:#0a5bd8;--qbg:#2b2600;--spk:#ff3b3b;--bg:#000;--ink:#ffe600;--key:#ffffff;--dim:#8a7d00;--ok:#5dff7a;--no:#ff7b7b;--z:1}
+body.m2{--qbg:#262626;--bg:#000;--ink:#fff;--key:#ffe600;--dim:#888;--ok:#5dff7a;--no:#ff8a8a}
+body.m3{--qbg:#fff3a8;--spk:#d40000;--bg:#fff;--ink:#000;--key:#0033cc;--dim:#777;--ok:#007a1f;--no:#c00000}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:900;display:flex;flex-direction:column;overflow-x:clip}
+button{font:inherit;color:var(--ink);background:var(--bg);border:4px solid var(--ink);border-radius:16px;cursor:pointer;min-height:56px}
+button:focus-visible{outline:6px solid var(--key);outline-offset:4px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-bottom:4px solid var(--ink);font-size:22px}
+.bar button{font-size:22px;padding:4px 14px}
+.bar .where{flex:1 1 200px;font-size:26px}
+main{flex:1;display:flex;flex-direction:column;justify-content:safe center;padding:clamp(16px,3vw,40px);overflow-y:auto}
+.lab{font-size:calc(28px*var(--z));margin-bottom:.4em;display:flex;gap:.5em;align-items:center}
+.lab span{border:3px solid var(--ink);padding:0 .4em;border-radius:10px}
+.big{font-size:calc(clamp(44px,7.5vw,110px)*var(--z));line-height:1.35;letter-spacing:.04em;overflow-wrap:anywhere}
+.mid{font-size:calc(clamp(36px,5.5vw,80px)*var(--z));line-height:1.4;overflow-wrap:anywhere}
+.small{font-size:calc(clamp(26px,3.6vw,52px)*var(--z));line-height:1.4;margin-bottom:.5em;padding-bottom:.3em;border-bottom:4px solid var(--ink)}
+u{text-decoration-thickness:.09em;text-underline-offset:.15em;color:var(--key)}
+.vocab div{padding:.15em 0;border-bottom:3px dashed var(--dim)}
+.vocab b{color:var(--key)}
+.opts{display:grid;gap:20px;margin-top:.6em}
+.opt{font-size:calc(clamp(34px,5vw,72px)*var(--z));text-align:left;padding:.3em .6em;line-height:1.3}
+.opt.ok{border-color:var(--ok);color:var(--ok);border-width:8px}
+.opt.no{border-color:var(--no);color:var(--no);text-decoration:line-through}
+.fb{font-size:calc(clamp(30px,4.5vw,64px)*var(--z));margin-top:.5em;min-height:1.4em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.nav{display:flex;gap:12px;padding:12px;border-top:4px solid var(--ink)}
+.nav button{flex:1;font-size:clamp(30px,4.5vw,56px);padding:.15em}
+.nav #next{background:var(--nx);color:#fff;border-color:var(--nx)}
+.nav #next:hover{filter:brightness(1.1)}
+.nav .say{flex:0 0 auto;padding:.15em .6em}
+.home{display:grid;gap:20px;max-width:1100px;width:100%;margin:auto}
+.hg{display:grid;grid-template-columns:1fr;gap:18px}.per{grid-column:1/-1;font-size:clamp(34px,4.5vw,56px);border-bottom:5px solid var(--ink)}.hr{display:flex;gap:10px;align-items:center}.hr{gap:20px}.hr .spk{padding:0;margin:0;font-size:56px;flex:none;width:clamp(110px,12vw,150px);height:110px;border-width:6px}.nav button{white-space:nowrap}@media(max-width:900px){.nav button{font-size:28px}}.hr button:not(.spk){flex:1}
+.home h1{font-size:clamp(56px,8vw,110px);margin:0;line-height:1.1}
+.home button:not(.spk){font-size:clamp(34px,4.4vw,58px);padding:.2em;text-align:left;padding-left:.5em}
+.spk{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;font-size:.8em;width:1.5em;height:1.5em;min-width:84px;min-height:84px;margin-right:.3em;padding:0;border-width:5px;border-radius:50%;line-height:1}
+.spk svg{width:62%;height:62%;fill:currentColor}
+@media(max-height:850px){main.quiz>.lab{display:none}.quiz .opts{gap:10px;margin-top:.3em}.quiz .fb{margin-top:.25em}main.quiz{padding-block:12px}}.big .spk{max-width:150px;max-height:150px}
+.spk{color:var(--spk);border-color:var(--spk)}
+.spk.on{background:var(--spk);color:#fff}
+.row{display:flex;gap:16px;align-items:stretch}.row .opt{flex:1}.row .spk{height:auto;width:clamp(96px,11vw,150px);font-size:40px;margin:0;border-radius:20px}
+.qrbox{position:fixed;inset:0;background:var(--bg);z-index:9;display:flex;align-items:center;justify-content:center;padding:16px}
+.qrbox[hidden]{display:none}
+.qrin{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center;text-align:center}
+.qrsvg{background:#fff;padding:12px;border-radius:12px;width:min(70vh,80vw)}.qrsvg svg{display:block;width:100%;height:auto}.qrsvg path{fill:#000}
+.qrt{font-size:clamp(28px,4vw,52px);line-height:1.4}.qrin button{font-size:36px;padding:0 1em}
+main.quiz{background:var(--qbg)}
+.score{font-size:calc(clamp(40px,6vw,90px)*var(--z))}
+@media (prefers-reduced-motion:no-preference){main>*{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(12px)}}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="where" id="where">橘子</div>
+  <button id="zm" aria-label="字變小">字－</button>
+  <button id="zp" aria-label="字變大">字＋</button>
+  <button id="mode">換顏色</button>
+  <button id="auto">自動朗讀：開</button>
+  <button id="rate">語速：慢</button>
+  <button id="voiceBtn">聲音：曉臻</button>
+  <button id="qrBtn">QR碼</button>
+  <button id="homeBtn">目錄</button>
+</div>
+<div id="qrBox" class="qrbox" hidden><div class="qrin"><div class="qrsvg" id="qrSvg"></div><div class="qrt" id="qrMsg"></div><button id="qrClose">關閉</button></div></div>
+<main id="main" aria-live="polite"></main>
+<div class="nav" id="nav">
+  <button id="prev">◀ 上一頁</button>
+  <button id="say" class="say" aria-label="再念一次">🔊 念</button>
+  <button id="home2" class="say" aria-label="回首頁">🏠 首頁</button>
+  <button id="next">下一頁 ▶</button>
+</div>
+<script src="lib/qrcode.js"></script>
+<script>
+{
+const P=[{"name": "故事背景", "title": "讀之前先知道", "per": "第1節", "s": [{"k": null, "a": "〈橘子〉是一篇日本的短篇小說。", "v": []}, {"k": null, "a": "作者是芥川龍之介。", "v": []}, {"k": null, "a": "故事發生在一百多年前的冬天。", "v": []}, {"k": null, "a": "那時候的火車燒煤炭，會冒出濃濃的黑煙。", "v": []}, {"k": null, "a": "二等車票比較貴，三等車票比較便宜。", "v": []}, {"k": null, "a": "故事裡的「我」，就是主角。", "v": []}], "q": [{"q": "故事裡的「我」是誰？", "o": ["女孩", "主角"], "a": 1, "h": "故事裡的「我」，就是說故事的人。"}, {"q": "拿三等車票的人，可能怎麼樣？", "o": ["錢比較少", "錢比較多"], "a": 0, "h": "三等車票比較便宜。"}]}, {"name": "第1到3段", "title": "疲倦的傍晚", "per": "第1節", "s": [{"k": "一", "a": "冬天的傍晚，我坐在二等[車廂]裡，等火車出發。", "v": [["車廂", "火車載客的地方"]]}, {"k": "一", "a": "車廂裡沒有別的乘客。", "v": []}, {"k": "一", "a": "我的心裡充滿說不出的疲倦，", "v": []}, {"k": "一", "a": "像快要下雪的天空一樣[沉鬱]。", "v": [["沉鬱", "心情沉重、不開心"]]}, {"k": "二", "a": "火車快開了，我[漫不經心]的看著窗外。", "v": [["漫不經心", "不專心，不在意"]]}, {"k": "二", "a": "突然，傳來一陣[木屐]聲。", "v": [["木屐", "木頭做的鞋"]]}, {"k": "二", "a": "一個十三、四歲的女孩，[神色慌張]的走進來。", "v": [["神色慌張", "臉上看起來很緊張"]]}, {"k": "二", "a": "火車晃了一下，開動了。", "v": []}, {"k": "三", "a": "女孩坐在我對面。", "v": []}, {"k": "三", "a": "她乾枯的頭髮盤成[髮髻]，紅紅的臉頰乾裂了，", "v": [["髮髻", "盤起來的頭髮"]]}, {"k": "三", "a": "髒圍巾[有氣無力]的垂在[包袱]上。", "v": [["有氣無力", "沒有精神和力氣"], ["包袱", "用布包起來的行李"]]}, {"k": "三", "a": "她的手長滿[凍瘡]，緊緊抓著三等車票。", "v": [["凍瘡", "太冷，皮膚紅腫受傷"]]}], "q": [{"q": "主角在等火車時，心情怎麼樣？", "o": ["很疲倦", "很興奮"], "a": 0, "h": "他的心，像快要下雪的天空一樣沉鬱。"}, {"q": "女孩拿三等車票，為什麼走進二等車廂？", "o": ["想找主角聊天", "太慌張，走錯了"], "a": 1, "h": "女孩神色慌張的走進來。"}, {"q": "從外表推論，女孩的生活怎麼樣？", "o": ["很輕鬆", "很辛苦"], "a": 1, "h": "她的頭髮乾枯，手長滿凍瘡。"}]}, {"name": "第4到5段", "title": "打不開的車窗", "per": "第1節", "s": [{"k": "四", "a": "女孩走錯了車廂，樣子又很[狼狽]。", "v": [["狼狽", "樣子很糟、很亂"]]}, {"k": "四", "a": "看著她，我覺得這個世界也是這樣，", "v": []}, {"k": "四", "a": "讓人[疲憊]，又[索然無味]。", "v": [["疲憊", "非常累"], ["索然無味", "很無聊，沒意思"]]}, {"k": "四", "a": "我[心灰意冷]，閉上了眼睛。", "v": [["心灰意冷", "很失望，沒有希望"]]}, {"k": "四", "a": "過了幾分鐘，我被聲音吵醒。", "v": []}, {"k": "四", "a": "女孩竟然坐到我身邊，一直想打開車窗。", "v": []}, {"k": "四", "a": "車窗很難開，她的臉頰更紅了，", "v": []}, {"k": "四", "a": "不停的喘氣、吸鼻涕。", "v": []}, {"k": "五", "a": "我不知道她為什麼要開窗，只是[冷眼旁觀]。", "v": [["冷眼旁觀", "冷冷的看，不幫忙"]]}, {"k": "五", "a": "火車發出[淒厲]的聲音，衝進[隧道]。", "v": [["淒厲", "聲音又尖又悲傷"], ["隧道", "穿過山的通道"]]}, {"k": "五", "a": "這時，女孩[卯足全力]，把車窗打開了。", "v": [["卯足全力", "用上全部的力氣"]]}, {"k": "五", "a": "黑煙衝進車廂，我咳到喘不過氣。", "v": []}], "q": [{"q": "主角冷眼旁觀，心裡可能怎麼想？", "o": ["這件事和我沒關係", "我想趕快幫忙她"], "a": 0, "h": "冷眼旁觀，就是冷冷的看，不幫忙。"}, {"q": "車窗很難開，女孩為什麼還是一直開？", "o": ["她覺得很無聊", "她有重要的事要做"], "a": 1, "h": "她累到喘氣，還是不放棄。"}, {"q": "車窗打開後，發生什麼事？", "o": ["黑煙衝進來", "雪花飄進來"], "a": 0, "h": "主角咳到喘不過氣。"}]}, {"name": "第6到7段", "title": "飛出去的橘子", "per": "第1節", "s": [{"k": "六", "a": "女孩一點也不在意我，", "v": []}, {"k": "六", "a": "[全神貫注]的看著前方。", "v": [["全神貫注", "非常專心"]]}, {"k": "六", "a": "火車離開隧道，來到一條[岔路]。", "v": [["岔路", "從大路分出來的小路"]]}, {"k": "六", "a": "[欄柵]後面，站著三個紅臉蛋的男孩。", "v": [["欄柵", "用木條做成的圍籬"]]}, {"k": "六", "a": "他們個子[矮小]，站在[陰暗]的天空下，", "v": [["矮小", "長得不高"], ["陰暗", "光線很暗，不明亮"]]}, {"k": "六", "a": "衣服的顏色也很[暗淡]。", "v": [["暗淡", "顏色不鮮豔"]]}, {"k": "六", "a": "他們看到火車，一起舉高手大喊。", "v": []}, {"k": "七", "a": "就在這時，女孩伸出長滿凍瘡的手，用力揮動。", "v": []}, {"k": "七", "a": "五、六顆橘子，從車窗朝男孩們的頭上落下。", "v": []}, {"k": "七", "a": "陽光照著橘子，看起來好溫暖。", "v": []}, {"k": "七", "a": "我停住呼吸，[頓時][恍然大悟]。", "v": [["頓時", "馬上、立刻"], ["恍然大悟", "忽然完全明白了"]]}], "q": [{"q": "女孩為什麼一直看著前方？", "o": ["她喜歡看風景", "她在等前面的人"], "a": 1, "h": "男孩們一出現，女孩就用力揮手。"}, {"q": "女孩為什麼要丟橘子？猜猜看。", "o": ["想送給男孩們", "橘子壞掉了"], "a": 0, "h": "橘子朝男孩們的頭上落下。"}]}, {"name": "第8到9段", "title": "主角的心情變了", "per": "第2節", "s": [{"k": "八", "a": "我想，女孩是要到外地工作。", "v": []}, {"k": "八", "a": "三個男孩是她的弟弟，特地來為她[送行]。", "v": [["送行", "和要離開的人道別"]]}, {"k": "八", "a": "她從車窗[扔]出懷裡的橘子，是要送給弟弟們。", "v": [["扔", "丟出去"]]}, {"k": "八", "a": "[蒼茫]的[暮色]中，", "v": [["蒼茫", "又大又遠，看不清楚"], ["暮色", "傍晚的天色"]]}, {"k": "八", "a": "弟弟們像小鳥一樣，歡快的叫著。", "v": []}, {"k": "八", "a": "鮮豔的橘子朝他們的頭上飛落。", "v": []}, {"k": "八", "a": "這一切，很快就從我眼前滑過了。", "v": []}, {"k": "九", "a": "可是，此時此刻的情景，深深[烙印]在我的心中。", "v": [["烙印", "記得很深，忘不了"]]}, {"k": "九", "a": "我的心裡升起一股[喜悅]。", "v": [["喜悅", "開心"]]}, {"k": "九", "a": "我抬起頭，用[全然不同]的眼光看著女孩。", "v": [["全然不同", "完全不一樣"]]}, {"k": "九", "a": "這時，我才忘記了疲倦，", "v": []}, {"k": "九", "a": "也忘記了[鬱悶]又無聊的人生。", "v": [["鬱悶", "心裡悶悶的，不快樂"]]}], "q": [{"q": "女孩為什麼一定要打開車窗？", "o": ["要把橘子丟給弟弟", "車廂裡太熱了"], "a": 0, "h": "弟弟們在火車外面，為她送行。"}, {"q": "主角看女孩的眼光，變得怎麼樣？", "o": ["覺得她更狼狽", "被她感動了"], "a": 1, "h": "主角的心裡升起一股喜悅。"}, {"q": "最後，主角忘記了什麼？", "o": ["疲倦和鬱悶", "他的車票"], "a": 0, "h": "想一想，主角一開始的心情是什麼。"}]}, {"name": "整理故事", "title": "故事說了什麼", "per": "第2節", "s": [{"k": null, "a": "背景：冬天的傍晚，主角一個人坐在車廂裡，很疲倦。", "v": []}, {"k": null, "a": "原因：一個神色慌張的女孩，走進車廂。", "v": []}, {"k": null, "a": "經過：女孩卯足全力打開車窗，", "v": []}, {"k": null, "a": "火車在隧道裡，黑煙衝了進來。", "v": []}, {"k": null, "a": "結果：女孩把橘子扔給弟弟們。", "v": []}, {"k": null, "a": "主角恍然大悟，心裡很感動。", "v": []}], "q": [{"q": "哪一件事先發生？", "o": ["女孩走進車廂", "女孩丟橘子"], "a": 0, "h": "故事的原因，是有一個人走進車廂。"}, {"q": "如果車窗沒有打開，會怎麼樣？", "o": ["火車會停下來", "弟弟拿不到橘子"], "a": 1, "h": "橘子是從車窗扔出去的。"}, {"q": "主角恍然大悟，他明白了什麼？", "o": ["火車要到站了", "女孩開窗是為了弟弟"], "a": 1, "h": "女孩把橘子扔給弟弟們。"}]}, {"name": "心情和人物", "title": "主角的心情、女孩的特質", "per": "第2節", "s": [{"k": null, "a": "一開始，主角很沉鬱、疲倦。", "v": []}, {"k": null, "a": "看到狼狽的女孩，他覺得索然無味。", "v": []}, {"k": null, "a": "女孩努力開車窗，他冷眼旁觀。", "v": []}, {"k": null, "a": "知道橘子是送給弟弟的，他心裡很喜悅。", "v": []}, {"k": null, "a": "女孩的手長滿凍瘡，生活很辛苦。", "v": []}, {"k": null, "a": "車窗很難開，她還是卯足全力打開。", "v": []}, {"k": null, "a": "她把懷裡的橘子，扔給來送行的弟弟們。", "v": []}], "q": [{"q": "車窗很難開，她還是一直開。女孩是怎樣的人？", "o": ["不放棄的人", "很懶惰的人"], "a": 0, "h": "她卯足全力打開車窗。"}, {"q": "女孩把橘子都送給弟弟，表示什麼？", "o": ["她不喜歡橘子", "她很愛弟弟"], "a": 1, "h": "她的生活很辛苦，橘子對她來說很珍貴。"}, {"q": "女孩先抱著橘子，弟弟先在路邊等。他們可能怎麼樣？", "o": ["事先約好了", "剛好遇到"], "a": 0, "h": "兩邊的人，都先準備好了。"}]}, {"name": "深度閱讀", "title": "作者想說什麼", "per": "第2節", "s": [{"k": null, "a": "前面的課文，很黑暗、很沉重。", "v": []}, {"k": null, "a": "隧道很黑，黑煙衝進車廂，主角又疲倦又鬱悶。", "v": []}, {"k": null, "a": "後面的課文，很明亮、很溫暖。", "v": []}, {"k": null, "a": "陽光照著鮮豔的橘子，弟弟們歡快的叫著。", "v": []}, {"k": null, "a": "從黑暗到明亮，主角的心情也改變了。", "v": []}], "q": [{"q": "先寫黑暗，再寫明亮，想表達什麼？", "o": ["火車開得很快", "心情變得溫暖"], "a": 1, "h": "主角的心情也改變了。"}, {"q": "四周都很暗，只有橘子很鮮豔，有什麼效果？", "o": ["橘子看起來更溫暖", "讓人知道天黑了"], "a": 0, "h": "想一想，在很暗的地方，亮亮的東西會怎麼樣？"}, {"q": "橘子最能代表什麼？", "o": ["冬天的水果", "姐姐對弟弟的愛"], "a": 1, "h": "橘子是姐姐送給弟弟的。"}, {"q": "這篇課文想告訴我們什麼？", "o": ["真心能溫暖別人", "坐火車要小心開窗"], "a": 0, "h": "主角看到姐弟的感情，心裡很感動。"}]}];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mark=s=>esc(s).replace(/\[([^\]]+)\]/g,"<u>$1</u>");
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const spk=t=>`<button class="spk" data-say="${esc(t)}" aria-label="念這一句">${ICON}</button>`;
+const plain=s=>s.replace(/[\[\]]/g,"");
+const rd=s=>s.replace(/[\[\]「」《》〈〉]/g,"");
+let st={z:1,m:2,auto:true,rate:0,v:0};
+try{Object.assign(st,JSON.parse(localStorage.getItem("juzi-lv1")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("juzi-lv1",JSON.stringify(st))}catch(e){}};
+const RATES=[[0.75,"慢",0.85],[0.95,"中",1],[1.1,"快",1.2]];
+
+/* speech */
+let voice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/HsiaoChen|曉臻/.test(v.name))||vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+const AUD={"橘子。請選一個段落。": "ea2c8e2c0d", "黑底黃字": "be551aa525", "黑底白字": "8a755c0bd3", "白底黑字": "f6740d54ae", "自動朗讀開": "4419b53556", "自動朗讀關": "ea8ba35f46", "語速慢": "166a39b912", "語速中": "6928f8e6b3", "語速快": "12791406fb", "曉臻語音": "39ef509568", "答對了！": "774ed3c93b", "再想一想。": "b572c8e91e", "故事背景，讀之前先知道。": "c221623163", "橘子是一篇日本的短篇小說。": "f466acba86", "作者是芥川龍之介。": "85b592cd6b", "故事發生在一百多年前的冬天。": "b77205c43f", "那時候的火車燒煤炭，會冒出濃濃的黑煙。": "3ce20ef947", "二等車票比較貴，三等車票比較便宜。": "1e8f5bdec0", "故事裡的我，就是主角。": "557c554c42", "橘子是一篇日本的短篇小說。作者是芥川龍之介。故事發生在一百多年前的冬天。那時候的火車燒煤炭，會冒出濃濃的黑煙。二等車票比較貴，三等車票比較便宜。故事裡的我，就是主角。": "4187c0f577", "故事裡的我是誰？": "1d5975999e", "故事裡的我是誰？。第一個，女孩。第二個，主角。": "be39ca1b1a", "第1個，女孩": "6fdadfe00e", "第2個，主角": "12299ef884", "答對了！主角。": "9cd48523b9", "再想一想。故事裡的我，就是說故事的人。": "e94b7b0eb0", "拿三等車票的人，可能怎麼樣？": "c500129463", "拿三等車票的人，可能怎麼樣？。第一個，錢比較少。第二個，錢比較多。": "1972feca12", "第1個，錢比較少": "f6828d0312", "第2個，錢比較多": "d32528a1aa", "答對了！錢比較少。": "28090fc10c", "再想一想。三等車票比較便宜。": "2ff7c18ba1", "故事背景測驗結果，一次就答對0題，共2題。全部完成，好棒！": "26c0544f9a", "故事背景測驗結果，一次就答對0題，共2題。還有1題沒有答對。": "3a8f2c53b0", "故事背景測驗結果，一次就答對0題，共2題。還有2題沒有答對。": "690daa62fc", "故事背景測驗結果，一次就答對1題，共2題。全部完成，好棒！": "14d8df9705", "故事背景測驗結果，一次就答對1題，共2題。還有1題沒有答對。": "1e98a723dd", "故事背景測驗結果，一次就答對2題，共2題。全部完成，好棒！": "7fa79aa9db", "第1到3段，疲倦的傍晚。": "1518d33313", "冬天的傍晚，我坐在二等車廂裡，等火車出發。": "92d0da3b0d", "車廂，火車載客的地方": "aec9b715b0", "車廂裡沒有別的乘客。": "599d185d4a", "我的心裡充滿說不出的疲倦，": "afc52e5ca4", "像快要下雪的天空一樣沉鬱。": "5e6b0620ce", "沉鬱，心情沉重、不開心": "5b78d4c0f8", "火車快開了，我漫不經心的看著窗外。": "d5dde9cabd", "漫不經心，不專心，不在意": "3be59e72b4", "突然，傳來一陣木屐聲。": "623a7235c6", "木屐，木頭做的鞋": "1d61d6aebe", "一個十三、四歲的女孩，神色慌張的走進來。": "c3648ee188", "神色慌張，臉上看起來很緊張": "be9980d67b", "火車晃了一下，開動了。": "8c391737fd", "女孩坐在我對面。": "2169204d0b", "她乾枯的頭髮盤成髮髻，紅紅的臉頰乾裂了，": "4306b62f04", "髮髻，盤起來的頭髮": "e8dd64c3c1", "髒圍巾有氣無力的垂在包袱上。": "1145b2e9a2", "有氣無力，沒有精神和力氣": "d6d96b0578", "包袱，用布包起來的行李": "d71dcb29ff", "有氣無力，沒有精神和力氣。包袱，用布包起來的行李": "d1f9c62c43", "她的手長滿凍瘡，緊緊抓著三等車票。": "0e14b937e4", "凍瘡，太冷，皮膚紅腫受傷": "12a6ac5e48", "冬天的傍晚，我坐在二等車廂裡，等火車出發。車廂裡沒有別的乘客。我的心裡充滿說不出的疲倦，像快要下雪的天空一樣沉鬱。火車快開了，我漫不經心的看著窗外。突然，傳來一陣木屐聲。一個十三、四歲的女孩，神色慌張的走進來。火車晃了一下，開動了。女孩坐在我對面。她乾枯的頭髮盤成髮髻，紅紅的臉頰乾裂了，髒圍巾有氣無力的垂在包袱上。她的手長滿凍瘡，緊緊抓著三等車票。": "e872b89eb9", "主角在等火車時，心情怎麼樣？": "01f3d979ae", "主角在等火車時，心情怎麼樣？。第一個，很疲倦。第二個，很興奮。": "98fc044bdb", "第1個，很疲倦": "7b6d06d0cd", "第2個，很興奮": "2cec2e821d", "答對了！很疲倦。": "b5fde251bd", "再想一想。他的心，像快要下雪的天空一樣沉鬱。": "8acf1d05f0", "女孩拿三等車票，為什麼走進二等車廂？": "c3bf58daeb", "女孩拿三等車票，為什麼走進二等車廂？。第一個，想找主角聊天。第二個，太慌張，走錯了。": "9e5689f391", "第1個，想找主角聊天": "a2f78b15ac", "第2個，太慌張，走錯了": "6b04dca69d", "答對了！太慌張，走錯了。": "32c37b4db2", "再想一想。女孩神色慌張的走進來。": "0abf5c0fe3", "從外表推論，女孩的生活怎麼樣？": "e3ffcb4e8e", "從外表推論，女孩的生活怎麼樣？。第一個，很輕鬆。第二個，很辛苦。": "bde390d630", "第1個，很輕鬆": "dd1df043e0", "第2個，很辛苦": "55ad12b474", "答對了！很辛苦。": "bfb606e4b2", "再想一想。她的頭髮乾枯，手長滿凍瘡。": "4200270eb3", "第1到3段測驗結果，一次就答對0題，共3題。全部完成，好棒！": "b56220a95c", "第1到3段測驗結果，一次就答對0題，共3題。還有1題沒有答對。": "c856d770e6", "第1到3段測驗結果，一次就答對0題，共3題。還有2題沒有答對。": "4441b133e3", "第1到3段測驗結果，一次就答對0題，共3題。還有3題沒有答對。": "ea8b87e6ae", "第1到3段測驗結果，一次就答對1題，共3題。全部完成，好棒！": "275e248dcc", "第1到3段測驗結果，一次就答對1題，共3題。還有1題沒有答對。": "4b859dcf73", "第1到3段測驗結果，一次就答對1題，共3題。還有2題沒有答對。": "6bc28b66b8", "第1到3段測驗結果，一次就答對2題，共3題。全部完成，好棒！": "50ab21a6a6", "第1到3段測驗結果，一次就答對2題，共3題。還有1題沒有答對。": "05c6427a48", "第1到3段測驗結果，一次就答對3題，共3題。全部完成，好棒！": "10abe59d1a", "第4到5段，打不開的車窗。": "7f7af90743", "女孩走錯了車廂，樣子又很狼狽。": "d9604e0582", "狼狽，樣子很糟、很亂": "916d276a12", "看著她，我覺得這個世界也是這樣，": "9f7a6f245d", "讓人疲憊，又索然無味。": "f9fe57dc73", "疲憊，非常累": "7a9572064c", "索然無味，很無聊，沒意思": "035975d42b", "疲憊，非常累。索然無味，很無聊，沒意思": "12568f8c1f", "我心灰意冷，閉上了眼睛。": "1e6f0c0e21", "心灰意冷，很失望，沒有希望": "c2ae6d4952", "過了幾分鐘，我被聲音吵醒。": "e386bf5848", "女孩竟然坐到我身邊，一直想打開車窗。": "f5cfbb1c98", "車窗很難開，她的臉頰更紅了，": "83670b9193", "不停的喘氣、吸鼻涕。": "4e043ee8dd", "我不知道她為什麼要開窗，只是冷眼旁觀。": "a862fdf0a6", "冷眼旁觀，冷冷的看，不幫忙": "a827848050", "火車發出淒厲的聲音，衝進隧道。": "70a292d989", "淒厲，聲音又尖又悲傷": "ccc371edcd", "隧道，穿過山的通道": "ec49f24883", "淒厲，聲音又尖又悲傷。隧道，穿過山的通道": "4676985c2f", "這時，女孩卯足全力，把車窗打開了。": "5051c9c9bb", "卯足全力，用上全部的力氣": "f632bbe2a7", "黑煙衝進車廂，我咳到喘不過氣。": "57d332cef0", "女孩走錯了車廂，樣子又很狼狽。看著她，我覺得這個世界也是這樣，讓人疲憊，又索然無味。我心灰意冷，閉上了眼睛。過了幾分鐘，我被聲音吵醒。女孩竟然坐到我身邊，一直想打開車窗。車窗很難開，她的臉頰更紅了，不停的喘氣、吸鼻涕。我不知道她為什麼要開窗，只是冷眼旁觀。火車發出淒厲的聲音，衝進隧道。這時，女孩卯足全力，把車窗打開了。黑煙衝進車廂，我咳到喘不過氣。": "b2880c6fd5", "主角冷眼旁觀，心裡可能怎麼想？": "621cae4c0a", "主角冷眼旁觀，心裡可能怎麼想？。第一個，這件事和我沒關係。第二個，我想趕快幫忙她。": "6353d6b51b", "第1個，這件事和我沒關係": "92e03c8deb", "第2個，我想趕快幫忙她": "01ab2cda25", "答對了！這件事和我沒關係。": "40424cf9b8", "再想一想。冷眼旁觀，就是冷冷的看，不幫忙。": "4936b77e83", "車窗很難開，女孩為什麼還是一直開？": "49a447e4a7", "車窗很難開，女孩為什麼還是一直開？。第一個，她覺得很無聊。第二個，她有重要的事要做。": "b8e64cd906", "第1個，她覺得很無聊": "cc2b30c83f", "第2個，她有重要的事要做": "542c85624f", "答對了！她有重要的事要做。": "5ab96c4df9", "再想一想。她累到喘氣，還是不放棄。": "e91f0ef96a", "車窗打開後，發生什麼事？": "e6d8c194c6", "車窗打開後，發生什麼事？。第一個，黑煙衝進來。第二個，雪花飄進來。": "d5f4e84f0e", "第1個，黑煙衝進來": "41f1252355", "第2個，雪花飄進來": "ef9e28e996", "答對了！黑煙衝進來。": "9b6782d629", "再想一想。主角咳到喘不過氣。": "2dc9c71dc5", "第4到5段測驗結果，一次就答對0題，共3題。全部完成，好棒！": "274feb2699", "第4到5段測驗結果，一次就答對0題，共3題。還有1題沒有答對。": "80507cbe15", "第4到5段測驗結果，一次就答對0題，共3題。還有2題沒有答對。": "019c257dfd", "第4到5段測驗結果，一次就答對0題，共3題。還有3題沒有答對。": "928e4b7aed", "第4到5段測驗結果，一次就答對1題，共3題。全部完成，好棒！": "543b98fbf2", "第4到5段測驗結果，一次就答對1題，共3題。還有1題沒有答對。": "eedfaad2a6", "第4到5段測驗結果，一次就答對1題，共3題。還有2題沒有答對。": "bfbefb5e79", "第4到5段測驗結果，一次就答對2題，共3題。全部完成，好棒！": "076dc4a159", "第4到5段測驗結果，一次就答對2題，共3題。還有1題沒有答對。": "2e772aaca2", "第4到5段測驗結果，一次就答對3題，共3題。全部完成，好棒！": "0797a8f0f8", "第6到7段，飛出去的橘子。": "23aac150e4", "女孩一點也不在意我，": "d98e488477", "全神貫注的看著前方。": "52f794ea9e", "全神貫注，非常專心": "5622c7bf02", "火車離開隧道，來到一條岔路。": "df10090ce8", "岔路，從大路分出來的小路": "9730c89ec2", "欄柵後面，站著三個紅臉蛋的男孩。": "53aa467bf6", "欄柵，用木條做成的圍籬": "3902ca47b3", "他們個子矮小，站在陰暗的天空下，": "8f2e685381", "矮小，長得不高": "cfc04267fb", "陰暗，光線很暗，不明亮": "1be7cdd587", "矮小，長得不高。陰暗，光線很暗，不明亮": "57585b40f4", "衣服的顏色也很暗淡。": "7d003519cc", "暗淡，顏色不鮮豔": "297688026d", "他們看到火車，一起舉高手大喊。": "6f2f9c4c36", "就在這時，女孩伸出長滿凍瘡的手，用力揮動。": "52cc2f2ad9", "五、六顆橘子，從車窗朝男孩們的頭上落下。": "928318acf9", "陽光照著橘子，看起來好溫暖。": "0d442f3933", "我停住呼吸，頓時恍然大悟。": "6df923c56f", "頓時，馬上、立刻": "b12b0fa745", "恍然大悟，忽然完全明白了": "77cd18f8ad", "頓時，馬上、立刻。恍然大悟，忽然完全明白了": "4fedc5ea53", "女孩一點也不在意我，全神貫注的看著前方。火車離開隧道，來到一條岔路。欄柵後面，站著三個紅臉蛋的男孩。他們個子矮小，站在陰暗的天空下，衣服的顏色也很暗淡。他們看到火車，一起舉高手大喊。就在這時，女孩伸出長滿凍瘡的手，用力揮動。五、六顆橘子，從車窗朝男孩們的頭上落下。陽光照著橘子，看起來好溫暖。我停住呼吸，頓時恍然大悟。": "a21b2fc053", "女孩為什麼一直看著前方？": "63fdaa890b", "女孩為什麼一直看著前方？。第一個，她喜歡看風景。第二個，她在等前面的人。": "d36e1dc818", "第1個，她喜歡看風景": "575d8cdacc", "第2個，她在等前面的人": "0821eab5da", "答對了！她在等前面的人。": "7c3260d39b", "再想一想。男孩們一出現，女孩就用力揮手。": "98869418b1", "女孩為什麼要丟橘子？猜猜看。": "bf33ac78f7", "女孩為什麼要丟橘子？猜猜看。。第一個，想送給男孩們。第二個，橘子壞掉了。": "9fd273b568", "第1個，想送給男孩們": "001bd7a5b4", "第2個，橘子壞掉了": "6a30efb8a4", "答對了！想送給男孩們。": "99cb0af35d", "再想一想。橘子朝男孩們的頭上落下。": "e5cbb8f7e5", "第6到7段測驗結果，一次就答對0題，共2題。全部完成，好棒！": "eff3089a0b", "第6到7段測驗結果，一次就答對0題，共2題。還有1題沒有答對。": "e15a17d87b", "第6到7段測驗結果，一次就答對0題，共2題。還有2題沒有答對。": "d6c70017cf", "第6到7段測驗結果，一次就答對1題，共2題。全部完成，好棒！": "54c8c61bb4", "第6到7段測驗結果，一次就答對1題，共2題。還有1題沒有答對。": "65bd2bf231", "第6到7段測驗結果，一次就答對2題，共2題。全部完成，好棒！": "5834fe4040", "第8到9段，主角的心情變了。": "9d0a2f0ca1", "我想，女孩是要到外地工作。": "09019ab185", "三個男孩是她的弟弟，特地來為她送行。": "3c97ce2d18", "送行，和要離開的人道別": "7655b8e8f6", "她從車窗扔出懷裡的橘子，是要送給弟弟們。": "6b3581fd99", "扔，丟出去": "b96cc8d4c6", "蒼茫的暮色中，": "6cc9a4b111", "蒼茫，又大又遠，看不清楚": "4a0847d21a", "暮色，傍晚的天色": "73490561d8", "蒼茫，又大又遠，看不清楚。暮色，傍晚的天色": "347ea48ca3", "弟弟們像小鳥一樣，歡快的叫著。": "395eb55f92", "鮮豔的橘子朝他們的頭上飛落。": "b314871bf1", "這一切，很快就從我眼前滑過了。": "e61c068cb6", "可是，此時此刻的情景，深深烙印在我的心中。": "733b584262", "烙印，記得很深，忘不了": "d3b719100b", "我的心裡升起一股喜悅。": "67911ca1d1", "喜悅，開心": "73dd04f1f8", "我抬起頭，用全然不同的眼光看著女孩。": "b00f24c29a", "全然不同，完全不一樣": "7a3fe743aa", "這時，我才忘記了疲倦，": "218b7bc750", "也忘記了鬱悶又無聊的人生。": "b4722c47d1", "鬱悶，心裡悶悶的，不快樂": "fd5a6023ad", "我想，女孩是要到外地工作。三個男孩是她的弟弟，特地來為她送行。她從車窗扔出懷裡的橘子，是要送給弟弟們。蒼茫的暮色中，弟弟們像小鳥一樣，歡快的叫著。鮮豔的橘子朝他們的頭上飛落。這一切，很快就從我眼前滑過了。可是，此時此刻的情景，深深烙印在我的心中。我的心裡升起一股喜悅。我抬起頭，用全然不同的眼光看著女孩。這時，我才忘記了疲倦，也忘記了鬱悶又無聊的人生。": "170cefbfde", "女孩為什麼一定要打開車窗？": "5e5e3a0fbc", "女孩為什麼一定要打開車窗？。第一個，要把橘子丟給弟弟。第二個，車廂裡太熱了。": "89c4859cf2", "第1個，要把橘子丟給弟弟": "9b936bf8c0", "第2個，車廂裡太熱了": "0ff0df93fd", "答對了！要把橘子丟給弟弟。": "4cd9f554f4", "再想一想。弟弟們在火車外面，為她送行。": "5ee4cc29fd", "主角看女孩的眼光，變得怎麼樣？": "6c5e905f97", "主角看女孩的眼光，變得怎麼樣？。第一個，覺得她更狼狽。第二個，被她感動了。": "9b024e4750", "第1個，覺得她更狼狽": "c46d2404dd", "第2個，被她感動了": "1fdfe0d960", "答對了！被她感動了。": "dbc5b6ad90", "再想一想。主角的心裡升起一股喜悅。": "2cc34994ab", "最後，主角忘記了什麼？": "d7def59dca", "最後，主角忘記了什麼？。第一個，疲倦和鬱悶。第二個，他的車票。": "c92ee2b93b", "第1個，疲倦和鬱悶": "f2e88fb66e", "第2個，他的車票": "475d0f18cd", "答對了！疲倦和鬱悶。": "a64d1d315a", "再想一想。想一想，主角一開始的心情是什麼。": "e465ca288a", "第8到9段測驗結果，一次就答對0題，共3題。全部完成，好棒！": "ced48a7b27", "第8到9段測驗結果，一次就答對0題，共3題。還有1題沒有答對。": "e321a2270e", "第8到9段測驗結果，一次就答對0題，共3題。還有2題沒有答對。": "186e64179b", "第8到9段測驗結果，一次就答對0題，共3題。還有3題沒有答對。": "a792ac401f", "第8到9段測驗結果，一次就答對1題，共3題。全部完成，好棒！": "e1313a3412", "第8到9段測驗結果，一次就答對1題，共3題。還有1題沒有答對。": "b8fea7e287", "第8到9段測驗結果，一次就答對1題，共3題。還有2題沒有答對。": "c4407cda9b", "第8到9段測驗結果，一次就答對2題，共3題。全部完成，好棒！": "880f431747", "第8到9段測驗結果，一次就答對2題，共3題。還有1題沒有答對。": "73523bf932", "第8到9段測驗結果，一次就答對3題，共3題。全部完成，好棒！": "d356f4d11b", "整理故事，故事說了什麼。": "50a63bdc0b", "背景：冬天的傍晚，主角一個人坐在車廂裡，很疲倦。": "40c6fe0fa9", "原因：一個神色慌張的女孩，走進車廂。": "7289b5bbfc", "經過：女孩卯足全力打開車窗，": "4f035e422a", "火車在隧道裡，黑煙衝了進來。": "10ff628cc2", "結果：女孩把橘子扔給弟弟們。": "5a409a53cb", "主角恍然大悟，心裡很感動。": "6976893ebe", "背景：冬天的傍晚，主角一個人坐在車廂裡，很疲倦。原因：一個神色慌張的女孩，走進車廂。經過：女孩卯足全力打開車窗，火車在隧道裡，黑煙衝了進來。結果：女孩把橘子扔給弟弟們。主角恍然大悟，心裡很感動。": "60dd0ef8b5", "哪一件事先發生？": "f7aacfaf63", "哪一件事先發生？。第一個，女孩走進車廂。第二個，女孩丟橘子。": "082d3a98d4", "第1個，女孩走進車廂": "eba04ca4f2", "第2個，女孩丟橘子": "276b293661", "答對了！女孩走進車廂。": "a3bf26c9dd", "再想一想。故事的原因，是有一個人走進車廂。": "e87280cd0c", "如果車窗沒有打開，會怎麼樣？": "4f5c536b4c", "如果車窗沒有打開，會怎麼樣？。第一個，火車會停下來。第二個，弟弟拿不到橘子。": "5569f45551", "第1個，火車會停下來": "673abb6595", "第2個，弟弟拿不到橘子": "bc8f235ad3", "答對了！弟弟拿不到橘子。": "3b683d1a39", "再想一想。橘子是從車窗扔出去的。": "d4cd1970b9", "主角恍然大悟，他明白了什麼？": "714e7d1b69", "主角恍然大悟，他明白了什麼？。第一個，火車要到站了。第二個，女孩開窗是為了弟弟。": "2e3c2f51b3", "第1個，火車要到站了": "2f748e882a", "第2個，女孩開窗是為了弟弟": "8253910fa9", "答對了！女孩開窗是為了弟弟。": "eb06bf5d34", "再想一想。女孩把橘子扔給弟弟們。": "c3689036b9", "整理故事測驗結果，一次就答對0題，共3題。全部完成，好棒！": "b0b3e9a2a0", "整理故事測驗結果，一次就答對0題，共3題。還有1題沒有答對。": "1a8d828d9e", "整理故事測驗結果，一次就答對0題，共3題。還有2題沒有答對。": "7b8ef48114", "整理故事測驗結果，一次就答對0題，共3題。還有3題沒有答對。": "f3e7415f58", "整理故事測驗結果，一次就答對1題，共3題。全部完成，好棒！": "ef41c8bb29", "整理故事測驗結果，一次就答對1題，共3題。還有1題沒有答對。": "13a1357a0f", "整理故事測驗結果，一次就答對1題，共3題。還有2題沒有答對。": "74ec022c75", "整理故事測驗結果，一次就答對2題，共3題。全部完成，好棒！": "207e504ed4", "整理故事測驗結果，一次就答對2題，共3題。還有1題沒有答對。": "8691211d21", "整理故事測驗結果，一次就答對3題，共3題。全部完成，好棒！": "da2f38b1b9", "心情和人物，主角的心情、女孩的特質。": "70392add2e", "一開始，主角很沉鬱、疲倦。": "e6597e43e1", "看到狼狽的女孩，他覺得索然無味。": "afa9258b20", "女孩努力開車窗，他冷眼旁觀。": "4e97974401", "知道橘子是送給弟弟的，他心裡很喜悅。": "2661ec7967", "女孩的手長滿凍瘡，生活很辛苦。": "b9579f4af3", "車窗很難開，她還是卯足全力打開。": "78158a7e9f", "她把懷裡的橘子，扔給來送行的弟弟們。": "2de6bcb363", "一開始，主角很沉鬱、疲倦。看到狼狽的女孩，他覺得索然無味。女孩努力開車窗，他冷眼旁觀。知道橘子是送給弟弟的，他心裡很喜悅。女孩的手長滿凍瘡，生活很辛苦。車窗很難開，她還是卯足全力打開。她把懷裡的橘子，扔給來送行的弟弟們。": "1c636ad37a", "車窗很難開，她還是一直開。女孩是怎樣的人？": "8910a3a14e", "車窗很難開，她還是一直開。女孩是怎樣的人？。第一個，不放棄的人。第二個，很懶惰的人。": "26f7d23813", "第1個，不放棄的人": "aeba8c3fc1", "第2個，很懶惰的人": "56f4a053bf", "答對了！不放棄的人。": "f5b4aa7091", "再想一想。她卯足全力打開車窗。": "d972d84b85", "女孩把橘子都送給弟弟，表示什麼？": "692ad9a964", "女孩把橘子都送給弟弟，表示什麼？。第一個，她不喜歡橘子。第二個，她很愛弟弟。": "229e8a7699", "第1個，她不喜歡橘子": "e7f97fedf6", "第2個，她很愛弟弟": "642cc20a19", "答對了！她很愛弟弟。": "75df0e5736", "再想一想。她的生活很辛苦，橘子對她來說很珍貴。": "6b1f42d67c", "女孩先抱著橘子，弟弟先在路邊等。他們可能怎麼樣？": "25ab3a5d65", "女孩先抱著橘子，弟弟先在路邊等。他們可能怎麼樣？。第一個，事先約好了。第二個，剛好遇到。": "8474c6bd22", "第1個，事先約好了": "a2d7d55326", "第2個，剛好遇到": "aabff4c99a", "答對了！事先約好了。": "2ea8a40d20", "再想一想。兩邊的人，都先準備好了。": "2260bf6b5f", "心情和人物測驗結果，一次就答對0題，共3題。全部完成，好棒！": "859cd7151e", "心情和人物測驗結果，一次就答對0題，共3題。還有1題沒有答對。": "da07caf2eb", "心情和人物測驗結果，一次就答對0題，共3題。還有2題沒有答對。": "a224a59cf4", "心情和人物測驗結果，一次就答對0題，共3題。還有3題沒有答對。": "8e77ccc36d", "心情和人物測驗結果，一次就答對1題，共3題。全部完成，好棒！": "2b4a59b286", "心情和人物測驗結果，一次就答對1題，共3題。還有1題沒有答對。": "60cccdd95c", "心情和人物測驗結果，一次就答對1題，共3題。還有2題沒有答對。": "db4507e78b", "心情和人物測驗結果，一次就答對2題，共3題。全部完成，好棒！": "6488bdbc42", "心情和人物測驗結果，一次就答對2題，共3題。還有1題沒有答對。": "f24eea4f73", "心情和人物測驗結果，一次就答對3題，共3題。全部完成，好棒！": "9de3605b22", "深度閱讀，作者想說什麼。": "9c19c9067f", "前面的課文，很黑暗、很沉重。": "601ff57e64", "隧道很黑，黑煙衝進車廂，主角又疲倦又鬱悶。": "eb598952bc", "後面的課文，很明亮、很溫暖。": "8bacbcdba7", "陽光照著鮮豔的橘子，弟弟們歡快的叫著。": "481a615f2d", "從黑暗到明亮，主角的心情也改變了。": "6c6e086c1b", "前面的課文，很黑暗、很沉重。隧道很黑，黑煙衝進車廂，主角又疲倦又鬱悶。後面的課文，很明亮、很溫暖。陽光照著鮮豔的橘子，弟弟們歡快的叫著。從黑暗到明亮，主角的心情也改變了。": "fb5f7921bf", "先寫黑暗，再寫明亮，想表達什麼？": "8fad3fceaa", "先寫黑暗，再寫明亮，想表達什麼？。第一個，火車開得很快。第二個，心情變得溫暖。": "87a5090f28", "第1個，火車開得很快": "210bcca455", "第2個，心情變得溫暖": "8e82de611b", "答對了！心情變得溫暖。": "b10849e1d7", "再想一想。主角的心情也改變了。": "ce7fdcb440", "四周都很暗，只有橘子很鮮豔，有什麼效果？": "79c2accda6", "四周都很暗，只有橘子很鮮豔，有什麼效果？。第一個，橘子看起來更溫暖。第二個，讓人知道天黑了。": "c1496a1cc0", "第1個，橘子看起來更溫暖": "20eea690d6", "第2個，讓人知道天黑了": "8c5772468b", "答對了！橘子看起來更溫暖。": "4a498e0715", "再想一想。想一想，在很暗的地方，亮亮的東西會怎麼樣？": "f04fbef316", "橘子最能代表什麼？": "8ae22dfd02", "橘子最能代表什麼？。第一個，冬天的水果。第二個，姐姐對弟弟的愛。": "26ea56e5df", "第1個，冬天的水果": "3b8b75c797", "第2個，姐姐對弟弟的愛": "b6681e600b", "答對了！姐姐對弟弟的愛。": "eac9b898ac", "再想一想。橘子是姐姐送給弟弟的。": "15bd3c9cc2", "這篇課文想告訴我們什麼？": "ce657c9831", "這篇課文想告訴我們什麼？。第一個，真心能溫暖別人。第二個，坐火車要小心開窗。": "e329e33ebc", "第1個，真心能溫暖別人": "11f6cc93d7", "第2個，坐火車要小心開窗": "0b24fd04bf", "答對了！真心能溫暖別人。": "0181239a0f", "再想一想。主角看到姐弟的感情，心裡很感動。": "18dc6f287e", "深度閱讀測驗結果，一次就答對0題，共4題。全部完成，好棒！": "48a0d3db7f", "深度閱讀測驗結果，一次就答對0題，共4題。還有1題沒有答對。": "50bed52410", "深度閱讀測驗結果，一次就答對0題，共4題。還有2題沒有答對。": "b4970aa28e", "深度閱讀測驗結果，一次就答對0題，共4題。還有3題沒有答對。": "f554d71d78", "深度閱讀測驗結果，一次就答對0題，共4題。還有4題沒有答對。": "331ec74948", "深度閱讀測驗結果，一次就答對1題，共4題。全部完成，好棒！": "863052f3bb", "深度閱讀測驗結果，一次就答對1題，共4題。還有1題沒有答對。": "dd3349e671", "深度閱讀測驗結果，一次就答對1題，共4題。還有2題沒有答對。": "b3e5f4e0cc", "深度閱讀測驗結果，一次就答對1題，共4題。還有3題沒有答對。": "9f04842db0", "深度閱讀測驗結果，一次就答對2題，共4題。全部完成，好棒！": "ebc3bdbc62", "深度閱讀測驗結果，一次就答對2題，共4題。還有1題沒有答對。": "ea6625d67a", "深度閱讀測驗結果，一次就答對2題，共4題。還有2題沒有答對。": "872171b1c9", "深度閱讀測驗結果，一次就答對3題，共4題。全部完成，好棒！": "b88fc7eed0", "深度閱讀測驗結果，一次就答對3題，共4題。還有1題沒有答對。": "db2586f775", "深度閱讀測驗結果，一次就答對4題，共4題。全部完成，好棒！": "347b434966"};
+let player=null;
+function gv(){try{const vs=speechSynthesis.getVoices();return vs.find(v=>/Google/i.test(v.name)&&/zh[-_]TW/i.test(v.lang))||vs.find(v=>/Google/i.test(v.name)&&/(國語|臺灣|台灣|Taiwan)/.test(v.name))||vs.find(v=>/zh[-_]TW/i.test(v.lang))||voice}catch(e){return voice}}
+function tts(t,g){try{speechSynthesis.cancel();const vo=g?gv():voice;(t.match(/[^。！？；]+[。！？；]*|[。！？；]+/g)||[t]).forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang="zh-TW";if(vo)u.voice=vo;u.rate=RATES[st.rate][g?2:0];speechSynthesis.speak(u)})}catch(e){}}
+function speak(t){
+  try{speechSynthesis.cancel()}catch(e){}
+  if(player){player.pause();player=null}
+  if(st.v===1)return tts(t,true);const h=AUD[t];if(!h)return tts(t);
+  const a=new Audio("audio/"+h+".mp3");a.playbackRate=RATES[st.rate][2];player=a;
+  const p=a.play();if(p&&p.catch)p.catch(()=>{if(player===a)tts(t)});
+}
+
+/* build cards for one paragraph */
+function cards(pi){
+  const p=P[pi],c=[],n=p.s.length;
+  p.s.forEach((s,i)=>{
+    const say=rd(s.a),tag=`${s.k?`第${s.k}段`:p.name}　第${i+1}句／共${n}句`;
+    c.push({tag,html:`<div class="lab"><span>${s.k?"課文":p.name}</span></div><div class="big">${spk(say)}${mark(s.a)}</div>`,say});
+    if(s.v.length)c.push({tag,html:`<div class="small">${spk(say)}${mark(s.a)}</div><div class="lab"><span>重要語詞</span></div><div class="mid vocab">${s.v.map(v=>`<div>${spk(v[0]+"，"+v[1])}<b>${esc(v[0])}</b>＝${esc(v[1])}</div>`).join("")}</div>`,
+      say:s.v.map(v=>`${v[0]}，${v[1]}`).join("。")});
+  });
+  c.push({tag:`${p.name}　全部聽一次`,html:`<div class="lab"><span>全部聽一次</span></div><div class="mid vocab">${p.s.map(x=>`<div>${spk(rd(x.a))}${esc(plain(x.a))}</div>`).join("")}</div>`,say:p.s.map(x=>rd(x.a)).join("")});
+  p.q.forEach((q,i)=>c.push({tag:`${p.name}　小測驗 第${i+1}題／共${p.q.length}題`,quiz:q,pi,qi:i}));
+  c.push({tag:`${p.name}　測驗結果`,result:pi});
+  return c;
+}
+let deck=[],k=0,cur=-1;
+const score=P.map(p=>p.q.map(()=>null)); // null / true(first try) / false
+
+function home(){$("main").classList.remove("quiz");
+  cur=-1;deck=[];$("nav").style.display="none";$("where").textContent="橘子";
+  $("main").innerHTML=`<div class="home"><h1>橘子</h1><div class="hg">${P.map((p,i)=>{const d=score[i].filter(x=>x!==null).length;
+    return `${i===0||P[i-1].per!==p.per?`<div class="per">${p.per}</div>`:""}<div class="hr">${spk(p.name+"，"+p.title+"。")}<button data-p="${i}">${p.name}　${esc(p.title)}${d===p.q.length?"　✓":""}</button></div>`}).join("")}</div></div>`;
+  $("main").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>openP(+b.dataset.p));
+  if(st.auto)speak("橘子。請選一個段落。");
+}
+function openP(pi){cur=pi;deck=cards(pi);k=0;$("nav").style.display="flex";show()}
+function show(){
+  const c=deck[k];$("where").textContent=c.tag;$("main").classList.toggle("quiz",!!(c.quiz||c.result!==undefined));
+  $("prev").disabled=k===0;$("next").textContent=k===deck.length-1?(cur<P.length-1?"下一段 ▶":"回目錄 ▶"):"下一頁 ▶";
+  if(c.quiz)return showQuiz(c);
+  if(c.result!==undefined)return showResult(c.result);
+  $("main").innerHTML=c.html;fit();if(st.auto)speak(c.say);
+}
+/* 課文字自動放大到剛好填滿畫面，字＋／字－ 再調整 */
+function fit(){const b=$("main").querySelector(".big"),m=$("main");if(!b)return;m.scrollTop=0;let x=230;
+  for(;x>44;x-=2){b.style.fontSize=x+"px";if(b.scrollWidth<=b.clientWidth+1&&b.offsetHeight+b.previousElementSibling.offsetHeight+parseFloat(getComputedStyle(b.previousElementSibling).marginBottom)+2*parseFloat(getComputedStyle(m).paddingTop)<=m.clientHeight)break}
+  b.style.fontSize=Math.round(x*st.z)+"px"}
+addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+function quizSay(q){return rd(`${q.q}。第一個，${q.o[0]}。第二個，${q.o[1]}。`)}
+function showQuiz(c){
+  const q=c.quiz,done=score[c.pi][c.qi];
+  $("main").innerHTML=`<div class="lab"><span>小測驗</span></div><div class="mid">${spk(rd(q.q))}${esc(q.q)}</div>
+   <div class="opts">${q.o.map((o,i)=>`<div class="row">${spk("第"+(i+1)+"個，"+o)}<button class="opt" data-i="${i}">${i+1}．${esc(o)}</button></div>`).join("")}</div><div class="fb" id="fb"></div>`;
+  const bs=[...$("main").querySelectorAll(".opt")];
+  let tried=false;
+  if(done!==null){bs[q.a].classList.add("ok");$("fb").className="fb ok";$("fb").textContent="✓ 這題已經答對了"}
+  bs.forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;
+    if(i===q.a){b.classList.add("ok");$("fb").className="fb ok";$("fb").textContent="✓ 答對了！";
+      if(score[c.pi][c.qi]===null)score[c.pi][c.qi]=!tried;speak("答對了！"+q.o[i]+"。");}
+    else{tried=true;b.classList.add("no");$("fb").className="fb no";$("fb").textContent="再想一想："+q.h;$("main").scrollTop=$("main").scrollHeight;speak("再想一想。"+rd(q.h))}
+  });
+  if(st.auto)speak(quizSay(q));
+}
+function showResult(pi){
+  const s=score[pi],ok=s.filter(x=>x).length,miss=s.filter(x=>x===null).length;
+  $("main").innerHTML=`<div class="lab"><span>${esc(P[pi].name)} 測驗結果</span></div>
+   <div class="score">一次就答對：${ok}／${s.length} 題</div>
+   ${miss?`<div class="mid" style="color:var(--no)">還有 ${miss} 題沒有答對喔</div>`:`<div class="mid" style="color:var(--ok)">全部完成，好棒！</div>`}
+   <div class="opts"><button class="opt" id="redo">↻ 這一段重新測驗</button></div>`;
+  $("redo").onclick=()=>{score[pi]=score[pi].map(()=>null);k=deck.findIndex(c=>c.quiz);show()};
+  speak(`${P[pi].name}測驗結果，一次就答對${ok}題，共${s.length}題。`+(miss?`還有${miss}題沒有答對。`:"全部完成，好棒！"));
+}
+function next(){if(cur<0)return;if(k<deck.length-1){k++;show()}else if(cur<P.length-1)openP(cur+1);else home()}
+function prev(){if(cur>=0&&k>0){k--;show()}}
+function again(){if(cur<0)return home();const c=deck[k];if(c.quiz)speak(quizSay(c.quiz));else if(c.result!==undefined)showResult(c.result);else speak(c.say)}
+
+function applySt(){document.body.className=["","m2","m3"][st.m];document.documentElement.style.setProperty("--z",st.z);fit();
+  $("auto").textContent="自動朗讀："+(st.auto?"開":"關");$("rate").textContent="語速："+RATES[st.rate][1];$("voiceBtn").textContent="聲音："+(st.v?"Google":"曉臻");save()}
+$("zp").onclick=()=>{st.z=Math.min(1.8,+(st.z+.15).toFixed(2));applySt()};
+$("zm").onclick=()=>{st.z=Math.max(.55,+(st.z-.15).toFixed(2));applySt()};
+$("mode").onclick=()=>{st.m=(st.m+1)%3;applySt();speak(["黑底黃字","黑底白字","白底黑字"][st.m])};
+$("auto").onclick=()=>{st.auto=!st.auto;applySt();speak(st.auto?"自動朗讀開":"自動朗讀關")};
+$("rate").onclick=()=>{st.rate=(st.rate+1)%3;applySt();speak("語速"+RATES[st.rate][1])};
+$("main").addEventListener("click",e=>{const b=e.target.closest(".spk");if(!b)return;
+  document.querySelectorAll(".spk.on").forEach(x=>x.classList.remove("on"));b.classList.add("on");setTimeout(()=>b.classList.remove("on"),1200);speak(b.dataset.say)});
+$("homeBtn").onclick=home;$("home2").onclick=home;$("voiceBtn").onclick=()=>{st.v=st.v?0:1;applySt();speak(st.v?"Google語音":"曉臻語音")};$("qrBtn").onclick=()=>{const u="https://liniris1023.github.io/sped-exam-reader/lowvision-l12-orange/",web=true;$("qrSvg").hidden=!web;if(web){const q=qrcode(0,"M");q.addData(u);q.make();$("qrSvg").innerHTML=q.createSvgTag(8,2)}$("qrMsg").textContent=web?"用平板掃一掃":"這是電腦裡的檔案，放到網路上以後才會有 QR 碼。";$("qrBox").hidden=false};$("qrClose").onclick=()=>{$("qrBox").hidden=true};$("next").onclick=next;$("prev").onclick=prev;$("say").onclick=again;
+document.addEventListener("keydown",e=>{
+  if(e.target.closest&&e.target.closest(".bar"))return;
+  if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();next()}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();prev()}
+  else if(e.key===" "){e.preventDefault();again()}
+  else if((e.key==="1"||e.key==="2")&&cur>=0&&deck[k].quiz){const b=$("main").querySelectorAll(".opt")[+e.key-1];b&&b.click()}
+});
+applySt();
+cur=-1;$("nav").style.display="none";$("where").textContent="橘子";
+$("main").innerHTML="";home();
+}
+</script>
+</body>
+</html>
