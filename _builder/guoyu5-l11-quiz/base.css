@@ -1,0 +1,15 @@
+/* 全字庫正楷體（只含本測驗用字），字形依教育部標準 */
+@font-face{font-family:TWKaiQ;src:url(lib/twkai.woff2?v=1) format("woff2");font-display:swap}
+:root{--night:#16274a;--night2:#20386a;--ink:#1d2a44;--mut:#55617a;--line:#bcc6da;--mint:#eef2fb;--red:#c22f3c;--gold:#f4c24f;--goldd:#8a5a00;--teal:#1f5f4a;--ok:#1d7a4b;--okb:#ddf3e5;--badb:#fde5e4;--sel:#ffe787;--fs:27px;
+--ui:"Huninn","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;--rd:"TWKaiQ","BiauKai","DFKai-SB","標楷體","Noto Sans CJK TC",serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:20px/1.5 var(--ui);min-height:100vh}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+.spk{width:58px;height:58px;border-radius:50%;border:2px solid var(--teal);background:#fff;color:var(--teal);display:grid;place-items:center;padding:0;flex:none}
+.spk svg{width:31px;height:31px}.spk.on{background:var(--teal);color:#fff}
+.t{display:inline-block;line-height:1.35;padding:3px;border:3px solid transparent;margin:0 -2px}
+.t.c{border-top-color:var(--red);border-bottom-color:var(--red);border-radius:0}
+.t.c.l{border-left-color:var(--red);border-radius:20px 0 0 20px}.t.c.r{border-right-color:var(--red);border-radius:0 20px 20px 0}.t.c.l.r{border-radius:20px}
+.nb{white-space:nowrap}

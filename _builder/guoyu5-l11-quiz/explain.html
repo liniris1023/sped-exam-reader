@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>檢討｜小五第十一課 耶誕禮物</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap"><link rel="stylesheet" href="base.css?v=1">
+<style>
+body{background:var(--night)}.wrap{max-width:1500px;margin:0 auto;padding:12px 18px 104px}
+.top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px;color:#fff}.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.push{margin-left:auto}
+.b{min-height:50px;min-width:50px;padding:4px 16px;border:2px solid #7fb0b0;border-radius:12px;background:var(--night2);color:#fff;white-space:nowrap}
+.b[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}.b:disabled{opacity:.4;cursor:default}
+.qs .b{position:relative;padding:4px 6px}.qs .w{background:var(--red);border-color:#f5a9ae}.qs .w[aria-pressed=true]{background:var(--gold);border-color:#fff;color:#3b2600}
+.card{background:#fff;border-radius:20px;padding:18px 26px 24px}h1{font-size:23px;font-weight:400;margin:0 0 4px;color:var(--mut)}
+.row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:16px;align-items:start}.row>.spk{margin-top:calc(var(--fs)*.4)}
+.stem{font:400 calc(var(--fs)*1.06)/2.1 var(--rd);margin:0;border-radius:10px}.t{position:relative;border-width:4px}
+.key .t.k{background:#fff0b0}.key .t.neg{background:#ffc9c4}
+.t u{display:none;position:absolute;left:-8px;top:-17px;min-width:29px;height:29px;padding:0 6px;border-radius:15px;background:var(--red);color:#fff;font:17px/29px var(--ui);text-align:center;text-decoration:none;z-index:1;white-space:nowrap}.ord .t u{display:block}
+.heat{background:rgba(194,47,60,var(--h));border-radius:8px}
+.reading{background:#dff0ee!important}
+ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.op{position:relative;border:3px solid var(--line);border-radius:16px;padding:12px 84px 12px 16px;min-height:100px;display:flex;gap:16px;align-items:center;font:400 var(--fs)/1.4 var(--rd)}
+.op>b{font:400 1.05em/1 var(--ui);text-align:center;flex:none}.op>b i{display:block;font-style:normal;font-size:.85em}.op:nth-child(even)>b{color:var(--red)}
+.op .spk{position:absolute;right:14px;top:14px}.op img{width:96px;height:96px;object-fit:cover;border-radius:12px}
+.op small{display:block;font:22px/1.5 var(--ui);color:var(--ink);margin-top:5px}.op em{display:inline-block;font:20px/1.5 var(--ui);background:var(--ink);color:#fff;border-radius:8px;padding:1px 12px;margin:5px 6px 0 0}
+.me{background:var(--sel);border-color:var(--ink)}.show .bad{background:var(--badb);border-color:var(--red)}.show .right{background:var(--okb);border-color:var(--ok)}
+.tip{margin:14px 0 0;background:#fff4d2;border-radius:12px;padding:10px 18px;font-size:24px}
+.ev{margin:16px 0 0;background:var(--mint);border-radius:14px;padding:12px 20px;font:400 calc(var(--fs)*.86)/1.7 var(--rd)}.ev p{margin:0 0 4px}.ev h2{font:22px var(--ui);margin:0 0 6px;color:var(--teal)}.ev .dim{color:var(--mut)}.ev mark{background:#ffe06b;color:inherit;border-radius:5px;padding:2px 4px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--night2);border-top:2px solid #2c6c74;z-index:3}.nav div{max-width:1500px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.go{background:var(--gold)!important;border-color:var(--gold)!important;color:#3b2600!important;font-size:23px}
+@media (max-width:900px){ul{grid-template-columns:1fr}.wrap{padding-bottom:170px}.nav div{justify-content:center}.b{min-height:44px;padding:3px 11px;font-size:18px}.card{padding:12px 14px 18px}}
+</style></head><body><div class="wrap" id="app"></div><div id="nav"></div>
+<script src="data.js?v=1"></script>
+<script>
+{
+const $=s=>document.querySelector(s),Z=QZ.q,K='g5l11-explain',SU='★♥♪◆',PIC={};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+let D=[],who='',i=0,F={show:false,ord:true,key:false,tip:false,ev:false,name:false,fix:false},fs=innerWidth<900?25:innerWidth<1200?30:36;
+const read=()=>{try{D=JSON.parse(localStorage.getItem(K))||[]}catch(e){D=[]}};
+const reset=()=>{F.show=F.tip=F.ev=F.key=F.fix=false};
+const hash=()=>{const p=new URLSearchParams(location.hash.slice(1));who=p.get('s')||'';i=Math.min(Z.length-1,Math.max(0,+p.get('q')||0));reset()};
+const S=()=>who?D.find(d=>d.n===who):null,bad=(d,j)=>d.a[j]&&d.a[j].p!=null&&d.a[j].p!==Z[j].a;
+const wrong=()=>{const s=S();return Z.map((_,j)=>j).filter(j=>s?bad(s,j):D.some(d=>bad(d,j)))};
+/* 標點跟著前後的語詞走，不會落在行首 */
+const glue=a=>{const g=[];let pre='';a.forEach(([s,x])=>{if(x){s.split('').forEach(ch=>{if(ch==='「')pre+=ch;else if(g.length)g[g.length-1]+=ch;else pre+=ch})}else{g.push(pre+s);pre=''}});return g.map(s=>`<span class="nb">${s}</span>`).join('<wbr>')};
+const hasFix=s=>{const f=s&&s.fix&&s.fix[i];return!!f&&!!((f.c||[]).length||(f.w||[]).length)};
+function stem(z){const s=S(),k=t=>t.k?' k'+(t.k==='neg'?' neg':''):'';
+  if(!s){const n=j=>D.filter(d=>d.a[i]&&(d.a[i].c||[]).includes(j)).length;return glue(z.tk.map((t,j)=>{if(t.x)return[t.x,1];const m=n(j);return[`<span class="t${k(t)}">${m&&F.ord?`<u>${m}人</u>`:''}<span class="${m&&F.ord&&!F.key?'heat':''}" style="--h:${(.12+.38*m/Math.max(1,D.length)).toFixed(2)}">${esc(t.w)}</span></span>`]}))}
+  const c=(F.fix&&hasFix(s)?s.fix[i].c:s.a[i]&&s.a[i].c)||[],m={};let p=-9,n=0;c.forEach(j=>{if(j!==p+1)m[j]=++n;p=j});
+  return glue(z.tk.map((t,j)=>{if(t.x)return[t.x,1];const on=c.includes(j);return[`<span class="t${on?' c'+(c.includes(j-1)?'':' l')+(c.includes(j+1)?'':' r'):''}${k(t)}">${m[j]?`<u>${m[j]}</u>`:''}${esc(t.w)}</span>`]}))}
+function evi(z){const by={};z.ev.forEach(([p,l])=>(by[p]=by[p]||[]).push(l));return`<div class="ev"><h2>課文線索</h2>${Object.keys(by).sort((a,b)=>a-b).map(p=>{const T=QZ.text[p];return`<p class="dim">${T[0]}　${T[1]}</p>`+by[p].map(l=>{return`<p><mark>${esc(T[2][l])}</mark></p>`}).join('')}).join('')}</div>`}
+const tb=(id,t)=>`<button class="b" type="button" data-f="${id}" aria-pressed="${F[id]}">${t}</button>`;
+function draw(){stop();document.documentElement.style.setProperty('--fs',fs+'px');if(who&&!S())who='';
+  const s=S(),z=Z[i],w=wrong(),fx=F.fix&&hasFix(s)&&s.fix[i],a=fx?{p:fx.ok?z.a:null}:s&&s.a[i];
+  $('#app').innerHTML=`<div class="top"><span class="grp"><button class="b" type="button" data-s="" aria-pressed="${!who}">全班</button>${D.map(d=>`<button class="b" type="button" data-s="${esc(d.n)}" aria-pressed="${d.n===who}">${esc(d.n)}</button>`).join('')}</span>
+  <span class="grp push"><button class="b" type="button" data-z="-3" aria-label="字縮小">字－</button><button class="b" type="button" data-z="3" aria-label="字放大">字＋</button><button class="b" type="button" data-f="full">全螢幕</button></span>
+  <span class="grp qs" style="width:100%">${Z.map((q,j)=>`<button class="b${w.includes(j)?' w':''}" type="button" data-q="${j}" aria-pressed="${j===i}" aria-label="第${q.no}題${w.includes(j)?'，有人答錯':''}">${q.no}</button>`).join('')}<span style="margin-left:8px;font-size:17px">紅色是${s?esc(who):'有人'}答錯的題目</span></span></div>
+  <div class="card${F.show?' show':''}${F.ord?' ord':''}${F.key?' key':''}"><h1>第 ${z.no} 題　${s?esc(who)+(fx?'的訂正'+(fx.ok?'（完成）':'（還沒完成）'):'的作答'):'全班一起想'}</h1>
+  <div class="row"><button class="spk" type="button" data-say="stem" aria-label="聽題目">${SPK}</button><p class="stem" id="stem">${stem(z)}</p></div>
+  ${F.tip?`<p class="tip">${esc(z.tip)}</p>`:''}
+  <ul>${z.op.map((o,k)=>{const P=D.filter(d=>d.a[i]&&d.a[i].p===k),me=a&&a.p===k;
+    return`<li id="o${k}" class="op${me?' me':''}${(s?me:P.length)&&k!==z.a?' bad':''}${k===z.a?' right':''}"><b>${k+1}<i>${SU[k]}</i></b>${PIC[o]?`<img src="img/${PIC[o]}.jpg" alt="">`:''}<div>${esc(o)}${s?(me?`<br><em>${esc(who)}${fx?'訂正後選的':'選的'}</em>`:fx&&(fx.w||[]).includes(k)?`<br><em>訂正時選過</em>`:''):F.name&&P.length?`<br>${P.map(d=>`<em>${esc(d.n)}</em>`).join('')}`:F.show&&P.length?`<br><em>${P.length} 人選</em>`:''}${F.show?`<small>${k===z.a?'✓ 答案　':''}${esc(z.why[k])}</small>`:''}</div><button class="spk" type="button" data-say="o${k}" aria-label="聽選項${k+1}">${SPK}</button></li>`}).join('')}</ul>
+  ${F.ev?evi(z):''}</div>`;
+  $('#nav').innerHTML=`<div class="nav"><div><button class="b" type="button" data-n="-1" ${w.some(j=>j<i)?'':'disabled'}>上一個錯題</button><span class="grp">${tb('ord',s?'圈選順序':'大家圈的')}${tb('key','重點語詞')}${tb('tip','提示')}${tb('ev','課文線索')}${s?(hasFix(s)?tb('fix','看訂正'):''):tb('name','誰選的')}<button class="b go" type="button" data-f="show">${F.show?'蓋住答案':'公布答案'}</button></span><button class="b" type="button" data-n="1" ${w.some(j=>j>i)?'':'disabled'}>下一個錯題</button></div></div>`}
+const go=(s,q)=>{if(q!==i)reset();who=s;i=q;history.replaceState(null,'','#'+new URLSearchParams({s:who,q:i}));draw();scrollTo(0,0)};
+const step=d=>{const w=wrong(),n=d>0?w.find(j=>j>i):w.filter(j=>j<i).pop();if(n!=null)go(who,n)};
+let au=new Audio();
+function stop(){au.pause();document.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));document.querySelectorAll('.spk.on').forEach(e=>e.classList.remove('on'))}
+function say(id){const b=$(`[data-say="${id}"]`),was=b.classList.contains('on');stop();if(was)return;const t=(id==='stem'?Z[i].say:Z[i].os[+id.slice(1)]).replace(/[「」]/g,'');b.classList.add('on');document.getElementById(id).classList.add('reading');au.src='a/'+QZ.aud[t]+'.mp3';au.onended=au.onerror=stop;au.play().catch(()=>{})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.say)say(d.say);else if(d.s!=null)go(d.s,i);else if(d.q)go(who,+d.q);else if(d.n)step(+d.n);
+  else if(d.z){fs=Math.min(64,Math.max(20,fs+ +d.z));document.documentElement.style.setProperty('--fs',fs+'px')}
+  else if(d.f==='full'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}
+  else if(d.f){F[d.f]=!F[d.f];const y=scrollY;draw();scrollTo(0,y);if(d.f==='ev'&&F.ev)$('.ev').scrollIntoView({block:'center',behavior:'smooth'})}});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+addEventListener('hashchange',()=>{read();hash();draw()});
+/* 老師看板有新作答時一起更新；這一題沒變就不重畫，免得打斷講解 */
+addEventListener('storage',e=>{if(e.key!==K)return;const sig=()=>JSON.stringify([D.map(d=>[d.n,d.a[i]&&[d.a[i].p,d.a[i].c],d.fix&&d.fix[i]]),wrong()]);const o=sig();read();if(sig()!==o){const y=scrollY;draw();scrollTo(0,y)}});
+read();hash();draw();
+}
+</script></body></html>
